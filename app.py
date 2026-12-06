@@ -5,7 +5,7 @@ from predictivewinning.model import (
     market_probabilities, accumulator_odds, independent_accumulator_probability,
 )
 from predictivewinning.markets import market_catalog
-from predictivewinning.audit import record_prediction, read_predictions
+from predictivewinning.audit import record_prediction, read_predictions, audit_storage_mode
 from scripts.build_kickoff_slips import build_report
 import json
 import os
@@ -46,6 +46,7 @@ def status():
         independent_event_model_available=event_model_available,
         first5_live_eligible_competitions=eligible,
         first5_live_market_enabled=bool(eligible),
+        audit_storage=audit_storage_mode(),
         booking_mode="manual SportyBet share-code only; no wager placement",
     )
 
@@ -65,6 +66,11 @@ def analyse():
         return jsonify(result)
     except (KeyError, TypeError, ValueError) as exc:
         return jsonify(error=str(exc)), 400
+    except Exception as exc:
+        from predictivewinning.audit import AuditStoreError
+        if isinstance(exc, AuditStoreError):
+            return jsonify(error="Prediction was not saved because durable audit storage is unavailable."), 503
+        raise
 
 
 @app.post("/api/market-catalog")
@@ -111,7 +117,13 @@ def kickoff_shortlists():
 
 @app.get("/api/history")
 def history():
-    return jsonify(predictions=read_predictions())
+    try:
+        return jsonify(predictions=read_predictions())
+    except Exception as exc:
+        from predictivewinning.audit import AuditStoreError
+        if isinstance(exc, AuditStoreError):
+            return jsonify(error="Prediction history is temporarily unavailable."), 503
+        raise
 
 
 @app.post("/api/historical-model/predict")
