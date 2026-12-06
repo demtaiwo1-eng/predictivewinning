@@ -1,16 +1,41 @@
 # PredictiveWinning
 
-Sports forecasting and betting-market research platform. This project is a research and reporting tool, not a guarantee of winning bets.
+Football research dashboard for probability estimates, bookmaker-market comparison, accumulator arithmetic and auditable prediction records.
 
-## Initial build
-The first implementation is being added in a dedicated feature branch. It will include a probability dashboard, transparent Poisson goal estimates, odds/implied-probability calculations, accumulator arithmetic, a prediction audit log, and optional read-only Chromium/Selenium market inspection.
+## First implementation
+- Responsive Flask dashboard.
+- Poisson goal model for 1X2, totals, BTTS and double-chance probabilities.
+- Implied-probability, expected-value and accumulator-odds calculations.
+- Local JSONL prediction audit trail.
+- Optional read-only Chromium/Selenium public-page inspection.
+- Unit tests for core probability invariants.
 
-## Safety and accuracy
-- No automated deposits, bet placement, account login, CAPTCHA bypass, or security-control circumvention.
-- Never invent fixtures, prices, market availability, or SportyBet booking codes.
-- 10,000+ combined odds are a high-risk arithmetic target, not a probability or promise.
-- Prediction estimates must be labelled estimates and tracked against settled results.
-- Respect bookmaker terms, applicable law, and responsible-gambling requirements.
+## Local setup
+Requires Python 3.10+.
 
-## Local development
-See `README.md` in the implementation branch for setup instructions.
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
+```
+
+Open http://127.0.0.1:5000. Run tests with `pytest -q`.
+
+Optional read-only SportyBet page inspection (requires Chromium/Chrome and a compatible Selenium driver):
+
+```bash
+python scripts/sportybet_readonly.py --url https://www.sportybet.com/ng/ --output data/sportybet-page.json
+```
+
+The browser collector does not sign in, bypass bot protections, place bets or interact with a betslip. If access is blocked or requires authentication, stop and use manually verified prices or user-provided screenshots.
+
+## Important model limitations
+Expected-goal inputs must be supported by verified data. The dashboard's starting values are illustrative, not actual forecasts. This first release does not yet ingest validated fixtures, standings, injuries, lineups, historical xG or current SportyBet prices. Calibration and walk-forward backtesting are required before using forecasts as decision-grade research.
+
+Accumulator multiplication is a naive independence baseline and is not valid for correlated selections. A 10,000+ accumulator is exceptionally high risk. No system can guarantee a perfect prediction or winnings.
+
+## Booking codes
+Only SportyBet can generate a valid booking code from its current betslip. PredictiveWinning can prepare a transparent selection list; it will not fabricate a code or claim a wager has been placed.
+
+18+ only. Research and education, not guaranteed betting advice. Never stake money you cannot afford to lose.
