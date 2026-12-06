@@ -38,6 +38,26 @@ It checks historical labelled-match coverage by competition and event type, fres
 
 The audit does not invent data, retrain without a licence manifest, relax thresholds, or request a booking code. After reviewing its report and supplying a rights-cleared dataset, train with `scripts/train_independent_event_model.py`, rerun the audit, and then run the live scanner. A share-code request remains a separate, single-attempt operation and requires a non-empty approved-selection file.
 
+## Market-specific data expansion and model experiments
+
+Before adding more fixtures to the live selection list, profile the licensed historical labels by competition and market:
+
+```bash
+python scripts/market_data_gap_report.py --input data/licensed-event-results.csv --license-manifest docs/combined-noncommercial-license-manifest.json
+```
+
+This writes `data/market-data-gap-report.json`, showing observed corner, card, first-half and first-five label counts, freshness, duplicate fixture rows, and the additional-label gap per competition. The 250-label planning target is an estimate for building a 50-match final test slice under a 60/20/20 split; it is not an approval shortcut or guarantee.
+
+For controlled model research, run:
+
+```bash
+python scripts/optimise_market_model.py --input data/licensed-event-results.csv --license-manifest docs/combined-noncommercial-license-manifest.json
+```
+
+The experiment compares recency-decay and shrinkage settings on an early chronological validation window, then trains and evaluates the selected configuration using the later calibration and final-test periods. If the validation window lacks at least three market/competition cohorts and 100 predictions, it retains the existing defaults. Outputs are separate `*-tuned` model/report files plus `data/market-model-experiment.json`; they do not replace the live model automatically. Review every final market gate before any promotion.
+
+Both scripts require an explicit licence manifest. The repository's combined manifest currently permits private non-commercial research only; do not use its data or derived models for commercial deployment without new verified permissions. Neither script changes approval thresholds, creates synthetic labels, approves fixtures, or requests a SportyBet share code.
+
 ## Live service diagnostics and market scanning
 
 Run a read-only check of the deployed service:
