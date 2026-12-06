@@ -54,3 +54,14 @@ def test_market_validation_that_does_not_beat_baseline_fails_closed():
       "log_loss":0.38,"baseline_log_loss":0.52,"ece":0.03,"data_age_days":2}
     c=FakeClient(); r=validate_and_book(c,[leg(model_validation=evidence)])
     assert r["status"]=="validation_failed_no_booking_created" and c.calls==0
+
+def test_non_finite_validation_metrics_fail_closed():
+    evidence={"passed":True,"market_key":"corners_over_8_5","test_matches":80,
+      "calibration_matches":40,"brier":float("nan"),"baseline_brier":0.18,
+      "log_loss":0.38,"baseline_log_loss":0.52,"ece":0.03,"data_age_days":2}
+    c=FakeClient(); r=validate_and_book(c,[leg(model_validation=evidence)])
+    assert r["status"]=="validation_failed_no_booking_created" and c.calls==0
+
+def test_ambiguous_market_without_exact_specifier_fails_closed():
+    c=FakeClient(); r=validate_and_book(c,[leg(specifier=None)])
+    assert r["status"]=="validation_failed_no_booking_created" and c.calls==0
