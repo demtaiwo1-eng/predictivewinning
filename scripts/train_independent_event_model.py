@@ -3,17 +3,21 @@ from __future__ import annotations
 import argparse, json
 from pathlib import Path
 from predictivewinning.independent_event_model import load_event_matches, train_event_model
+from predictivewinning.data_licensing import validate_license_manifest
 
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--input",required=True)
+    p.add_argument("--license-manifest",required=True)
     p.add_argument("--report",default="data/independent-event-report.json")
     p.add_argument("--model",default="data/independent-event-model.json")
     a=p.parse_args()
+    licence=validate_license_manifest(a.license_manifest)
     rows=load_event_matches(a.input)
     result=train_event_model(rows)
     model=result.pop("model")
-    result["data_policy"]="Train only from a source whose licence explicitly permits intended model training and deployment. Record source, licence, attribution and extraction date in the input manifest."
+    result["data_policy"]="Licence manifest checked for explicit commercial use, ML training and derived-model deployment."
+    result["licence_manifest"]=licence
     result["feature_coverage"]={k:sum(1 for r in rows if r.get(v[0]) is not None and r.get(v[1]) is not None) for k,v in __import__("predictivewinning.independent_event_model",fromlist=["FEATURES"]).FEATURES.items()}
     Path(a.model).parent.mkdir(parents=True,exist_ok=True)
     Path(a.model).write_text(json.dumps(model.to_dict(),indent=2),encoding="utf-8")
