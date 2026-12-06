@@ -1,0 +1,203 @@
+"""Independent pre-match event-rate models for corners, cards and first-half goals.
+
+The model is competition-scoped. It never derives these rates from full-time xG.
+CSV schema: date,competition,home_team,away_team plus independently recorded
+home_corners/away_corners,home_cards/away_cards,half_time_home_goals/
+half_time_away_goals. Missing target labels are not imputed.
+"""
+from __future__ import annotations
+import csv, json, math
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+
+FEATURES = {
+    "corners": ("home_corners", "away_corners", (7.5, 8.5, 9.5, 10.5)),
+    "cards": ("home_cards", "away_cards", (2.5, 3.5, 4.5, 5.5)),
+    "first_half_goals": ("half_time_home_goals", "half_time_away_goals", (0.5, 1.5)),
+}
+
+def _date(value):
+    value = str(value).strip()
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).replace(tzinfo=None)
+    except ValueError:
+        for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%d/%m/%y"):
+            try: return datetime.strptime(value, fmt)
+            except ValueError: pass
+    raise ValueError(f"Unsupported date: {value}")
+
+def load_event_matches(path):
+    rows = []
+    required = {"date", "competition", "home_team", "away_team"}
+    with open(path, newline="", encoding="utf-8-sig") as stream:
+        reader = csv.DictReader(stream)
+        missing = required - set(reader.fieldnames or [])
+        if missing: raise ValueError(f"Missing required columns: {', '.join(sorted(missing))}")
+        for number, raw in enumerate(reader, 2):
+            row = {"date": _date(raw["date"]), "competition": raw["competition"].strip(),
+                   "home_team": raw["home_team"].strip(), "away_team": raw["away_team"].strip()}
+            if not all(row[k] for k in ("competition", "home_team", "away_team")):
+                raise ValueError(f"Empty competition/team at CSV row {number}")
+            for feature, (home_key, away_key, _) in FEATURES.items():
+                for key in (home_key, away_key):
+                    value = raw.get(key, "")
+                    row[key] = None if value in (None, "") else float(value)
+                    if row[key] is not None and (row[key] < 0 or not math.isfinite(row[key])):
+                        raise ValueError(f"Invalid {key} at CSV row {number}")
+            rows.append(row)
+    rows.sort(key=lambda r: r["date"])
+    if len(rows) < 200: raise ValueError("At least 200 match rows are required.")
+    return rows
+
+def _pois(rate, maximum=40):
+    values = [math.exp(-rate) * rate**k / math.factorial(k) for k in range(maximum + 1)]
+    total = sum(values)
+    return [v / total for v in values]
+
+def _over_sum_probability(home_rate, away_rate, line):
+    a, b = _pois(home_rate), _pois(away_rate)
+    return sum(x*y for i,x in enumerate(a) for j,y in enumerate(b) if i+j > line)
+
+class _Calibrator:
+    def __init__(self, slope=1.0, intercept=0.0):
+        self.slope, self.intercept = float(slope), float(intercept)
+    def predict(self, p):
+        p = min(max(float(p), 1e-6), 1-1e-6)
+        z = max(-30, min(30, self.slope*math.log(p/(1-p))+self.intercept))
+        return 1/(1+math.exp(-z))
+    def fit(self, ps, ys):
+        if len(ps) < 30 or len(ps) != len(ys) or len(set(ys)) < 2:
+            raise ValueError("Calibration needs 30+ examples from both outcome classes.")
+        xs = [math.log(min(max(p,1e-6),1-1e-6)/(1-min(max(p,1e-6),1-1e-6))) for p in ps]
+        slope, intercept = 1.0, 0.0
+        for _ in range(1800):
+            probs = [1/(1+math.exp(-max(-30,min(30,slope*x+intercept)))) for x in xs]
+            gs = sum((p-y)*x for p,x,y in zip(probs,xs,ys))/len(xs) + .002*(slope-1)
+            gi = sum(p-y for p,y in zip(probs,ys))/len(ys)
+            slope -= .02*gs; intercept -= .02*gi
+        self.slope, self.intercept = slope, intercept
+        return self
+
+class IndependentEventModel:
+    """Competition-specific, recency-weighted home/away team event-rate model."""
+    def __init__(self, decay=.94, shrinkage=5.0):
+        self.decay, self.shrinkage = float(decay), float(shrinkage)
+        self.competitions, self.calibrators, self.samples = {}, {}, {}
+    def _state(self, comp, team):
+        return self.competitions.setdefault(comp, {}).setdefault(team, {
+            "home_for": {f: [] for f in FEATURES}, "home_against": {f: [] for f in FEATURES},
+            "away_for": {f: [] for f in FEATURES}, "away_against": {f: [] for f in FEATURES},
+            "played": 0})
+    def _mean(self, values, prior):
+        if not values: return prior
+        weights = [self.decay ** (len(values)-1-i) for i in range(len(values))]
+        return (sum(v*w for v,w in zip(values,weights))+prior*self.shrinkage)/(sum(weights)+self.shrinkage)
+    def predict(self, competition, home, away):
+        comp = str(competition)
+        teams = self.competitions.get(comp, {})
+        # League baseline is built only from the selected competition's history.
+        baseline = {}
+        for feature, (hk, ak, _) in FEATURES.items():
+            hf = [v for t in teams.values() for v in t["home_for"][feature]]
+            af = [v for t in teams.values() for v in t["away_for"][feature]]
+            baseline[feature] = (sum(hf)/len(hf) if hf else None, sum(af)/len(af) if af else None)
+        if any(v[0] is None or v[1] is None for v in baseline.values()):
+            raise ValueError(f"Insufficient independent event history for competition: {comp}")
+        h = teams.get(home) or self._state(comp, home)
+        a = teams.get(away) or self._state(comp, away)
+        output = {"competition": comp, "team_sample": {"home": h["played"], "away": a["played"]}}
+        for feature, (hk, ak, lines) in FEATURES.items():
+            lh, la = baseline[feature]
+            ha = self._mean(h["home_for"][feature], lh)
+            hd = self._mean(h["home_against"][feature], la)
+            aa = self._mean(a["away_for"][feature], la)
+            ad = self._mean(a["away_against"][feature], lh)
+            hr = max(.05, min(30, lh*(ha/max(lh,.05))*(ad/max(lh,.05))))
+            ar = max(.05, min(30, la*(aa/max(la,.05))*(hd/max(la,.05))))
+            output[f"home_{feature}_rate"], output[f"away_{feature}_rate"] = hr, ar
+            for line in lines:
+                key = f"{feature}_over_{str(line).replace('.', '_')}"
+                raw = _over_sum_probability(hr, ar, line)
+                cal = self.calibrators.get(comp, {}).get(key)
+                output[key] = cal.predict(raw) if cal else raw
+        return output
+    def update(self, row):
+        comp, home, away = row["competition"], row["home_team"], row["away_team"]
+        h, a = self._state(comp, home), self._state(comp, away)
+        h["played"] += 1; a["played"] += 1
+        for feature, (hk, ak, _) in FEATURES.items():
+            if row.get(hk) is None or row.get(ak) is None: continue
+            h["home_for"][feature].append(row[hk]); h["home_against"][feature].append(row[ak])
+            a["away_for"][feature].append(row[ak]); a["away_against"][feature].append(row[hk])
+    def to_dict(self):
+        return {"version":"independent-event-model-v1","decay":self.decay,
+                "shrinkage":self.shrinkage,"competitions":self.competitions,
+                "calibrators":{c:{k:{"slope":v.slope,"intercept":v.intercept} for k,v in d.items()}
+                               for c,d in self.calibrators.items()}}
+    @classmethod
+    def from_dict(cls, data):
+        obj=cls(data["decay"],data["shrinkage"]); obj.competitions=data["competitions"]
+        obj.calibrators={c:{k:_Calibrator(**v) for k,v in d.items()} for c,d in data.get("calibrators",{}).items()}
+        return obj
+
+def _score(ps, ys):
+    n=len(ys)
+    if not n: return {"count":0}
+    brier=sum((p-y)**2 for p,y in zip(ps,ys))/n
+    logloss=-sum(y*math.log(max(p,1e-9))+(1-y)*math.log(max(1-p,1e-9)) for p,y in zip(ps,ys))/n
+    ece=0.0
+    for i in range(10):
+        group=[(p,y) for p,y in zip(ps,ys) if i/10 <= p < (i+1)/10 or (i==9 and p==1)]
+        if group: ece += len(group)/n*abs(sum(p for p,_ in group)/len(group)-sum(y for _,y in group)/len(group))
+    return {"count":n,"brier":brier,"log_loss":logloss,"ece_10_bins":ece}
+
+def train_event_model(rows):
+    rows=sorted(rows,key=lambda r:r["date"])
+    dates=sorted({r["date"].date() for r in rows})
+    if len(rows)<200 or len(dates)<30: raise ValueError("Need 200+ matches across 30+ distinct dates.")
+    train_end, cal_end = dates[int(.60*len(dates))], dates[int(.80*len(dates))]
+    model=IndependentEventModel()
+    cal_data, test_data = defaultdict(list), defaultdict(list)
+    grouped=defaultdict(list)
+    for row in rows: grouped[row["date"].date()].append(row)
+    for day in sorted(grouped):
+        batch=grouped[day]
+        predictions=[]
+        for row in batch:
+            try: predictions.append((row,model.predict(row["competition"],row["home_team"],row["away_team"])))
+            except ValueError: predictions.append((row,None))
+        for row,pred in predictions:
+            if pred is not None and train_end <= day < cal_end: cal_data[row["competition"]].append((row,pred))
+            if pred is not None and day >= cal_end: test_data[row["competition"]].append((row,pred))
+        for row in batch: model.update(row)
+    reports={}
+    for comp, items in cal_data.items():
+        comp_cals={}
+        for feature, (hk,ak,lines) in FEATURES.items():
+            for line in lines:
+                key=f"{feature}_over_{str(line).replace('.', '_')}"
+                ps,ys=[],[]
+                for row,pred in items:
+                    if row.get(hk) is None or row.get(ak) is None: continue
+                    ps.append(_over_sum_probability(pred[f"home_{feature}_rate"],pred[f"away_{feature}_rate"],line))
+                    ys.append(int(row[hk]+row[ak]>line))
+                if len(ps)>=30 and len(set(ys))==2:
+                    comp_cals[key]=_Calibrator().fit(ps,ys)
+        model.calibrators[comp]=comp_cals
+        reports[comp]={}
+        for feature,(hk,ak,lines) in FEATURES.items():
+            reports[comp][feature]={}
+            for line in lines:
+                key=f"{feature}_over_{str(line).replace('.', '_')}"
+                raw,cal,ys=[],[],[]
+                for row,pred in test_data.get(comp,[]):
+                    if row.get(hk) is None or row.get(ak) is None: continue
+                    p=_over_sum_probability(pred[f"home_{feature}_rate"],pred[f"away_{feature}_rate"],line)
+                    raw.append(p); ys.append(int(row[hk]+row[ak]>line))
+                    cal.append(model.calibrators.get(comp,{}).get(key,_Calibrator()).predict(p))
+                reports[comp][key]={"raw":_score(raw,ys),"calibrated":_score(cal,ys)}
+    return {"model":model,"sample":{"total":len(rows),"train_end_exclusive":train_end.isoformat(),
+            "calibration_end_exclusive":cal_end.isoformat(),"test_start":cal_end.isoformat()},
+            "competition_metrics":reports,
+            "method":"competition-specific event rates; same-date batch prediction; chronological 60/20/20; calibration fit only on middle slice"}
