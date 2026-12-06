@@ -14,6 +14,7 @@ from predictivewinning.historical_model import HistoricalTeamModel, predict_upco
 from predictivewinning.independent_event_model import IndependentEventModel
 
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 
 
 @app.get("/")
@@ -24,6 +25,29 @@ def index():
 @app.get("/health")
 def health():
     return jsonify(ok=True, service="PredictiveWinning")
+
+
+@app.get("/api/status")
+def status():
+    historical_path = Path(os.getenv("HISTORICAL_MODEL_PATH", "data/historical-team-model.json"))
+    event_path = Path(os.getenv("INDEPENDENT_EVENT_MODEL_PATH", "data/independent-event-model.json"))
+    eligible = []
+    event_model_available = event_path.is_file()
+    if event_model_available:
+        try:
+            model = IndependentEventModel.from_dict(json.loads(event_path.read_text(encoding="utf-8")))
+            eligible = sorted(name for name, gates in model.market_gates.items()
+                              if gates.get("first5_goal") is True)
+        except (OSError, ValueError, TypeError, json.JSONDecodeError):
+            event_model_available = False
+    return jsonify(
+        service="PredictiveWinning",
+        historical_model_available=historical_path.is_file(),
+        independent_event_model_available=event_model_available,
+        first5_live_eligible_competitions=eligible,
+        first5_live_market_enabled=bool(eligible),
+        booking_mode="manual SportyBet share-code only; no wager placement",
+    )
 
 
 @app.post("/api/analyse")
@@ -125,5 +149,11 @@ def independent_event_model_predict():
         return jsonify(error=str(exc)), 400
 
 
+@app.errorhandler(413)
+def request_too_large(_error):
+    return jsonify(error="Request body exceeds the 5 MB limit."), 413
+
+
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    app.run(host=os.getenv("HOST", "0.0.0.0"),
+            port=int(os.getenv("PORT", "5000")), debug=False)
