@@ -26,6 +26,30 @@ Set these environment variables on the web-service host (never in browser JavaSc
 
 When both are present, `POST /api/analyse` writes to Supabase and `GET /api/history` reads the latest 500 records. If Supabase is configured but unavailable, the API fails visibly instead of silently pretending the record was saved. Without these variables, local development uses the JSONL file fallback; that fallback is not durable on ephemeral hosts. `GET /api/status` reports the active audit-storage mode.
 
+## Live service diagnostics and market scanning
+
+Run a read-only check of the deployed service:
+
+```bash
+python scripts/diagnose_service.py
+```
+
+Refresh SportyBet's public upcoming non-result markets and compare supported corners, cards and first-half lines with the competition/team event model:
+
+```bash
+python scripts/scan_non_result_markets.py
+```
+
+The scanner writes a research report to `data/non-result-market-scan.json` and exact IDs for only model-gate-approved selections to `data/model-approved-selections.json`. A candidate is not approved unless its market-specific chronological holdout has at least 50 test matches, at least 30 calibration matches, beats the training-rate baseline on both Brier score and log loss, has ECE no greater than 0.05, and uses data no older than 365 days. Unapproved estimates are kept in the research report and cannot enter the booking script.
+
+Request one non-staking share code only when the approved selection file is non-empty:
+
+```bash
+python scripts/request_share_code.py
+```
+
+The share-code script refreshes live SportyBet markets, rechecks exact event/market/specifier/outcome IDs and odds, and makes at most one share request. It does not place a wager. A code is shown only when SportyBet actually returns a valid `shareCode`.
+
 ## Server-side SportyBet live integration
 
 A server-side HTTP adapter reads SportyBet Nigeria's public-web fixtures, non-result markets and odds, then can request a genuine share/booking code for exact model-approved selections. It does not need the user's browser, phone, or local Chrome.
