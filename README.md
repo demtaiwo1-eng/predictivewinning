@@ -75,3 +75,15 @@ This creates `data/independent-event-model.json` and `data/independent-event-rep
 
 
 Choose `use_scope` as `private_noncommercial` or `commercial_public` in the licence manifest. A private non-commercial workflow requires explicit non-commercial, ML-training and derived-model deployment permission; a commercial/public workflow additionally requires explicit commercial permission. This prevents assuming the project's intended use.
+
+
+### First five minutes: Goal / No Goal
+
+A separate binary model now estimates whether at least one goal (including an own goal) occurs in the first 300 seconds of the first half. It uses actual event timestamps rather than full-time or half-time goal averages. The non-commercial research workflow downloads the CC BY 4.0 Wyscout/Pappalardo event archive, extracts first-five-minute labels, trains/calibrates chronologically, reports untouched test metrics, and publishes the model/report artifacts to the feature branch:
+
+- Collector: `scripts/collect_wyscout_first5.py`
+- Workflow: `.github/workflows/first-five-minute-model.yml`
+- Manifest/attribution: `docs/wyscout-noncommercial-license-manifest.json`
+- Market: `first_5_minutes_goal`, selections `Yes` / `No`
+
+Coverage is a historical pilot across seven competitions (about 1,941 matches), not all SportyBet leagues. The model withholds a prediction unless the competition has 100 labelled matches and each named team has at least five relevant home/away observations. It does not guarantee a goal or no goal. The data is used for private non-commercial research with CC BY attribution.
