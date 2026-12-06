@@ -108,9 +108,28 @@ class IndependentEventModel:
         if not values: return prior
         weights = [self.decay ** (len(values)-1-i) for i in range(len(values))]
         return (sum(v*w for v,w in zip(values,weights))+prior*self.shrinkage)/(sum(weights)+self.shrinkage)
-    def predict(self, competition, home, away):
+    def predict(self, competition, home, away, country=None):
         raw_comp = str(competition).strip()
         comp = COMPETITION_ALIASES.get(raw_comp.casefold(), raw_comp)
+        if comp not in self.competitions:
+            def norm(value):
+                return "".join(ch for ch in str(value).casefold() if ch.isalnum())
+            suffix = norm(raw_comp)
+            matches = [key for key in self.competitions
+                       if norm(key.split("_", 2)[-1].replace("-", " ")) == suffix]
+            if country:
+                country_codes = {
+                    "italy": "ITA", "italia": "ITA", "england": "ENG", "spain": "ESP",
+                    "france": "FRA", "germany": "GER", "netherlands": "NED",
+                    "portugal": "POR", "scotland": "SCO", "brazil": "BRA",
+                }
+                code = country_codes.get(str(country).strip().casefold())
+                if code:
+                    matches = [key for key in matches if key.startswith(code + "_")]
+            if len(matches) == 1:
+                comp = matches[0]
+        if comp not in self.competitions:
+            raise ValueError(f"No unambiguous historical competition match for: {raw_comp}")
         teams = self.competitions.get(comp, {})
         # League baseline is built only from the selected competition's history.
         baseline = {}
