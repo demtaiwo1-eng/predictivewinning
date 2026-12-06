@@ -32,6 +32,9 @@ def _need(rates: dict, key: str) -> float:
 def estimate_market_probability(market_type: str, selection: str, line: float | None, rates: dict) -> float:
     """Estimate a selection from its own feature model; calibrated outputs win when present."""
     market, pick = market_type.strip().lower(), selection.strip().lower()
+    market_words = market.replace("_", " ").replace("-", " ")
+    if "goal" in market_words and ("first 5" in market_words or "first five" in market_words):
+        market = "first_5_minutes_goal"
     if market in {"first_5_minutes_goal", "first_5_minute_goal"}:
         p = _need(rates, "first5_goal_yes")
         if not 0 <= p <= 1: raise ValueError("Invalid first5_goal_yes probability")
