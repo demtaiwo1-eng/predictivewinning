@@ -114487,7 +114487,217 @@
         "Brier score does not beat training-rate baseline",
         "log loss does not beat training-rate baseline",
         "historical data is older than 365 days"
-      ]
+      ],
+      "corners_over_7_5": {
+        "passed": false,
+        "market_key": "corners_over_7_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3129,
+        "latest_data_date": "2018-05-13",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "corners_over_8_5": {
+        "passed": false,
+        "market_key": "corners_over_8_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3129,
+        "latest_data_date": "2018-05-13",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "corners_over_9_5": {
+        "passed": false,
+        "market_key": "corners_over_9_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3129,
+        "latest_data_date": "2018-05-13",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "corners_over_10_5": {
+        "passed": false,
+        "market_key": "corners_over_10_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3129,
+        "latest_data_date": "2018-05-13",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_2_5": {
+        "passed": false,
+        "market_key": "cards_over_2_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3129,
+        "latest_data_date": "2018-05-13",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_3_5": {
+        "passed": false,
+        "market_key": "cards_over_3_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3129,
+        "latest_data_date": "2018-05-13",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_4_5": {
+        "passed": false,
+        "market_key": "cards_over_4_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3129,
+        "latest_data_date": "2018-05-13",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_5_5": {
+        "passed": false,
+        "market_key": "cards_over_5_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3129,
+        "latest_data_date": "2018-05-13",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "first_half_goals_over_0_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_0_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3129,
+        "latest_data_date": "2018-05-13",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "first_half_goals_over_1_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_1_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3129,
+        "latest_data_date": "2018-05-13",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      }
     },
     "France": {
       "first5_goal": false,
@@ -114496,7 +114706,217 @@
       "test_matches": 83,
       "reasons": [
         "historical data is older than 365 days"
-      ]
+      ],
+      "corners_over_7_5": {
+        "passed": false,
+        "market_key": "corners_over_7_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3123,
+        "latest_data_date": "2018-05-19",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "corners_over_8_5": {
+        "passed": false,
+        "market_key": "corners_over_8_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3123,
+        "latest_data_date": "2018-05-19",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "corners_over_9_5": {
+        "passed": false,
+        "market_key": "corners_over_9_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3123,
+        "latest_data_date": "2018-05-19",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "corners_over_10_5": {
+        "passed": false,
+        "market_key": "corners_over_10_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3123,
+        "latest_data_date": "2018-05-19",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_2_5": {
+        "passed": false,
+        "market_key": "cards_over_2_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3123,
+        "latest_data_date": "2018-05-19",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_3_5": {
+        "passed": false,
+        "market_key": "cards_over_3_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3123,
+        "latest_data_date": "2018-05-19",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_4_5": {
+        "passed": false,
+        "market_key": "cards_over_4_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3123,
+        "latest_data_date": "2018-05-19",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_5_5": {
+        "passed": false,
+        "market_key": "cards_over_5_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3123,
+        "latest_data_date": "2018-05-19",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "first_half_goals_over_0_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_0_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3123,
+        "latest_data_date": "2018-05-19",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "first_half_goals_over_1_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_1_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3123,
+        "latest_data_date": "2018-05-19",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      }
     },
     "Germany": {
       "first5_goal": false,
@@ -114507,7 +114927,217 @@
         "Brier score does not beat training-rate baseline",
         "log loss does not beat training-rate baseline",
         "historical data is older than 365 days"
-      ]
+      ],
+      "corners_over_7_5": {
+        "passed": false,
+        "market_key": "corners_over_7_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3130,
+        "latest_data_date": "2018-05-12",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "corners_over_8_5": {
+        "passed": false,
+        "market_key": "corners_over_8_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3130,
+        "latest_data_date": "2018-05-12",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "corners_over_9_5": {
+        "passed": false,
+        "market_key": "corners_over_9_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3130,
+        "latest_data_date": "2018-05-12",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "corners_over_10_5": {
+        "passed": false,
+        "market_key": "corners_over_10_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3130,
+        "latest_data_date": "2018-05-12",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_2_5": {
+        "passed": false,
+        "market_key": "cards_over_2_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3130,
+        "latest_data_date": "2018-05-12",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_3_5": {
+        "passed": false,
+        "market_key": "cards_over_3_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3130,
+        "latest_data_date": "2018-05-12",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_4_5": {
+        "passed": false,
+        "market_key": "cards_over_4_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3130,
+        "latest_data_date": "2018-05-12",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_5_5": {
+        "passed": false,
+        "market_key": "cards_over_5_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3130,
+        "latest_data_date": "2018-05-12",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "first_half_goals_over_0_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_0_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3130,
+        "latest_data_date": "2018-05-12",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "first_half_goals_over_1_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_1_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3130,
+        "latest_data_date": "2018-05-12",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      }
     },
     "Italy": {
       "first5_goal": false,
@@ -114517,7 +115147,217 @@
       "reasons": [
         "Brier score does not beat training-rate baseline",
         "historical data is older than 365 days"
-      ]
+      ],
+      "corners_over_7_5": {
+        "passed": false,
+        "market_key": "corners_over_7_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "corners_over_8_5": {
+        "passed": false,
+        "market_key": "corners_over_8_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "corners_over_9_5": {
+        "passed": false,
+        "market_key": "corners_over_9_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "corners_over_10_5": {
+        "passed": false,
+        "market_key": "corners_over_10_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_2_5": {
+        "passed": false,
+        "market_key": "cards_over_2_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_3_5": {
+        "passed": false,
+        "market_key": "cards_over_3_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_4_5": {
+        "passed": false,
+        "market_key": "cards_over_4_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_5_5": {
+        "passed": false,
+        "market_key": "cards_over_5_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "first_half_goals_over_0_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_0_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "first_half_goals_over_1_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_1_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      }
     },
     "Spain": {
       "first5_goal": false,
@@ -114526,7 +115366,217 @@
       "test_matches": 81,
       "reasons": [
         "historical data is older than 365 days"
-      ]
+      ],
+      "corners_over_7_5": {
+        "passed": false,
+        "market_key": "corners_over_7_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "corners_over_8_5": {
+        "passed": false,
+        "market_key": "corners_over_8_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "corners_over_9_5": {
+        "passed": false,
+        "market_key": "corners_over_9_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "corners_over_10_5": {
+        "passed": false,
+        "market_key": "corners_over_10_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_2_5": {
+        "passed": false,
+        "market_key": "cards_over_2_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_3_5": {
+        "passed": false,
+        "market_key": "cards_over_3_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_4_5": {
+        "passed": false,
+        "market_key": "cards_over_4_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "cards_over_5_5": {
+        "passed": false,
+        "market_key": "cards_over_5_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "first_half_goals_over_0_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_0_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      },
+      "first_half_goals_over_1_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_1_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 3122,
+        "latest_data_date": "2018-05-20",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample",
+          "historical data is older than 365 days"
+        ]
+      }
     },
     "ENG_2_championship": {
       "first5_goal": false,
@@ -114538,7 +115588,195 @@
         "Brier score does not beat training-rate baseline",
         "log loss does not beat training-rate baseline",
         "ECE exceeds 0.05"
-      ]
+      ],
+      "corners_over_7_5": {
+        "passed": false,
+        "market_key": "corners_over_7_5",
+        "test_matches": 47,
+        "calibration_matches": 49,
+        "brier": 0.17262706723717652,
+        "baseline_brier": 0.15488770685579192,
+        "log_loss": 0.53574637870966,
+        "baseline_log_loss": 0.48859501363935304,
+        "ece": 0.15759245887409584,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "corners_over_8_5": {
+        "passed": false,
+        "market_key": "corners_over_8_5",
+        "test_matches": 47,
+        "calibration_matches": 49,
+        "brier": 0.21901462632209912,
+        "baseline_brier": 0.19389479905437357,
+        "log_loss": 0.6309399450607988,
+        "baseline_log_loss": 0.5771469008466098,
+        "ece": 0.16243926963170688,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "corners_over_9_5": {
+        "passed": false,
+        "market_key": "corners_over_9_5",
+        "test_matches": 47,
+        "calibration_matches": 49,
+        "brier": 0.2451913568627012,
+        "baseline_brier": 0.23033096926713928,
+        "log_loss": 0.6836479158375598,
+        "baseline_log_loss": 0.653600203540411,
+        "ece": 0.18326555845187562,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "corners_over_10_5": {
+        "passed": false,
+        "market_key": "corners_over_10_5",
+        "test_matches": 47,
+        "calibration_matches": 49,
+        "brier": 0.30181775053125737,
+        "baseline_brier": 0.2631678486997637,
+        "log_loss": 0.7987034082803369,
+        "baseline_log_loss": 0.7195236501454528,
+        "ece": 0.308337003964197,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "cards_over_2_5": {
+        "passed": false,
+        "market_key": "cards_over_2_5",
+        "test_matches": 47,
+        "calibration_matches": 49,
+        "brier": 0.17956953804436535,
+        "baseline_brier": 0.15657210401891242,
+        "log_loss": 0.5452517439072715,
+        "baseline_log_loss": 0.4934958593896974,
+        "ece": 0.1626766338985825,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "cards_over_3_5": {
+        "passed": false,
+        "market_key": "cards_over_3_5",
+        "test_matches": 47,
+        "calibration_matches": 49,
+        "brier": 0.2897425438035524,
+        "baseline_brier": 0.25,
+        "log_loss": 0.7756415498073864,
+        "baseline_log_loss": 0.6931471805599444,
+        "ece": 0.25621531145366927,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "cards_over_4_5": {
+        "passed": false,
+        "market_key": "cards_over_4_5",
+        "test_matches": 47,
+        "calibration_matches": 49,
+        "brier": 0.2736642960787146,
+        "baseline_brier": 0.2629654255319149,
+        "log_loss": 0.7524237928036377,
+        "baseline_log_loss": 0.7199821259822844,
+        "ece": 0.166015495033214,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "cards_over_5_5": {
+        "passed": false,
+        "market_key": "cards_over_5_5",
+        "test_matches": 47,
+        "calibration_matches": 49,
+        "brier": 0.20325717107188415,
+        "baseline_brier": 0.20730348699763584,
+        "log_loss": 0.6090893159213828,
+        "baseline_log_loss": 0.6108619964800464,
+        "ece": 0.07218345562592227,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "first_half_goals_over_0_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_0_5",
+        "test_matches": 47,
+        "calibration_matches": 49,
+        "brier": 0.2632290817772473,
+        "baseline_brier": 0.25190898345153667,
+        "log_loss": 0.7458714962047984,
+        "baseline_log_loss": 0.709055899921082,
+        "ece": 0.19720652802562416,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "first_half_goals_over_1_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_1_5",
+        "test_matches": 47,
+        "calibration_matches": 49,
+        "brier": 0.2253676749856591,
+        "baseline_brier": 0.21148345153664314,
+        "log_loss": 0.6436252181094682,
+        "baseline_log_loss": 0.6149268210097052,
+        "ece": 0.1573116954745682,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      }
     },
     "GER_3_3-liga": {
       "first5_goal": false,
@@ -114550,7 +115788,207 @@
         "Brier score does not beat training-rate baseline",
         "log loss does not beat training-rate baseline",
         "ECE exceeds 0.05"
-      ]
+      ],
+      "corners_over_7_5": {
+        "passed": false,
+        "market_key": "corners_over_7_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "corners_over_8_5": {
+        "passed": false,
+        "market_key": "corners_over_8_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "corners_over_9_5": {
+        "passed": false,
+        "market_key": "corners_over_9_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "corners_over_10_5": {
+        "passed": false,
+        "market_key": "corners_over_10_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "cards_over_2_5": {
+        "passed": false,
+        "market_key": "cards_over_2_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "cards_over_3_5": {
+        "passed": false,
+        "market_key": "cards_over_3_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "cards_over_4_5": {
+        "passed": false,
+        "market_key": "cards_over_4_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "cards_over_5_5": {
+        "passed": false,
+        "market_key": "cards_over_5_5",
+        "test_matches": 0,
+        "calibration_matches": 0,
+        "brier": null,
+        "baseline_brier": null,
+        "log_loss": null,
+        "baseline_log_loss": null,
+        "ece": null,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "first_half_goals_over_0_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_0_5",
+        "test_matches": 36,
+        "calibration_matches": 21,
+        "brier": 0.24034834586588666,
+        "baseline_brier": 0.21431590387634333,
+        "log_loss": 0.6900643599120347,
+        "baseline_log_loss": 0.620261422393517,
+        "ece": 0.18599855004968405,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "first_half_goals_over_1_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_1_5",
+        "test_matches": 36,
+        "calibration_matches": 21,
+        "brier": 0.26963611631747514,
+        "baseline_brier": 0.23129251700680273,
+        "log_loss": 0.7538741831296023,
+        "baseline_log_loss": 0.6555098120860168,
+        "ece": 0.18855211451578616,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      }
     },
     "ENG_3_league-one": {
       "first5_goal": false,
@@ -114562,7 +116000,192 @@
         "Brier score does not beat training-rate baseline",
         "log loss does not beat training-rate baseline",
         "ECE exceeds 0.05"
-      ]
+      ],
+      "corners_over_7_5": {
+        "passed": false,
+        "market_key": "corners_over_7_5",
+        "test_matches": 40,
+        "calibration_matches": 37,
+        "brier": 0.2644764060474719,
+        "baseline_brier": 0.22995716805240618,
+        "log_loss": 0.9918659756044572,
+        "baseline_log_loss": 0.6731548590068336,
+        "ece": 0.25245981256068734,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "corners_over_8_5": {
+        "passed": false,
+        "market_key": "corners_over_8_5",
+        "test_matches": 40,
+        "calibration_matches": 37,
+        "brier": 0.3323751063914058,
+        "baseline_brier": 0.249023683547493,
+        "log_loss": 1.275339015043659,
+        "baseline_log_loss": 0.6970717044828282,
+        "ece": 0.3362781539294716,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "corners_over_9_5": {
+        "passed": false,
+        "market_key": "corners_over_9_5",
+        "test_matches": 40,
+        "calibration_matches": 37,
+        "brier": 0.34215392512492643,
+        "baseline_brier": 0.25123456790123444,
+        "log_loss": 1.0222821592104607,
+        "baseline_log_loss": 0.6958697907821696,
+        "ece": 0.31956844508650284,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "corners_over_10_5": {
+        "passed": false,
+        "market_key": "corners_over_10_5",
+        "test_matches": 40,
+        "calibration_matches": 37,
+        "brier": 0.3004803498493247,
+        "baseline_brier": 0.2434240362811791,
+        "log_loss": 0.7977324140047848,
+        "baseline_log_loss": 0.6799857278565662,
+        "ece": 0.2730525302032351,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "cards_over_2_5": {
+        "passed": false,
+        "market_key": "cards_over_2_5",
+        "test_matches": 40,
+        "calibration_matches": 37,
+        "brier": 0.22933817042827545,
+        "baseline_brier": 0.24002267573696132,
+        "log_loss": 0.6512783363199808,
+        "baseline_log_loss": 0.6790364989156299,
+        "ece": 0.05985894096776759,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "cards_over_3_5": {
+        "passed": false,
+        "market_key": "cards_over_3_5",
+        "test_matches": 40,
+        "calibration_matches": 37,
+        "brier": 0.2678803731416277,
+        "baseline_brier": 0.2502519526329049,
+        "log_loss": 0.7295876966900304,
+        "baseline_log_loss": 0.6936513399170039,
+        "ece": 0.17606327608847014,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "cards_over_4_5": {
+        "passed": false,
+        "market_key": "cards_over_4_5",
+        "test_matches": 40,
+        "calibration_matches": 37,
+        "brier": 0.2357479979291869,
+        "baseline_brier": 0.23976442428823383,
+        "log_loss": 0.6647319611365096,
+        "baseline_log_loss": 0.6738515880052038,
+        "ece": 0.02784241393595556,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches"
+        ]
+      },
+      "cards_over_5_5": {
+        "passed": false,
+        "market_key": "cards_over_5_5",
+        "test_matches": 40,
+        "calibration_matches": 37,
+        "brier": 0.20587217380364606,
+        "baseline_brier": 0.1931846812799195,
+        "log_loss": 0.6136060281588687,
+        "baseline_log_loss": 0.5802281192558698,
+        "ece": 0.1457350915667438,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "first_half_goals_over_0_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_0_5",
+        "test_matches": 40,
+        "calibration_matches": 37,
+        "brier": 0.25625079860206956,
+        "baseline_brier": 0.22777777777777763,
+        "log_loss": 0.7358597795411808,
+        "baseline_log_loss": 0.6480666213041449,
+        "ece": 0.15116584777930092,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "first_half_goals_over_1_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_1_5",
+        "test_matches": 40,
+        "calibration_matches": 37,
+        "brier": 0.24538911839417482,
+        "baseline_brier": 0.22810531620055427,
+        "log_loss": 0.7000965717567449,
+        "baseline_log_loss": 0.648808366886265,
+        "ece": 0.12466731665043898,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      }
     },
     "ENG_5_national-league": {
       "first5_goal": false,
@@ -114574,7 +116197,195 @@
         "Brier score does not beat training-rate baseline",
         "log loss does not beat training-rate baseline",
         "ECE exceeds 0.05"
-      ]
+      ],
+      "corners_over_7_5": {
+        "passed": false,
+        "market_key": "corners_over_7_5",
+        "test_matches": 34,
+        "calibration_matches": 46,
+        "brier": 0.15661383337291873,
+        "baseline_brier": 0.15308073697741326,
+        "log_loss": 0.4961091037275613,
+        "baseline_log_loss": 0.4876901476465494,
+        "ece": 0.09434007486509889,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "corners_over_8_5": {
+        "passed": false,
+        "market_key": "corners_over_8_5",
+        "test_matches": 34,
+        "calibration_matches": 46,
+        "brier": 0.2229169733760819,
+        "baseline_brier": 0.21983840362367624,
+        "log_loss": 0.637986584962807,
+        "baseline_log_loss": 0.6316727841167973,
+        "ece": 0.051438412828722205,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "corners_over_9_5": {
+        "passed": false,
+        "market_key": "corners_over_9_5",
+        "test_matches": 34,
+        "calibration_matches": 46,
+        "brier": 0.24958330835019615,
+        "baseline_brier": 0.2449972455163127,
+        "log_loss": 0.6923377268334854,
+        "baseline_log_loss": 0.6831269456793427,
+        "ece": 0.09095570259122804,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "corners_over_10_5": {
+        "passed": false,
+        "market_key": "corners_over_10_5",
+        "test_matches": 34,
+        "calibration_matches": 46,
+        "brier": 0.24461208754831135,
+        "baseline_brier": 0.24241170349513363,
+        "log_loss": 0.6827129766441299,
+        "baseline_log_loss": 0.6778988291835777,
+        "ece": 0.22196512100884536,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "cards_over_2_5": {
+        "passed": false,
+        "market_key": "cards_over_2_5",
+        "test_matches": 34,
+        "calibration_matches": 46,
+        "brier": 0.22526257499804633,
+        "baseline_brier": 0.22971047315908683,
+        "log_loss": 0.6575424654937614,
+        "baseline_log_loss": 0.6583325192868114,
+        "ece": 0.14082435440349567,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "cards_over_3_5": {
+        "passed": false,
+        "market_key": "cards_over_3_5",
+        "test_matches": 34,
+        "calibration_matches": 46,
+        "brier": 0.2791162966648928,
+        "baseline_brier": 0.2692403746097814,
+        "log_loss": 0.755860329509746,
+        "baseline_log_loss": 0.7331893464843775,
+        "ece": 0.14194901862760437,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "cards_over_4_5": {
+        "passed": false,
+        "market_key": "cards_over_4_5",
+        "test_matches": 34,
+        "calibration_matches": 46,
+        "brier": 0.24526529785744455,
+        "baseline_brier": 0.23647058823529424,
+        "log_loss": 0.6835827690789033,
+        "baseline_log_loss": 0.6658564003955831,
+        "ece": 0.07038965078584765,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "cards_over_5_5": {
+        "passed": false,
+        "market_key": "cards_over_5_5",
+        "test_matches": 34,
+        "calibration_matches": 46,
+        "brier": 0.17448961342160632,
+        "baseline_brier": 0.1555193732019343,
+        "log_loss": 0.53715501510289,
+        "baseline_log_loss": 0.49386132014206935,
+        "ece": 0.16882481561057394,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "first_half_goals_over_0_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_0_5",
+        "test_matches": 34,
+        "calibration_matches": 46,
+        "brier": 0.2556582558127969,
+        "baseline_brier": 0.22234069902674922,
+        "log_loss": 0.757749214802073,
+        "baseline_log_loss": 0.6380763802480477,
+        "ece": 0.21242067914748036,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      },
+      "first_half_goals_over_1_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_1_5",
+        "test_matches": 34,
+        "calibration_matches": 46,
+        "brier": 0.23814414421392,
+        "baseline_brier": 0.19877456081287873,
+        "log_loss": 0.6690522799045664,
+        "baseline_log_loss": 0.5876544353588572,
+        "ece": 0.2000378252174494,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05"
+        ]
+      }
     },
     "ESP_1_la-liga": {
       "first5_goal": false,
@@ -114586,7 +116397,197 @@
         "Brier score does not beat training-rate baseline",
         "log loss does not beat training-rate baseline",
         "ECE exceeds 0.05"
-      ]
+      ],
+      "corners_over_7_5": {
+        "passed": false,
+        "market_key": "corners_over_7_5",
+        "test_matches": 31,
+        "calibration_matches": 10,
+        "brier": 0.16680700207214694,
+        "baseline_brier": 0.20620999349125996,
+        "log_loss": 0.5016412417174227,
+        "baseline_log_loss": 0.6028719525627733,
+        "ece": 0.13486642136067883,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "corners_over_8_5": {
+        "passed": false,
+        "market_key": "corners_over_8_5",
+        "test_matches": 31,
+        "calibration_matches": 10,
+        "brier": 0.17022112416665422,
+        "baseline_brier": 0.2382760735909047,
+        "log_loss": 0.5173944843628315,
+        "baseline_log_loss": 0.6696720025911604,
+        "ece": 0.14825398776242873,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "corners_over_9_5": {
+        "passed": false,
+        "market_key": "corners_over_9_5",
+        "test_matches": 31,
+        "calibration_matches": 10,
+        "brier": 0.228436397208417,
+        "baseline_brier": 0.24624576814838062,
+        "log_loss": 0.6443619167795852,
+        "baseline_log_loss": 0.6856355869080524,
+        "ece": 0.1454907619563117,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "corners_over_10_5": {
+        "passed": false,
+        "market_key": "corners_over_10_5",
+        "test_matches": 31,
+        "calibration_matches": 10,
+        "brier": 0.27163767383506077,
+        "baseline_brier": 0.261080076231861,
+        "log_loss": 0.739603881792848,
+        "baseline_log_loss": 0.7156447089089211,
+        "ece": 0.20217835695518,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "cards_over_2_5": {
+        "passed": false,
+        "market_key": "cards_over_2_5",
+        "test_matches": 31,
+        "calibration_matches": 10,
+        "brier": 0.034367024465947596,
+        "baseline_brier": 0.03716069095659744,
+        "log_loss": 0.19035519331271628,
+        "baseline_log_loss": 0.2141479884056317,
+        "ece": 0.16974384063780712,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "cards_over_3_5": {
+        "passed": false,
+        "market_key": "cards_over_3_5",
+        "test_matches": 31,
+        "calibration_matches": 10,
+        "brier": 0.1407589067347142,
+        "baseline_brier": 0.14632022064160247,
+        "log_loss": 0.45824050759324864,
+        "baseline_log_loss": 0.4770738212282499,
+        "ece": 0.19967604282735502,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "cards_over_4_5": {
+        "passed": false,
+        "market_key": "cards_over_4_5",
+        "test_matches": 31,
+        "calibration_matches": 10,
+        "brier": 0.25691436688163544,
+        "baseline_brier": 0.24799235808371473,
+        "log_loss": 0.7082343441689751,
+        "baseline_log_loss": 0.6891281296538404,
+        "ece": 0.13121728133222538,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "cards_over_5_5": {
+        "passed": false,
+        "market_key": "cards_over_5_5",
+        "test_matches": 31,
+        "calibration_matches": 10,
+        "brier": 0.2273580817700987,
+        "baseline_brier": 0.22414883006569625,
+        "log_loss": 0.655108331401266,
+        "baseline_log_loss": 0.6408548423560866,
+        "ece": 0.06909823733092695,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "first_half_goals_over_0_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_0_5",
+        "test_matches": 31,
+        "calibration_matches": 10,
+        "brier": 0.26188724751392145,
+        "baseline_brier": 0.2483903745569141,
+        "log_loss": 0.7195681887465923,
+        "baseline_log_loss": 0.6905645230230142,
+        "ece": 0.17084485558067616,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "first_half_goals_over_1_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_1_5",
+        "test_matches": 31,
+        "calibration_matches": 10,
+        "brier": 0.25485040255597413,
+        "baseline_brier": 0.23953567866491224,
+        "log_loss": 0.7096350697996996,
+        "baseline_log_loss": 0.6721729448160612,
+        "ece": 0.2201608350269432,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      }
     },
     "ITA_1_serie-a": {
       "first5_goal": false,
@@ -114596,7 +116597,196 @@
       "reasons": [
         "fewer than 50 out-of-sample matches",
         "ECE exceeds 0.05"
-      ]
+      ],
+      "corners_over_7_5": {
+        "passed": false,
+        "market_key": "corners_over_7_5",
+        "test_matches": 25,
+        "calibration_matches": 5,
+        "brier": 0.209819332410304,
+        "baseline_brier": 0.19111111111111112,
+        "log_loss": 0.6120965265608842,
+        "baseline_log_loss": 0.571820431442551,
+        "ece": 0.13580158548067234,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "corners_over_8_5": {
+        "passed": false,
+        "market_key": "corners_over_8_5",
+        "test_matches": 25,
+        "calibration_matches": 5,
+        "brier": 0.22916875116754165,
+        "baseline_brier": 0.23164444444444443,
+        "log_loss": 0.6482178053889628,
+        "baseline_log_loss": 0.6563352786166838,
+        "ece": 0.22788031231640016,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "corners_over_9_5": {
+        "passed": false,
+        "market_key": "corners_over_9_5",
+        "test_matches": 25,
+        "calibration_matches": 5,
+        "brier": 0.25184703430349825,
+        "baseline_brier": 0.27004444444444436,
+        "log_loss": 0.6992861090511815,
+        "baseline_log_loss": 0.7335665255790496,
+        "ece": 0.14495544496155877,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "corners_over_10_5": {
+        "passed": false,
+        "market_key": "corners_over_10_5",
+        "test_matches": 25,
+        "calibration_matches": 5,
+        "brier": 0.2632124868922412,
+        "baseline_brier": 0.2977777777777778,
+        "log_loss": 0.7232266315593734,
+        "baseline_log_loss": 0.7936275292217335,
+        "ece": 0.20106994817184992,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "cards_over_2_5": {
+        "passed": false,
+        "market_key": "cards_over_2_5",
+        "test_matches": 25,
+        "calibration_matches": 5,
+        "brier": 0.23437159901458066,
+        "baseline_brier": 0.20444444444444435,
+        "log_loss": 0.6679786879534351,
+        "baseline_log_loss": 0.5995463186649487,
+        "ece": 0.22525575816182622,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "cards_over_3_5": {
+        "passed": false,
+        "market_key": "cards_over_3_5",
+        "test_matches": 25,
+        "calibration_matches": 5,
+        "brier": 0.25597308792420254,
+        "baseline_brier": 0.23911111111111116,
+        "log_loss": 0.7054236060026176,
+        "baseline_log_loss": 0.6713387050622214,
+        "ece": 0.13243628385339973,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "cards_over_4_5": {
+        "passed": false,
+        "market_key": "cards_over_4_5",
+        "test_matches": 25,
+        "calibration_matches": 5,
+        "brier": 0.15766907889708162,
+        "baseline_brier": 0.15217777777777783,
+        "log_loss": 0.4969579560520448,
+        "baseline_log_loss": 0.4878761136151978,
+        "ece": 0.08670025556553514,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "cards_over_5_5": {
+        "passed": false,
+        "market_key": "cards_over_5_5",
+        "test_matches": 25,
+        "calibration_matches": 5,
+        "brier": 0.11361603725757469,
+        "baseline_brier": 0.10631111111111112,
+        "log_loss": 0.39919728442574814,
+        "baseline_log_loss": 0.369923567443995,
+        "ece": 0.04956987504570032,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "insufficient calibration sample"
+        ]
+      },
+      "first_half_goals_over_0_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_0_5",
+        "test_matches": 25,
+        "calibration_matches": 5,
+        "brier": 0.16257791674326394,
+        "baseline_brier": 0.19111111111111112,
+        "log_loss": 0.49785596655826253,
+        "baseline_log_loss": 0.571820431442551,
+        "ece": 0.06808437366449857,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "first_half_goals_over_1_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_1_5",
+        "test_matches": 25,
+        "calibration_matches": 5,
+        "brier": 0.18608551117639127,
+        "baseline_brier": 0.2416,
+        "log_loss": 0.5577124258308083,
+        "baseline_log_loss": 0.6764327605898441,
+        "ece": 0.1239555511325747,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      }
     },
     "ENG_1_premier-league": {
       "first5_goal": false,
@@ -114608,7 +116798,201 @@
         "Brier score does not beat training-rate baseline",
         "log loss does not beat training-rate baseline",
         "ECE exceeds 0.05"
-      ]
+      ],
+      "corners_over_7_5": {
+        "passed": false,
+        "market_key": "corners_over_7_5",
+        "test_matches": 23,
+        "calibration_matches": 7,
+        "brier": 0.2451872639319528,
+        "baseline_brier": 0.2118415458937198,
+        "log_loss": 0.7090254199607366,
+        "baseline_log_loss": 0.6147938617823037,
+        "ece": 0.2466418826965442,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "corners_over_8_5": {
+        "passed": false,
+        "market_key": "corners_over_8_5",
+        "test_matches": 23,
+        "calibration_matches": 7,
+        "brier": 0.2766613306309888,
+        "baseline_brier": 0.2485951690821257,
+        "log_loss": 0.7571849440890608,
+        "baseline_log_loss": 0.6903373548420747,
+        "ece": 0.18240440432995864,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "corners_over_9_5": {
+        "passed": false,
+        "market_key": "corners_over_9_5",
+        "test_matches": 23,
+        "calibration_matches": 7,
+        "brier": 0.31512772250912596,
+        "baseline_brier": 0.25256038647343,
+        "log_loss": 0.8338845935455536,
+        "baseline_log_loss": 0.6982772120960383,
+        "ece": 0.24953353066094092,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "corners_over_10_5": {
+        "passed": false,
+        "market_key": "corners_over_10_5",
+        "test_matches": 23,
+        "calibration_matches": 7,
+        "brier": 0.27444186902046774,
+        "baseline_brier": 0.2283516908212559,
+        "log_loss": 0.758114701022475,
+        "baseline_log_loss": 0.6493147401785616,
+        "ece": 0.20921063082395228,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "cards_over_2_5": {
+        "passed": false,
+        "market_key": "cards_over_2_5",
+        "test_matches": 23,
+        "calibration_matches": 7,
+        "brier": 0.1855212122055873,
+        "baseline_brier": 0.19325217391304345,
+        "log_loss": 0.5498054421191457,
+        "baseline_log_loss": 0.5751358482943829,
+        "ece": 0.09455491453032884,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "cards_over_3_5": {
+        "passed": false,
+        "market_key": "cards_over_3_5",
+        "test_matches": 23,
+        "calibration_matches": 7,
+        "brier": 0.23651020457105734,
+        "baseline_brier": 0.24620676328502417,
+        "log_loss": 0.6668423107061432,
+        "baseline_log_loss": 0.685560405458534,
+        "ece": 0.17384526051701185,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "cards_over_4_5": {
+        "passed": false,
+        "market_key": "cards_over_4_5",
+        "test_matches": 23,
+        "calibration_matches": 7,
+        "brier": 0.2445743167661026,
+        "baseline_brier": 0.25374299516908216,
+        "log_loss": 0.6890904553385921,
+        "baseline_log_loss": 0.7007865980425825,
+        "ece": 0.23584638073003428,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "cards_over_5_5": {
+        "passed": false,
+        "market_key": "cards_over_5_5",
+        "test_matches": 23,
+        "calibration_matches": 7,
+        "brier": 0.2191732005584105,
+        "baseline_brier": 0.2131400966183574,
+        "log_loss": 0.6526755415498714,
+        "baseline_log_loss": 0.6180334666407683,
+        "ece": 0.10572643478154853,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "first_half_goals_over_0_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_0_5",
+        "test_matches": 23,
+        "calibration_matches": 7,
+        "brier": 0.20253624546484134,
+        "baseline_brier": 0.17907632850241537,
+        "log_loss": 0.598743520462031,
+        "baseline_log_loss": 0.5490222257214701,
+        "ece": 0.2440712786939273,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      },
+      "first_half_goals_over_1_5": {
+        "passed": false,
+        "market_key": "first_half_goals_over_1_5",
+        "test_matches": 23,
+        "calibration_matches": 7,
+        "brier": 0.2927114571033216,
+        "baseline_brier": 0.2705314009661835,
+        "log_loss": 0.7988479539827316,
+        "baseline_log_loss": 0.7369702814194423,
+        "ece": 0.18618184606263177,
+        "data_age_days": 1,
+        "latest_data_date": "2026-12-05",
+        "reasons": [
+          "fewer than 50 out-of-sample matches",
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
+        ]
+      }
     },
     "European_Championship": {
       "first5_goal": false,
