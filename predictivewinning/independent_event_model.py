@@ -115,17 +115,30 @@ class IndependentEventModel:
             def norm(value):
                 return "".join(ch for ch in str(value).casefold() if ch.isalnum())
             suffix = norm(raw_comp)
-            matches = [key for key in self.competitions
-                       if norm(key.split("_", 2)[-1].replace("-", " ")) == suffix]
-            if country:
-                country_codes = {
-                    "italy": "ITA", "italia": "ITA", "england": "ENG", "spain": "ESP",
-                    "france": "FRA", "germany": "GER", "netherlands": "NED",
-                    "portugal": "POR", "scotland": "SCO", "brazil": "BRA",
-                }
-                code = country_codes.get(str(country).strip().casefold())
-                if code:
-                    matches = [key for key in matches if key.startswith(code + "_")]
+            country_codes = {
+                "italy": "ITA", "italia": "ITA", "england": "ENG", "spain": "ESP",
+                "france": "FRA", "germany": "GER", "netherlands": "NED",
+                "portugal": "POR", "scotland": "SCO", "brazil": "BRA",
+                "turkey": "TUR", "türkiye": "TUR", "belgium": "BEL",
+                "greece": "GRE", "switzerland": "SUI", "austria": "AUT",
+                "denmark": "DEN", "norway": "NOR", "sweden": "SWE",
+                "usa": "USA", "united states": "USA", "mexico": "MEX",
+                "argentina": "ARG", "japan": "JPN", "south korea": "KOR",
+            }
+            code = country_codes.get(str(country or "").strip().casefold())
+            matches = []
+            for key in self.competitions:
+                # Competition IDs commonly look like ITA_Serie_A. Splitting
+                # on the first underscore preserves the entire competition
+                # name; the old split(..., 2)[-1] discarded all but "A".
+                prefix, separator, remainder = key.partition("_")
+                candidates = [norm(key)]
+                if separator:
+                    candidates.append(norm(remainder.replace("-", " ")))
+                if suffix in candidates:
+                    matches.append(key)
+            if code:
+                matches = [key for key in matches if key.startswith(code + "_")]
             if len(matches) == 1:
                 comp = matches[0]
         if comp not in self.competitions:
