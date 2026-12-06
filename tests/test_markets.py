@@ -67,3 +67,8 @@ def test_first_five_minute_goal_yes_no_are_complementary():
     assert yes == pytest.approx(.17)
     assert no == pytest.approx(.83)
     assert yes + no == pytest.approx(1.0)
+
+
+def test_descriptive_first_five_market_label_is_recognized():
+    assert estimate_market_probability("Goal in First 5 Minutes", "No Goal", None,
+                                       {"first5_goal_yes": .12}) == pytest.approx(.88)
