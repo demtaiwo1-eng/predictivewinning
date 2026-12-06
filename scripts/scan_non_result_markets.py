@@ -32,7 +32,7 @@ def market_feature(name: str):
 
 
 def market_line(specifier):
-    match = re.search(r"(?:^|[;,])\\s*total=([0-9]+(?:\\.[0-9]+)?)", str(specifier or ""))
+    match = re.search(r"(?:^|[;,])\s*total=([0-9]+(?:\.[0-9]+)?)", str(specifier or ""))
     return float(match.group(1)) if match else None
 
 
@@ -55,6 +55,7 @@ def scan(snapshot, model):
                     fixture.get("league", ""),
                     fixture.get("home", ""),
                     fixture.get("away", ""),
+                    country=fixture.get("country"),
                 )
             except (ValueError, KeyError):
                 continue
