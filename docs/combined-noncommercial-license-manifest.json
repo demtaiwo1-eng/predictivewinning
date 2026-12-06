@@ -1,0 +1,17 @@
+{
+  "source_name": "Pappalardo-Massucco Wyscout event data plus open-matchday football results and statistics",
+  "source_url": "https://figshare.com/collections/Soccer_match_event_dataset/4415000 ; https://github.com/oladeeayo/open-matchday",
+  "license": "CC BY 4.0 (Wyscout) plus open-matchday informational non-commercial terms; upstream provider terms apply",
+  "license_evidence_url": "https://www.nature.com/articles/s41597-019-0247-7 ; https://github.com/oladeeayo/open-matchday",
+  "permission_verified_by": "Project owner confirmed private non-commercial research use",
+  "accessed_on": "2026-12-07",
+  "use_scope": "private_noncommercial",
+  "commercial_use": false,
+  "noncommercial_use": true,
+  "machine_learning_training": true,
+  "derived_model_deployment": true,
+  "redistribute_raw_data": false,
+  "attribution_text": "Wyscout event data: Pappalardo, L. & Massucco, E. (2019), Figshare collection 4415000, CC BY 4.0. open-matchday: https://github.com/oladeeayo/open-matchday. Upstream provider rights and terms remain applicable.",
+  "competitions": ["Wyscout seven competition sets", "open-matchday 75 competition sets"],
+  "notes": "Private non-commercial research only. Raw datasets are downloaded at workflow runtime and not committed. Do not redistribute raw files. open-matchday notes that underlying provider rights remain with the original providers; respect those terms and do not use the compilation as a commercial feed."
+}
