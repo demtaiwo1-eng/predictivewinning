@@ -94,3 +94,12 @@ Coverage is a historical pilot across seven competitions (about 1,941 matches), 
 The automated combined collector/trainer completed and published a model/report from 15,906 match rows: 2,996 first-five goal/no-goal labels, 2,466 corner-stat rows, 2,466 card-stat rows and 2,636 half-time score rows. Raw files are not committed.
 
 **Live first-five status: blocked by the quality gate.** The old Wyscout league holdouts are stale (latest May 2018); the current open-matchday first-five test samples are only 17–23 matches in the top leagues. No competition currently passes the 50-match, baseline-improvement, calibration-error and 365-day freshness requirements. Research estimates are available through the model endpoint, but the Yes/No probability is withheld from the live booking-selection engine until recent evidence passes.
+
+
+## Production web deployment
+
+The Flask app is WSGI-ready. On Render, create a **Web Service** connected to this repository and branch, set the build command to `pip install -r requirements.txt`, and the start command to `gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60 app:app`. The included `Procfile` provides the same start command on platforms that read it. Verify `/health` and `/api/status` after deployment.
+
+The event-model artifact is refreshed using the current open-matchday dataset; the latest successful refresh contains 15,906 merged match rows and first-five labels through 2026-12-05. The exact first-five market currently has **zero live-eligible competitions**. It remains research-only until fresh, sufficiently large out-of-sample samples beat the base-rate baseline and pass calibration checks.
+
+**Persistence limitation:** the prediction audit trail currently writes to the app's local filesystem. On ephemeral hosting such as a standard Render web service, that history can be lost on redeploy/restart. Configure a persistent database/storage layer before treating the audit trail as durable. Do not store betting credentials or wallet data in this app.
