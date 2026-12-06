@@ -88,3 +88,29 @@ def test_parameter_tuning_refuses_to_rank_sparse_validation():
     })
     assert result["adequate_evidence"] is False
     assert "Need at least 3" in result["reason"]
+
+
+def test_parameter_tuning_keeps_defaults_when_all_adequate_candidates_have_negative_skill():
+    from scripts.optimise_market_model import select_candidate
+
+    candidates = [
+        {"decay": 0.88, "shrinkage": 2, "validation": {"adequate_evidence": True, "mean_score": -0.08}},
+        {"decay": 0.94, "shrinkage": 5, "validation": {"adequate_evidence": True, "mean_score": -0.01}},
+        {"decay": 0.97, "shrinkage": 10, "validation": {"adequate_evidence": True, "mean_score": -0.004}},
+    ]
+    chosen, reason = select_candidate(candidates)
+    assert chosen is None
+    assert "at or below the training baseline" in reason
+
+
+def test_parameter_tuning_selects_only_positive_skill_candidate():
+    from scripts.optimise_market_model import select_candidate
+
+    candidates = [
+        {"decay": 0.88, "shrinkage": 2, "validation": {"adequate_evidence": True, "mean_score": -0.02}},
+        {"decay": 0.94, "shrinkage": 5, "validation": {"adequate_evidence": True, "mean_score": 0.01}},
+        {"decay": 0.97, "shrinkage": 10, "validation": {"adequate_evidence": False, "mean_score": 0.90}},
+    ]
+    chosen, _ = select_candidate(candidates)
+    assert chosen["decay"] == 0.94
+    assert chosen["shrinkage"] == 5
