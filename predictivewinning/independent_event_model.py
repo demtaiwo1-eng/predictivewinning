@@ -135,7 +135,7 @@ class IndependentEventModel:
             raw5 = max(.001, min(.999, (h5 + a5) / 2))
             cal5 = self.calibrators.get(comp, {}).get("first5_goal_yes") or self.calibrators.get("__global__", {}).get("first5_goal_yes")
             calibrated5 = cal5.predict(raw5) if cal5 else raw5
-            gate = self.market_gates.get(comp, {}).get("first5_goal")
+            gate = self.market_gates.get(comp, self.market_gates.get("*", {})).get("first5_goal")
             output["first5_goal_research_estimate"] = calibrated5
             output["first5_goal_research_no_estimate"] = 1.0 - calibrated5
             output["first5_market_eligible"] = gate is True
@@ -190,7 +190,7 @@ class IndependentEventModel:
     def from_dict(cls, data):
         obj=cls(data["decay"],data["shrinkage"]); obj.competitions=data["competitions"]
         obj.calibrators={c:{k:_Calibrator(**v) for k,v in d.items()} for c,d in data.get("calibrators",{}).items()}
-        obj.market_gates=data.get("market_gates", {})
+        obj.market_gates=data.get("market_gates", {"*": {"first5_goal": False, "reasons": ["Legacy model artifact has no deployment validation"]}})
         return obj
 
 def _score(ps, ys):
