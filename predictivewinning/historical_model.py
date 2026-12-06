@@ -185,18 +185,23 @@ class HistoricalTeamModel:
         return model
 
 
-def _raw_backtest(rows: list[dict], train_end: int, cal_end: int):
+def _raw_backtest(rows: list[dict], train_end_date, cal_end_date):
     model = HistoricalTeamModel()
     calibration_preds, calibration_rows = [], []
     test_preds, test_rows = [], []
-    # Walk strictly forward: predict first, then reveal the result and update state.
-    for i, row in enumerate(rows):
-        pred = model.predict(row["home_team"],row["away_team"])["raw_probabilities"]
-        if train_end <= i < cal_end:
-            calibration_preds.append(pred); calibration_rows.append(row)
-        elif i >= cal_end:
-            test_preds.append(pred); test_rows.append(row)
-        model.update(row)
+    # All matches on the same calendar date are predicted before any result
+    # from that date is revealed. This avoids same-day leakage when kick-off
+    # times are absent from historical CSV exports.
+    grouped = defaultdict(list)
+    for row in rows: grouped[row["date"].date()].append(row)
+    for match_date in sorted(grouped):
+        day = grouped[match_date]
+        predictions = [model.predict(r["home_team"],r["away_team"])["raw_probabilities"] for r in day]
+        if train_end_date <= match_date < cal_end_date:
+            calibration_preds.extend(predictions); calibration_rows.extend(day)
+        elif match_date >= cal_end_date:
+            test_preds.extend(predictions); test_rows.extend(day)
+        for row in day: model.update(row)
     return model, calibration_preds, calibration_rows, test_preds, test_rows
 
 
@@ -223,10 +228,16 @@ def train_evaluate(rows: list[dict]) -> dict:
     rows=sorted(rows,key=lambda r:r["date"])
     n=len(rows)
     if n < 200: raise ValueError("At least 200 matches are required for chronological train/calibration/test splits.")
-    train_end=int(n*.60); cal_end=int(n*.80)
-    if cal_end-train_end < 30 or n-cal_end < 30:
+    days=sorted({r["date"].date() for r in rows})
+    if len(days) < 30: raise ValueError("At least 30 distinct match dates are required.")
+    train_date=days[int(len(days)*.60)]
+    cal_date=days[int(len(days)*.80)]
+    train_rows=[r for r in rows if r["date"].date() < train_date]
+    calibration_rows=[r for r in rows if train_date <= r["date"].date() < cal_date]
+    test_partition=[r for r in rows if r["date"].date() >= cal_date]
+    if len(calibration_rows) < 30 or len(test_partition) < 30:
         raise ValueError("Need at least 30 matches in calibration and test partitions.")
-    model, cal_preds, cal_rows, test_preds, test_rows = _raw_backtest(rows,train_end,cal_end)
+    model, cal_preds, cal_rows, test_preds, test_rows = _raw_backtest(rows,train_date,cal_date)
     # Fit calibrators only on the middle chronological slice, never on final test.
     model.fit_calibration(cal_preds,cal_rows)
     metrics={}
@@ -238,7 +249,8 @@ def train_evaluate(rows: list[dict]) -> dict:
         raw=[p[market] for p in test_preds]
         calibrated=[model.calibrators[market].predict(p) for p in raw]
         metrics[market]={"raw":_metrics(raw,ys),"calibrated":_metrics(calibrated,ys)}
-    return {"status":"evaluated","sample":{"total":n,"train":train_end,"calibration":cal_end-train_end,"test":n-cal_end,
+    return {"status":"evaluated","sample":{"total":n,"train":len(train_rows),"calibration":len(calibration_rows),"test":len(test_partition),
+        "train_end_date_exclusive":train_date.isoformat(),"calibration_end_date_exclusive":cal_date.isoformat(),
         "first_date":rows[0]["date"].isoformat(),"last_date":rows[-1]["date"].isoformat()},
         "metrics":metrics,"model":model,"method":"chronological 60/20/20; prequential team ratings; calibration fitted only on middle split; final test untouched"}
 
