@@ -87,3 +87,10 @@ A separate binary model now estimates whether at least one goal (including an ow
 - Market: `first_5_minutes_goal`, selections `Yes` / `No`
 
 Coverage is a historical pilot across seven competitions (about 1,941 matches), not all SportyBet leagues. The model withholds a prediction unless the competition has 100 labelled matches and each named team has at least five relevant home/away observations. It does not guarantee a goal or no goal. The data is used for private non-commercial research with CC BY attribution.
+
+
+### Latest non-commercial collection result
+
+The automated combined collector/trainer completed and published a model/report from 15,906 match rows: 2,996 first-five goal/no-goal labels, 2,466 corner-stat rows, 2,466 card-stat rows and 2,636 half-time score rows. Raw files are not committed.
+
+**Live first-five status: blocked by the quality gate.** The old Wyscout league holdouts are stale (latest May 2018); the current open-matchday first-five test samples are only 17–23 matches in the top leagues. No competition currently passes the 50-match, baseline-improvement, calibration-error and 365-day freshness requirements. Research estimates are available through the model endpoint, but the Yes/No probability is withheld from the live booking-selection engine until recent evidence passes.
