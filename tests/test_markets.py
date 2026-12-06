@@ -38,3 +38,23 @@ def test_integer_lines_rejected_to_avoid_unmodelled_pushes():
 def test_unknown_markets_fail_closed():
     with pytest.raises(ValueError, match="Unsupported"):
         estimate_market_probability("first_player_to_score", "Player A", None, RATES)
+
+
+def test_corners_and_cards_do_not_require_goal_xg():
+    rates = {"home_corners_rate":5.0,"away_corners_rate":4.2,
+             "home_cards_rate":1.8,"away_cards_rate":2.0}
+    assert 0 < estimate_market_probability("total_corners","Over",8.5,rates) < 1
+    assert 0 < estimate_market_probability("total_cards","Over",3.5,rates) < 1
+
+
+def test_first_half_market_uses_independent_half_time_rates():
+    rates = {"home_first_half_goals_rate":0.7,"away_first_half_goals_rate":0.4,
+             "first_half_goals_over_0_5":0.63}
+    assert estimate_market_probability("first_half_total_goals","Over",0.5,rates) == pytest.approx(.63)
+    assert estimate_market_probability("first_half_total_goals","Under",0.5,rates) == pytest.approx(.37)
+
+
+def test_calibrated_corners_probability_overrides_raw_poisson():
+    rates = {"home_corners_rate":5.0,"away_corners_rate":4.2,
+             "corners_over_8_5":0.71}
+    assert estimate_market_probability("total_corners","Over",8.5,rates) == pytest.approx(.71)
