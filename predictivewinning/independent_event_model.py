@@ -133,6 +133,7 @@ class IndependentEventModel:
             a5 = self._mean(a["away_first5"], prior5)
             raw5 = max(.001, min(.999, (h5 + a5) / 2))
             cal5 = self.calibrators.get(comp, {}).get("first5_goal_yes")
+            output["first5_goal_yes_raw"] = raw5
             output["first5_goal_yes"] = cal5.predict(raw5) if cal5 else raw5
             output["first5_goal_no"] = 1.0 - output["first5_goal_yes"]
             available += 1
@@ -193,7 +194,7 @@ def _score(ps, ys):
     for i in range(10):
         group=[(p,y) for p,y in zip(ps,ys) if i/10 <= p < (i+1)/10 or (i==9 and p==1)]
         if group: ece += len(group)/n*abs(sum(p for p,_ in group)/len(group)-sum(y for _,y in group)/len(group))
-    return {"count":n,"brier":brier,"log_loss":logloss,"ece_10_bins":ece}
+    return {"count":n,"positive_rate":sum(ys)/n,"brier":brier,"log_loss":logloss,"ece_10_bins":ece}
 
 def train_event_model(rows):
     rows=sorted(rows,key=lambda r:r["date"])
@@ -202,6 +203,7 @@ def train_event_model(rows):
     train_end, cal_end = dates[int(.60*len(dates))], dates[int(.80*len(dates))]
     model=IndependentEventModel()
     cal_data, test_data = defaultdict(list), defaultdict(list)
+    train_first5_y = defaultdict(list)
     grouped=defaultdict(list)
     for row in rows: grouped[row["date"].date()].append(row)
     for day in sorted(grouped):
@@ -211,6 +213,8 @@ def train_event_model(rows):
             try: predictions.append((row,model.predict(row["competition"],row["home_team"],row["away_team"])))
             except ValueError: predictions.append((row,None))
         for row,pred in predictions:
+            if day < train_end and row.get("first5_goal") is not None:
+                train_first5_y[row["competition"]].append(int(row["first5_goal"]))
             if pred is not None and train_end <= day < cal_end: cal_data[row["competition"]].append((row,pred))
             if pred is not None and day >= cal_end: test_data[row["competition"]].append((row,pred))
         for row in batch: model.update(row)
@@ -239,7 +243,11 @@ def train_event_model(rows):
             if row.get("first5_goal") is None or "first5_goal_yes" not in pred: continue
             p = pred["first5_goal_yes"]; raw5.append(p); ytest5.append(int(row["first5_goal"]))
             cal5.append(model.calibrators.get(comp, {}).get("first5_goal_yes", _Calibrator()).predict(p))
-        reports[comp]={"first5_goal_yes_no":{"raw":_score(raw5,ytest5),"calibrated":_score(cal5,ytest5)}}
+        base_rate = (sum(train_first5_y[comp]) / len(train_first5_y[comp])) if train_first5_y[comp] else None
+        baseline = _score([base_rate] * len(ytest5), ytest5) if base_rate is not None and ytest5 else {"count":0}
+        reports[comp]={"first5_goal_yes_no":{"raw":_score(raw5,ytest5),"calibrated":_score(cal5,ytest5),
+          "training_base_rate_baseline":baseline,"calibration_sample_count":len(p5),
+          "calibration_positive_count":sum(y5),"calibration_negative_count":len(y5)-sum(y5)}}
         for feature,(hk,ak,lines) in FEATURES.items():
             reports[comp][feature]={}
             for line in lines:
