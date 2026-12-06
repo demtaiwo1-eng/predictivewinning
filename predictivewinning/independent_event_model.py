@@ -123,7 +123,8 @@ class IndependentEventModel:
                        "played": 0, "home_first5": [], "away_first5": []}
         h = teams.get(home) or empty_state
         a = teams.get(away) or empty_state
-        output = {"competition": comp, "team_sample": {"home": h["played"], "away": a["played"]}}
+        output = {"competition": comp, "team_sample": {"home": h["played"], "away": a["played"]},
+                  "market_gates": self.market_gates.get(comp, {})}
         available = 0
         first5_home = [v for t in teams.values() for v in t["home_first5"]]
         first5_away = [v for t in teams.values() for v in t["away_first5"]]
@@ -218,6 +219,7 @@ def train_event_model(rows):
     model=IndependentEventModel()
     cal_data, test_data = defaultdict(list), defaultdict(list)
     train_first5_y = defaultdict(list)
+    train_market_y = defaultdict(list)
     grouped=defaultdict(list)
     for row in rows: grouped[row["date"].date()].append(row)
     for day in sorted(grouped):
@@ -230,8 +232,15 @@ def train_event_model(rows):
             split = splits.get(row["competition"])
             if split is not None:
                 train_end, cal_end = split
-                if day < train_end and row.get("first5_goal") is not None:
-                    train_first5_y[row["competition"]].append(int(row["first5_goal"]))
+                if day < train_end:
+                    if row.get("first5_goal") is not None:
+                        train_first5_y[row["competition"]].append(int(row["first5_goal"]))
+                    for feature, (hk, ak, lines) in FEATURES.items():
+                        if row.get(hk) is None or row.get(ak) is None:
+                            continue
+                        for line in lines:
+                            key = f"{feature}_over_{str(line).replace('.', '_')}"
+                            train_market_y[(row["competition"], key)].append(int(row[hk] + row[ak] > line))
                 if pred is not None and train_end <= day < cal_end:
                     cal_data[row["competition"]].append((row,pred))
                 if pred is not None and day >= cal_end:
@@ -276,6 +285,9 @@ def train_event_model(rows):
           "training_base_rate_baseline":baseline,"calibration_sample_count":len(p5),
           "calibration_positive_count":sum(y5),"calibration_negative_count":len(y5)-sum(y5),
           "calibration_source":"competition" if "first5_goal_yes" in model.calibrators.get(comp,{}) else ("pooled_competitions" if "first5_goal_yes" in model.calibrators.get("__global__",{}) else "none")}}
+        latest_date = max(r["date"].date() for r in rows if r["competition"] == comp)
+        age_days = (datetime.now().date() - latest_date).days
+        feature_gates = {}
         for feature,(hk,ak,lines) in FEATURES.items():
             reports[comp][feature]={}
             for line in lines:
@@ -286,8 +298,35 @@ def train_event_model(rows):
                     p=_over_sum_probability(pred[f"home_{feature}_rate"],pred[f"away_{feature}_rate"],line)
                     raw.append(p); ys.append(int(row[hk]+row[ak]>line))
                     cal.append(model.calibrators.get(comp,{}).get(key,_Calibrator()).predict(p))
-                reports[comp][key]={"raw":_score(raw,ys),"calibrated":_score(cal,ys)}
-        latest_date = max(r["date"].date() for r in rows if r["competition"] == comp)
+                cal_ps, cal_ys = [], []
+                for row,pred in cal_data.get(comp,[]):
+                    if f"home_{feature}_rate" not in pred or row.get(hk) is None or row.get(ak) is None: continue
+                    p=_over_sum_probability(pred[f"home_{feature}_rate"],pred[f"away_{feature}_rate"],line)
+                    cal_ps.append(p); cal_ys.append(int(row[hk]+row[ak]>line))
+                training_labels = train_market_y.get((comp,key),[])
+                base_rate = sum(training_labels)/len(training_labels) if training_labels else None
+                baseline = _score([base_rate]*len(ys),ys) if base_rate is not None and ys else {"count":0}
+                calibrated_metrics = _score(cal,ys)
+                reasons=[]
+                if calibrated_metrics.get("count",0)<50: reasons.append("fewer than 50 out-of-sample matches")
+                if not baseline.get("count") or calibrated_metrics.get("brier",1)>=baseline.get("brier",0):
+                    reasons.append("Brier score does not beat training-rate baseline")
+                if not baseline.get("count") or calibrated_metrics.get("log_loss",1)>=baseline.get("log_loss",0):
+                    reasons.append("log loss does not beat training-rate baseline")
+                if calibrated_metrics.get("ece_10_bins",1)>0.05: reasons.append("ECE exceeds 0.05")
+                if len(cal_ps)<30 or len(set(cal_ys))<2: reasons.append("insufficient calibration sample")
+                if age_days>365: reasons.append("historical data is older than 365 days")
+                gate={
+                    "passed":not reasons,"market_key":key,"test_matches":calibrated_metrics.get("count",0),
+                    "calibration_matches":len(cal_ps),"brier":calibrated_metrics.get("brier"),
+                    "baseline_brier":baseline.get("brier"),"log_loss":calibrated_metrics.get("log_loss"),
+                    "baseline_log_loss":baseline.get("log_loss"),"ece":calibrated_metrics.get("ece_10_bins"),
+                    "data_age_days":age_days,"latest_data_date":latest_date.isoformat(),"reasons":reasons
+                }
+                feature_gates[key]=gate
+                reports[comp][key]={"raw":_score(raw,ys),"calibrated":calibrated_metrics,
+                    "training_base_rate_baseline":baseline,"calibration_matches":len(cal_ps),
+                    "deployment_gate":gate}
         metric = reports[comp]["first5_goal_yes_no"]
         base, calibrated = metric["training_base_rate_baseline"], metric["calibrated"]
         reasons = []
@@ -296,12 +335,11 @@ def train_event_model(rows):
         if not base.get("count") or calibrated.get("log_loss", 1) >= base.get("log_loss", 0): reasons.append("log loss does not beat training-rate baseline")
         if calibrated.get("ece_10_bins", 1) > 0.05: reasons.append("ECE exceeds 0.05")
         if metric.get("calibration_source") == "none": reasons.append("no adequately sampled calibration")
-        age_days = (datetime.now().date() - latest_date).days
         if age_days > 365: reasons.append("historical data is older than 365 days")
         eligible = not reasons
         model.market_gates[comp] = {"first5_goal": eligible, "latest_data_date": latest_date.isoformat(),
                                     "data_age_days": age_days, "test_matches": calibrated.get("count", 0),
-                                    "reasons": reasons}
+                                    "reasons": reasons, **feature_gates}
         metric["deployment_gate"] = model.market_gates[comp]
     for comp in model.competitions:
         model.market_gates.setdefault(comp, {"first5_goal": False, "reasons": ["No adequate first-five holdout report"]})
