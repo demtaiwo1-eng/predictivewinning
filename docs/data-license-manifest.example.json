@@ -1,0 +1,14 @@
+{
+  "source_name": "Provider and dataset name",
+  "source_url": "https://provider.example/dataset",
+  "license": "Exact licence name and version",
+  "license_evidence_url": "https://provider.example/terms",
+  "permission_verified_by": "Name or role of reviewer",
+  "accessed_on": "2026-12-06",
+  "commercial_use": false,
+  "machine_learning_training": false,
+  "derived_model_deployment": false,
+  "redistribute_raw_data": false,
+  "attribution_text": "Required attribution text",
+  "competitions": ["Competition A", "Competition B"]
+}
