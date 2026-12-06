@@ -1,7 +1,10 @@
+import json
+from datetime import timedelta
 import pytest
 from datetime import datetime
 
 from scripts.build_kickoff_slips import build_report, candidate_rows, make_pair_tickets
+from predictivewinning.independent_event_model import IndependentEventModel
 
 
 def snapshot():
@@ -60,3 +63,36 @@ def test_selection_odds_floor_is_2_80_and_hda_is_not_used():
     rows = candidate_rows(data, datetime.fromisoformat("2026-12-06T17:15:00+01:00"))
     assert all(row["odds"] >= 2.8 for row in rows)
     assert all(row["market"].lower() != "match result" for row in rows)
+
+
+def test_shortlist_enriches_fixtures_from_server_side_event_model(tmp_path, monkeypatch):
+    model = IndependentEventModel()
+    start = datetime(2024, 1, 1)
+    for i in range(120):
+        model.update({
+            "date": start + timedelta(days=i), "competition": "League A",
+            "home_team": "Alpha" if i % 2 == 0 else "Beta",
+            "away_team": "Beta" if i % 2 == 0 else "Alpha",
+            "home_corners": float(5 + i % 3), "away_corners": float(4 + i % 2),
+            "home_cards": float(1 + i % 2), "away_cards": float(1 + i % 3),
+            "half_time_home_goals": float(i % 2), "half_time_away_goals": float((i + 1) % 2),
+        })
+    artifact = tmp_path / "event-model.json"
+    artifact.write_text(json.dumps(model.to_dict()), encoding="utf-8")
+    monkeypatch.setenv("INDEPENDENT_EVENT_MODEL_PATH", str(artifact))
+    data = {
+        "captured_at": "2026-12-06T17:10:00+01:00",
+        "fixtures": [{
+            "event_id": "sporty-event-1", "competition": "League A",
+            "home": "Alpha", "away": "Beta",
+            "kickoff": "2026-12-06T17:25:00+01:00", "status": "upcoming",
+            "markets": [{"market_type": "total_corners", "selection": "Over",
+                         "line": 8.5, "odds": 3.0, "market_id": "corners",
+                         "outcome_id": "over", "specifier": "total=8.5"}],
+        }],
+    }
+    rows = candidate_rows(data, datetime.fromisoformat("2026-12-06T17:15:00+01:00"))
+    assert rows
+    assert rows[0]["event_id"] == "sporty-event-1"
+    assert rows[0]["market_id"] == "corners"
+    assert rows[0]["model_probability"] > 0
