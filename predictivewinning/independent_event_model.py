@@ -102,13 +102,21 @@ class IndependentEventModel:
             hf = [v for t in teams.values() for v in t["home_for"][feature]]
             af = [v for t in teams.values() for v in t["away_for"][feature]]
             baseline[feature] = (sum(hf)/len(hf) if hf else None, sum(af)/len(af) if af else None)
-        if any(v[0] is None or v[1] is None for v in baseline.values()):
-            raise ValueError(f"Insufficient independent event history for competition: {comp}")
         h = teams.get(home) or self._state(comp, home)
         a = teams.get(away) or self._state(comp, away)
         output = {"competition": comp, "team_sample": {"home": h["played"], "away": a["played"]}}
+        available = 0
         for feature, (hk, ak, lines) in FEATURES.items():
             lh, la = baseline[feature]
+            if lh is None or la is None:
+                continue
+            # Do not publish a feature rate until its own competition history
+            # has at least 30 labelled home and away observations.
+            if len([v for t in teams.values() for v in t["home_for"][feature]]) < 30:
+                continue
+            if len([v for t in teams.values() for v in t["away_for"][feature]]) < 30:
+                continue
+            available += 1
             ha = self._mean(h["home_for"][feature], lh)
             hd = self._mean(h["home_against"][feature], la)
             aa = self._mean(a["away_for"][feature], la)
@@ -121,6 +129,8 @@ class IndependentEventModel:
                 raw = _over_sum_probability(hr, ar, line)
                 cal = self.calibrators.get(comp, {}).get(key)
                 output[key] = cal.predict(raw) if cal else raw
+        if not available:
+            raise ValueError(f"Insufficient independent event history for competition: {comp}")
         return output
     def update(self, row):
         comp, home, away = row["competition"], row["home_team"], row["away_team"]
@@ -192,7 +202,7 @@ def train_event_model(rows):
                 key=f"{feature}_over_{str(line).replace('.', '_')}"
                 raw,cal,ys=[],[],[]
                 for row,pred in test_data.get(comp,[]):
-                    if row.get(hk) is None or row.get(ak) is None: continue
+                    if f"home_{feature}_rate" not in pred or row.get(hk) is None or row.get(ak) is None: continue
                     p=_over_sum_probability(pred[f"home_{feature}_rate"],pred[f"away_{feature}_rate"],line)
                     raw.append(p); ys.append(int(row[hk]+row[ak]>line))
                     cal.append(model.calibrators.get(comp,{}).get(key,_Calibrator()).predict(p))
