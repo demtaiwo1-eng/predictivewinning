@@ -140,3 +140,6 @@ def test_market_freshness_uses_latest_market_label_not_latest_fixture():
     assert corner_gate["latest_label_date"] == "2025-02-23"
     assert card_gate["latest_label_date"] == "2026-12-01"
     assert "historical data is older than 365 days" not in card_gate["reasons"]
+    first5_gate = gates["first5_goal_yes_no"]["deployment_gate"]
+    assert first5_gate["latest_first5_label_date"] == "2026-12-01"
+    assert "historical data is older than 365 days" not in first5_gate["reasons"]
