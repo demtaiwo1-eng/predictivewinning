@@ -36,6 +36,14 @@ def download_archive(out):
             with zipfile.ZipFile(path) as archive: archive.extractall(out)
             path.unlink()
 
+def first5_goal_label(events):
+    """Return 1/0 for a known event list; caller omits matches with no event feed."""
+    for event in events:
+        if event.get("matchPeriod") != "1H" or float(event.get("eventSec", 999999)) > 300: continue
+        tags = {int(t.get("id", -1)) for t in event.get("tags", []) if isinstance(t, dict)}
+        if 101 in tags or 102 in tags: return 1
+    return 0
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--data-dir",default="data/wyscout")
@@ -52,12 +60,7 @@ def main():
         if not event_path.exists(): continue
         matches=json.loads(match_path.read_text(encoding="utf-8"))
         events=json.loads(event_path.read_text(encoding="utf-8"))
-        first5=set()
-        for event in events:
-            if event.get("matchPeriod")!="1H" or float(event.get("eventSec",999999))>300: continue
-            tags={int(t.get("id",-1)) for t in event.get("tags",[]) if isinstance(t,dict)}
-            if 101 in tags or 102 in tags:
-                first5.add(int(event["matchId"]))
+        first5={int(mid) for mid in {e.get("matchId") for e in events if e.get("matchPeriod")=="1H" and float(e.get("eventSec",999999))<=300 and any(int(t.get("id",-1)) in (101,102) for t in e.get("tags",[]) if isinstance(t,dict))}}
         for match in matches:
             sides={v.get("side"):v for v in match.get("teamsData",{}).values()}
             home,away=sides.get("home",{}),sides.get("away",{})
