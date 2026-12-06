@@ -28,7 +28,7 @@ Use a source whose licence explicitly permits the intended private/commercial us
 - Next 20%: out-of-sample chronological predictions used only to fit sigmoid probability calibrators.
 - Final 20%: untouched chronological test set used to report raw and calibrated Brier score, log loss and 10-bin expected calibration error/reliability bins.
 
-Every match is predicted before its score updates team ratings. This prevents same-match and future-result leakage. Calibration is evaluated on a later untouched test slice, not on the data used to fit the calibrator.
+Every match is predicted before its score updates team ratings. Matches on the same calendar date are predicted as a batch before any same-day results update the model, preventing same-day leakage when kickoff times are absent. This prevents same-match and future-result leakage. Calibration is evaluated on a later untouched test slice, not on the data used to fit the calibrator.
 
 Run:
 
