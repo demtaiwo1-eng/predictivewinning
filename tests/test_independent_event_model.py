@@ -12,7 +12,8 @@ def sample(n=420):
           "home_team":h,"away_team":a,
           "home_corners":float(3+(i*7)%8),"away_corners":float(2+(i*5)%7),
           "home_cards":float((i*3)%4),"away_cards":float((i*5)%3),
-          "half_time_home_goals":float((i*7)%3),"half_time_away_goals":float((i*11)%2)})
+          "half_time_home_goals":float((i*7)%3),"half_time_away_goals":float((i*11)%2),
+          "first5_goal":int((i*13)%7==0)})
     return rows
 
 def test_independent_rates_are_not_derived_from_goal_xg():
@@ -21,6 +22,8 @@ def test_independent_rates_are_not_derived_from_goal_xg():
     pred=m.predict("League A","Alpha","Beta")
     assert "home_corners_rate" in pred and "home_cards_rate" in pred
     assert "home_first_half_goals_rate" in pred
+    assert 0 < pred["first5_goal_yes"] < 1
+    assert pred["first5_goal_yes"] + pred["first5_goal_no"] == pytest.approx(1.0)
     assert pred["home_corners_rate"] != pred["home_first_half_goals_rate"]
 
 def test_competitions_are_isolated():
@@ -38,6 +41,7 @@ def test_chronological_backtest_and_market_metrics():
     assert "corners_over_8_5" in metrics
     assert metrics["corners_over_8_5"]["raw"]["count"] > 0
     assert metrics["cards_over_3_5"]["calibrated"]["count"] > 0
+    assert metrics["first5_goal_yes_no"]["raw"]["count"] > 0
 
 def test_artifact_round_trip():
     m=IndependentEventModel()
@@ -46,6 +50,7 @@ def test_artifact_round_trip():
     restored=IndependentEventModel.from_dict(m.to_dict())
     b=restored.predict("League A","Alpha","Beta")
     assert a["home_corners_rate"]==pytest.approx(b["home_corners_rate"])
+    assert a["first5_goal_yes"]==pytest.approx(b["first5_goal_yes"])
 
 def test_loader_requires_competition_and_event_labels(tmp_path):
     p=tmp_path/"bad.csv"
