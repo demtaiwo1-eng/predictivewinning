@@ -111,7 +111,7 @@ def market_catalog(rates: dict) -> list[dict]:
     optional = [
         ("total_corners", "home_corners_rate", 7.5, 10.5),
         ("total_cards", "home_cards_rate", 3.5, 5.5),
-        ("first_half_total_goals", "home_1h_xg", 0.5, 1.5),
+        ("first_half_total_goals", "home_first_half_goals_rate", 0.5, 1.5),
         ("second_half_total_goals", "home_2h_xg", 0.5, 1.5),
     ]
     for market, key, over_line, under_line in optional:
