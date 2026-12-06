@@ -44,6 +44,8 @@ def test_chronological_backtest_and_market_metrics():
     assert metrics["first5_goal_yes_no"]["raw"]["count"] > 0
     assert metrics["first5_goal_yes_no"]["training_base_rate_baseline"]["count"] > 0
     assert metrics["first5_goal_yes_no"]["calibration_sample_count"] >= 30
+    assert metrics["first5_goal_yes_no"]["deployment_gate"]["first5_goal"] is False
+    assert "older than 365 days" in metrics["first5_goal_yes_no"]["deployment_gate"]["reasons"]
 
 def test_artifact_round_trip():
     m=IndependentEventModel()
@@ -70,3 +72,14 @@ def test_common_competition_alias_resolves_to_training_competition():
     p=m.predict("Premier League","Alpha","Beta")
     assert p["competition"] == "England"
     assert "first5_goal_yes" in p
+
+
+def test_failed_first5_deployment_gate_withholds_betting_probability():
+    m=IndependentEventModel()
+    for row in sample(100):
+        m.update(row)
+    m.market_gates["League A"]={"first5_goal":False,"reasons":["holdout failed"]}
+    prediction=m.predict("League A","Alpha","Beta")
+    assert prediction["first5_market_eligible"] is False
+    assert "first5_goal_research_estimate" in prediction
+    assert "first5_goal_yes" not in prediction
