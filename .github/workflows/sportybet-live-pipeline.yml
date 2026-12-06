@@ -7,6 +7,7 @@ on:
       - "app.py"
       - "predictivewinning/audit.py"
       - "predictivewinning/independent_event_model.py"
+      - "data/independent-event-model.json"
       - "predictivewinning/sportybet.py"
       - "scripts/sportybet_live_pipeline.py"
       - "scripts/scan_non_result_markets.py"
