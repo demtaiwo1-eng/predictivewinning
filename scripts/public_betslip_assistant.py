@@ -1,9 +1,8 @@
 """Capture a SportyBet Nigeria booking/share code from a visible public session.
 
-This helper opens ordinary visible Chrome. The user selects the markets and
-manually invokes SportyBet's own "Book Bet" / booking-code action. The script
-only observes the page and captures a code SportyBet actually displays. It
-never logs in, chooses odds, places a wager, or clicks betting controls.
+The user manually selects markets and invokes SportyBet's own Book Bet action.
+This script observes and captures only a code actually displayed by SportyBet.
+It never logs in, chooses odds, places a wager, or clicks betting controls.
 """
 from __future__ import annotations
 
@@ -21,21 +20,18 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
 
-# SportyBet Nigeria booking/share codes are normally 6-8 alphanumeric chars.
 CODE_RE = re.compile(
-    r"(?:sharing\\s+code|share\\s+code|booking\\s+code|booking\\s+(?:id|number))"
-    r"\\s*[:#]?\\s*([A-Z0-9]{6,8})\\b",
+    r"(?:sharing\s+code|share\s+code|booking\s+code|booking\s+(?:id|number))"
+    r"\s*[:#]?\s*([A-Z0-9]{6,8})\b",
     re.IGNORECASE,
 )
 
 
 def extract_code(text: str, url: str = "") -> str | None:
-    """Return only a code explicitly labelled by SportyBet or in shareCode URL."""
-    query_code = parse_qs(urlparse(url).query).get("shareCode", [])
-    for candidate in query_code:
+    """Accept only a labelled code or SportyBet's shareCode URL parameter."""
+    for candidate in parse_qs(urlparse(url).query).get("shareCode", []):
         if re.fullmatch(r"[A-Z0-9]{6,8}", candidate, re.IGNORECASE):
             return candidate.upper()
-
     match = CODE_RE.search(text or "")
     return match.group(1).upper() if match else None
 
@@ -65,30 +61,28 @@ def visible_page_state(driver) -> dict:
 def run(url: str, output: Path, wait_seconds: int = 900) -> dict:
     options = Options()
     options.add_argument("--window-size=1440,1000")
-    # Deliberately use ordinary visible Chrome: no stealth, proxy, or fingerprint changes.
+    # Ordinary visible Chrome only: no stealth, proxy, or fingerprint changes.
     driver = webdriver.Chrome(options=options)
-    captured = None
-    last_state = None
     try:
         driver.get(url)
         WebDriverWait(driver, 30).until(
             lambda d: d.execute_script("return document.readyState")
             in ("interactive", "complete")
         )
-
         print("\nSportyBet is open in visible Chrome.")
-        print("1. Select and review your chosen markets in SportyBet.")
-        print("2. Open the betslip and use SportyBet's own 'Book Bet' action.")
-        print("   This reserves/shares the slip; do NOT choose 'Place Bet'.")
-        print("3. Leave the page open. The script will detect the displayed code.")
-        print(f"Waiting up to {wait_seconds} seconds for a genuine SportyBet code...")
+        print("1. Select and review the markets in SportyBet.")
+        print("2. Open the betslip and manually use SportyBet's 'Book Bet' action.")
+        print("   Do NOT choose 'Place Bet'.")
+        print("3. Leave the page open; this script will detect the displayed code.")
+        print(f"Waiting up to {wait_seconds} seconds...")
 
         deadline = time.monotonic() + max(1, wait_seconds)
+        last_state = None
+        captured = None
         while time.monotonic() < deadline:
             last_state = visible_page_state(driver)
-            code = extract_code(last_state["body_text"], last_state["url"])
-            if code:
-                captured = code
+            captured = extract_code(last_state["body_text"], last_state["url"])
+            if captured:
                 break
             time.sleep(2)
 
@@ -112,9 +106,8 @@ def run(url: str, output: Path, wait_seconds: int = 900) -> dict:
             "visible_page_text": last_state["body_text"],
             "visible_controls": last_state["visible_controls"],
             "note": (
-                "A code is recorded only when SportyBet labels it as a sharing/"
-                "booking code or supplies it in its shareCode URL parameter. "
-                "No code is fabricated."
+                "Captured only from a labelled sharing/booking code or SportyBet "
+                "shareCode URL parameter. No code is fabricated."
             ),
         }
         output.parent.mkdir(parents=True, exist_ok=True)
