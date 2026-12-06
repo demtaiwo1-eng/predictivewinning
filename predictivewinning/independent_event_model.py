@@ -129,7 +129,7 @@ class IndependentEventModel:
             if len(matches) == 1:
                 comp = matches[0]
         if comp not in self.competitions:
-            raise ValueError(f"No unambiguous historical competition match for: {raw_comp}")
+            raise ValueError(f"Insufficient independent event history: no unambiguous historical competition match for: {raw_comp}")
         teams = self.competitions.get(comp, {})
         # League baseline is built only from the selected competition's history.
         baseline = {}
