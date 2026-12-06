@@ -124,8 +124,10 @@ def kickoff_shortlists():
 def history():
     try:
         return jsonify(predictions=read_predictions())
-    except AuditStoreError:
-        return jsonify(error="Prediction history is temporarily unavailable."), 503
+    except AuditStoreError as exc:
+        app.logger.warning("Prediction history read failed: %s", exc)
+        return jsonify(error="Prediction history is temporarily unavailable.",
+                       diagnostic="Check Render application logs for the Supabase HTTP status; credentials are never returned here."), 503
 
 
 @app.post("/api/historical-model/predict")
