@@ -45,7 +45,7 @@ def test_chronological_backtest_and_market_metrics():
     assert metrics["first5_goal_yes_no"]["training_base_rate_baseline"]["count"] > 0
     assert metrics["first5_goal_yes_no"]["calibration_sample_count"] >= 30
     assert metrics["first5_goal_yes_no"]["deployment_gate"]["first5_goal"] is False
-    assert "older than 365 days" in metrics["first5_goal_yes_no"]["deployment_gate"]["reasons"]
+    assert "historical data is older than 365 days" in metrics["first5_goal_yes_no"]["deployment_gate"]["reasons"]
 
 def test_artifact_round_trip():
     m=IndependentEventModel()
@@ -82,4 +82,16 @@ def test_failed_first5_deployment_gate_withholds_betting_probability():
     prediction=m.predict("League A","Alpha","Beta")
     assert prediction["first5_market_eligible"] is False
     assert "first5_goal_research_estimate" in prediction
+    assert "first5_goal_yes" not in prediction
+
+
+def test_legacy_artifact_without_gate_cannot_publish_first5_market():
+    m=IndependentEventModel()
+    for row in sample(100):
+        m.update(row)
+    artifact=m.to_dict()
+    artifact.pop("market_gates")
+    restored=IndependentEventModel.from_dict(artifact)
+    prediction=restored.predict("League A","Alpha","Beta")
+    assert prediction["first5_market_eligible"] is False
     assert "first5_goal_yes" not in prediction
