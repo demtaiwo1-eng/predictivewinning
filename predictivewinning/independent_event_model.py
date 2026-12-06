@@ -145,7 +145,7 @@ class IndependentEventModel:
                 comp = matches[0]
             elif len(matches) > 1:
                 raise ValueError(
-                    f"Insufficient independent event history: ambiguous historical competition match for: {raw_comp}"
+                    f"Insufficient independent event history: no unambiguous historical competition match (ambiguous) for: {raw_comp}"
                 )
             else:
                 # Broad historical aliases are a fallback only. Prefer a
