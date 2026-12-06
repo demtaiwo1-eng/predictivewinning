@@ -189,7 +189,7 @@ def train_event_model(rows):
                 key=f"{feature}_over_{str(line).replace('.', '_')}"
                 ps,ys=[],[]
                 for row,pred in items:
-                    if row.get(hk) is None or row.get(ak) is None: continue
+                    if f"home_{feature}_rate" not in pred or row.get(hk) is None or row.get(ak) is None: continue
                     ps.append(_over_sum_probability(pred[f"home_{feature}_rate"],pred[f"away_{feature}_rate"],line))
                     ys.append(int(row[hk]+row[ak]>line))
                 if len(ps)>=30 and len(set(ys))==2:
