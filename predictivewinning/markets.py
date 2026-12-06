@@ -32,6 +32,12 @@ def _need(rates: dict, key: str) -> float:
 def estimate_market_probability(market_type: str, selection: str, line: float | None, rates: dict) -> float:
     """Estimate a selection from its own feature model; calibrated outputs win when present."""
     market, pick = market_type.strip().lower(), selection.strip().lower()
+    if market in {"first_5_minutes_goal", "first_5_minute_goal"}:
+        p = _need(rates, "first5_goal_yes")
+        if not 0 <= p <= 1: raise ValueError("Invalid first5_goal_yes probability")
+        if pick in {"yes", "goal"}: return p
+        if pick in {"no", "no goal"}: return 1.0 - p
+        raise ValueError("Selection must be Yes/No or Goal/No Goal")
     goal_markets = {"total_goals", "home_team_goals", "away_team_goals",
                     "both_teams_to_score", "clean_sheet", "win_to_nil",
                     "total_goals_parity", "exact_score"}
@@ -114,7 +120,7 @@ def market_catalog(rates: dict) -> list[dict]:
         ("first_half_total_goals", "home_first_half_goals_rate", 0.5, 1.5),
         ("second_half_total_goals", "home_2h_xg", 0.5, 1.5),
     ]
-    for market, key, over_line, under_line in optional:
+    if "first5_goal_yes" in rates:\n        definitions.extend([("first_5_minutes_goal", "Yes", None), ("first_5_minutes_goal", "No", None)])\n    for market, key, over_line, under_line in optional:
         if key in rates:
             definitions.extend([(market, "Over", over_line), (market, "Under", under_line)])
     output = []
