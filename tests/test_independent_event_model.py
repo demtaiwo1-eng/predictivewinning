@@ -143,3 +143,34 @@ def test_market_freshness_uses_latest_market_label_not_latest_fixture():
     first5_gate = gates["first5_goal_yes_no"]["deployment_gate"]
     assert first5_gate["latest_first5_label_date"] == "2026-12-01"
     assert "historical data is older than 365 days" not in first5_gate["reasons"]
+
+
+def test_country_tier_competition_id_matches_sportybet_league_name():
+    m = IndependentEventModel()
+    for row in sample(120):
+        row["competition"] = "ENG_2_championship"
+        m.update(row)
+    prediction = m.predict("Championship", "Alpha", "Beta", country="England")
+    assert prediction["competition"] == "ENG_2_championship"
+    assert "home_corners_rate" in prediction
+
+
+def test_specific_country_competition_is_preferred_over_broad_historical_alias():
+    m = IndependentEventModel()
+    for row in sample(120):
+        row["competition"] = "ENG_1_premier-league"
+        m.update(row)
+    for row in sample(120):
+        row["competition"] = "England"
+        m.update(row)
+    prediction = m.predict("Premier League", "Alpha", "Beta", country="England")
+    assert prediction["competition"] == "ENG_1_premier-league"
+
+
+def test_numeric_tier_prefix_is_removed_for_competition_name_matching():
+    m = IndependentEventModel()
+    for row in sample(120):
+        row["competition"] = "GER_3_3-liga"
+        m.update(row)
+    prediction = m.predict("3. Liga", "Alpha", "Beta", country="Germany")
+    assert prediction["competition"] == "GER_3_3-liga"
