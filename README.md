@@ -39,3 +39,13 @@ Accumulator multiplication is a naive independence baseline and is not valid for
 Only SportyBet can generate a valid booking code from its current betslip. PredictiveWinning can prepare a transparent selection list; it will not fabricate a code or claim a wager has been placed.
 
 18+ only. Research and education, not guaranteed betting advice. Never stake money you cannot afford to lose.
+
+## Public SportyBet selections (no login)
+
+The public no-login workflow is documented in [docs/public-sportybet-workflow.md](docs/public-sportybet-workflow.md). Run:
+
+```bash
+python scripts/public_betslip_assistant.py
+```
+
+This opens a visible Chromium browser on SportyBet Nigeria so the user can manually select public markets and use SportyBet's own share/booking-code control if available. It captures visible page text and extracts a code only if SportyBet visibly displays one. It does not sign in, place a bet, or click bet confirmation controls.
