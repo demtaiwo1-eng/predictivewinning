@@ -1,0 +1,28 @@
+name: Historical model checks
+
+on:
+  push:
+    branches: [feat/prediction-research-engine]
+    paths:
+      - "predictivewinning/historical_model.py"
+      - "scripts/train_historical_model.py"
+      - "tests/test_historical_model.py"
+      - ".github/workflows/historical-model-checks.yml"
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - run: python -m compileall -q predictivewinning scripts
