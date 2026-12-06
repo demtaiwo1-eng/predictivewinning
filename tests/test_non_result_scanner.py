@@ -1,0 +1,73 @@
+from scripts.scan_non_result_markets import market_feature, market_line, scan
+
+
+class FakeModel:
+    def __init__(self, passed=True):
+        self.passed = passed
+
+    def predict(self, competition, home, away, country=None):
+        key = "corners_over_8_5"
+        return {
+            key: 0.40,
+            "market_gates": {
+                key: {
+                    "passed": self.passed,
+                    "market_key": key,
+                    "test_matches": 80,
+                    "calibration_matches": 45,
+                    "brier": 0.12,
+                    "baseline_brier": 0.18,
+                    "log_loss": 0.38,
+                    "baseline_log_loss": 0.52,
+                    "ece": 0.03,
+                    "data_age_days": 2,
+                }
+            },
+        }
+
+
+def sample_snapshot():
+    return {
+        "source": "test",
+        "captured_at": "2026-12-07T00:00:00+00:00",
+        "fixture_count": 1,
+        "fixtures": [{
+            "event_id": "sr:match:123",
+            "home": "Alpha",
+            "away": "Beta",
+            "league": "Serie A",
+            "country": "Italy",
+            "kickoff_ms": 1800000000000,
+            "kickoff": "2027-01-15T15:00:00+00:00",
+            "markets": [{
+                "market_id": "166",
+                "name": "Corners - Over/Under",
+                "specifier": "total=8.5",
+                "outcomes": [
+                    {"outcome_id": "12", "name": "Over 8.5", "odds": 3.2, "active": True},
+                    {"outcome_id": "13", "name": "Under 8.5", "odds": 1.5, "active": True},
+                ],
+            }],
+        }],
+    }
+
+
+def test_market_identification_and_line_parsing():
+    assert market_feature("Corners - Over/Under") == "corners"
+    assert market_feature("Cards - Over/Under") == "cards"
+    assert market_feature("1st Half - Over/Under") == "first_half_goals"
+    assert market_line("total=8.5") == 8.5
+
+
+def test_only_gate_approved_positive_value_selections_are_exported():
+    report = scan(sample_snapshot(), FakeModel(True))
+    assert report["approved_selection_count"] == 1
+    assert report["approved_selections"][0]["event_id"] == "sr:match:123"
+    assert report["approved_selections"][0]["model_market_key"] == "corners_over_8_5"
+    assert report["research_only_count"] == 0
+
+
+def test_unvalidated_market_is_research_only_not_bookable():
+    report = scan(sample_snapshot(), FakeModel(False))
+    assert report["approved_selection_count"] == 0
+    assert report["research_only_count"] == 2
