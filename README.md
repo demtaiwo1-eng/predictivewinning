@@ -6,33 +6,41 @@ Football research dashboard for probability estimates, bookmaker-market comparis
 
 Requires Python 3.10+.
 
-```bash
+\`\`\`bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python app.py
-```
+\`\`\`
 
-Open http://127.0.0.1:5000. Run tests with `pytest -q`.
+Open http://127.0.0.1:5000. Run tests with \`pytest -q\`.
 
-## Server-side SportyBet observer
+## Server-side SportyBet live integration
 
-PredictiveWinning includes a headless Selenium worker that runs on a remote Linux runner, not on the user's phone or desktop:
+A server-side HTTP adapter now reads SportyBet Nigeria's public-web fixtures, non-result markets and odds, then can request a genuine share/booking code for exact model-approved selections. It does not need the user's browser, phone, or local Chrome.
 
-```bash
-python scripts/sportybet_headless_worker.py --wait-seconds 180
-```
+Capture a live fixture/market snapshot:
 
-The GitHub Actions workflow `.github/workflows/sportybet-headless-observer.yml` can run it remotely through **Actions → SportyBet headless booking-code observer → Run workflow**. The output is uploaded as a short-lived workflow artifact.
+\`\`\`bash
+python scripts/sportybet_live_pipeline.py --output data/sportybet-live-snapshot.json
+\`\`\`
 
-The worker observes the public SportyBet page and captures a sharing/booking code only if SportyBet itself has generated and exposed one. It does not log in, place a wager, bypass anti-bot controls, or fabricate a code.
+Prepare a JSON file containing exact SportyBet event/market/specifier/outcome IDs and independent model probabilities, then request a share code:
 
-**Current limitation:** this is a remote headless page observer, not yet an end-to-end automatic slip builder. SportyBet's live JavaScript interface and permitted market-selection / Book Bet interaction have not been verified in this environment. The worker deliberately does not guess selectors or click market controls. It will report when the page is unavailable or no code is present. It also does not currently ingest live fixtures or odds automatically.
+\`\`\`bash
+python scripts/sportybet_live_pipeline.py --selections data/model-approved-selections.json --book
+\`\`\`
 
-## Prediction model limitations
+The pipeline re-fetches current fixtures and validates each event is upcoming, the exact market and outcome are still active, the current price is at least 2.80, the model probability is valid, expected value is positive, and the selection is not H/D/A or a duplicate. It stops without booking if any check fails. The only write operation is SportyBet's non-staking share-code reservation route; no login, stake, wallet, payment, or Place Bet operation exists. Booking POST is single-attempt and never auto-retried.
 
-The non-1X2 market engine requires independently estimated rates for the relevant market (goals, corners, cards or half markets). The existing shortlist builder consumes a fresh, verified fixture/odds snapshot; it does not yet collect or validate those inputs from SportyBet. Calibration and walk-forward backtesting are required before treating probabilities as decision-grade.
+The GitHub Actions workflow \`.github/workflows/sportybet-live-pipeline.yml\` captures the public feed remotely every 30 minutes and on manual dispatch. The artifact is retained for 3 days.
 
-Accumulator multiplication is only an independence baseline and can be wrong when legs are correlated. No system can guarantee a winning prediction or booking code.
+**Important API limitation:** SportyBet does not publish an official third-party developer API. This adapter uses undocumented public-web endpoints reported by independent projects. They are unsupported and may change or be blocked. It uses ordinary HTTP, modest request pacing, and no stealth, proxies, CAPTCHA workarounds, or access-control bypass. If the upstream rejects access, the workflow reports an error and stops.
 
-18+ only. Research and education, not guaranteed betting advice. Never stake money you cannot afford to lose.
+## Prediction-model limitation
+
+The feed provides fixture, market and odds data. It does not provide independent xG/corners/cards estimates or a calibrated probability model. The existing Poisson engine still requires independent model inputs; this integration deliberately refuses to invent probabilities from SportyBet's own odds. Historic data, calibration and walk-forward backtesting remain necessary before fully automatic candidate generation is trustworthy.
+
+Accumulator multiplication is only an independence baseline and can be wrong when legs are correlated. No system guarantees a winning prediction or booking code.
+
+18+ only. Research and education; betting involves financial risk. Never stake money you cannot afford to lose.
