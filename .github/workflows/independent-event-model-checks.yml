@@ -8,9 +8,12 @@ on:
       - "predictivewinning/data_licensing.py"
       - "predictivewinning/markets.py"
       - "scripts/train_independent_event_model.py"
+      - "scripts/build_kickoff_slips.py"
+      - "app.py"
       - "tests/test_independent_event_model.py"
       - "tests/test_data_licensing.py"
       - "tests/test_markets.py"
+      - "tests/test_kickoff_slips.py"
       - ".github/workflows/independent-event-model-checks.yml"
   pull_request:
     branches: [main]
