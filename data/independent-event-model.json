@@ -114476,5 +114476,715 @@
     "ESP_1_la-liga": {},
     "ITA_1_serie-a": {},
     "ENG_1_premier-league": {}
+  },
+  "market_gates": {
+    "England": {
+      "first5_goal": false,
+      "latest_data_date": "2018-05-13",
+      "data_age_days": 3129,
+      "test_matches": 66,
+      "reasons": [
+        "Brier score does not beat training-rate baseline",
+        "log loss does not beat training-rate baseline",
+        "historical data is older than 365 days"
+      ]
+    },
+    "France": {
+      "first5_goal": false,
+      "latest_data_date": "2018-05-19",
+      "data_age_days": 3123,
+      "test_matches": 83,
+      "reasons": [
+        "historical data is older than 365 days"
+      ]
+    },
+    "Germany": {
+      "first5_goal": false,
+      "latest_data_date": "2018-05-12",
+      "data_age_days": 3130,
+      "test_matches": 71,
+      "reasons": [
+        "Brier score does not beat training-rate baseline",
+        "log loss does not beat training-rate baseline",
+        "historical data is older than 365 days"
+      ]
+    },
+    "Italy": {
+      "first5_goal": false,
+      "latest_data_date": "2018-05-20",
+      "data_age_days": 3122,
+      "test_matches": 87,
+      "reasons": [
+        "Brier score does not beat training-rate baseline",
+        "historical data is older than 365 days"
+      ]
+    },
+    "Spain": {
+      "first5_goal": false,
+      "latest_data_date": "2018-05-20",
+      "data_age_days": 3122,
+      "test_matches": 81,
+      "reasons": [
+        "historical data is older than 365 days"
+      ]
+    },
+    "ENG_2_championship": {
+      "first5_goal": false,
+      "latest_data_date": "2026-12-05",
+      "data_age_days": 1,
+      "test_matches": 0,
+      "reasons": [
+        "fewer than 50 out-of-sample matches",
+        "Brier score does not beat training-rate baseline",
+        "log loss does not beat training-rate baseline",
+        "ECE exceeds 0.05"
+      ]
+    },
+    "GER_3_3-liga": {
+      "first5_goal": false,
+      "latest_data_date": "2026-12-05",
+      "data_age_days": 1,
+      "test_matches": 23,
+      "reasons": [
+        "fewer than 50 out-of-sample matches",
+        "Brier score does not beat training-rate baseline",
+        "log loss does not beat training-rate baseline",
+        "ECE exceeds 0.05"
+      ]
+    },
+    "ENG_3_league-one": {
+      "first5_goal": false,
+      "latest_data_date": "2026-12-05",
+      "data_age_days": 1,
+      "test_matches": 0,
+      "reasons": [
+        "fewer than 50 out-of-sample matches",
+        "Brier score does not beat training-rate baseline",
+        "log loss does not beat training-rate baseline",
+        "ECE exceeds 0.05"
+      ]
+    },
+    "ENG_5_national-league": {
+      "first5_goal": false,
+      "latest_data_date": "2026-12-05",
+      "data_age_days": 1,
+      "test_matches": 0,
+      "reasons": [
+        "fewer than 50 out-of-sample matches",
+        "Brier score does not beat training-rate baseline",
+        "log loss does not beat training-rate baseline",
+        "ECE exceeds 0.05"
+      ]
+    },
+    "ESP_1_la-liga": {
+      "first5_goal": false,
+      "latest_data_date": "2026-12-05",
+      "data_age_days": 1,
+      "test_matches": 17,
+      "reasons": [
+        "fewer than 50 out-of-sample matches",
+        "Brier score does not beat training-rate baseline",
+        "log loss does not beat training-rate baseline",
+        "ECE exceeds 0.05"
+      ]
+    },
+    "ITA_1_serie-a": {
+      "first5_goal": false,
+      "latest_data_date": "2026-12-05",
+      "data_age_days": 1,
+      "test_matches": 17,
+      "reasons": [
+        "fewer than 50 out-of-sample matches",
+        "ECE exceeds 0.05"
+      ]
+    },
+    "ENG_1_premier-league": {
+      "first5_goal": false,
+      "latest_data_date": "2026-12-05",
+      "data_age_days": 1,
+      "test_matches": 18,
+      "reasons": [
+        "fewer than 50 out-of-sample matches",
+        "Brier score does not beat training-rate baseline",
+        "log loss does not beat training-rate baseline",
+        "ECE exceeds 0.05"
+      ]
+    },
+    "European_Championship": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "World_Cup": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "COL_1_primera-a": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "ARG_1_liga-profesional": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "BRA_1_serie-a": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "CHI_1_primera-division": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "JPN_1_j1-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "ARG_2_primera-nacional": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "USA_1_mls": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "CHN_1_super-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "USA_2_usl-championship": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "BRA_2_serie-b": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "BOL_1_division-profesional": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "IRE_1_premier-division": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "IRE_2_first-division": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "ISL_1_besta-deild-karla": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "FIN_1_veikkausliiga": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "USA_3_usl-league-two": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "SCO_CUP_league-cup": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "KAZ_1_premier-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "MEX_1_liga-mx": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "SVN_1_prva-liga": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "AUT_CUP_ofb-cup": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "DEN_1_superliga": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "HUN_1_nb-i": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "MKD_1_1-mfl": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "BUL_1_efbet-liga": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "MEX_2_liga-expansion": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "SUI_1_super-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "SVK_1_nike-liga": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "AUT_1_bundesliga": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "CRO_1_hnl": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "SCO_1_premiership": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "ENG_CUP_efl-cup": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "KOR_1_k-league-1": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "RSA_1_premiership": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "SCO_2_championship": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "SCO_3_league-one": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "SCO_4_league-two": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "BEL_1_pro-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "GER_2_2-bundesliga": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "NED_1_eredivisie": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "NED_2_eerste-divisie": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "POR_1_primeira-liga": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "FRA_2_ligue-2": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "ITA_CUP_coppa-italia": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "NOR_1_eliteserien": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "UKR_1_premier-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "POR_2_liga-portugal-2": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "SAU_1_pro-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "BEL_2_challenger-pro-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "ENG_U21_professional-development-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "ESP_2_segunda-division": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "SUI_CUP_swiss-cup": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "TUR_1_super-lig": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "WAL_3_cymru-south": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "ENG_4_league-two": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "CZE_1_chance-liga": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "ROU_1_liga-1": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "RUS_1_premier-liga": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "EGY_1_premier-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "ENG_U21_premier-league-2": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "FRA_1_ligue-1": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "GER_CUP_dfb-pokal": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "HKG_1_premier-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "ITA_2_serie-b": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "GRE_1_super-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "ISR_1_premier-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "WAL_2_cymru-north": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "SWE_1_allsvenskan": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "BEL_U21_pro-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "CYP_1_first-division": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "GER_1_bundesliga": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "POL_2_division-1": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "IRE_3_national-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "POL_1_ekstraklasa": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "POR_CUP_taca-de-portugal": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "WAL_1_cymru-premier": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "NED_CUP_knvb-beker": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "IDN_1_liga-1": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "THA_1_thai-league-1": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "POL_3_division-2": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "GRE_2_super-league-2": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "TUR_2_1-lig": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "UEFA_1_champions-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "UEFA_1_europa-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "MAR_1_botola-pro": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "ESP_CUP_copa-del-rey": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "SCO_CUP_scottish-cup": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "ENG_CUP_fa-cup": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "ENG_7_northern-premier-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "ENG_6_national-league-north": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "ENG_6_national-league-south": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "IND_1_super-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "UEFA_1_conference-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    },
+    "AUS_1_a-league": {
+      "first5_goal": false,
+      "reasons": [
+        "No adequate first-five holdout report"
+      ]
+    }
   }
 }
