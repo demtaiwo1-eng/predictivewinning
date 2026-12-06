@@ -12,10 +12,12 @@ on:
       - "scripts/scan_non_result_markets.py"
       - "scripts/diagnose_service.py"
       - "scripts/request_share_code.py"
+      - "scripts/selection_readiness_audit.py"
       - "tests/test_audit.py"
       - "tests/test_app.py"
       - "tests/test_sportybet_live_pipeline.py"
       - "tests/test_non_result_scanner.py"
+      - "tests/test_selection_readiness_audit.py"
       - ".github/workflows/sportybet-live-pipeline.yml"
   workflow_dispatch:
   schedule:
@@ -41,6 +43,8 @@ jobs:
         run: python scripts/sportybet_live_pipeline.py --output data/sportybet-live-snapshot.json
       - name: Run independent non-result market scanner
         run: python scripts/scan_non_result_markets.py --output data/non-result-market-scan.json --approved-output data/model-approved-selections.json
+      - name: Audit selection readiness and blockers
+        run: python scripts/selection_readiness_audit.py --live-scan data/non-result-market-scan.json --output data/selection-readiness-audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -49,5 +53,6 @@ jobs:
             data/sportybet-live-snapshot.json
             data/non-result-market-scan.json
             data/model-approved-selections.json
+            data/selection-readiness-audit.json
           if-no-files-found: ignore
           retention-days: 3
