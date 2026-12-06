@@ -17,7 +17,10 @@ class FakeClient:
 
 def leg(**kwargs):
     value={"event_id":"sr:match:123","market_id":"18","specifier":"total=2.5",
-           "outcome_id":"12","model_probability":0.4}
+           "outcome_id":"12","model_probability":0.4,"model_market_key":"corners_over_8_5",
+           "model_validation":{"passed":True,"market_key":"corners_over_8_5","test_matches":80,
+             "calibration_matches":40,"brier":0.12,"baseline_brier":0.18,
+             "log_loss":0.38,"baseline_log_loss":0.52,"ece":0.03,"data_age_days":2}}
     value.update(kwargs)
     return value
 
@@ -39,4 +42,15 @@ def test_result_market_is_rejected():
 
 def test_duplicate_leg_is_rejected():
     c=FakeClient(); r=validate_and_book(c,[leg(),leg()])
+    assert r["status"]=="validation_failed_no_booking_created" and c.calls==0
+
+def test_missing_market_validation_gate_fails_closed():
+    c=FakeClient(); r=validate_and_book(c,[leg(model_validation=None)])
+    assert r["status"]=="validation_failed_no_booking_created" and c.calls==0
+
+def test_market_validation_that_does_not_beat_baseline_fails_closed():
+    evidence={"passed":True,"market_key":"corners_over_8_5","test_matches":80,
+      "calibration_matches":40,"brier":0.20,"baseline_brier":0.18,
+      "log_loss":0.38,"baseline_log_loss":0.52,"ece":0.03,"data_age_days":2}
+    c=FakeClient(); r=validate_and_book(c,[leg(model_validation=evidence)])
     assert r["status"]=="validation_failed_no_booking_created" and c.calls==0
