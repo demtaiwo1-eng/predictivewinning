@@ -79,6 +79,23 @@ def validation_score(report: dict) -> dict:
     }
 
 
+def select_candidate(candidates: list[dict]) -> tuple[dict | None, str]:
+    """Select only a candidate with adequate evidence and positive aggregate skill."""
+    adequate = [x for x in candidates if x.get("validation", {}).get("adequate_evidence")]
+    positive = [
+        x for x in adequate
+        if isinstance(x["validation"].get("mean_score"), (int, float))
+        and math.isfinite(x["validation"]["mean_score"])
+        and x["validation"]["mean_score"] > 0
+    ]
+    if positive:
+        chosen = max(positive, key=lambda x: x["validation"]["mean_score"])
+        return chosen, "Best adequately sampled candidate with positive aggregate validation skill."
+    if adequate:
+        return None, "Adequate validation samples were available, but every candidate scored at or below the training baseline; retained existing defaults."
+    return None, "Insufficient independent validation evidence; retained the existing defaults."
+
+
 def parse_grid(value: str, cast):
     try:
         values = [cast(part.strip()) for part in value.split(",") if part.strip()]
@@ -129,15 +146,12 @@ def main() -> int:
                 entry["validation"] = {"adequate_evidence": False, "reason": str(exc)}
             candidates.append(entry)
 
-    qualified = [x for x in candidates if x["validation"].get("adequate_evidence")]
-    if qualified:
-        chosen = max(qualified, key=lambda x: x["validation"]["mean_score"])
+    adequate_candidates = [x for x in candidates if x["validation"].get("adequate_evidence")]
+    chosen, selection_reason = select_candidate(candidates)
+    if chosen:
         selected_decay, selected_shrinkage = chosen["decay"], chosen["shrinkage"]
-        selection_reason = "Best aggregate Brier/log-loss skill with ECE penalty on the early validation window."
     else:
         selected_decay, selected_shrinkage = DEFAULT_DECAY, DEFAULT_SHRINKAGE
-        chosen = None
-        selection_reason = "Insufficient independent validation evidence; retained the existing defaults."
 
     final = train_event_model(rows, decay=selected_decay, shrinkage=selected_shrinkage)
     model = final.pop("model")
@@ -156,7 +170,14 @@ def main() -> int:
         "tuning_rows": len(tuning_rows),
         "total_rows": len(rows),
         "candidate_count": len(candidates),
-        "qualified_candidate_count": len(qualified),
+        "adequate_validation_candidate_count": len(adequate_candidates),
+        "qualified_candidate_count": sum(
+            1 for x in candidates
+            if x["validation"].get("adequate_evidence")
+            and isinstance(x["validation"].get("mean_score"), (int, float))
+            and math.isfinite(x["validation"]["mean_score"])
+            and x["validation"]["mean_score"] > 0
+        ),
         "selected": {"decay": selected_decay, "shrinkage": selected_shrinkage},
         "selection_reason": selection_reason,
         "candidates": candidates,
@@ -176,7 +197,14 @@ def main() -> int:
         "model": str(args.model),
         "selected_decay": selected_decay,
         "selected_shrinkage": selected_shrinkage,
-        "qualified_candidates": len(qualified),
+        "adequate_validation_candidates": len(adequate_candidates),
+        "positive_skill_candidates": sum(
+            1 for x in candidates
+            if x["validation"].get("adequate_evidence")
+            and isinstance(x["validation"].get("mean_score"), (int, float))
+            and math.isfinite(x["validation"]["mean_score"])
+            and x["validation"]["mean_score"] > 0
+        ),
         "final_market_gates_passed": sum(
             1 for values in final.get("competition_metrics", {}).values()
             for key, metric in values.items()
