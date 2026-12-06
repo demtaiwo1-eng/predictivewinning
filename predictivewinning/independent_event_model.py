@@ -1,4 +1,4 @@
-"""Independent pre-match event-rate models for corners, cards and first-half goals.
+"""Independent pre-match event models for corners, cards, first-half and first-five-minute goals.
 
 The model is competition-scoped. It never derives these rates from full-time xG.
 CSV schema: date,competition,home_team,away_team plus independently recorded
