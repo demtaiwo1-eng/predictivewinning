@@ -38,3 +38,12 @@ The trainer refuses to run without a completed licence manifest confirming the d
 
 
 Choose `use_scope` as `private_noncommercial` or `commercial_public` in the licence manifest. A private non-commercial workflow requires explicit non-commercial, ML-training and derived-model deployment permission; a commercial/public workflow additionally requires explicit commercial permission. This prevents assuming the project's intended use.
+
+
+## Reviewed dataset candidates (not imported)
+
+- **Pappalardo & Massucco / Wyscout event dataset (CC BY 4.0):** 1,941 matches across seven competitions: the 2017/18 top five European domestic leagues, World Cup 2018 and Euro 2016. Its event schema includes corner sub-events, card tags and half-period markers, so it is a promising attribution-compliant pilot source. It is nevertheless one historical season and does not cover most SportyBet competitions or current team form; it is not sufficient as the sole production training corpus. See the [Nature data descriptor](https://www.nature.com/articles/s41597-019-0247-7) and [Figshare collection](https://doi.org/10.6084/m9.figshare.c.4415000.v5).
+- **Sports Data Vault football archive:** its public catalogue reports 76,801 matches across 1,404 competitions since August 2025, with 23,437 matches having statistics. Its terms license purchased files for the purchaser's own research/internal analysis and prohibit re-hosting; the provider also says it is not affiliated with or licensed by the underlying public data sources. This may be a candidate for private internal research after due diligence, but it is not a verified licence for a publicly deployed/commercial service. See its [dataset catalogue](https://sportsdatavault.com/en/data/) and [terms](https://www.sportsdatavault.com/en/terms).
+- **open-matchday (75 competitions)** and **Gamblistics Sport Statistics** have non-commercial restrictions, so they are not cleared for commercial/public deployment. They may only be considered for a genuinely non-commercial use if the complete licence and source conditions are satisfied.
+
+The project still needs a rights-cleared, multi-season source with adequate labelled match statistics for each competition/market. Do not combine competitions under a single league prior or claim that a sparse competition has a validated model.
