@@ -16,9 +16,10 @@ def main():
     rows=load_event_matches(a.input)
     result=train_event_model(rows)
     model=result.pop("model")
-    result["data_policy"]="Licence manifest checked for explicit commercial use, ML training and derived-model deployment."
+    result["data_policy"]="Licence manifest checked for the declared private-noncommercial or commercial-public scope, ML training and derived-model deployment."
     result["licence_manifest"]=licence
     result["feature_coverage"]={k:sum(1 for r in rows if r.get(v[0]) is not None and r.get(v[1]) is not None) for k,v in __import__("predictivewinning.independent_event_model",fromlist=["FEATURES"]).FEATURES.items()}
+    result["feature_coverage"]["first5_goal_labelled"]=sum(1 for r in rows if r.get("first5_goal") is not None)
     Path(a.model).parent.mkdir(parents=True,exist_ok=True)
     Path(a.model).write_text(json.dumps(model.to_dict(),indent=2),encoding="utf-8")
     Path(a.report).parent.mkdir(parents=True,exist_ok=True)
