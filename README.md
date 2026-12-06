@@ -49,3 +49,8 @@ python scripts/public_betslip_assistant.py
 ```
 
 This opens a visible Chromium browser on SportyBet Nigeria so the user can manually select public markets and use SportyBet's own share/booking-code control if available. It captures visible page text and extracts a code only if SportyBet visibly displays one. It does not sign in, place a bet, or click bet confirmation controls.
+
+
+### Visible SportyBet market observation (no login)
+
+Run \`python scripts/sportybet_market_observer.py\` to open the public site in ordinary visible Chrome. Browse fixtures/markets manually and press ENTER to save visible page observations. The output marks decimal-looking strings as unverified candidates; human review must map each price to its exact event and market before analysis. No stealth/fingerprint spoofing, proxy rotation, CAPTCHA bypass, login automation, or bet placement is used. See [docs/sportybet-market-observation.md](docs/sportybet-market-observation.md).
