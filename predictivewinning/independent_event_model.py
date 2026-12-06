@@ -11,6 +11,8 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
+MIN_FEATURE_HISTORY = 100
+
 FEATURES = {
     "corners": ("home_corners", "away_corners", (7.5, 8.5, 9.5, 10.5)),
     "cards": ("home_cards", "away_cards", (2.5, 3.5, 4.5, 5.5)),
@@ -111,10 +113,10 @@ class IndependentEventModel:
             if lh is None or la is None:
                 continue
             # Do not publish a feature rate until its own competition history
-            # has at least 30 labelled home and away observations.
-            if len([v for t in teams.values() for v in t["home_for"][feature]]) < 30:
+            # has at least 100 labelled matches for this event type.
+            if len([v for t in teams.values() for v in t["home_for"][feature]]) < MIN_FEATURE_HISTORY:
                 continue
-            if len([v for t in teams.values() for v in t["away_for"][feature]]) < 30:
+            if len([v for t in teams.values() for v in t["away_for"][feature]]) < MIN_FEATURE_HISTORY:
                 continue
             available += 1
             ha = self._mean(h["home_for"][feature], lh)
