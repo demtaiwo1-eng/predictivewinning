@@ -12,6 +12,15 @@ from datetime import datetime
 from pathlib import Path
 
 MIN_FEATURE_HISTORY = 100
+COMPETITION_ALIASES = {
+    "premier league": "England", "english premier league": "England", "epl": "England",
+    "la liga": "Spain", "spanish la liga": "Spain",
+    "serie a": "Italy", "italian serie a": "Italy",
+    "bundesliga": "Germany", "german bundesliga": "Germany",
+    "ligue 1": "France", "french ligue 1": "France",
+    "euro 2016": "European_Championship", "uefa european championship": "European_Championship",
+    "world cup": "World_Cup", "fifa world cup": "World_Cup",
+}
 
 FEATURES = {
     "corners": ("home_corners", "away_corners", (7.5, 8.5, 9.5, 10.5)),
@@ -99,7 +108,8 @@ class IndependentEventModel:
         weights = [self.decay ** (len(values)-1-i) for i in range(len(values))]
         return (sum(v*w for v,w in zip(values,weights))+prior*self.shrinkage)/(sum(weights)+self.shrinkage)
     def predict(self, competition, home, away):
-        comp = str(competition)
+        raw_comp = str(competition).strip()
+        comp = COMPETITION_ALIASES.get(raw_comp.casefold(), raw_comp)
         teams = self.competitions.get(comp, {})
         # League baseline is built only from the selected competition's history.
         baseline = {}
@@ -107,13 +117,17 @@ class IndependentEventModel:
             hf = [v for t in teams.values() for v in t["home_for"][feature]]
             af = [v for t in teams.values() for v in t["away_for"][feature]]
             baseline[feature] = (sum(hf)/len(hf) if hf else None, sum(af)/len(af) if af else None)
-        h = teams.get(home) or self._state(comp, home)
-        a = teams.get(away) or self._state(comp, away)
+        empty_state = {"home_for": {f: [] for f in FEATURES}, "home_against": {f: [] for f in FEATURES},
+                       "away_for": {f: [] for f in FEATURES}, "away_against": {f: [] for f in FEATURES},
+                       "played": 0, "home_first5": [], "away_first5": []}
+        h = teams.get(home) or empty_state
+        a = teams.get(away) or empty_state
         output = {"competition": comp, "team_sample": {"home": h["played"], "away": a["played"]}}
         available = 0
         first5_home = [v for t in teams.values() for v in t["home_first5"]]
         first5_away = [v for t in teams.values() for v in t["away_first5"]]
-        if len(first5_home) >= MIN_FEATURE_HISTORY and len(first5_away) >= MIN_FEATURE_HISTORY:
+        if (len(first5_home) >= MIN_FEATURE_HISTORY and len(first5_away) >= MIN_FEATURE_HISTORY
+                and len(h["home_first5"]) >= 5 and len(a["away_first5"]) >= 5):
             prior5 = sum(first5_home + first5_away) / len(first5_home + first5_away)
             h5 = self._mean(h["home_first5"], prior5)
             a5 = self._mean(a["away_first5"], prior5)
