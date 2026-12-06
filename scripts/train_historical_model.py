@@ -1,4 +1,4 @@
-"""Train and evaluate the historical model from a licensed local CSV."""
+"""Train, calibrate and persist the historical team model."""
 from __future__ import annotations
 import argparse, json
 from pathlib import Path
@@ -8,6 +8,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--input",required=True,help="CSV with date,home_team,away_team,home_goals,away_goals")
     parser.add_argument("--output",default="data/historical-model-report.json")
+    parser.add_argument("--model-output",default="data/historical-team-model.json")
     parser.add_argument("--home",help="Optional home team for a current model estimate")
     parser.add_argument("--away",help="Optional away team for a current model estimate")
     args=parser.parse_args()
@@ -18,10 +19,11 @@ def main():
         "data_policy":"User-provided dataset; verify licence and permitted use before import.",
         "features":"Historical scores, home/away splits, opponent-adjusted Elo and exponentially weighted team scoring/conceding rates.",
         "excluded":"Bookmaker odds, future results, post-match statistics, and unavailable xG/corners/cards."}
-    if bool(args.home) != bool(args.away):
-        raise SystemExit("Supply both --home and --away, or neither.")
-    if args.home:
-        result["upcoming_estimate"]=predict_upcoming(model,args.home,args.away)
+    if bool(args.home) != bool(args.away): raise SystemExit("Supply both --home and --away, or neither.")
+    if args.home: result["upcoming_estimate"]=predict_upcoming(model,args.home,args.away)
+    model_path=Path(args.model_output); model_path.parent.mkdir(parents=True,exist_ok=True)
+    model_path.write_text(json.dumps(model.to_dict(),indent=2),encoding="utf-8")
+    result["model_artifact"]=str(model_path)
     target=Path(args.output); target.parent.mkdir(parents=True,exist_ok=True)
     target.write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding="utf-8")
     print(json.dumps(result,indent=2,ensure_ascii=False))
