@@ -15,7 +15,7 @@ A row may have missing labels for a particular feature; those labels are omitted
 
 Run:
 ```bash
-python scripts/train_independent_event_model.py --input data/licensed-event-results.csv
+python scripts/train_independent_event_model.py --input data/licensed-event-results.csv --license-manifest data/data-license-manifest.json
 ```
 
 The script writes `data/independent-event-model.json` and `data/independent-event-report.json`. It uses chronological 60/20/20 partitions, predicts all matches on the same date before updating with any same-day outcomes, fits sigmoid calibrators on the middle partition, and evaluates raw and calibrated Brier score, log loss and 10-bin ECE on the final untouched partition. Metrics are reported by competition and market line. Calibration is omitted when the middle partition lacks both outcome classes or 30 observations.
@@ -32,3 +32,6 @@ Do not train/deploy on a dataset merely because it is downloadable. Verify right
 - StatsBomb Open Data is provided for research/genuine football analytics interest with attribution requirements; do not assume commercial deployment rights from its public availability.
 
 The available evidence does not establish one sufficiently large, commercially licensed historical source covering all SportyBet competitions and all three target families. The training pipeline is ready for a licensed source, but no real-world model is claimed trained or validated until such data is supplied or permission is documented. A narrow historical sample can be useful for research, not universal league transfer.
+
+
+The trainer refuses to run without a completed licence manifest confirming commercial use, ML training and derived-model deployment. Use `docs/data-license-manifest.example.json` as a template. Do not mark a permission `true` unless the provider terms or written permission explicitly support it.
