@@ -47,8 +47,12 @@ def candidate_rows(snapshot: dict, now: datetime) -> list[dict]:
                 try:
                     rates.update(event_model.predict(competition, fixture["home"], fixture["away"]))
                 except ValueError:
-                    # No matching competition/team history: fail closed for this fixture.
-                    continue
+                    # Keep other independently modelled markets (for example goals);
+                    # corner/card/half markets still fail closed without their own rates.
+                    pass
+        fixture_id = str(fixture.get("id") or fixture.get("event_id") or "")
+        if not fixture_id:
+            continue
         for market in fixture.get("markets", []):
             market_type = str(market.get("market_type", market.get("market", ""))).strip().lower()
             if market_type in RESULT_MARKETS or market_type in {"1x2", "match result"}:
@@ -74,7 +78,7 @@ def candidate_rows(snapshot: dict, now: datetime) -> list[dict]:
             if ev <= 0:
                 continue
             rows.append({
-                "fixture_id": str(fixture.get("id") or fixture.get("event_id") or ""),
+                "fixture_id": fixture_id,
                 "event_id": str(fixture.get("event_id") or fixture.get("id") or ""),
                 "market_id": market.get("market_id"), "specifier": market.get("specifier"),
                 "outcome_id": market.get("outcome_id"),
