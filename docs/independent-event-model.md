@@ -80,3 +80,8 @@ The automated research workflow now collects two sources at runtime:
 The collector merges labels by match key and rejects conflicting values. Missing statistics remain blank; they are never changed to zero. Raw datasets stay in the runner's temporary directory and are not committed. The combined training manifest is `docs/combined-noncommercial-license-manifest.json`.
 
 Evaluation splits are now chronological **within each competition**, not globally across the entire multi-source file. This prevents the 2026/27 open-matchday dates from pushing the older Wyscout league test matches into the training window or erasing their holdout. Competitions with fewer than 30 distinct match dates do not receive a backtest split; market predictions remain subject to each feature's 100-labelled-match history gate.
+
+
+## First-five live-market safety gate
+
+A first-five probability is not automatically eligible for live selection just because it can be calculated. The trainer records a per-competition deployment gate and only exposes `first5_goal_yes/no` to the market engine when the untouched test set has at least 50 matches, calibrated Brier score and log loss both beat the training-rate baseline, ECE is at most 0.05, a sufficiently sampled calibrator exists, and the newest labelled data is no more than 365 days old. Otherwise the API returns a research-only estimate with `first5_market_eligible=false`; the betting-market engine receives no probability and fails closed. This prevents old Wyscout history or weak current-season samples from being treated as live-ready predictions.
