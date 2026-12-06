@@ -391,11 +391,21 @@ def train_event_model(rows, decay=0.94, shrinkage=5.0):
         if not base.get("count") or calibrated.get("log_loss", 1) >= base.get("log_loss", 0): reasons.append("log loss does not beat training-rate baseline")
         if calibrated.get("ece_10_bins", 1) > 0.05: reasons.append("ECE exceeds 0.05")
         if metric.get("calibration_source") == "none": reasons.append("no adequately sampled calibration")
-        if age_days > 365: reasons.append("historical data is older than 365 days")
+        if latest_first5_label_date is None:
+            reasons.append("no independently labelled first-five-minute history")
+        elif first5_age_days > 365:
+            reasons.append("historical data is older than 365 days")
         eligible = not reasons
-        model.market_gates[comp] = {"first5_goal": eligible, "latest_data_date": latest_date.isoformat(),
-                                    "data_age_days": age_days, "test_matches": calibrated.get("count", 0),
-                                    "reasons": reasons, **feature_gates}
+        model.market_gates[comp] = {
+            "first5_goal": eligible,
+            "latest_data_date": latest_date.isoformat(),
+            "latest_first5_label_date": latest_first5_label_date.isoformat() if latest_first5_label_date else None,
+            "first5_data_age_days": first5_age_days,
+            "data_age_days": age_days,
+            "test_matches": calibrated.get("count", 0),
+            "reasons": reasons,
+            **feature_gates,
+        }
         metric["deployment_gate"] = model.market_gates[comp]
     for comp in model.competitions:
         model.market_gates.setdefault(comp, {"first5_goal": False, "reasons": ["No adequate first-five holdout report"]})
