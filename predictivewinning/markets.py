@@ -120,7 +120,9 @@ def market_catalog(rates: dict) -> list[dict]:
         ("first_half_total_goals", "home_first_half_goals_rate", 0.5, 1.5),
         ("second_half_total_goals", "home_2h_xg", 0.5, 1.5),
     ]
-    if "first5_goal_yes" in rates:\n        definitions.extend([("first_5_minutes_goal", "Yes", None), ("first_5_minutes_goal", "No", None)])\n    for market, key, over_line, under_line in optional:
+    if "first5_goal_yes" in rates:
+        definitions.extend([("first_5_minutes_goal", "Yes", None), ("first_5_minutes_goal", "No", None)])
+    for market, key, over_line, under_line in optional:
         if key in rates:
             definitions.extend([(market, "Over", over_line), (market, "Under", under_line)])
     output = []
