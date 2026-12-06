@@ -6,6 +6,7 @@ from scripts.selection_readiness_audit import (
     audit_csv,
     audit_live_scan,
     audit_model_report,
+    audit_report_coverage,
     build_actions,
 )
 
@@ -99,3 +100,44 @@ def test_missing_inputs_produce_actionable_safe_recommendations(tmp_path):
     assert any("licence manifest" in item["action"] for item in actions)
     assert any("historical event CSV" in item["action"] for item in actions)
     assert any("chronological holdout" in item["action"] for item in actions)
+
+
+
+def test_report_summary_replaces_intentionally_ephemeral_raw_csv():
+    report = audit_report_coverage({
+        "sample": {"total": 15906, "competition_splits": {"ENG_3_league-one": {"train_end_exclusive": "2026-10-01"}}},
+        "feature_coverage": {"corners": 2466, "cards": 2466, "first_half_goals": 2636},
+        "competition_metrics": {"ENG_3_league-one": {"first5_goal_yes_no": {"deployment_gate": {"latest_data_date": "2026-12-05", "data_age_days": 1}}}},
+    })
+    assert report["available"] is True
+    assert report["summary_only"] is True
+    assert report["total_match_rows"] == 15906
+    assert report["feature_coverage_totals"]["corners"] == 2466
+    assert report["competitions"]["ENG_3_league-one"]["data_age_days"] == 1
+
+
+def test_near_pass_market_is_prioritised_without_changing_gate():
+    report = audit_model_report({
+        "competition_metrics": {
+            "ENG_3_league-one": {
+                "cards_over_4_5": {
+                    "deployment_gate": {
+                        "passed": False,
+                        "test_matches": 40,
+                        "calibration_matches": 37,
+                        "brier": 0.2357,
+                        "baseline_brier": 0.2398,
+                        "log_loss": 0.6647,
+                        "baseline_log_loss": 0.6739,
+                        "ece": 0.0278,
+                        "data_age_days": 1,
+                        "reasons": ["fewer than 50 out-of-sample matches"],
+                    }
+                }
+            }
+        }
+    })
+    assert report["passed_count"] == 0
+    assert report["near_pass_count"] == 1
+    assert report["near_pass_markets"][0]["market"] == "cards_over_4_5"
+    assert report["near_pass_markets"][0]["test_matches"] == 40
