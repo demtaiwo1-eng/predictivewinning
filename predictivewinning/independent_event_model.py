@@ -47,6 +47,9 @@ def load_event_matches(path):
                     row[key] = None if value in (None, "") else float(value)
                     if row[key] is not None and (row[key] < 0 or not math.isfinite(row[key])):
                         raise ValueError(f"Invalid {key} at CSV row {number}")
+            first5 = raw.get("first5_goal", "")
+            row["first5_goal"] = None if first5 in (None, "") else int(first5)
+            if row["first5_goal"] not in (None, 0, 1): raise ValueError(f"Invalid first5_goal at CSV row {number}")
             rows.append(row)
     rows.sort(key=lambda r: r["date"])
     if len(rows) < 200: raise ValueError("At least 200 match rows are required.")
@@ -90,7 +93,7 @@ class IndependentEventModel:
         return self.competitions.setdefault(comp, {}).setdefault(team, {
             "home_for": {f: [] for f in FEATURES}, "home_against": {f: [] for f in FEATURES},
             "away_for": {f: [] for f in FEATURES}, "away_against": {f: [] for f in FEATURES},
-            "played": 0})
+            "played": 0, "home_first5": [], "away_first5": []})
     def _mean(self, values, prior):
         if not values: return prior
         weights = [self.decay ** (len(values)-1-i) for i in range(len(values))]
@@ -108,6 +111,17 @@ class IndependentEventModel:
         a = teams.get(away) or self._state(comp, away)
         output = {"competition": comp, "team_sample": {"home": h["played"], "away": a["played"]}}
         available = 0
+        first5_home = [v for t in teams.values() for v in t["home_first5"]]
+        first5_away = [v for t in teams.values() for v in t["away_first5"]]
+        if len(first5_home) >= MIN_FEATURE_HISTORY and len(first5_away) >= MIN_FEATURE_HISTORY:
+            prior5 = sum(first5_home + first5_away) / len(first5_home + first5_away)
+            h5 = self._mean(h["home_first5"], prior5)
+            a5 = self._mean(a["away_first5"], prior5)
+            raw5 = max(.001, min(.999, (h5 + a5) / 2))
+            cal5 = self.calibrators.get(comp, {}).get("first5_goal_yes")
+            output["first5_goal_yes"] = cal5.predict(raw5) if cal5 else raw5
+            output["first5_goal_no"] = 1.0 - output["first5_goal_yes"]
+            available += 1
         for feature, (hk, ak, lines) in FEATURES.items():
             lh, la = baseline[feature]
             if lh is None or la is None:
@@ -138,6 +152,9 @@ class IndependentEventModel:
         comp, home, away = row["competition"], row["home_team"], row["away_team"]
         h, a = self._state(comp, home), self._state(comp, away)
         h["played"] += 1; a["played"] += 1
+        if row.get("first5_goal") is not None:
+            h["home_first5"].append(int(row["first5_goal"]))
+            a["away_first5"].append(int(row["first5_goal"]))
         for feature, (hk, ak, _) in FEATURES.items():
             if row.get(hk) is None or row.get(ak) is None: continue
             h["home_for"][feature].append(row[hk]); h["home_against"][feature].append(row[ak])
@@ -197,7 +214,18 @@ def train_event_model(rows):
                 if len(ps)>=30 and len(set(ys))==2:
                     comp_cals[key]=_Calibrator().fit(ps,ys)
         model.calibrators[comp]=comp_cals
-        reports[comp]={}
+        p5, y5 = [], []
+        for row, pred in items:
+            if row.get("first5_goal") is not None and "first5_goal_yes" in pred:
+                p5.append(pred["first5_goal_yes"]); y5.append(int(row["first5_goal"]))
+        if len(p5) >= 30 and len(set(y5)) == 2:
+            model.calibrators[comp]["first5_goal_yes"] = _Calibrator().fit(p5, y5)
+        raw5, cal5, ytest5 = [], [], []
+        for row, pred in test_data.get(comp, []):
+            if row.get("first5_goal") is None or "first5_goal_yes" not in pred: continue
+            p = pred["first5_goal_yes"]; raw5.append(p); ytest5.append(int(row["first5_goal"]))
+            cal5.append(model.calibrators.get(comp, {}).get("first5_goal_yes", _Calibrator()).predict(p))
+        reports[comp]={"first5_goal_yes_no":{"raw":_score(raw5,ytest5),"calibrated":_score(cal5,ytest5)}}
         for feature,(hk,ak,lines) in FEATURES.items():
             reports[comp][feature]={}
             for line in lines:
