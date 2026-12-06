@@ -95,3 +95,25 @@ def test_legacy_artifact_without_gate_cannot_publish_first5_market():
     prediction=restored.predict("League A","Alpha","Beta")
     assert prediction["first5_market_eligible"] is False
     assert "first5_goal_yes" not in prediction
+
+
+def test_sportybet_competition_name_matches_full_country_prefixed_id():
+    m = IndependentEventModel()
+    for row in sample(100):
+        row["competition"] = "ITA_Serie_A"
+        m.update(row)
+    prediction = m.predict("Serie A", "Alpha", "Beta", country="Italy")
+    assert prediction["competition"] == "ITA_Serie_A"
+    assert "home_corners_rate" in prediction
+
+
+def test_competition_matching_keeps_ambiguous_names_blocked():
+    m = IndependentEventModel()
+    for row in sample(100):
+        row["competition"] = "ITA_Serie_A"
+        m.update(row)
+    for row in sample(100):
+        row["competition"] = "BRA_Serie_A"
+        m.update(row)
+    with pytest.raises(ValueError, match="no unambiguous historical competition match"):
+        m.predict("Serie A", "Alpha", "Beta")
