@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 from predictivewinning.historical_model import HistoricalTeamModel, predict_upcoming
+from predictivewinning.independent_event_model import IndependentEventModel
 
 app = Flask(__name__)
 
@@ -101,6 +102,25 @@ def historical_model_predict():
             return jsonify(error="Historical model is not trained. Import licensed historical results and train it first."), 503
         model = HistoricalTeamModel.from_dict(json.loads(artifact.read_text(encoding="utf-8")))
         return jsonify(predict_upcoming(model, home, away))
+    except (KeyError, TypeError, ValueError, OSError, json.JSONDecodeError) as exc:
+        return jsonify(error=str(exc)), 400
+
+
+@app.post("/api/independent-event-model/predict")
+def independent_event_model_predict():
+    body = request.get_json(silent=True) or {}
+    try:
+        competition = str(body["competition"]).strip()
+        home, away = str(body["home_team"]).strip(), str(body["away_team"]).strip()
+        if not competition or not home or not away or home.casefold() == away.casefold():
+            raise ValueError("Enter a competition and two different team names")
+        artifact = Path(os.getenv("INDEPENDENT_EVENT_MODEL_PATH", "data/independent-event-model.json"))
+        if not artifact.is_file():
+            return jsonify(error="Independent event model is not trained from licensed historical statistics."), 503
+        model = IndependentEventModel.from_dict(json.loads(artifact.read_text(encoding="utf-8")))
+        prediction = model.predict(competition, home, away)
+        return jsonify(competition=competition, home_team=home, away_team=away,
+                       model_inputs=prediction, calibration_status="market-specific calibration where available")
     except (KeyError, TypeError, ValueError, OSError, json.JSONDecodeError) as exc:
         return jsonify(error=str(exc)), 400
 
