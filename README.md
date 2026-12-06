@@ -2,15 +2,8 @@
 
 Football research dashboard for probability estimates, bookmaker-market comparison, accumulator arithmetic and auditable prediction records.
 
-## First implementation
-- Responsive Flask dashboard.
-- Poisson goal model for 1X2, totals, BTTS and double-chance probabilities.
-- Implied-probability, expected-value and accumulator-odds calculations.
-- Local JSONL prediction audit trail.
-- Optional read-only Chromium/Selenium public-page inspection.
-- Unit tests for core probability invariants.
-
 ## Local setup
+
 Requires Python 3.10+.
 
 ```bash
@@ -22,35 +15,24 @@ python app.py
 
 Open http://127.0.0.1:5000. Run tests with `pytest -q`.
 
-Optional read-only SportyBet page inspection (requires Chromium/Chrome and a compatible Selenium driver):
+## Server-side SportyBet observer
+
+PredictiveWinning includes a headless Selenium worker that runs on a remote Linux runner, not on the user's phone or desktop:
 
 ```bash
-python scripts/sportybet_readonly.py --url https://www.sportybet.com/ng/ --output data/sportybet-page.json
+python scripts/sportybet_headless_worker.py --wait-seconds 180
 ```
 
-The browser collector does not sign in, bypass bot protections, place bets or interact with a betslip. If access is blocked or requires authentication, stop and use manually verified prices or user-provided screenshots.
+The GitHub Actions workflow `.github/workflows/sportybet-headless-observer.yml` can run it remotely through **Actions → SportyBet headless booking-code observer → Run workflow**. The output is uploaded as a short-lived workflow artifact.
 
-## Important model limitations
-Expected-goal inputs must be supported by verified data. The dashboard's starting values are illustrative, not actual forecasts. This first release does not yet ingest validated fixtures, standings, injuries, lineups, historical xG or current SportyBet prices. Calibration and walk-forward backtesting are required before using forecasts as decision-grade research.
+The worker observes the public SportyBet page and captures a sharing/booking code only if SportyBet itself has generated and exposed one. It does not log in, place a wager, bypass anti-bot controls, or fabricate a code.
 
-Accumulator multiplication is a naive independence baseline and is not valid for correlated selections. A 10,000+ accumulator is exceptionally high risk. No system can guarantee a perfect prediction or winnings.
+**Current limitation:** this is a remote headless page observer, not yet an end-to-end automatic slip builder. SportyBet's live JavaScript interface and permitted market-selection / Book Bet interaction have not been verified in this environment. The worker deliberately does not guess selectors or click market controls. It will report when the page is unavailable or no code is present. It also does not currently ingest live fixtures or odds automatically.
 
-## Booking codes
-Only SportyBet can generate a valid booking code from its current betslip. PredictiveWinning can prepare a transparent selection list; it will not fabricate a code or claim a wager has been placed.
+## Prediction model limitations
+
+The non-1X2 market engine requires independently estimated rates for the relevant market (goals, corners, cards or half markets). The existing shortlist builder consumes a fresh, verified fixture/odds snapshot; it does not yet collect or validate those inputs from SportyBet. Calibration and walk-forward backtesting are required before treating probabilities as decision-grade.
+
+Accumulator multiplication is only an independence baseline and can be wrong when legs are correlated. No system can guarantee a winning prediction or booking code.
 
 18+ only. Research and education, not guaranteed betting advice. Never stake money you cannot afford to lose.
-
-## Public SportyBet selections (no login)
-
-The public no-login workflow is documented in [docs/public-sportybet-workflow.md](docs/public-sportybet-workflow.md). Run:
-
-```bash
-python scripts/public_betslip_assistant.py
-```
-
-This opens a visible Chromium browser on SportyBet Nigeria so the user can manually select public markets and use SportyBet's own share/booking-code control if available. It captures visible page text and extracts a code only if SportyBet visibly displays one. It does not sign in, place a bet, or click bet confirmation controls.
-
-
-### Visible SportyBet market observation (no login)
-
-Run \`python scripts/sportybet_market_observer.py\` to open the public site in ordinary visible Chrome. Browse fixtures/markets manually and press ENTER to save visible page observations. The output marks decimal-looking strings as unverified candidates; human review must map each price to its exact event and market before analysis. No stealth/fingerprint spoofing, proxy rotation, CAPTCHA bypass, login automation, or bet placement is used. See [docs/sportybet-market-observation.md](docs/sportybet-market-observation.md).
