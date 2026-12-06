@@ -132,11 +132,59 @@ def audit_model_report(report: dict[str, Any] | None) -> dict[str, Any]:
                     "data_age_days": gate.get("data_age_days"),
                     "reasons": gate.get("reasons", []),
                 }
+    near_pass = []
+    for key, item in markets.items():
+        reasons = item.get("reasons") or []
+        sample_only = bool(reasons) and all(
+            reason in {"fewer than 50 out-of-sample matches", "insufficient calibration sample"}
+            for reason in reasons
+        )
+        beats_baseline = (
+            item.get("brier") is not None
+            and item.get("baseline_brier") is not None
+            and item["brier"] < item["baseline_brier"]
+            and item.get("log_loss") is not None
+            and item.get("baseline_log_loss") is not None
+            and item["log_loss"] < item["baseline_log_loss"]
+        )
+        if (not item["passed"] and sample_only and beats_baseline
+                and item.get("ece") is not None and item["ece"] <= MAX_ECE
+                and item.get("data_age_days") is not None
+                and item["data_age_days"] <= MAX_DATA_AGE_DAYS):
+            near_pass.append({"key": key, **item})
     return {
         "available": True,
         "market_count": len(markets),
         "passed_count": sum(1 for item in markets.values() if item["passed"]),
+        "near_pass_count": len(near_pass),
+        "near_pass_markets": near_pass,
         "markets": markets,
+    }
+
+
+def audit_report_coverage(report: dict[str, Any]) -> dict[str, Any]:
+    """Use published training summaries when raw licensed CSV is ephemeral."""
+    sample = report.get("sample", {})
+    feature_coverage = report.get("feature_coverage", {})
+    competitions = report.get("competition_metrics", {})
+    splits = sample.get("competition_splits", {})
+    summary = {}
+    for comp, metrics in competitions.items():
+        gate = (metrics.get("first5_goal_yes_no") or {}).get("deployment_gate", {})
+        summary[comp] = {
+            "latest_date": gate.get("latest_data_date"),
+            "data_age_days": gate.get("data_age_days"),
+            "chronological_split_available": splits.get(comp) is not None,
+        }
+    return {
+        "available": bool(feature_coverage or summary),
+        "summary_only": True,
+        "source": "published_model_training_report",
+        "raw_csv_note": "Raw licensed training data is intentionally not committed; use the approved refresh workflow.",
+        "total_match_rows": sample.get("total"),
+        "competition_count": len(summary),
+        "feature_coverage_totals": feature_coverage,
+        "competitions": summary,
     }
 
 
@@ -178,6 +226,12 @@ def build_actions(csv_audit: dict[str, Any], model_audit: dict[str, Any],
             "action": "Provide the approved historical event CSV.",
             "why": csv_audit.get("reason", "Historical labels are unavailable."),
         })
+    elif csv_audit.get("summary_only"):
+        actions.append({
+            "priority": "info",
+            "action": "Keep raw licensed training data in the temporary refresh workflow and use the published coverage summary.",
+            "why": csv_audit.get("raw_csv_note", "Per-competition raw labels are not present in the repository."),
+        })
     else:
         for comp, info in csv_audit.get("competitions", {}).items():
             for feature, stat in info["features"].items():
@@ -200,8 +254,15 @@ def build_actions(csv_audit: dict[str, Any], model_audit: dict[str, Any],
             "why": model_audit.get("reason", "No model report exists."),
         })
     else:
-        for item in model_audit.get("markets", {}).values():
-            if not item["passed"]:
+        near_keys = {item["key"] for item in model_audit.get("near_pass_markets", [])}
+        for item in model_audit.get("near_pass_markets", []):
+            actions.append({
+                "priority": "high",
+                "action": f'Prioritise more licensed holdout matches for {item["competition"]} / {item["market"]}.',
+                "why": f'Current holdout {item.get("test_matches")} / {MIN_TEST}; calibration and both baseline comparisons already meet the configured limits. Do not lower the gate.',
+            })
+        for key, item in model_audit.get("markets", {}).items():
+            if not item["passed"] and key not in near_keys:
                 actions.append({
                     "priority": "high",
                     "action": f'Resolve validation blockers for {item["competition"]} / {item["market"]}.',
@@ -233,12 +294,15 @@ def main() -> int:
     parser.add_argument("--input", type=Path, default=Path("data/licensed-event-results.csv"))
     parser.add_argument("--model-report", type=Path, default=Path("data/independent-event-report.json"))
     parser.add_argument("--live-scan", type=Path, default=Path("data/non-result-market-scan.json"))
-    parser.add_argument("--license-manifest", type=Path, default=Path("data/data-license-manifest.json"))
+    parser.add_argument("--license-manifest", type=Path, default=Path("docs/combined-noncommercial-license-manifest.json"))
     parser.add_argument("--output", type=Path, default=Path("data/selection-readiness-audit.json"))
     args = parser.parse_args()
 
+    raw_model_report = read_json(args.model_report)
     csv_report = audit_csv(args.input)
-    model_report = audit_model_report(read_json(args.model_report))
+    if not csv_report.get("available") and raw_model_report:
+        csv_report = audit_report_coverage(raw_model_report)
+    model_report = audit_model_report(raw_model_report)
     live_report = audit_live_scan(read_json(args.live_scan))
     actions = build_actions(csv_report, model_report, live_report, args.license_manifest)
     result = {
