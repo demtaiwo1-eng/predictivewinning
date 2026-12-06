@@ -1,10 +1,5 @@
-"""Build time-windowed, pre-match shortlist slips from a verified fixture snapshot.
-
-Input is a JSON snapshot created from permitted public data. This tool never logs in,
-places bets, fabricates SportyBet booking codes, or treats missing prices as predictions.
-"""
+"""Build time-windowed shortlists from verified public fixture/market snapshots."""
 from __future__ import annotations
-
 import argparse
 import itertools
 import json
@@ -12,8 +7,12 @@ from datetime import datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from predictivewinning.markets import estimate_market_probability
+
 TZ = ZoneInfo("Africa/Lagos")
 WINDOWS = (("by_1730", time(17, 30)), ("by_1800", time(18, 0)))
+MIN_SELECTION_ODDS = 2.80
+RESULT_MARKETS = {"1x2", "match_result", "home_draw_away", "home win", "draw", "away win"}
 
 
 def parse_dt(value: str) -> datetime:
@@ -35,13 +34,26 @@ def candidate_rows(snapshot: dict, now: datetime) -> list[dict]:
         kickoff = parse_dt(fixture["kickoff"])
         if kickoff <= now.astimezone(TZ) or fixture.get("status", "upcoming").lower() not in {"upcoming", "scheduled"}:
             continue
+        rates = fixture.get("model_inputs", {})
         for market in fixture.get("markets", []):
+            market_type = str(market.get("market_type", market.get("market", ""))).strip().lower()
+            if market_type in RESULT_MARKETS or market_type in {"1x2", "match result"}:
+                continue
             try:
                 odds = float(market["odds"])
-                probability = float(market["probability"])
+                if odds < MIN_SELECTION_ODDS:
+                    continue
+                if market.get("market_type"):
+                    probability = estimate_market_probability(
+                        market["market_type"], str(market["selection"]),
+                        float(market["line"]) if market.get("line") is not None else None,
+                        rates,
+                    )
+                else:
+                    probability = float(market["probability"])
             except (KeyError, TypeError, ValueError):
                 continue
-            if odds <= 1 or not 0 < probability < 1:
+            if not 0 < probability < 1:
                 continue
             implied = 1 / odds
             edge = probability - implied
@@ -52,8 +64,9 @@ def candidate_rows(snapshot: dict, now: datetime) -> list[dict]:
                 "fixture_id": str(fixture["id"]),
                 "match": f'{fixture["home"]} vs {fixture["away"]}',
                 "kickoff": kickoff.isoformat(),
-                "market": str(market["market"]),
+                "market": str(market.get("market_type") or market.get("market")),
                 "selection": str(market["selection"]),
+                "line": market.get("line"),
                 "odds": round(odds, 3),
                 "model_probability": round(probability, 4),
                 "implied_probability": round(implied, 4),
@@ -65,14 +78,12 @@ def candidate_rows(snapshot: dict, now: datetime) -> list[dict]:
 
 
 def make_pair_tickets(rows: list[dict], limit: int = 2) -> list[dict]:
-    """Return up to two 2-leg proposals, never using two markets from one fixture."""
     pairs = []
     for left, right in itertools.combinations(rows, 2):
         if left["fixture_id"] == right["fixture_id"]:
             continue
         combined = left["odds"] * right["odds"]
-        # Conservative ranking: reward estimated edge, penalise extreme odds.
-        score = left["edge"] + right["edge"] - 0.015 * max(0, combined - 4)
+        score = left["edge"] + right["edge"] + 0.25 * (left["estimated_ev"] + right["estimated_ev"])
         pairs.append((score, left, right, combined))
     pairs.sort(key=lambda x: x[0], reverse=True)
     chosen, used = [], set()
@@ -87,7 +98,7 @@ def make_pair_tickets(rows: list[dict], limit: int = 2) -> list[dict]:
             "combined_decimal_odds": round(combined, 3),
             "ranking_score": round(score, 4),
             "sportybet_booking_code": None,
-            "booking_code_status": "Not generated; add these verified selections to SportyBet to obtain its code.",
+            "booking_code_status": "Not generated; SportyBet must generate a real share/booking code from the actual selections.",
         })
         if len(chosen) >= limit:
             break
@@ -99,14 +110,17 @@ def build_report(snapshot: dict, now: datetime) -> dict:
     output = {
         "generated_at": now.astimezone(TZ).isoformat(),
         "timezone": "Africa/Lagos",
+        "minimum_selection_odds": MIN_SELECTION_ODDS,
         "source_url": snapshot.get("source_url"),
         "snapshot_captured_at": snapshot.get("captured_at"),
         "windows": {},
         "limitations": [
-            "Proposals are not booking codes and are not bets.",
-            "Probabilities must come from a validated, calibrated model; do not enter guessed probabilities.",
-            "Prices and fixture status must be rechecked on SportyBet immediately before use.",
-            "Accumulator legs may be correlated; combined odds are arithmetic, not a win probability.",
+            "No H/D/A markets are considered; every proposed leg must be a supported alternative market.",
+            "Every individual selection must have odds of at least 2.80 and positive model expected value.",
+            "Goal, corner, card and half markets require the corresponding independent model rates.",
+            "Model rates require historical data, opponent adjustment, calibration and out-of-sample backtesting.",
+            "Proposals are not booking codes or bets; verify current SportyBet price and event status before use.",
+            "Accumulator legs can be correlated; multiplied odds do not establish the probability of winning.",
         ],
     }
     for key, cutoff in WINDOWS:
@@ -115,12 +129,13 @@ def build_report(snapshot: dict, now: datetime) -> dict:
             if parse_dt(row["kickoff"]).date() == now.astimezone(TZ).date()
             and parse_dt(row["kickoff"]).timetz().replace(tzinfo=None) <= cutoff
         ]
-        eligible.sort(key=lambda r: (r["edge"], r["estimated_ev"]), reverse=True)
+        eligible.sort(key=lambda r: (r["estimated_ev"], r["edge"]), reverse=True)
+        proposals = make_pair_tickets(eligible, limit=2)
         output["windows"][key] = {
             "cutoff_local": cutoff.strftime("%H:%M"),
             "eligible_selections": len(eligible),
-            "proposals": make_pair_tickets(eligible, limit=2),
-            "status": "ready_for_manual_review" if len(make_pair_tickets(eligible, limit=2)) else "insufficient_verified_pre_match_data",
+            "proposals": proposals,
+            "status": "ready_for_manual_review" if proposals else "insufficient_verified_pre_match_data",
         }
     return output
 
@@ -134,7 +149,7 @@ def main():
     snapshot = json.loads(Path(args.input).read_text(encoding="utf-8"))
     now = datetime.fromisoformat(args.now) if args.now else datetime.now(TZ)
     if now.tzinfo is None:
-        raise SystemExit("--now must include timezone offset")
+        raise SystemExit("--now must include a timezone offset")
     report = build_report(snapshot, now)
     target = Path(args.output)
     target.parent.mkdir(parents=True, exist_ok=True)
