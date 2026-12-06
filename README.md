@@ -53,7 +53,7 @@ The repository now includes a chronological historical team-strength model using
 Prepare a licensed CSV with \`date,home_team,away_team,home_goals,away_goals\`, then run:
 
 \`\`\`bash
-python scripts/train_historical_model.py --input data/historical-results.csv
+python scripts/train_historical_model.py --input data/historical-results.csv --license-manifest data/data-license-manifest.json
 \`\`\`
 
 This writes a backtest report and a reusable \`data/historical-team-model.json\` artifact. The Flask endpoint \`POST /api/historical-model/predict\` accepts \`{"home_team":"Team A","away_team":"Team B"}\` and uses that artifact (override its path with \`HISTORICAL_MODEL_PATH\`). Backtests use chronological 60/20/20 splits; matches on the same date are predicted as a batch before that date's results update ratings, preventing same-day leakage. The final 20% is held out from calibration fitting.
@@ -66,7 +66,7 @@ A separate competition-scoped model now estimates corner rates, card rates and f
 Prepare a CSV containing `date,competition,home_team,away_team` plus the available pairs `home_corners,away_corners`, `home_cards,away_cards`, and `half_time_home_goals,half_time_away_goals`. Then run:
 
 ```bash
-python scripts/train_independent_event_model.py --input data/licensed-event-results.csv
+python scripts/train_independent_event_model.py --input data/licensed-event-results.csv --license-manifest data/data-license-manifest.json
 ```
 
 This creates `data/independent-event-model.json` and `data/independent-event-report.json`. The API endpoint `POST /api/independent-event-model/predict` accepts `competition`, `home_team` and `away_team`; its `model_inputs` can be passed to the market probability engine. `predictivewinning.markets` now uses independently estimated corners/cards/first-half rates and uses calibrated line probabilities when present. Unknown or missing rates fail closed.
