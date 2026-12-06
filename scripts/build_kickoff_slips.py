@@ -113,7 +113,7 @@ def build_report(snapshot: dict, now: datetime) -> dict:
         eligible = [
             row for row in rows
             if parse_dt(row["kickoff"]).date() == now.astimezone(TZ).date()
-            and parse_dt(row["kickoff"]).time() <= cutoff
+            and parse_dt(row["kickoff"]).timetz().replace(tzinfo=None) <= cutoff
         ]
         eligible.sort(key=lambda r: (r["edge"], r["estimated_ev"]), reverse=True)
         output["windows"][key] = {
