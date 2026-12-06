@@ -1,0 +1,101 @@
+from datetime import date
+import csv
+import json
+
+from scripts.selection_readiness_audit import (
+    audit_csv,
+    audit_live_scan,
+    audit_model_report,
+    build_actions,
+)
+
+
+def test_csv_audit_counts_market_specific_labels_and_freshness(tmp_path):
+    path = tmp_path / "history.csv"
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(
+            stream,
+            fieldnames=[
+                "date", "competition", "home_team", "away_team",
+                "home_corners", "away_corners", "home_cards", "away_cards",
+                "half_time_home_goals", "half_time_away_goals", "first5_goal",
+            ],
+        )
+        writer.writeheader()
+        writer.writerow({
+            "date": date.today().isoformat(),
+            "competition": "Test League",
+            "home_team": "Alpha",
+            "away_team": "Beta",
+            "home_corners": "5", "away_corners": "4",
+            "home_cards": "1", "away_cards": "2",
+            "half_time_home_goals": "0", "half_time_away_goals": "1",
+            "first5_goal": "0",
+        })
+
+    report = audit_csv(path)
+    league = report["competitions"]["Test League"]
+    assert report["available"] is True
+    assert league["features"]["corners"]["labelled_matches"] == 1
+    assert league["features"]["cards"]["labelled_matches"] == 1
+    assert league["features"]["first_half_goals"]["labelled_matches"] == 1
+    assert league["first5_labelled_matches"] == 1
+    assert league["fresh_within_365_days"] is True
+
+
+def test_model_audit_preserves_gate_results_and_reasons():
+    report = audit_model_report({
+        "competition_metrics": {
+            "ITA_Serie_A": {
+                "corners_over_8_5": {
+                    "deployment_gate": {
+                        "passed": False,
+                        "test_matches": 31,
+                        "calibration_matches": 10,
+                        "brier": 0.26,
+                        "baseline_brier": 0.24,
+                        "log_loss": 0.72,
+                        "baseline_log_loss": 0.69,
+                        "ece": 0.17,
+                        "data_age_days": 1,
+                        "reasons": ["insufficient holdout", "poor calibration"],
+                    }
+                }
+            }
+        }
+    })
+    market = report["markets"]["ITA_Serie_A:corners_over_8_5"]
+    assert report["market_count"] == 1
+    assert report["passed_count"] == 0
+    assert market["test_matches"] == 31
+    assert market["reasons"] == ["insufficient holdout", "poor calibration"]
+
+
+def test_live_scan_audit_counts_blockers_and_never_claims_code():
+    report = audit_live_scan({
+        "captured_at": "2026-12-06T12:00:00Z",
+        "fixture_count": 12,
+        "approved_selection_count": 0,
+        "research_only_count": 2,
+        "blocked_value_or_price_count": 1,
+        "minimum_odds": 2.8,
+        "research_only": [
+            {"blocked_reason": "model_gate_failed"},
+            {"blocked_reason": "model_gate_failed"},
+        ],
+        "blocked_value_or_price": [{"blocked_reason": "below_minimum_odds"}],
+    })
+    assert report["research_blockers"] == {"model_gate_failed": 2}
+    assert report["price_value_blockers"] == {"below_minimum_odds": 1}
+    assert report["booking_code_created"] is False
+
+
+def test_missing_inputs_produce_actionable_safe_recommendations(tmp_path):
+    csv_report = audit_csv(tmp_path / "missing.csv")
+    model_report = audit_model_report(None)
+    live_report = audit_live_scan(None)
+    actions = build_actions(csv_report, model_report, live_report, tmp_path / "no-license.json")
+    assert actions
+    assert any("licence manifest" in item["action"] for item in actions)
+    assert any("historical event CSV" in item["action"] for item in actions)
+    assert any("chronological holdout" in item["action"] for item in actions)
