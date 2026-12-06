@@ -1,0 +1,30 @@
+name: Independent event model checks
+
+on:
+  push:
+    branches: [feat/prediction-research-engine]
+    paths:
+      - "predictivewinning/independent_event_model.py"
+      - "predictivewinning/markets.py"
+      - "scripts/train_independent_event_model.py"
+      - "tests/test_independent_event_model.py"
+      - "tests/test_markets.py"
+      - ".github/workflows/independent-event-model-checks.yml"
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - run: python -m compileall -q predictivewinning scripts
