@@ -12,6 +12,10 @@ import math
 from collections import Counter, defaultdict
 from datetime import date, datetime
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from predictivewinning.data_licensing import validate_license_manifest
 
