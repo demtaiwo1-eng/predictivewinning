@@ -2,6 +2,9 @@ name: Non-commercial first-five-minute model refresh
 
 on:
   workflow_dispatch:
+  schedule:
+    # Upstream open-matchday publishes its daily refresh around 00:00 UTC.
+    - cron: "30 3 * * *"
   push:
     branches: [feat/prediction-research-engine]
     paths:
