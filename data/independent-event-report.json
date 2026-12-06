@@ -1,25 +1,565 @@
 {
   "sample": {
-    "total": 1941,
-    "train_end_exclusive": "2018-02-09",
-    "calibration_end_exclusive": "2018-04-20",
-    "test_start": "2018-04-20"
+    "total": 15906,
+    "competition_splits": {
+      "ENG_6_national-league-north": null,
+      "BEL_2_challenger-pro-league": {
+        "train_end_exclusive": "2026-10-25",
+        "calibration_end_exclusive": "2026-11-20",
+        "test_start": "2026-11-20"
+      },
+      "SVN_1_prva-liga": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "CHI_1_primera-division": {
+        "train_end_exclusive": "2026-08-14",
+        "calibration_end_exclusive": "2026-09-16",
+        "test_start": "2026-09-16"
+      },
+      "KOR_1_k-league-1": {
+        "train_end_exclusive": "2026-10-10",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "NED_2_eerste-divisie": {
+        "train_end_exclusive": "2026-10-09",
+        "calibration_end_exclusive": "2026-11-06",
+        "test_start": "2026-11-06"
+      },
+      "European_Championship": null,
+      "IRE_3_national-league": null,
+      "CRO_1_hnl": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-11-06",
+        "test_start": "2026-11-06"
+      },
+      "ARG_2_primera-nacional": {
+        "train_end_exclusive": "2026-08-19",
+        "calibration_end_exclusive": "2026-09-27",
+        "test_start": "2026-09-27"
+      },
+      "HUN_1_nb-i": {
+        "train_end_exclusive": "2026-09-20",
+        "calibration_end_exclusive": "2026-11-01",
+        "test_start": "2026-11-01"
+      },
+      "France": {
+        "train_end_exclusive": "2018-02-02",
+        "calibration_end_exclusive": "2018-03-18",
+        "test_start": "2018-03-18"
+      },
+      "ENG_1_premier-league": {
+        "train_end_exclusive": "2026-10-25",
+        "calibration_end_exclusive": "2026-11-22",
+        "test_start": "2026-11-22"
+      },
+      "ESP_2_segunda-division": {
+        "train_end_exclusive": "2026-10-18",
+        "calibration_end_exclusive": "2026-11-13",
+        "test_start": "2026-11-13"
+      },
+      "ITA_1_serie-a": {
+        "train_end_exclusive": "2026-10-25",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "HKG_1_premier-league": null,
+      "IRE_2_first-division": {
+        "train_end_exclusive": "2026-09-04",
+        "calibration_end_exclusive": "2026-09-26",
+        "test_start": "2026-09-26"
+      },
+      "UEFA_1_champions-league": null,
+      "FRA_1_ligue-1": {
+        "train_end_exclusive": "2026-10-25",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "SCO_CUP_league-cup": null,
+      "ENG_CUP_fa-cup": null,
+      "GER_3_3-liga": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "ENG_U21_premier-league-2": {
+        "train_end_exclusive": "2026-10-19",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "AUT_1_bundesliga": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "GER_2_2-bundesliga": {
+        "train_end_exclusive": "2026-10-23",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "EGY_1_premier-league": {
+        "train_end_exclusive": "2026-10-12",
+        "calibration_end_exclusive": "2026-10-29",
+        "test_start": "2026-10-29"
+      },
+      "BEL_1_pro-league": {
+        "train_end_exclusive": "2026-10-10",
+        "calibration_end_exclusive": "2026-11-06",
+        "test_start": "2026-11-06"
+      },
+      "COL_1_primera-a": {
+        "train_end_exclusive": "2026-08-30",
+        "calibration_end_exclusive": "2026-10-17",
+        "test_start": "2026-10-17"
+      },
+      "ISL_1_besta-deild-karla": {
+        "train_end_exclusive": "2026-08-17",
+        "calibration_end_exclusive": "2026-09-14",
+        "test_start": "2026-09-14"
+      },
+      "POL_1_ekstraklasa": {
+        "train_end_exclusive": "2026-10-25",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "SCO_CUP_scottish-cup": null,
+      "ENG_5_national-league": {
+        "train_end_exclusive": "2026-10-24",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "SCO_4_league-two": null,
+      "SUI_1_super-league": {
+        "train_end_exclusive": "2026-09-20",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "MEX_1_liga-mx": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "FRA_2_ligue-2": {
+        "train_end_exclusive": "2026-10-19",
+        "calibration_end_exclusive": "2026-11-06",
+        "test_start": "2026-11-06"
+      },
+      "GER_1_bundesliga": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "SWE_1_allsvenskan": {
+        "train_end_exclusive": "2026-10-24",
+        "calibration_end_exclusive": "2026-11-06",
+        "test_start": "2026-11-06"
+      },
+      "JPN_1_j1-league": {
+        "train_end_exclusive": "2026-08-14",
+        "calibration_end_exclusive": "2026-10-11",
+        "test_start": "2026-10-11"
+      },
+      "SAU_1_pro-league": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-10-30",
+        "test_start": "2026-10-30"
+      },
+      "SCO_1_premiership": {
+        "train_end_exclusive": "2026-10-18",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "GRE_2_super-league-2": {
+        "train_end_exclusive": "2026-10-31",
+        "calibration_end_exclusive": "2026-11-16",
+        "test_start": "2026-11-16"
+      },
+      "ITA_2_serie-b": {
+        "train_end_exclusive": "2026-10-27",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "SCO_2_championship": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "USA_3_usl-league-two": null,
+      "UKR_1_premier-league": {
+        "train_end_exclusive": "2026-10-24",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "THA_1_thai-league-1": {
+        "train_end_exclusive": "2026-10-31",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "BOL_1_division-profesional": {
+        "train_end_exclusive": "2026-08-27",
+        "calibration_end_exclusive": "2026-10-25",
+        "test_start": "2026-10-25"
+      },
+      "GRE_1_super-league": {
+        "train_end_exclusive": "2026-10-24",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "KAZ_1_premier-league": {
+        "train_end_exclusive": "2026-09-12",
+        "calibration_end_exclusive": "2026-10-14",
+        "test_start": "2026-10-14"
+      },
+      "RSA_1_premiership": {
+        "train_end_exclusive": "2026-09-17",
+        "calibration_end_exclusive": "2026-10-31",
+        "test_start": "2026-10-31"
+      },
+      "GER_CUP_dfb-pokal": null,
+      "AUT_CUP_ofb-cup": null,
+      "BEL_U21_pro-league": null,
+      "ESP_1_la-liga": {
+        "train_end_exclusive": "2026-10-18",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "POL_3_division-2": {
+        "train_end_exclusive": "2026-11-02",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "UEFA_1_conference-league": null,
+      "NED_CUP_knvb-beker": null,
+      "NED_1_eredivisie": {
+        "train_end_exclusive": "2026-10-16",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "WAL_3_cymru-south": null,
+      "USA_1_mls": {
+        "train_end_exclusive": "2026-09-10",
+        "calibration_end_exclusive": "2026-10-24",
+        "test_start": "2026-10-24"
+      },
+      "CZE_1_chance-liga": {
+        "train_end_exclusive": "2026-10-25",
+        "calibration_end_exclusive": "2026-11-22",
+        "test_start": "2026-11-22"
+      },
+      "Germany": {
+        "train_end_exclusive": "2018-02-04",
+        "calibration_end_exclusive": "2018-03-17",
+        "test_start": "2018-03-17"
+      },
+      "ITA_CUP_coppa-italia": null,
+      "MEX_2_liga-expansion": {
+        "train_end_exclusive": "2026-10-04",
+        "calibration_end_exclusive": "2026-10-31",
+        "test_start": "2026-10-31"
+      },
+      "World_Cup": null,
+      "ENG_6_national-league-south": null,
+      "ENG_4_league-two": null,
+      "England": {
+        "train_end_exclusive": "2018-01-22",
+        "calibration_end_exclusive": "2018-04-07",
+        "test_start": "2018-04-07"
+      },
+      "MKD_1_1-mfl": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "BRA_2_serie-b": {
+        "train_end_exclusive": "2026-08-24",
+        "calibration_end_exclusive": "2026-10-03",
+        "test_start": "2026-10-03"
+      },
+      "NOR_1_eliteserien": {
+        "train_end_exclusive": "2026-10-25",
+        "calibration_end_exclusive": "2026-11-20",
+        "test_start": "2026-11-20"
+      },
+      "ROU_1_liga-1": {
+        "train_end_exclusive": "2026-10-23",
+        "calibration_end_exclusive": "2026-11-09",
+        "test_start": "2026-11-09"
+      },
+      "Italy": {
+        "train_end_exclusive": "2018-02-05",
+        "calibration_end_exclusive": "2018-04-03",
+        "test_start": "2018-04-03"
+      },
+      "IDN_1_liga-1": {
+        "train_end_exclusive": "2026-10-27",
+        "calibration_end_exclusive": "2026-11-20",
+        "test_start": "2026-11-20"
+      },
+      "ENG_U21_professional-development-league": {
+        "train_end_exclusive": "2026-10-18",
+        "calibration_end_exclusive": "2026-11-10",
+        "test_start": "2026-11-10"
+      },
+      "SCO_3_league-one": null,
+      "UEFA_1_europa-league": null,
+      "ESP_CUP_copa-del-rey": null,
+      "POR_1_primeira-liga": {
+        "train_end_exclusive": "2026-10-11",
+        "calibration_end_exclusive": "2026-11-02",
+        "test_start": "2026-11-02"
+      },
+      "ENG_2_championship": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "ENG_7_northern-premier-league": null,
+      "WAL_2_cymru-north": null,
+      "TUR_2_1-lig": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-20",
+        "test_start": "2026-11-20"
+      },
+      "ARG_1_liga-profesional": {
+        "train_end_exclusive": "2026-08-10",
+        "calibration_end_exclusive": "2026-10-04",
+        "test_start": "2026-10-04"
+      },
+      "POR_2_liga-portugal-2": {
+        "train_end_exclusive": "2026-10-25",
+        "calibration_end_exclusive": "2026-11-15",
+        "test_start": "2026-11-15"
+      },
+      "MAR_1_botola-pro": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "ENG_CUP_efl-cup": null,
+      "FIN_1_veikkausliiga": {
+        "train_end_exclusive": "2026-09-13",
+        "calibration_end_exclusive": "2026-10-17",
+        "test_start": "2026-10-17"
+      },
+      "SUI_CUP_swiss-cup": null,
+      "BRA_1_serie-a": {
+        "train_end_exclusive": "2026-09-06",
+        "calibration_end_exclusive": "2026-10-25",
+        "test_start": "2026-10-25"
+      },
+      "CYP_1_first-division": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-23",
+        "test_start": "2026-11-23"
+      },
+      "BUL_1_efbet-liga": {
+        "train_end_exclusive": "2026-10-10",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "WAL_1_cymru-premier": null,
+      "RUS_1_premier-liga": {
+        "train_end_exclusive": "2026-10-24",
+        "calibration_end_exclusive": "2026-11-20",
+        "test_start": "2026-11-20"
+      },
+      "POL_2_division-1": {
+        "train_end_exclusive": "2026-10-26",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "POR_CUP_taca-de-portugal": null,
+      "USA_2_usl-championship": {
+        "train_end_exclusive": "2026-08-20",
+        "calibration_end_exclusive": "2026-09-27",
+        "test_start": "2026-09-27"
+      },
+      "Spain": {
+        "train_end_exclusive": "2018-02-10",
+        "calibration_end_exclusive": "2018-04-02",
+        "test_start": "2018-04-02"
+      },
+      "IND_1_super-league": null,
+      "ISR_1_premier-league": {
+        "train_end_exclusive": "2026-10-25",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "IRE_1_premier-division": {
+        "train_end_exclusive": "2026-09-04",
+        "calibration_end_exclusive": "2026-10-09",
+        "test_start": "2026-10-09"
+      },
+      "SVK_1_nike-liga": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "ENG_3_league-one": {
+        "train_end_exclusive": "2026-10-24",
+        "calibration_end_exclusive": "2026-11-20",
+        "test_start": "2026-11-20"
+      },
+      "AUS_1_a-league": null,
+      "CHN_1_super-league": {
+        "train_end_exclusive": "2026-07-17",
+        "calibration_end_exclusive": "2026-08-23",
+        "test_start": "2026-08-23"
+      },
+      "TUR_1_super-lig": {
+        "train_end_exclusive": "2026-10-19",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "DEN_1_superliga": {
+        "train_end_exclusive": "2026-10-11",
+        "calibration_end_exclusive": "2026-11-02",
+        "test_start": "2026-11-02"
+      }
+    }
   },
   "competition_metrics": {
+    "England": {
+      "first5_goal_yes_no": {
+        "raw": {
+          "count": 66,
+          "positive_rate": 0.07575757575757576,
+          "brier": 0.07285144866335017,
+          "log_loss": 0.28889868078670344,
+          "ece_10_bins": 0.03099246622004174
+        },
+        "calibrated": {
+          "count": 66,
+          "positive_rate": 0.07575757575757576,
+          "brier": 0.07286185314532659,
+          "log_loss": 0.28789268255876516,
+          "ece_10_bins": 0.03852047204737531
+        },
+        "training_base_rate_baseline": {
+          "count": 66,
+          "positive_rate": 0.07575757575757576,
+          "brier": 0.07028381537756376,
+          "log_loss": 0.2699642968896982,
+          "ece_10_bins": 0.016292633447445096
+        },
+        "calibration_sample_count": 75,
+        "calibration_positive_count": 9,
+        "calibration_negative_count": 66,
+        "calibration_source": "pooled_competitions"
+      },
+      "corners": {},
+      "corners_over_7_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "corners_over_8_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "corners_over_9_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "corners_over_10_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards": {},
+      "cards_over_2_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards_over_3_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards_over_4_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards_over_5_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "first_half_goals": {},
+      "first_half_goals_over_0_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "first_half_goals_over_1_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      }
+    },
     "France": {
       "first5_goal_yes_no": {
         "raw": {
-          "count": 51,
-          "brier": 0.1137350321037274,
-          "log_loss": 0.3804529966673261,
-          "ece_10_bins": 0.031064237906169412
+          "count": 83,
+          "positive_rate": 0.10843373493975904,
+          "brier": 0.09636653601330085,
+          "log_loss": 0.34115062171302957,
+          "ece_10_bins": 0.038375574823483805
         },
         "calibrated": {
-          "count": 51,
-          "brier": 0.11593172017999924,
-          "log_loss": 0.388661623043142,
-          "ece_10_bins": 0.042959334254091645
-        }
+          "count": 83,
+          "positive_rate": 0.10843373493975904,
+          "brier": 0.09633232950657789,
+          "log_loss": 0.34105922106516273,
+          "ece_10_bins": 0.01793014418842484
+        },
+        "training_base_rate_baseline": {
+          "count": 83,
+          "positive_rate": 0.10843373493975904,
+          "brier": 0.097370123214977,
+          "log_loss": 0.3463872382005596,
+          "ece_10_bins": 0.02634887375589308
+        },
+        "calibration_sample_count": 67,
+        "calibration_positive_count": 8,
+        "calibration_negative_count": 59,
+        "calibration_source": "pooled_competitions"
       },
       "corners": {},
       "corners_over_7_5": {
@@ -108,17 +648,30 @@
     "Germany": {
       "first5_goal_yes_no": {
         "raw": {
-          "count": 36,
-          "brier": 0.17321919807419792,
-          "log_loss": 0.5922612181122078,
-          "ece_10_bins": 0.10330634668043054
+          "count": 71,
+          "positive_rate": 0.14084507042253522,
+          "brier": 0.12506783596971038,
+          "log_loss": 0.43549977588026745,
+          "ece_10_bins": 0.048054163086570505
         },
         "calibrated": {
-          "count": 36,
-          "brier": 0.17062564243711945,
-          "log_loss": 0.5689552912235314,
-          "ece_10_bins": 0.11601395472280561
-        }
+          "count": 71,
+          "positive_rate": 0.14084507042253522,
+          "brier": 0.12468432912991047,
+          "log_loss": 0.43179846433872526,
+          "ece_10_bins": 0.04512146772106515
+        },
+        "training_base_rate_baseline": {
+          "count": 71,
+          "positive_rate": 0.14084507042253522,
+          "brier": 0.12350133861017346,
+          "log_loss": 0.4196179393809515,
+          "ece_10_bins": 0.04993597951344436
+        },
+        "calibration_sample_count": 48,
+        "calibration_positive_count": 5,
+        "calibration_negative_count": 43,
+        "calibration_source": "pooled_competitions"
       },
       "corners": {},
       "corners_over_7_5": {
@@ -207,17 +760,30 @@
     "Italy": {
       "first5_goal_yes_no": {
         "raw": {
-          "count": 50,
-          "brier": 0.07399137823129577,
-          "log_loss": 0.2800537481399797,
-          "ece_10_bins": 0.022127337361999743
+          "count": 87,
+          "positive_rate": 0.05747126436781609,
+          "brier": 0.056825754348017364,
+          "log_loss": 0.23180656736128247,
+          "ece_10_bins": 0.0435339301211422
         },
         "calibrated": {
-          "count": 50,
-          "brier": 0.07361640291669311,
-          "log_loss": 0.28070998219322496,
-          "ece_10_bins": 0.020656621116683843
-        }
+          "count": 87,
+          "positive_rate": 0.05747126436781609,
+          "brier": 0.056890915870976846,
+          "log_loss": 0.2325621568475567,
+          "ece_10_bins": 0.045897804721538676
+        },
+        "training_base_rate_baseline": {
+          "count": 87,
+          "positive_rate": 0.05747126436781609,
+          "brier": 0.05684110901205446,
+          "log_loss": 0.23624822631784045,
+          "ece_10_bins": 0.05169904130903977
+        },
+        "calibration_sample_count": 64,
+        "calibration_positive_count": 7,
+        "calibration_negative_count": 57,
+        "calibration_source": "pooled_competitions"
       },
       "corners": {},
       "corners_over_7_5": {
@@ -306,17 +872,30 @@
     "Spain": {
       "first5_goal_yes_no": {
         "raw": {
-          "count": 50,
-          "brier": 0.08959151474053627,
-          "log_loss": 0.3165371727678203,
-          "ece_10_bins": 0.04340469319228993
+          "count": 81,
+          "positive_rate": 0.08641975308641975,
+          "brier": 0.07824720113273012,
+          "log_loss": 0.2844559200876515,
+          "ece_10_bins": 0.026202936977160956
         },
         "calibrated": {
-          "count": 50,
-          "brier": 0.09119065599454922,
-          "log_loss": 0.32910444139610123,
-          "ece_10_bins": 0.06132438351052601
-        }
+          "count": 81,
+          "positive_rate": 0.08641975308641975,
+          "brier": 0.07810370965577747,
+          "log_loss": 0.2840369663969535,
+          "ece_10_bins": 0.026091775553661115
+        },
+        "training_base_rate_baseline": {
+          "count": 81,
+          "positive_rate": 0.08641975308641975,
+          "brier": 0.07897255382103868,
+          "log_loss": 0.29431381903183934,
+          "ece_10_bins": 0.004601571268237806
+        },
+        "calibration_sample_count": 79,
+        "calibration_positive_count": 5,
+        "calibration_negative_count": 74,
+        "calibration_source": "pooled_competitions"
       },
       "corners": {},
       "corners_over_7_5": {
@@ -402,20 +981,213 @@
         }
       }
     },
-    "England": {
+    "ENG_2_championship": {
       "first5_goal_yes_no": {
         "raw": {
-          "count": 42,
-          "brier": 0.08973732528024222,
-          "log_loss": 0.3436458483820141,
-          "ece_10_bins": 0.06448448646936067
+          "count": 0
         },
         "calibrated": {
-          "count": 42,
-          "brier": 0.08919970389343737,
-          "log_loss": 0.3461638119074785,
-          "ece_10_bins": 0.03275036667490175
+          "count": 0
+        },
+        "training_base_rate_baseline": {
+          "count": 0
+        },
+        "calibration_sample_count": 0,
+        "calibration_positive_count": 0,
+        "calibration_negative_count": 0,
+        "calibration_source": "pooled_competitions"
+      },
+      "corners": {},
+      "corners_over_7_5": {
+        "raw": {
+          "count": 47,
+          "positive_rate": 0.8085106382978723,
+          "brier": 0.16191071571358082,
+          "log_loss": 0.5243200484113478,
+          "ece_10_bins": 0.1378420902257857
+        },
+        "calibrated": {
+          "count": 47,
+          "positive_rate": 0.8085106382978723,
+          "brier": 0.17262706723717652,
+          "log_loss": 0.53574637870966,
+          "ece_10_bins": 0.15759245887409584
         }
+      },
+      "corners_over_8_5": {
+        "raw": {
+          "count": 47,
+          "positive_rate": 0.7446808510638298,
+          "brier": 0.2024902808135689,
+          "log_loss": 0.6082432258902845,
+          "ece_10_bins": 0.19774195290163582
+        },
+        "calibrated": {
+          "count": 47,
+          "positive_rate": 0.7446808510638298,
+          "brier": 0.21901462632209912,
+          "log_loss": 0.6309399450607988,
+          "ece_10_bins": 0.16243926963170688
+        }
+      },
+      "corners_over_9_5": {
+        "raw": {
+          "count": 47,
+          "positive_rate": 0.6808510638297872,
+          "brier": 0.2425940015497801,
+          "log_loss": 0.6835277291065345,
+          "ece_10_bins": 0.22244679235583184
+        },
+        "calibrated": {
+          "count": 47,
+          "positive_rate": 0.6808510638297872,
+          "brier": 0.2451913568627012,
+          "log_loss": 0.6836479158375598,
+          "ece_10_bins": 0.18326555845187562
+        }
+      },
+      "corners_over_10_5": {
+        "raw": {
+          "count": 47,
+          "positive_rate": 0.6808510638297872,
+          "brier": 0.285231535504086,
+          "log_loss": 0.7655051927597318,
+          "ece_10_bins": 0.3522777276942406
+        },
+        "calibrated": {
+          "count": 47,
+          "positive_rate": 0.6808510638297872,
+          "brier": 0.30181775053125737,
+          "log_loss": 0.7987034082803369,
+          "ece_10_bins": 0.308337003964197
+        }
+      },
+      "cards": {},
+      "cards_over_2_5": {
+        "raw": {
+          "count": 47,
+          "positive_rate": 0.8085106382978723,
+          "brier": 0.16659549988722797,
+          "log_loss": 0.5154815043803787,
+          "ece_10_bins": 0.07735922252013304
+        },
+        "calibrated": {
+          "count": 47,
+          "positive_rate": 0.8085106382978723,
+          "brier": 0.17956953804436535,
+          "log_loss": 0.5452517439072715,
+          "ece_10_bins": 0.1626766338985825
+        }
+      },
+      "cards_over_3_5": {
+        "raw": {
+          "count": 47,
+          "positive_rate": 0.6808510638297872,
+          "brier": 0.2501408381029764,
+          "log_loss": 0.6929025438060922,
+          "ece_10_bins": 0.199412974406953
+        },
+        "calibrated": {
+          "count": 47,
+          "positive_rate": 0.6808510638297872,
+          "brier": 0.2897425438035524,
+          "log_loss": 0.7756415498073864,
+          "ece_10_bins": 0.25621531145366927
+        }
+      },
+      "cards_over_4_5": {
+        "raw": {
+          "count": 47,
+          "positive_rate": 0.48936170212765956,
+          "brier": 0.26872303347214116,
+          "log_loss": 0.739912813379863,
+          "ece_10_bins": 0.23955463959034703
+        },
+        "calibrated": {
+          "count": 47,
+          "positive_rate": 0.48936170212765956,
+          "brier": 0.2736642960787146,
+          "log_loss": 0.7524237928036377,
+          "ece_10_bins": 0.166015495033214
+        }
+      },
+      "cards_over_5_5": {
+        "raw": {
+          "count": 47,
+          "positive_rate": 0.2765957446808511,
+          "brier": 0.2049595727081681,
+          "log_loss": 0.6195295122344716,
+          "ece_10_bins": 0.06368199140883532
+        },
+        "calibrated": {
+          "count": 47,
+          "positive_rate": 0.2765957446808511,
+          "brier": 0.20325717107188415,
+          "log_loss": 0.6090893159213828,
+          "ece_10_bins": 0.07218345562592227
+        }
+      },
+      "first_half_goals": {},
+      "first_half_goals_over_0_5": {
+        "raw": {
+          "count": 47,
+          "positive_rate": 0.6382978723404256,
+          "brier": 0.2510384965293691,
+          "log_loss": 0.704767188982722,
+          "ece_10_bins": 0.14765603063394592
+        },
+        "calibrated": {
+          "count": 47,
+          "positive_rate": 0.6382978723404256,
+          "brier": 0.2632290817772473,
+          "log_loss": 0.7458714962047984,
+          "ece_10_bins": 0.19720652802562416
+        }
+      },
+      "first_half_goals_over_1_5": {
+        "raw": {
+          "count": 47,
+          "positive_rate": 0.2765957446808511,
+          "brier": 0.2326114002641283,
+          "log_loss": 0.6589324249239938,
+          "ece_10_bins": 0.1636687100294831
+        },
+        "calibrated": {
+          "count": 47,
+          "positive_rate": 0.2765957446808511,
+          "brier": 0.2253676749856591,
+          "log_loss": 0.6436252181094682,
+          "ece_10_bins": 0.1573116954745682
+        }
+      }
+    },
+    "GER_3_3-liga": {
+      "first5_goal_yes_no": {
+        "raw": {
+          "count": 23,
+          "positive_rate": 0.043478260869565216,
+          "brier": 0.04975053927990575,
+          "log_loss": 0.226937115663847,
+          "ece_10_bins": 0.05213737002554058
+        },
+        "calibrated": {
+          "count": 23,
+          "positive_rate": 0.043478260869565216,
+          "brier": 0.049685980626029115,
+          "log_loss": 0.22601946190165592,
+          "ece_10_bins": 0.06035144159641926
+        },
+        "training_base_rate_baseline": {
+          "count": 23,
+          "positive_rate": 0.043478260869565216,
+          "brier": 0.04317632850241543,
+          "log_loss": 0.1912676931982546,
+          "ece_10_bins": 0.039855072463768085
+        },
+        "calibration_sample_count": 0,
+        "calibration_positive_count": 0,
+        "calibration_negative_count": 0,
+        "calibration_source": "pooled_competitions"
       },
       "corners": {},
       "corners_over_7_5": {
@@ -486,18 +1258,970 @@
       "first_half_goals": {},
       "first_half_goals_over_0_5": {
         "raw": {
-          "count": 0
+          "count": 36,
+          "positive_rate": 0.6944444444444444,
+          "brier": 0.24034834586588666,
+          "log_loss": 0.6900643599120349,
+          "ece_10_bins": 0.18599855004968405
         },
         "calibrated": {
-          "count": 0
+          "count": 36,
+          "positive_rate": 0.6944444444444444,
+          "brier": 0.24034834586588666,
+          "log_loss": 0.6900643599120347,
+          "ece_10_bins": 0.18599855004968405
         }
       },
       "first_half_goals_over_1_5": {
+        "raw": {
+          "count": 36,
+          "positive_rate": 0.3333333333333333,
+          "brier": 0.26963611631747514,
+          "log_loss": 0.7538741831296023,
+          "ece_10_bins": 0.18855211451578618
+        },
+        "calibrated": {
+          "count": 36,
+          "positive_rate": 0.3333333333333333,
+          "brier": 0.26963611631747514,
+          "log_loss": 0.7538741831296023,
+          "ece_10_bins": 0.18855211451578616
+        }
+      }
+    },
+    "ENG_3_league-one": {
+      "first5_goal_yes_no": {
         "raw": {
           "count": 0
         },
         "calibrated": {
           "count": 0
+        },
+        "training_base_rate_baseline": {
+          "count": 0
+        },
+        "calibration_sample_count": 0,
+        "calibration_positive_count": 0,
+        "calibration_negative_count": 0,
+        "calibration_source": "pooled_competitions"
+      },
+      "corners": {},
+      "corners_over_7_5": {
+        "raw": {
+          "count": 40,
+          "positive_rate": 0.7,
+          "brier": 0.22263248687273948,
+          "log_loss": 0.6792328793976996,
+          "ece_10_bins": 0.15300823312063383
+        },
+        "calibrated": {
+          "count": 40,
+          "positive_rate": 0.7,
+          "brier": 0.2644764060474719,
+          "log_loss": 0.9918659756044572,
+          "ece_10_bins": 0.25245981256068734
+        }
+      },
+      "corners_over_8_5": {
+        "raw": {
+          "count": 40,
+          "positive_rate": 0.625,
+          "brier": 0.24962712249453328,
+          "log_loss": 0.7200889079790268,
+          "ece_10_bins": 0.1793299241276473
+        },
+        "calibrated": {
+          "count": 40,
+          "positive_rate": 0.625,
+          "brier": 0.3323751063914058,
+          "log_loss": 1.275339015043659,
+          "ece_10_bins": 0.3362781539294716
+        }
+      },
+      "corners_over_9_5": {
+        "raw": {
+          "count": 40,
+          "positive_rate": 0.55,
+          "brier": 0.2550440119072147,
+          "log_loss": 0.712728760921765,
+          "ece_10_bins": 0.15595225331950502
+        },
+        "calibrated": {
+          "count": 40,
+          "positive_rate": 0.55,
+          "brier": 0.34215392512492643,
+          "log_loss": 1.0222821592104607,
+          "ece_10_bins": 0.31956844508650284
+        }
+      },
+      "corners_over_10_5": {
+        "raw": {
+          "count": 40,
+          "positive_rate": 0.35,
+          "brier": 0.27480308371225687,
+          "log_loss": 0.7473722766986185,
+          "ece_10_bins": 0.2510545560385153
+        },
+        "calibrated": {
+          "count": 40,
+          "positive_rate": 0.35,
+          "brier": 0.3004803498493247,
+          "log_loss": 0.7977324140047848,
+          "ece_10_bins": 0.2730525302032351
+        }
+      },
+      "cards": {},
+      "cards_over_2_5": {
+        "raw": {
+          "count": 40,
+          "positive_rate": 0.65,
+          "brier": 0.23505188380678219,
+          "log_loss": 0.6668640986710124,
+          "ece_10_bins": 0.09971373823172305
+        },
+        "calibrated": {
+          "count": 40,
+          "positive_rate": 0.65,
+          "brier": 0.22933817042827545,
+          "log_loss": 0.6512783363199808,
+          "ece_10_bins": 0.05985894096776759
+        }
+      },
+      "cards_over_3_5": {
+        "raw": {
+          "count": 40,
+          "positive_rate": 0.5,
+          "brier": 0.2674879425855936,
+          "log_loss": 0.7289479000226881,
+          "ece_10_bins": 0.18246686250062732
+        },
+        "calibrated": {
+          "count": 40,
+          "positive_rate": 0.5,
+          "brier": 0.2678803731416277,
+          "log_loss": 0.7295876966900304,
+          "ece_10_bins": 0.17606327608847014
+        }
+      },
+      "cards_over_4_5": {
+        "raw": {
+          "count": 40,
+          "positive_rate": 0.375,
+          "brier": 0.2458186750359174,
+          "log_loss": 0.6901314460103334,
+          "ece_10_bins": 0.1456759546353401
+        },
+        "calibrated": {
+          "count": 40,
+          "positive_rate": 0.375,
+          "brier": 0.2357479979291869,
+          "log_loss": 0.6647319611365096,
+          "ece_10_bins": 0.02784241393595556
+        }
+      },
+      "cards_over_5_5": {
+        "raw": {
+          "count": 40,
+          "positive_rate": 0.25,
+          "brier": 0.20891172553424217,
+          "log_loss": 0.6337163034328956,
+          "ece_10_bins": 0.1369934271534133
+        },
+        "calibrated": {
+          "count": 40,
+          "positive_rate": 0.25,
+          "brier": 0.20587217380364606,
+          "log_loss": 0.6136060281588687,
+          "ece_10_bins": 0.1457350915667438
+        }
+      },
+      "first_half_goals": {},
+      "first_half_goals_over_0_5": {
+        "raw": {
+          "count": 40,
+          "positive_rate": 0.65,
+          "brier": 0.24519780483497833,
+          "log_loss": 0.6934960777128791,
+          "ece_10_bins": 0.12542849460169808
+        },
+        "calibrated": {
+          "count": 40,
+          "positive_rate": 0.65,
+          "brier": 0.25625079860206956,
+          "log_loss": 0.7358597795411808,
+          "ece_10_bins": 0.15116584777930092
+        }
+      },
+      "first_half_goals_over_1_5": {
+        "raw": {
+          "count": 40,
+          "positive_rate": 0.35,
+          "brier": 0.23955482086806987,
+          "log_loss": 0.6821032663652982,
+          "ece_10_bins": 0.0824095012896459
+        },
+        "calibrated": {
+          "count": 40,
+          "positive_rate": 0.35,
+          "brier": 0.24538911839417482,
+          "log_loss": 0.7000965717567449,
+          "ece_10_bins": 0.12466731665043898
+        }
+      }
+    },
+    "ENG_5_national-league": {
+      "first5_goal_yes_no": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        },
+        "training_base_rate_baseline": {
+          "count": 0
+        },
+        "calibration_sample_count": 0,
+        "calibration_positive_count": 0,
+        "calibration_negative_count": 0,
+        "calibration_source": "pooled_competitions"
+      },
+      "corners": {},
+      "corners_over_7_5": {
+        "raw": {
+          "count": 34,
+          "positive_rate": 0.8235294117647058,
+          "brier": 0.15826250462066507,
+          "log_loss": 0.5022547825349021,
+          "ece_10_bins": 0.14558781443740576
+        },
+        "calibrated": {
+          "count": 34,
+          "positive_rate": 0.8235294117647058,
+          "brier": 0.15661383337291873,
+          "log_loss": 0.4961091037275613,
+          "ece_10_bins": 0.09434007486509889
+        }
+      },
+      "corners_over_8_5": {
+        "raw": {
+          "count": 34,
+          "positive_rate": 0.6764705882352942,
+          "brier": 0.2343710781733175,
+          "log_loss": 0.6617208850448002,
+          "ece_10_bins": 0.056625963387345685
+        },
+        "calibrated": {
+          "count": 34,
+          "positive_rate": 0.6764705882352942,
+          "brier": 0.2229169733760819,
+          "log_loss": 0.637986584962807,
+          "ece_10_bins": 0.051438412828722205
+        }
+      },
+      "corners_over_9_5": {
+        "raw": {
+          "count": 34,
+          "positive_rate": 0.5882352941176471,
+          "brier": 0.26872411373615723,
+          "log_loss": 0.7310154157981801,
+          "ece_10_bins": 0.13766066729428478
+        },
+        "calibrated": {
+          "count": 34,
+          "positive_rate": 0.5882352941176471,
+          "brier": 0.24958330835019615,
+          "log_loss": 0.6923377268334854,
+          "ece_10_bins": 0.09095570259122804
+        }
+      },
+      "corners_over_10_5": {
+        "raw": {
+          "count": 34,
+          "positive_rate": 0.4117647058823529,
+          "brier": 0.25418072854082174,
+          "log_loss": 0.7076633854175354,
+          "ece_10_bins": 0.2306572439833008
+        },
+        "calibrated": {
+          "count": 34,
+          "positive_rate": 0.4117647058823529,
+          "brier": 0.24461208754831135,
+          "log_loss": 0.6827129766441299,
+          "ece_10_bins": 0.22196512100884536
+        }
+      },
+      "cards": {},
+      "cards_over_2_5": {
+        "raw": {
+          "count": 34,
+          "positive_rate": 0.6764705882352942,
+          "brier": 0.21594844679422642,
+          "log_loss": 0.6327762740787255,
+          "ece_10_bins": 0.11118432556398042
+        },
+        "calibrated": {
+          "count": 34,
+          "positive_rate": 0.6764705882352942,
+          "brier": 0.22526257499804633,
+          "log_loss": 0.6575424654937614,
+          "ece_10_bins": 0.14082435440349567
+        }
+      },
+      "cards_over_3_5": {
+        "raw": {
+          "count": 34,
+          "positive_rate": 0.5,
+          "brier": 0.24904402273247306,
+          "log_loss": 0.6939391066267507,
+          "ece_10_bins": 0.12285238687961857
+        },
+        "calibrated": {
+          "count": 34,
+          "positive_rate": 0.5,
+          "brier": 0.2791162966648928,
+          "log_loss": 0.755860329509746,
+          "ece_10_bins": 0.14194901862760437
+        }
+      },
+      "cards_over_4_5": {
+        "raw": {
+          "count": 34,
+          "positive_rate": 0.38235294117647056,
+          "brier": 0.2436599048857507,
+          "log_loss": 0.6790479108186588,
+          "ece_10_bins": 0.11593383267583979
+        },
+        "calibrated": {
+          "count": 34,
+          "positive_rate": 0.38235294117647056,
+          "brier": 0.24526529785744455,
+          "log_loss": 0.6835827690789033,
+          "ece_10_bins": 0.07038965078584765
+        }
+      },
+      "cards_over_5_5": {
+        "raw": {
+          "count": 34,
+          "positive_rate": 0.17647058823529413,
+          "brier": 0.16266544404792066,
+          "log_loss": 0.5088958263099779,
+          "ece_10_bins": 0.1434177679546548
+        },
+        "calibrated": {
+          "count": 34,
+          "positive_rate": 0.17647058823529413,
+          "brier": 0.17448961342160632,
+          "log_loss": 0.53715501510289,
+          "ece_10_bins": 0.16882481561057394
+        }
+      },
+      "first_half_goals": {},
+      "first_half_goals_over_0_5": {
+        "raw": {
+          "count": 34,
+          "positive_rate": 0.6764705882352942,
+          "brier": 0.23801288370746018,
+          "log_loss": 0.6804457437689302,
+          "ece_10_bins": 0.11747299648701294
+        },
+        "calibrated": {
+          "count": 34,
+          "positive_rate": 0.6764705882352942,
+          "brier": 0.2556582558127969,
+          "log_loss": 0.757749214802073,
+          "ece_10_bins": 0.21242067914748036
+        }
+      },
+      "first_half_goals_over_1_5": {
+        "raw": {
+          "count": 34,
+          "positive_rate": 0.2647058823529412,
+          "brier": 0.21617096907866915,
+          "log_loss": 0.6227712630964278,
+          "ece_10_bins": 0.11007793186394998
+        },
+        "calibrated": {
+          "count": 34,
+          "positive_rate": 0.2647058823529412,
+          "brier": 0.23814414421392,
+          "log_loss": 0.6690522799045664,
+          "ece_10_bins": 0.2000378252174494
+        }
+      }
+    },
+    "ESP_1_la-liga": {
+      "first5_goal_yes_no": {
+        "raw": {
+          "count": 17,
+          "positive_rate": 0.35294117647058826,
+          "brier": 0.30670244414513437,
+          "log_loss": 0.9613570225106706,
+          "ece_10_bins": 0.28531148870954026
+        },
+        "calibrated": {
+          "count": 17,
+          "positive_rate": 0.35294117647058826,
+          "brier": 0.30432876916430934,
+          "log_loss": 0.9464100909929073,
+          "ece_10_bins": 0.282484910693011
+        },
+        "training_base_rate_baseline": {
+          "count": 17,
+          "positive_rate": 0.35294117647058826,
+          "brier": 0.2795313721600523,
+          "log_loss": 0.8166901300111199,
+          "ece_10_bins": 0.22618061309030654
+        },
+        "calibration_sample_count": 0,
+        "calibration_positive_count": 0,
+        "calibration_negative_count": 0,
+        "calibration_source": "pooled_competitions"
+      },
+      "corners": {},
+      "corners_over_7_5": {
+        "raw": {
+          "count": 31,
+          "positive_rate": 0.7096774193548387,
+          "brier": 0.16680700207214685,
+          "log_loss": 0.5016412417174229,
+          "ece_10_bins": 0.13486642136067883
+        },
+        "calibrated": {
+          "count": 31,
+          "positive_rate": 0.7096774193548387,
+          "brier": 0.16680700207214694,
+          "log_loss": 0.5016412417174227,
+          "ece_10_bins": 0.13486642136067883
+        }
+      },
+      "corners_over_8_5": {
+        "raw": {
+          "count": 31,
+          "positive_rate": 0.7096774193548387,
+          "brier": 0.17022112416665428,
+          "log_loss": 0.5173944843628315,
+          "ece_10_bins": 0.1482539877624287
+        },
+        "calibrated": {
+          "count": 31,
+          "positive_rate": 0.7096774193548387,
+          "brier": 0.17022112416665422,
+          "log_loss": 0.5173944843628315,
+          "ece_10_bins": 0.14825398776242873
+        }
+      },
+      "corners_over_9_5": {
+        "raw": {
+          "count": 31,
+          "positive_rate": 0.6129032258064516,
+          "brier": 0.228436397208417,
+          "log_loss": 0.6443619167795852,
+          "ece_10_bins": 0.14549076195631172
+        },
+        "calibrated": {
+          "count": 31,
+          "positive_rate": 0.6129032258064516,
+          "brier": 0.228436397208417,
+          "log_loss": 0.6443619167795852,
+          "ece_10_bins": 0.1454907619563117
+        }
+      },
+      "corners_over_10_5": {
+        "raw": {
+          "count": 31,
+          "positive_rate": 0.5161290322580645,
+          "brier": 0.27163767383506077,
+          "log_loss": 0.7396038817928478,
+          "ece_10_bins": 0.20217835695517994
+        },
+        "calibrated": {
+          "count": 31,
+          "positive_rate": 0.5161290322580645,
+          "brier": 0.27163767383506077,
+          "log_loss": 0.739603881792848,
+          "ece_10_bins": 0.20217835695518
+        }
+      },
+      "cards": {},
+      "cards_over_2_5": {
+        "raw": {
+          "count": 31,
+          "positive_rate": 1.0,
+          "brier": 0.034367024465947596,
+          "log_loss": 0.19035519331271622,
+          "ece_10_bins": 0.16974384063780712
+        },
+        "calibrated": {
+          "count": 31,
+          "positive_rate": 1.0,
+          "brier": 0.034367024465947596,
+          "log_loss": 0.19035519331271628,
+          "ece_10_bins": 0.16974384063780712
+        }
+      },
+      "cards_over_3_5": {
+        "raw": {
+          "count": 31,
+          "positive_rate": 0.8709677419354839,
+          "brier": 0.1407589067347142,
+          "log_loss": 0.45824050759324864,
+          "ece_10_bins": 0.19967604282735502
+        },
+        "calibrated": {
+          "count": 31,
+          "positive_rate": 0.8709677419354839,
+          "brier": 0.1407589067347142,
+          "log_loss": 0.45824050759324864,
+          "ece_10_bins": 0.19967604282735502
+        }
+      },
+      "cards_over_4_5": {
+        "raw": {
+          "count": 31,
+          "positive_rate": 0.5483870967741935,
+          "brier": 0.25691436688163544,
+          "log_loss": 0.7082343441689751,
+          "ece_10_bins": 0.13121728133222538
+        },
+        "calibrated": {
+          "count": 31,
+          "positive_rate": 0.5483870967741935,
+          "brier": 0.25691436688163544,
+          "log_loss": 0.7082343441689751,
+          "ece_10_bins": 0.13121728133222538
+        }
+      },
+      "cards_over_5_5": {
+        "raw": {
+          "count": 31,
+          "positive_rate": 0.3225806451612903,
+          "brier": 0.2273580817700987,
+          "log_loss": 0.655108331401266,
+          "ece_10_bins": 0.06909823733092695
+        },
+        "calibrated": {
+          "count": 31,
+          "positive_rate": 0.3225806451612903,
+          "brier": 0.2273580817700987,
+          "log_loss": 0.655108331401266,
+          "ece_10_bins": 0.06909823733092695
+        }
+      },
+      "first_half_goals": {},
+      "first_half_goals_over_0_5": {
+        "raw": {
+          "count": 31,
+          "positive_rate": 0.5806451612903226,
+          "brier": 0.26188724751392145,
+          "log_loss": 0.7195681887465923,
+          "ece_10_bins": 0.17084485558067614
+        },
+        "calibrated": {
+          "count": 31,
+          "positive_rate": 0.5806451612903226,
+          "brier": 0.26188724751392145,
+          "log_loss": 0.7195681887465923,
+          "ece_10_bins": 0.17084485558067616
+        }
+      },
+      "first_half_goals_over_1_5": {
+        "raw": {
+          "count": 31,
+          "positive_rate": 0.3548387096774194,
+          "brier": 0.25485040255597413,
+          "log_loss": 0.7096350697996996,
+          "ece_10_bins": 0.2201608350269432
+        },
+        "calibrated": {
+          "count": 31,
+          "positive_rate": 0.3548387096774194,
+          "brier": 0.25485040255597413,
+          "log_loss": 0.7096350697996996,
+          "ece_10_bins": 0.2201608350269432
+        }
+      }
+    },
+    "ITA_1_serie-a": {
+      "first5_goal_yes_no": {
+        "raw": {
+          "count": 17,
+          "positive_rate": 0.17647058823529413,
+          "brier": 0.1589571822989761,
+          "log_loss": 0.5553150851498172,
+          "ece_10_bins": 0.133033684541758
+        },
+        "calibrated": {
+          "count": 17,
+          "positive_rate": 0.17647058823529413,
+          "brier": 0.15795970601910983,
+          "log_loss": 0.545268965654597,
+          "ece_10_bins": 0.12927481837259763
+        },
+        "training_base_rate_baseline": {
+          "count": 17,
+          "positive_rate": 0.17647058823529413,
+          "brier": 0.15994916485112562,
+          "log_loss": 0.5571372392616339,
+          "ece_10_bins": 0.12091503267973855
+        },
+        "calibration_sample_count": 0,
+        "calibration_positive_count": 0,
+        "calibration_negative_count": 0,
+        "calibration_source": "pooled_competitions"
+      },
+      "corners": {},
+      "corners_over_7_5": {
+        "raw": {
+          "count": 25,
+          "positive_rate": 0.76,
+          "brier": 0.209819332410304,
+          "log_loss": 0.6120965265608842,
+          "ece_10_bins": 0.13580158548067234
+        },
+        "calibrated": {
+          "count": 25,
+          "positive_rate": 0.76,
+          "brier": 0.209819332410304,
+          "log_loss": 0.6120965265608842,
+          "ece_10_bins": 0.13580158548067234
+        }
+      },
+      "corners_over_8_5": {
+        "raw": {
+          "count": 25,
+          "positive_rate": 0.72,
+          "brier": 0.22916875116754165,
+          "log_loss": 0.6482178053889628,
+          "ece_10_bins": 0.2278803123164001
+        },
+        "calibrated": {
+          "count": 25,
+          "positive_rate": 0.72,
+          "brier": 0.22916875116754165,
+          "log_loss": 0.6482178053889628,
+          "ece_10_bins": 0.22788031231640016
+        }
+      },
+      "corners_over_9_5": {
+        "raw": {
+          "count": 25,
+          "positive_rate": 0.6,
+          "brier": 0.25184703430349825,
+          "log_loss": 0.6992861090511817,
+          "ece_10_bins": 0.14495544496155877
+        },
+        "calibrated": {
+          "count": 25,
+          "positive_rate": 0.6,
+          "brier": 0.25184703430349825,
+          "log_loss": 0.6992861090511815,
+          "ece_10_bins": 0.14495544496155877
+        }
+      },
+      "corners_over_10_5": {
+        "raw": {
+          "count": 25,
+          "positive_rate": 0.56,
+          "brier": 0.2632124868922412,
+          "log_loss": 0.7232266315593734,
+          "ece_10_bins": 0.20106994817184992
+        },
+        "calibrated": {
+          "count": 25,
+          "positive_rate": 0.56,
+          "brier": 0.2632124868922412,
+          "log_loss": 0.7232266315593734,
+          "ece_10_bins": 0.20106994817184992
+        }
+      },
+      "cards": {},
+      "cards_over_2_5": {
+        "raw": {
+          "count": 25,
+          "positive_rate": 0.72,
+          "brier": 0.23437159901458066,
+          "log_loss": 0.6679786879534348,
+          "ece_10_bins": 0.2252557581618262
+        },
+        "calibrated": {
+          "count": 25,
+          "positive_rate": 0.72,
+          "brier": 0.23437159901458066,
+          "log_loss": 0.6679786879534351,
+          "ece_10_bins": 0.22525575816182622
+        }
+      },
+      "cards_over_3_5": {
+        "raw": {
+          "count": 25,
+          "positive_rate": 0.32,
+          "brier": 0.25597308792420254,
+          "log_loss": 0.7054236060026176,
+          "ece_10_bins": 0.13243628385339973
+        },
+        "calibrated": {
+          "count": 25,
+          "positive_rate": 0.32,
+          "brier": 0.25597308792420254,
+          "log_loss": 0.7054236060026176,
+          "ece_10_bins": 0.13243628385339973
+        }
+      },
+      "cards_over_4_5": {
+        "raw": {
+          "count": 25,
+          "positive_rate": 0.16,
+          "brier": 0.15766907889708162,
+          "log_loss": 0.4969579560520448,
+          "ece_10_bins": 0.08670025556553514
+        },
+        "calibrated": {
+          "count": 25,
+          "positive_rate": 0.16,
+          "brier": 0.15766907889708162,
+          "log_loss": 0.4969579560520448,
+          "ece_10_bins": 0.08670025556553514
+        }
+      },
+      "cards_over_5_5": {
+        "raw": {
+          "count": 25,
+          "positive_rate": 0.12,
+          "brier": 0.11361603725757469,
+          "log_loss": 0.39919728442574814,
+          "ece_10_bins": 0.04956987504570032
+        },
+        "calibrated": {
+          "count": 25,
+          "positive_rate": 0.12,
+          "brier": 0.11361603725757469,
+          "log_loss": 0.39919728442574814,
+          "ece_10_bins": 0.04956987504570032
+        }
+      },
+      "first_half_goals": {},
+      "first_half_goals_over_0_5": {
+        "raw": {
+          "count": 25,
+          "positive_rate": 0.76,
+          "brier": 0.162577916743264,
+          "log_loss": 0.49785596655826253,
+          "ece_10_bins": 0.06808437366449857
+        },
+        "calibrated": {
+          "count": 25,
+          "positive_rate": 0.76,
+          "brier": 0.16257791674326394,
+          "log_loss": 0.49785596655826253,
+          "ece_10_bins": 0.06808437366449857
+        }
+      },
+      "first_half_goals_over_1_5": {
+        "raw": {
+          "count": 25,
+          "positive_rate": 0.4,
+          "brier": 0.18608551117639127,
+          "log_loss": 0.5577124258308083,
+          "ece_10_bins": 0.1239555511325747
+        },
+        "calibrated": {
+          "count": 25,
+          "positive_rate": 0.4,
+          "brier": 0.18608551117639127,
+          "log_loss": 0.5577124258308083,
+          "ece_10_bins": 0.1239555511325747
+        }
+      }
+    },
+    "ENG_1_premier-league": {
+      "first5_goal_yes_no": {
+        "raw": {
+          "count": 18,
+          "positive_rate": 0.1111111111111111,
+          "brier": 0.107991315209585,
+          "log_loss": 0.39770775221173943,
+          "ece_10_bins": 0.06824405469176882
+        },
+        "calibrated": {
+          "count": 18,
+          "positive_rate": 0.1111111111111111,
+          "brier": 0.10732724270274256,
+          "log_loss": 0.39320485707828573,
+          "ece_10_bins": 0.06721561108650338
+        },
+        "training_base_rate_baseline": {
+          "count": 18,
+          "positive_rate": 0.1111111111111111,
+          "brier": 0.09883418727259224,
+          "log_loss": 0.3491658312881225,
+          "ece_10_bins": 0.008291873963515717
+        },
+        "calibration_sample_count": 0,
+        "calibration_positive_count": 0,
+        "calibration_negative_count": 0,
+        "calibration_source": "pooled_competitions"
+      },
+      "corners": {},
+      "corners_over_7_5": {
+        "raw": {
+          "count": 23,
+          "positive_rate": 0.6956521739130435,
+          "brier": 0.2451872639319528,
+          "log_loss": 0.7090254199607365,
+          "ece_10_bins": 0.2466418826965442
+        },
+        "calibrated": {
+          "count": 23,
+          "positive_rate": 0.6956521739130435,
+          "brier": 0.2451872639319528,
+          "log_loss": 0.7090254199607366,
+          "ece_10_bins": 0.2466418826965442
+        }
+      },
+      "corners_over_8_5": {
+        "raw": {
+          "count": 23,
+          "positive_rate": 0.6086956521739131,
+          "brier": 0.2766613306309888,
+          "log_loss": 0.7571849440890608,
+          "ece_10_bins": 0.18240440432995872
+        },
+        "calibrated": {
+          "count": 23,
+          "positive_rate": 0.6086956521739131,
+          "brier": 0.2766613306309888,
+          "log_loss": 0.7571849440890608,
+          "ece_10_bins": 0.18240440432995864
+        }
+      },
+      "corners_over_9_5": {
+        "raw": {
+          "count": 23,
+          "positive_rate": 0.5217391304347826,
+          "brier": 0.31512772250912596,
+          "log_loss": 0.8338845935455536,
+          "ece_10_bins": 0.2495335306609409
+        },
+        "calibrated": {
+          "count": 23,
+          "positive_rate": 0.5217391304347826,
+          "brier": 0.31512772250912596,
+          "log_loss": 0.8338845935455536,
+          "ece_10_bins": 0.24953353066094092
+        }
+      },
+      "corners_over_10_5": {
+        "raw": {
+          "count": 23,
+          "positive_rate": 0.34782608695652173,
+          "brier": 0.27444186902046774,
+          "log_loss": 0.7581147010224748,
+          "ece_10_bins": 0.20921063082395228
+        },
+        "calibrated": {
+          "count": 23,
+          "positive_rate": 0.34782608695652173,
+          "brier": 0.27444186902046774,
+          "log_loss": 0.758114701022475,
+          "ece_10_bins": 0.20921063082395228
+        }
+      },
+      "cards": {},
+      "cards_over_2_5": {
+        "raw": {
+          "count": 23,
+          "positive_rate": 0.7391304347826086,
+          "brier": 0.1855212122055873,
+          "log_loss": 0.5498054421191457,
+          "ece_10_bins": 0.09455491453032884
+        },
+        "calibrated": {
+          "count": 23,
+          "positive_rate": 0.7391304347826086,
+          "brier": 0.1855212122055873,
+          "log_loss": 0.5498054421191457,
+          "ece_10_bins": 0.09455491453032884
+        }
+      },
+      "cards_over_3_5": {
+        "raw": {
+          "count": 23,
+          "positive_rate": 0.5652173913043478,
+          "brier": 0.23651020457105734,
+          "log_loss": 0.6668423107061432,
+          "ece_10_bins": 0.17384526051701188
+        },
+        "calibrated": {
+          "count": 23,
+          "positive_rate": 0.5652173913043478,
+          "brier": 0.23651020457105734,
+          "log_loss": 0.6668423107061432,
+          "ece_10_bins": 0.17384526051701185
+        }
+      },
+      "cards_over_4_5": {
+        "raw": {
+          "count": 23,
+          "positive_rate": 0.4782608695652174,
+          "brier": 0.2445743167661026,
+          "log_loss": 0.6890904553385921,
+          "ece_10_bins": 0.23584638073003428
+        },
+        "calibrated": {
+          "count": 23,
+          "positive_rate": 0.4782608695652174,
+          "brier": 0.2445743167661026,
+          "log_loss": 0.6890904553385921,
+          "ece_10_bins": 0.23584638073003428
+        }
+      },
+      "cards_over_5_5": {
+        "raw": {
+          "count": 23,
+          "positive_rate": 0.30434782608695654,
+          "brier": 0.2191732005584105,
+          "log_loss": 0.6526755415498714,
+          "ece_10_bins": 0.10572643478154853
+        },
+        "calibrated": {
+          "count": 23,
+          "positive_rate": 0.30434782608695654,
+          "brier": 0.2191732005584105,
+          "log_loss": 0.6526755415498714,
+          "ece_10_bins": 0.10572643478154853
+        }
+      },
+      "first_half_goals": {},
+      "first_half_goals_over_0_5": {
+        "raw": {
+          "count": 23,
+          "positive_rate": 0.8695652173913043,
+          "brier": 0.2025362454648413,
+          "log_loss": 0.598743520462031,
+          "ece_10_bins": 0.24407127869392736
+        },
+        "calibrated": {
+          "count": 23,
+          "positive_rate": 0.8695652173913043,
+          "brier": 0.20253624546484134,
+          "log_loss": 0.598743520462031,
+          "ece_10_bins": 0.2440712786939273
+        }
+      },
+      "first_half_goals_over_1_5": {
+        "raw": {
+          "count": 23,
+          "positive_rate": 0.4782608695652174,
+          "brier": 0.29271145710332164,
+          "log_loss": 0.7988479539827316,
+          "ece_10_bins": 0.1861818460626318
+        },
+        "calibrated": {
+          "count": 23,
+          "positive_rate": 0.4782608695652174,
+          "brier": 0.2927114571033216,
+          "log_loss": 0.7988479539827316,
+          "ece_10_bins": 0.18618184606263177
         }
       }
     }
@@ -505,11 +2229,11 @@
   "method": "competition-specific event rates; same-date batch prediction; chronological 60/20/20; calibration fit only on middle slice",
   "data_policy": "Licence manifest checked for the declared private-noncommercial or commercial-public scope, ML training and derived-model deployment.",
   "licence_manifest": {
-    "source_name": "Pappalardo and Massucco Soccer Match Event Dataset",
-    "source_url": "https://figshare.com/collections/Soccer_match_event_dataset/4415000",
-    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
-    "license_evidence_url": "https://www.nature.com/articles/s41597-019-0247-7",
-    "permission_verified_by": "Project owner: private non-commercial research use",
+    "source_name": "Pappalardo-Massucco Wyscout event data plus open-matchday football results and statistics",
+    "source_url": "https://figshare.com/collections/Soccer_match_event_dataset/4415000 ; https://github.com/oladeeayo/open-matchday",
+    "license": "CC BY 4.0 (Wyscout) plus open-matchday informational non-commercial terms; upstream provider terms apply",
+    "license_evidence_url": "https://www.nature.com/articles/s41597-019-0247-7 ; https://github.com/oladeeayo/open-matchday",
+    "permission_verified_by": "Project owner confirmed private non-commercial research use",
     "accessed_on": "2026-12-07",
     "use_scope": "private_noncommercial",
     "commercial_use": false,
@@ -517,22 +2241,17 @@
     "machine_learning_training": true,
     "derived_model_deployment": true,
     "redistribute_raw_data": false,
-    "attribution_text": "Pappalardo, L. & Massucco, E. (2019), Soccer match event dataset, Figshare collection 4415000, CC BY 4.0, https://doi.org/10.6084/m9.figshare.c.4415000",
+    "attribution_text": "Wyscout event data: Pappalardo, L. & Massucco, E. (2019), Figshare collection 4415000, CC BY 4.0. open-matchday: https://github.com/oladeeayo/open-matchday. Upstream provider rights and terms remain applicable.",
     "competitions": [
-      "England",
-      "France",
-      "Germany",
-      "Italy",
-      "Spain",
-      "European_Championship",
-      "World_Cup"
+      "Wyscout seven competition sets",
+      "open-matchday 75 competition sets"
     ],
-    "notes": "Private non-commercial model research. Raw event data is downloaded at workflow runtime and is not committed. Preserve CC BY attribution. Confirm source terms before any public/commercial distribution."
+    "notes": "Private non-commercial research only. Raw datasets are downloaded at workflow runtime and not committed. Do not redistribute raw files. open-matchday notes that underlying provider rights remain with the original providers; respect those terms and do not use the compilation as a commercial feed."
   },
   "feature_coverage": {
-    "corners": 0,
-    "cards": 0,
-    "first_half_goals": 0,
-    "first5_goal_labelled": 1941
+    "corners": 2466,
+    "cards": 2466,
+    "first_half_goals": 2636,
+    "first5_goal_labelled": 2996
   }
 }
