@@ -12,7 +12,7 @@ from predictivewinning.markets import estimate_market_probability
 TZ = ZoneInfo("Africa/Lagos")
 WINDOWS = (("by_1730", time(17, 30)), ("by_1800", time(18, 0)))
 MIN_SELECTION_ODDS = 2.80
-RESULT_MARKETS = {"1x2", "match_result", "home_draw_away", "home win", "draw", "away win"}
+RESULT_MARKETS = {"1x2", "match_result", "home_draw_away", "home win", "draw", "away win", "double chance", "double_chance", "draw no bet", "draw_no_bet"}
 
 
 def parse_dt(value: str) -> datetime:
@@ -43,14 +43,13 @@ def candidate_rows(snapshot: dict, now: datetime) -> list[dict]:
                 odds = float(market["odds"])
                 if odds < MIN_SELECTION_ODDS:
                     continue
-                if market.get("market_type"):
-                    probability = estimate_market_probability(
-                        market["market_type"], str(market["selection"]),
-                        float(market["line"]) if market.get("line") is not None else None,
-                        rates,
-                    )
-                else:
-                    probability = float(market["probability"])
+                if not market.get("market_type"):
+                    continue
+                probability = estimate_market_probability(
+                    market["market_type"], str(market["selection"]),
+                    float(market["line"]) if market.get("line") is not None else None,
+                    rates,
+                )
             except (KeyError, TypeError, ValueError):
                 continue
             if not 0 < probability < 1:
