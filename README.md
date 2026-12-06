@@ -71,6 +71,16 @@ Current source findings:
 - The Pappalardo/Massucco Wyscout dataset is CC BY 4.0, but its documented English coverage is the top division, not EFL League One.
 - The CC BY 4.0 English Football League results dataset has historical results and dates, not card labels. It can help verify fixture identities, not supply card totals.
 
+A pinned 2026-12-06 open-matchday snapshot contained 203 rows with card totals for ENG_3_league-one, dated 2026-08-15 through 2026-12-01. This is a coverage inventory only: the CSV's `source` field identifies the winning result-row source, not necessarily the source of the card statistics, and the compilation does not establish per-card ML-training rights. These 203 observations are therefore **not eligible model records**. The source audit workflow refreshes this inventory weekly but uploads only summary metadata, never raw rows.
+
+Fetch and inspect the pinned candidate snapshot:
+
+```bash
+python scripts/collect_league_one_cards_candidates.py \
+  --output /tmp/league-one-cards-candidate.csv \
+  --metadata /tmp/league-one-cards-candidate-metadata.json
+```
+
 Audit a candidate source file before any model ingestion:
 
 ```bash
