@@ -9,12 +9,12 @@ def snapshot():
         "captured_at": "2026-12-06T17:10:00+01:00",
         "source_url": "https://www.sportybet.com/ng/lite",
         "fixtures": [
-            {"id": "a", "home": "Home A", "away": "Away A", "kickoff": "2026-12-06T17:20:00+01:00", "status": "upcoming",
-             "markets": [{"market": "Double chance", "selection": "Home or draw", "odds": 3.0, "probability": 0.45, "source": "SportyBet"}]},
-            {"id": "b", "home": "Home B", "away": "Away B", "kickoff": "2026-12-06T17:30:00+01:00", "status": "scheduled",
-             "markets": [{"market": "Under 4.5", "selection": "Under 4.5", "odds": 2.9, "probability": 0.40, "source": "SportyBet"}]},
-            {"id": "c", "home": "Home C", "away": "Away C", "kickoff": "2026-12-06T18:00:00+01:00", "status": "upcoming",
-             "markets": [{"market": "Over 1.5", "selection": "Over 1.5", "odds": 3.1, "probability": 0.38, "source": "SportyBet"}]},
+            {"id": "a", "home": "Home A", "away": "Away A", "kickoff": "2026-12-06T17:20:00+01:00", "status": "upcoming", "model_inputs": {"home_xg": 1.5, "away_xg": 1.1},
+             "markets": [{"market_type": "total_goals", "selection": "Over", "line": 2.5, "odds": 2.9, "source": "SportyBet"}]},
+            {"id": "b", "home": "Home B", "away": "Away B", "kickoff": "2026-12-06T17:30:00+01:00", "status": "scheduled", "model_inputs": {"home_xg": 1.6, "away_xg": 1.2},
+             "markets": [{"market_type": "total_goals", "selection": "Under", "line": 3.5, "odds": 2.9, "source": "SportyBet"}]},
+            {"id": "c", "home": "Home C", "away": "Away C", "kickoff": "2026-12-06T18:00:00+01:00", "status": "upcoming", "model_inputs": {"home_xg": 1.7, "away_xg": 1.1},
+             "markets": [{"market_type": "total_goals", "selection": "Over", "line": 1.5, "odds": 3.1, "source": "SportyBet"}]},
         ],
     }
 
@@ -52,10 +52,10 @@ def test_same_fixture_cannot_fill_both_legs():
 def test_selection_odds_floor_is_2_80_and_hda_is_not_used():
     data = snapshot()
     data["fixtures"][0]["markets"].append(
-        {"market": "Match Result", "selection": "Home", "odds": 5.0, "probability": .4}
+        {"market_type": "match_result", "selection": "Home", "odds": 5.0, "line": None}
     )
     data["fixtures"][1]["markets"].append(
-        {"market": "Low price", "selection": "Under", "odds": 1.8, "probability": .9}
+        {"market_type": "total_goals", "selection": "Under", "line": 3.5, "odds": 1.8}
     )
     rows = candidate_rows(data, datetime.fromisoformat("2026-12-06T17:15:00+01:00"))
     assert all(row["odds"] >= 2.8 for row in rows)
