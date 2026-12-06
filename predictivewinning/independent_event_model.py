@@ -198,9 +198,15 @@ def _score(ps, ys):
 
 def train_event_model(rows):
     rows=sorted(rows,key=lambda r:r["date"])
-    dates=sorted({r["date"].date() for r in rows})
-    if len(rows)<200 or len(dates)<30: raise ValueError("Need 200+ matches across 30+ distinct dates.")
-    train_end, cal_end = dates[int(.60*len(dates))], dates[int(.80*len(dates))]
+    dates_by_comp = {comp: sorted({r["date"].date() for r in rows if r["competition"] == comp})
+                     for comp in {r["competition"] for r in rows}}
+    if len(rows)<200: raise ValueError("Need at least 200 match rows.")
+    splits = {}
+    for comp, dates in dates_by_comp.items():
+        if len(dates) < 30:
+            splits[comp] = None
+        else:
+            splits[comp] = (dates[int(.60*len(dates))], dates[int(.80*len(dates))])
     model=IndependentEventModel()
     cal_data, test_data = defaultdict(list), defaultdict(list)
     train_first5_y = defaultdict(list)
@@ -213,10 +219,15 @@ def train_event_model(rows):
             try: predictions.append((row,model.predict(row["competition"],row["home_team"],row["away_team"])))
             except ValueError: predictions.append((row,None))
         for row,pred in predictions:
-            if day < train_end and row.get("first5_goal") is not None:
-                train_first5_y[row["competition"]].append(int(row["first5_goal"]))
-            if pred is not None and train_end <= day < cal_end: cal_data[row["competition"]].append((row,pred))
-            if pred is not None and day >= cal_end: test_data[row["competition"]].append((row,pred))
+            split = splits.get(row["competition"])
+            if split is not None:
+                train_end, cal_end = split
+                if day < train_end and row.get("first5_goal") is not None:
+                    train_first5_y[row["competition"]].append(int(row["first5_goal"]))
+                if pred is not None and train_end <= day < cal_end:
+                    cal_data[row["competition"]].append((row,pred))
+                if pred is not None and day >= cal_end:
+                    test_data[row["competition"]].append((row,pred))
         for row in batch: model.update(row)
     global_p5, global_y5 = [], []
     for items in cal_data.values():
@@ -268,7 +279,6 @@ def train_event_model(rows):
                     raw.append(p); ys.append(int(row[hk]+row[ak]>line))
                     cal.append(model.calibrators.get(comp,{}).get(key,_Calibrator()).predict(p))
                 reports[comp][key]={"raw":_score(raw,ys),"calibrated":_score(cal,ys)}
-    return {"model":model,"sample":{"total":len(rows),"train_end_exclusive":train_end.isoformat(),
-            "calibration_end_exclusive":cal_end.isoformat(),"test_start":cal_end.isoformat()},
+    return {"model":model,"sample":{"total":len(rows),"competition_splits":{comp:({"train_end_exclusive":v[0].isoformat(),"calibration_end_exclusive":v[1].isoformat(),"test_start":v[1].isoformat()} if v else None) for comp,v in splits.items()}},
             "competition_metrics":reports,
             "method":"competition-specific event rates; same-date batch prediction; chronological 60/20/20; calibration fit only on middle slice"}
