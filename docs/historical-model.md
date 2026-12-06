@@ -1,0 +1,40 @@
+# Historical team-strength model
+
+## Data input and permissions
+
+The training pipeline consumes a local CSV with these required columns:
+
+\`\`\`csv
+date,home_team,away_team,home_goals,away_goals
+2024-08-16,Team A,Team B,2,1
+\`\`\`
+
+Optional match statistics: \`home_corners,away_corners,home_cards,away_cards\`. Missing values remain missing; this initial model does not fabricate corner/card estimates.
+
+Use a source whose licence explicitly permits the intended private/commercial use and machine-learning training. Football-Data.co.uk offers useful free historical results and statistics, but its data page says its free spreadsheet data is intended for private individuals and not commercial or data-training products using automated bots/scrapers/AI. Do not automatically scrape or train on that source without written permission or an appropriate licence. This pipeline therefore requires a user-supplied licensed CSV and does not download historical data behind the user's back.
+
+## Model
+
+- Home/away split team scoring and conceding rates with exponential recency weighting.
+- Opponent-strength adjustment using pre-match Elo ratings.
+- Independent Poisson goal model for total-goal and BTTS probabilities.
+- No bookmaker odds or post-match statistics are used as predictors.
+- Corners, cards and first-half estimates are not emitted until separately validated statistical models and sufficient labelled data are implemented.
+
+## Validation
+
+\`scripts/train_historical_model.py\` sorts the matches chronologically and uses:
+- First 60%: initial model history.
+- Next 20%: out-of-sample chronological predictions used only to fit sigmoid probability calibrators.
+- Final 20%: untouched chronological test set used to report raw and calibrated Brier score, log loss and 10-bin expected calibration error/reliability bins.
+
+Every match is predicted before its score updates team ratings. This prevents same-match and future-result leakage. Calibration is evaluated on a later untouched test slice, not on the data used to fit the calibrator.
+
+Run:
+
+\`\`\`bash
+python scripts/train_historical_model.py --input data/historical-results.csv --output data/historical-model-report.json
+python scripts/train_historical_model.py --input data/historical-results.csv --home "Team A" --away "Team B"
+\`\`\`
+
+The report must be reviewed for sample size, class balance and calibration stability by competition and season before probabilities are used for value screening. Good backtest metrics do not guarantee future performance. Do not treat a positive estimated EV as a guaranteed edge.
