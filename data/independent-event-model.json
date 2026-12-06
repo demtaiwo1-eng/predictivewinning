@@ -1,0 +1,8093 @@
+{
+  "version": "independent-event-model-v1",
+  "decay": 0.94,
+  "shrinkage": 5.0,
+  "competitions": {
+    "European_Championship": {
+      "France": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 7,
+        "home_first5": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0
+        ]
+      },
+      "Romania": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0
+        ]
+      },
+      "England": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 4,
+        "home_first5": [
+          0,
+          0,
+          1
+        ],
+        "away_first5": [
+          0
+        ]
+      },
+      "Russia": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0
+        ]
+      },
+      "Wales": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 6,
+        "home_first5": [
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0
+        ]
+      },
+      "Slovakia": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 4,
+        "home_first5": [
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0
+        ]
+      },
+      "Albania": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          1
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Switzerland": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 4,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          1,
+          0
+        ]
+      },
+      "Germany": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 6,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0
+        ]
+      },
+      "Ukraine": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0
+        ]
+      },
+      "Poland": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 5,
+        "home_first5": [
+          0,
+          1
+        ],
+        "away_first5": [
+          0,
+          0,
+          0
+        ]
+      },
+      "Northern Ireland": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 4,
+        "home_first5": [
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0
+        ]
+      },
+      "Turkey": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Croatia": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 4,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Belgium": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 5,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0
+        ]
+      },
+      "Italy": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 5,
+        "home_first5": [
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Republic of Ireland": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 4,
+        "home_first5": [
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          1
+        ]
+      },
+      "Sweden": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Spain": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 4,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Czech Republic": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0
+        ]
+      },
+      "Portugal": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 7,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          1
+        ]
+      },
+      "Iceland": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 5,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          1,
+          0
+        ]
+      },
+      "Austria": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Hungary": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 4,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      }
+    },
+    "France": {
+      "Monaco": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Toulouse": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Olympique Lyonnais": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Strasbourg": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Metz": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Guingamp": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Montpellier": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Caen": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "Saint-\\u00c9tienne": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Nice": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "away_first5": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "Troyes": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Rennes": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "PSG": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Amiens SC": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Olympique Marseille": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "away_first5": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "Dijon": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Angers": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Bordeaux": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Lille": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "Nantes": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "England": {
+      "Arsenal": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Leicester City": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "Brighton & Hove Albion": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "Manchester City": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "Chelsea": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "Burnley": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Crystal Palace": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Huddersfield Town": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Everton": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Stoke City": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Southampton": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Swansea City": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "West Bromwich Albion": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "AFC Bournemouth": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Watford": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "Liverpool": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "Manchester United": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "West Ham United": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Newcastle United": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "Tottenham Hotspur": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "Germany": {
+      "Bayern M\\u00fcnchen": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 34,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Bayer Leverkusen": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 34,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Schalke 04": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 34,
+        "home_first5": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "RB Leipzig": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 34,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "Hoffenheim": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 34,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Werder Bremen": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 34,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "Hertha BSC": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 34,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "Stuttgart": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 34,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "Hamburger SV": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 34,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Augsburg": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 34,
+        "home_first5": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Mainz 05": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 34,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "Hannover 96": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 34,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "Wolfsburg": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 34,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "Borussia Dortmund": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 34,
+        "home_first5": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "Borussia M'gladbach": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 34,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "K\\u00f6ln": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 34,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "Freiburg": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 34,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Eintracht Frankfurt": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 34,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "Spain": {
+      "Valencia": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Las Palmas": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "Legan\\u00e9s": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Deportivo Alav\\u00e9s": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "Sevilla": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "Espanyol": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Girona": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "Atl\\u00e9tico Madrid": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Celta de Vigo": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Real Sociedad": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Deportivo La Coru\\u00f1a": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "away_first5": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Real Madrid": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Barcelona": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Real Betis": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Athletic Club": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "Getafe": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "M\\u00e1laga": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Eibar": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Levante": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Villarreal": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "Italy": {
+      "Hellas Verona": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Napoli": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Juventus": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Cagliari": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "Bologna": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Torino": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Crotone": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "away_first5": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "Milan": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Internazionale": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Fiorentina": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Lazio": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "SPAL": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Sampdoria": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "Benevento": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Sassuolo": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "Genoa": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Udinese": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Chievo": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Atalanta": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "Roma": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 38,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "World_Cup": {
+      "Russia": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 5,
+        "home_first5": [
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Saudi Arabia": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Portugal": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 4,
+        "home_first5": [
+          1,
+          1
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Spain": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 4,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          1,
+          0
+        ]
+      },
+      "Morocco": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0
+        ],
+        "away_first5": [
+          1,
+          0
+        ]
+      },
+      "Iran": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0
+        ]
+      },
+      "Egypt": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Uruguay": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 5,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0
+        ]
+      },
+      "Croatia": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 7,
+        "home_first5": [
+          0,
+          1,
+          1
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Nigeria": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0
+        ]
+      },
+      "Peru": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Denmark": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 4,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          1
+        ]
+      },
+      "Argentina": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 4,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Iceland": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "France": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 7,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Australia": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Brazil": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 5,
+        "home_first5": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0
+        ]
+      },
+      "Switzerland": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 4,
+        "home_first5": [
+          0
+        ],
+        "away_first5": [
+          0,
+          1,
+          0
+        ]
+      },
+      "Germany": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0
+        ]
+      },
+      "Mexico": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 4,
+        "home_first5": [
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0
+        ]
+      },
+      "Costa Rica": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Serbia": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          1,
+          0
+        ],
+        "away_first5": [
+          0
+        ]
+      },
+      "Tunisia": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "England": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 7,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "Belgium": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 7,
+        "home_first5": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "away_first5": [
+          0,
+          0,
+          0
+        ]
+      },
+      "Panama": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Sweden": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 5,
+        "home_first5": [
+          0,
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Korea Republic": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0
+        ]
+      },
+      "Poland": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0
+        ]
+      },
+      "Senegal": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Colombia": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 4,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      },
+      "Japan": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 4,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "calibrators": {
+    "France": {
+      "first5_goal_yes": {
+        "slope": 1.0064979234402176,
+        "intercept": -0.257402505021604
+      }
+    },
+    "Germany": {
+      "first5_goal_yes": {
+        "slope": 0.8362427990417656,
+        "intercept": -0.23273089385588688
+      }
+    },
+    "Italy": {
+      "first5_goal_yes": {
+        "slope": 1.187282978374988,
+        "intercept": 0.003861744182771014
+      }
+    },
+    "Spain": {
+      "first5_goal_yes": {
+        "slope": 1.1169467003685611,
+        "intercept": -0.03772771152902263
+      }
+    },
+    "England": {
+      "first5_goal_yes": {
+        "slope": 1.016577676940701,
+        "intercept": -0.2055986443173427
+      }
+    }
+  }
+}

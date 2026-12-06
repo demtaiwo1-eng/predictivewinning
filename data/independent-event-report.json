@@ -1,0 +1,538 @@
+{
+  "sample": {
+    "total": 1941,
+    "train_end_exclusive": "2018-02-09",
+    "calibration_end_exclusive": "2018-04-20",
+    "test_start": "2018-04-20"
+  },
+  "competition_metrics": {
+    "France": {
+      "first5_goal_yes_no": {
+        "raw": {
+          "count": 51,
+          "brier": 0.1137350321037274,
+          "log_loss": 0.3804529966673261,
+          "ece_10_bins": 0.031064237906169412
+        },
+        "calibrated": {
+          "count": 51,
+          "brier": 0.11593172017999924,
+          "log_loss": 0.388661623043142,
+          "ece_10_bins": 0.042959334254091645
+        }
+      },
+      "corners": {},
+      "corners_over_7_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "corners_over_8_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "corners_over_9_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "corners_over_10_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards": {},
+      "cards_over_2_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards_over_3_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards_over_4_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards_over_5_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "first_half_goals": {},
+      "first_half_goals_over_0_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "first_half_goals_over_1_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      }
+    },
+    "Germany": {
+      "first5_goal_yes_no": {
+        "raw": {
+          "count": 36,
+          "brier": 0.17321919807419792,
+          "log_loss": 0.5922612181122078,
+          "ece_10_bins": 0.10330634668043054
+        },
+        "calibrated": {
+          "count": 36,
+          "brier": 0.17062564243711945,
+          "log_loss": 0.5689552912235314,
+          "ece_10_bins": 0.11601395472280561
+        }
+      },
+      "corners": {},
+      "corners_over_7_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "corners_over_8_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "corners_over_9_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "corners_over_10_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards": {},
+      "cards_over_2_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards_over_3_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards_over_4_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards_over_5_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "first_half_goals": {},
+      "first_half_goals_over_0_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "first_half_goals_over_1_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      }
+    },
+    "Italy": {
+      "first5_goal_yes_no": {
+        "raw": {
+          "count": 50,
+          "brier": 0.07399137823129577,
+          "log_loss": 0.2800537481399797,
+          "ece_10_bins": 0.022127337361999743
+        },
+        "calibrated": {
+          "count": 50,
+          "brier": 0.07361640291669311,
+          "log_loss": 0.28070998219322496,
+          "ece_10_bins": 0.020656621116683843
+        }
+      },
+      "corners": {},
+      "corners_over_7_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "corners_over_8_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "corners_over_9_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "corners_over_10_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards": {},
+      "cards_over_2_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards_over_3_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards_over_4_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards_over_5_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "first_half_goals": {},
+      "first_half_goals_over_0_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "first_half_goals_over_1_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      }
+    },
+    "Spain": {
+      "first5_goal_yes_no": {
+        "raw": {
+          "count": 50,
+          "brier": 0.08959151474053627,
+          "log_loss": 0.3165371727678203,
+          "ece_10_bins": 0.04340469319228993
+        },
+        "calibrated": {
+          "count": 50,
+          "brier": 0.09119065599454922,
+          "log_loss": 0.32910444139610123,
+          "ece_10_bins": 0.06132438351052601
+        }
+      },
+      "corners": {},
+      "corners_over_7_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "corners_over_8_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "corners_over_9_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "corners_over_10_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards": {},
+      "cards_over_2_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards_over_3_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards_over_4_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards_over_5_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "first_half_goals": {},
+      "first_half_goals_over_0_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "first_half_goals_over_1_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      }
+    },
+    "England": {
+      "first5_goal_yes_no": {
+        "raw": {
+          "count": 42,
+          "brier": 0.08973732528024222,
+          "log_loss": 0.3436458483820141,
+          "ece_10_bins": 0.06448448646936067
+        },
+        "calibrated": {
+          "count": 42,
+          "brier": 0.08919970389343737,
+          "log_loss": 0.3461638119074785,
+          "ece_10_bins": 0.03275036667490175
+        }
+      },
+      "corners": {},
+      "corners_over_7_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "corners_over_8_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "corners_over_9_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "corners_over_10_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards": {},
+      "cards_over_2_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards_over_3_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards_over_4_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "cards_over_5_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "first_half_goals": {},
+      "first_half_goals_over_0_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      },
+      "first_half_goals_over_1_5": {
+        "raw": {
+          "count": 0
+        },
+        "calibrated": {
+          "count": 0
+        }
+      }
+    }
+  },
+  "method": "competition-specific event rates; same-date batch prediction; chronological 60/20/20; calibration fit only on middle slice",
+  "data_policy": "Licence manifest checked for the declared private-noncommercial or commercial-public scope, ML training and derived-model deployment.",
+  "licence_manifest": {
+    "source_name": "Pappalardo and Massucco Soccer Match Event Dataset",
+    "source_url": "https://figshare.com/collections/Soccer_match_event_dataset/4415000",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "license_evidence_url": "https://www.nature.com/articles/s41597-019-0247-7",
+    "permission_verified_by": "Project owner: private non-commercial research use",
+    "accessed_on": "2026-12-07",
+    "use_scope": "private_noncommercial",
+    "commercial_use": false,
+    "noncommercial_use": true,
+    "machine_learning_training": true,
+    "derived_model_deployment": true,
+    "redistribute_raw_data": false,
+    "attribution_text": "Pappalardo, L. & Massucco, E. (2019), Soccer match event dataset, Figshare collection 4415000, CC BY 4.0, https://doi.org/10.6084/m9.figshare.c.4415000",
+    "competitions": [
+      "England",
+      "France",
+      "Germany",
+      "Italy",
+      "Spain",
+      "European_Championship",
+      "World_Cup"
+    ],
+    "notes": "Private non-commercial model research. Raw event data is downloaded at workflow runtime and is not committed. Preserve CC BY attribution. Confirm source terms before any public/commercial distribution."
+  },
+  "feature_coverage": {
+    "corners": 0,
+    "cards": 0,
+    "first_half_goals": 0,
+    "first5_goal_labelled": 1941
+  }
+}
