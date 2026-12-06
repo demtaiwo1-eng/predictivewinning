@@ -1,7 +1,8 @@
 """Train, calibrate and persist the historical team model."""
 from __future__ import annotations
-import argparse, json
+import argparse, json, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from predictivewinning.historical_model import load_matches, train_evaluate, predict_upcoming
 from predictivewinning.data_licensing import validate_license_manifest
 
