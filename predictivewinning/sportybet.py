@@ -8,7 +8,7 @@ The only write route is /orders/share: a non-staking betslip reservation.
 That POST is single-attempt and is never retried.
 """
 from __future__ import annotations
-import json, os, time, urllib.error, urllib.parse, urllib.request
+import json, math, os, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 BASE_URL = os.getenv("SPORTYBET_API_BASE_URL", "https://www.sportybet.com").rstrip("/")
@@ -151,6 +151,8 @@ def validate_and_book(client, selections):
                    (s.get("specifier") is None or m["specifier"] == s.get("specifier"))]
         if not markets:
             errors.append(f"Leg {i}: exact market/specifier is no longer available."); continue
+        if s.get("specifier") is None and len(markets) != 1:
+            errors.append(f"Leg {i}: exact market specifier is required because this market has multiple lines."); continue
         market = markets[0]
         if market_id in RESULT_MARKET_IDS or any(x in market["name"].lower() for x in ("1x2","double chance","draw no bet")):
             errors.append(f"Leg {i}: H/D/A or result market is prohibited."); continue
@@ -175,9 +177,14 @@ def validate_and_book(client, selections):
             ece, age = float(evidence["ece"]), int(evidence["data_age_days"])
         except (KeyError, TypeError, ValueError):
             errors.append(f"Leg {i}: model validation evidence is incomplete."); continue
+        metric_values = (brier, baseline_brier, log_loss, baseline_log_loss, ece)
+        if (not all(math.isfinite(value) for value in metric_values)
+                or not (0 <= brier <= 1 and 0 <= baseline_brier <= 1
+                        and 0 <= ece <= 1 and log_loss >= 0 and baseline_log_loss >= 0)):
+            errors.append(f"Leg {i}: model validation metrics are invalid."); continue
         if (not evidence.get("market_key") or evidence.get("market_key") != s.get("model_market_key")
                 or test_n < 50 or calibration_n < 30 or brier >= baseline_brier
-                or log_loss >= baseline_log_loss or ece > 0.05 or age > 365):
+                or log_loss >= baseline_log_loss or ece > 0.05 or age < 0 or age > 365):
             errors.append(f"Leg {i}: model evidence does not meet sample, calibration, baseline and freshness gates."); continue
         if probability*odds-1 <= 0:
             errors.append(f"Leg {i}: no positive expected value at current live odds."); continue
