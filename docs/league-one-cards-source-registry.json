@@ -1,0 +1,93 @@
+{
+  "registry_version": 1,
+  "purpose": "Fail-closed provenance registry for England EFL League One card labels used in machine-learning training.",
+  "competition_id": "ENG_3_league-one",
+  "market": "cards",
+  "card_definition": "yellow_plus_red",
+  "sources": [
+    {
+      "source_id": "open_matchday",
+      "source_name": "open-matchday compilation",
+      "source_url": "https://github.com/oladeeayo/open-matchday",
+      "license": "Informational non-commercial compilation terms; underlying provider terms apply",
+      "license_evidence_url": "https://github.com/oladeeayo/open-matchday/blob/master/DISCLAIMER.md",
+      "machine_learning_training": false,
+      "competition_coverage": [
+        "ENG_3_league-one"
+      ],
+      "market_coverage": [
+        "cards"
+      ],
+      "reason": "The upstream disclaimer says provider terms remain applicable; its Football-Data provider is explicitly not for AI data-training projects. No permission to train a cards model is established."
+    },
+    {
+      "source_id": "football_data_co_uk",
+      "source_name": "Football-Data.co.uk",
+      "source_url": "https://football-data.co.uk/data",
+      "license": "Private individual use only; not commercial or AI data-training projects",
+      "license_evidence_url": "https://football-data.co.uk/contact.php",
+      "machine_learning_training": false,
+      "competition_coverage": [
+        "ENG_3_league-one"
+      ],
+      "market_coverage": [
+        "cards"
+      ],
+      "reason": "The provider explicitly excludes AI data-training projects. Do not use these records to train or validate the card model."
+    },
+    {
+      "source_id": "pappalardo_wyscout_2019",
+      "source_name": "Pappalardo and Massucco Soccer Match Event Dataset",
+      "source_url": "https://figshare.com/collections/Soccer_match_event_dataset/4415000",
+      "license": "CC BY 4.0",
+      "license_evidence_url": "https://www.nature.com/articles/s41597-019-0247-7",
+      "machine_learning_training": true,
+      "competition_coverage": [
+        "ENG_1_premier-league",
+        "FRA_1_ligue-1",
+        "GER_1_bundesliga",
+        "ITA_1_serie-a",
+        "ESP_1_la-liga",
+        "European_Championship",
+        "World_Cup"
+      ],
+      "market_coverage": [
+        "event_cards"
+      ],
+      "reason": "CC BY 4.0 permits reuse with attribution, but the published competition coverage does not include EFL League One. It cannot supply League One card labels."
+    },
+    {
+      "source_id": "sean_elvidge_england_results",
+      "source_name": "English Football League Results",
+      "source_url": "https://github.com/seanelvidge/England-football-results",
+      "license": "CC BY 4.0",
+      "license_evidence_url": "https://github.com/seanelvidge/England-football-results",
+      "machine_learning_training": true,
+      "competition_coverage": [
+        "ENG_3_league-one"
+      ],
+      "market_coverage": [
+        "results"
+      ],
+      "reason": "The dataset documents results and team history, not match card counts. It can help cross-check fixture dates and team identity only, not create card labels."
+    },
+    {
+      "source_id": "written_provider_permission",
+      "source_name": "Future provider with written ML training permission",
+      "source_url": "",
+      "license": "Not yet established",
+      "license_evidence_url": "",
+      "machine_learning_training": false,
+      "competition_coverage": [],
+      "market_coverage": [],
+      "reason": "Placeholder only. Replace with a real source record and verified written licence before use."
+    }
+  ],
+  "guardrails": [
+    "Only source rows with an explicit source_id and a registry entry granting machine_learning_training=true for ENG_3_league-one and cards may enter the eligible output.",
+    "Never infer card totals from fouls, match results, odds, fixture data, or unrelated statistics.",
+    "Retain the original fixture date and source attribution for every accepted row.",
+    "A source may be licensed for results or event cards but not League One aggregate card counts; coverage must match the exact competition and market.",
+    "Approval thresholds remain at 50 out-of-sample matches, 30 calibration matches, baseline superiority on Brier and log loss, ECE <= 0.05, and data freshness <= 365 days."
+  ]
+}
