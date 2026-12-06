@@ -44,3 +44,16 @@ The feed provides fixture, market and odds data. It does not provide independent
 Accumulator multiplication is only an independence baseline and can be wrong when legs are correlated. No system guarantees a winning prediction or booking code.
 
 18+ only. Research and education; betting involves financial risk. Never stake money you cannot afford to lose.
+
+
+## Historical team model and calibration
+
+The repository now includes a chronological historical team-strength model using home/away scoring and conceding history, recency weighting, opponent-adjusted Elo, Poisson goal probabilities and sigmoid calibration. It evaluates Over 1.5/2.5/3.5 and BTTS Yes. It does not pretend to model corners, cards or first-half markets without their own labelled datasets.
+
+Prepare a licensed CSV with \`date,home_team,away_team,home_goals,away_goals\`, then run:
+
+\`\`\`bash
+python scripts/train_historical_model.py --input data/historical-results.csv
+\`\`\`
+
+This writes a backtest report and a reusable \`data/historical-team-model.json\` artifact. The Flask endpoint \`POST /api/historical-model/predict\` accepts \`{"home_team":"Team A","away_team":"Team B"}\` and uses that artifact (override its path with \`HISTORICAL_MODEL_PATH\`). Backtests use chronological 60/20/20 splits; matches on the same date are predicted as a batch before that date's results update ratings, preventing same-day leakage. The final 20% is held out from calibration fitting.
