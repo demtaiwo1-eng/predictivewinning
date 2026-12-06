@@ -1,6 +1,6 @@
 from flask import Flask, jsonify, render_template, request
 from predictivewinning.model import market_probabilities, implied_probability, expected_value, accumulator_odds, independent_accumulator_probability
-from predictivewinning.audit import record_prediction, read_predictions
+from predictivewinning.audit import record_prediction, read_predictions\nfrom scripts.build_kickoff_slips import build_report
 
 app = Flask(__name__)
 
@@ -42,7 +42,7 @@ def odds():
     except (KeyError, TypeError, ValueError) as exc:
         return jsonify(error=str(exc)), 400
 
-@app.get("/api/history")
+@app.post("/api/kickoff-shortlists")\ndef kickoff_shortlists():\n    body = request.get_json(silent=True) or {}\n    try:\n        from datetime import datetime\n        snapshot = body["snapshot"]\n        now_value = body.get("now")\n        now = datetime.fromisoformat(now_value) if now_value else datetime.now().astimezone()\n        if now.tzinfo is None:\n            raise ValueError("now must include a timezone offset")\n        return jsonify(build_report(snapshot, now))\n    except (KeyError, TypeError, ValueError) as exc:\n        return jsonify(error=str(exc)), 400\n\n@app.get("/api/history")
 def history():
     return jsonify(predictions=read_predictions())
 
