@@ -162,6 +162,28 @@ class HistoricalTeamModel:
         return {k:(self.calibrators[k].predict(v) if k in self.calibrators else v)
                 for k,v in prediction["raw_probabilities"].items()}
 
+    def to_dict(self) -> dict:
+        return {"decay":self.decay,"home_advantage":self.home_advantage,"elo_k":self.elo_k,
+            "league_home":self.league_home,"league_away":self.league_away,"history_count":self.history_count,
+            "teams":{name:{"home_for":t.home_for,"home_against":t.home_against,
+                "away_for":t.away_for,"away_against":t.away_against,"elo":t.elo,"played":t.played}
+                for name,t in self.teams.items()},
+            "calibrators":{name:{"slope":c.slope,"intercept":c.intercept}
+                for name,c in self.calibrators.items()},
+            "model_version":"historical-team-model-v1"}
+
+    @classmethod
+    def from_dict(cls, data: dict):
+        model=cls(decay=float(data["decay"]),home_advantage=float(data["home_advantage"]),elo_k=float(data["elo_k"]))
+        model.league_home=list(data["league_home"]); model.league_away=list(data["league_away"])
+        model.history_count=int(data["history_count"])
+        for name,value in data["teams"].items():
+            model.teams[name]=TeamState(list(value["home_for"]),list(value["home_against"]),
+                list(value["away_for"]),list(value["away_against"]),float(value["elo"]),int(value["played"]))
+        for name,value in data.get("calibrators",{}).items():
+            model.calibrators[name]=SigmoidCalibrator(float(value["slope"]),float(value["intercept"]))
+        return model
+
 
 def _raw_backtest(rows: list[dict], train_end: int, cal_end: int):
     model = HistoricalTeamModel()
