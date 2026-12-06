@@ -3,20 +3,24 @@ from __future__ import annotations
 import argparse, json
 from pathlib import Path
 from predictivewinning.historical_model import load_matches, train_evaluate, predict_upcoming
+from predictivewinning.data_licensing import validate_license_manifest
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--input",required=True,help="CSV with date,home_team,away_team,home_goals,away_goals")
+    parser.add_argument("--license-manifest",required=True,help="Manifest confirming rights for training and deployment")
     parser.add_argument("--output",default="data/historical-model-report.json")
     parser.add_argument("--model-output",default="data/historical-team-model.json")
     parser.add_argument("--home",help="Optional home team for a current model estimate")
     parser.add_argument("--away",help="Optional away team for a current model estimate")
     args=parser.parse_args()
+    licence=validate_license_manifest(args.license_manifest)
     rows=load_matches(args.input)
     result=train_evaluate(rows)
     model=result.pop("model")
     result["source"]={"file":Path(args.input).name,
-        "data_policy":"User-provided dataset; verify licence and permitted use before import.",
+        "data_policy":"Licence manifest checked for explicit commercial use, ML training and derived-model deployment.",
+        "licence_manifest":licence,
         "features":"Historical scores, home/away splits, opponent-adjusted Elo and exponentially weighted team scoring/conceding rates.",
         "excluded":"Bookmaker odds, future results, post-match statistics, and unavailable xG/corners/cards."}
     if bool(args.home) != bool(args.away): raise SystemExit("Supply both --home and --away, or neither.")
