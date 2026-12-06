@@ -164,6 +164,21 @@ def validate_and_book(client, selections):
         except (KeyError,TypeError,ValueError): probability = 0
         if not 0 < probability < 1:
             errors.append(f"Leg {i}: an independently modelled probability is required."); continue
+        evidence = s.get("model_validation")
+        if not isinstance(evidence, dict) or evidence.get("passed") is not True:
+            errors.append(f"Leg {i}: no passed market-specific out-of-sample validation gate."); continue
+        try:
+            test_n = int(evidence["test_matches"])
+            calibration_n = int(evidence["calibration_matches"])
+            brier, baseline_brier = float(evidence["brier"]), float(evidence["baseline_brier"])
+            log_loss, baseline_log_loss = float(evidence["log_loss"]), float(evidence["baseline_log_loss"])
+            ece, age = float(evidence["ece"]), int(evidence["data_age_days"])
+        except (KeyError, TypeError, ValueError):
+            errors.append(f"Leg {i}: model validation evidence is incomplete."); continue
+        if (not evidence.get("market_key") or evidence.get("market_key") != s.get("model_market_key")
+                or test_n < 50 or calibration_n < 30 or brier >= baseline_brier
+                or log_loss >= baseline_log_loss or ece > 0.05 or age > 365):
+            errors.append(f"Leg {i}: model evidence does not meet sample, calibration, baseline and freshness gates."); continue
         if probability*odds-1 <= 0:
             errors.append(f"Leg {i}: no positive expected value at current live odds."); continue
         resolved.append({**s,"live_odds":odds,"event":f'{fixture["home"]} vs {fixture["away"]}',
