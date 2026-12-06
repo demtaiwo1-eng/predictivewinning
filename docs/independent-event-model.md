@@ -50,3 +50,21 @@ The project still needs a rights-cleared, multi-season source with adequate labe
 
 
 The event model withholds a competition-feature prediction until it has at least 100 labelled matches for that feature in that competition. This is a minimum availability gate, not a guarantee of calibration quality; the holdout report must still support each market line.
+
+
+## First five minutes: Goal / No Goal
+
+This is a separate binary target from first-half Over/Under. A match is labelled **Goal** if at least one goal or own goal occurs during the first 300 seconds of the first half; otherwise it is **No Goal**. Wyscout events use `matchPeriod == "1H"`, `eventSec <= 300`, and goal tags 101/102. The collector does not treat second-half goals or goals after 5:00 as first-five goals.
+
+Collect the CC BY 4.0 Pappalardo & Massucco event data and build a labelled match CSV:
+
+```bash
+python scripts/collect_wyscout_first5.py --download --data-dir data/wyscout --output data/wyscout-first5.csv
+python scripts/train_independent_event_model.py --input data/wyscout-first5.csv --license-manifest docs/wyscout-noncommercial-license-manifest.json
+```
+
+The source contains approximately 1,941 matches across England, France, Germany, Italy, Spain, Euro 2016 and World Cup 2018. It is a useful non-commercial research pilot, not coverage of every SportyBet competition or current-season team form. The model requires 100 first-five-labelled matches in a competition and at least five relevant home/away matches for the named teams before returning a first-five probability. Common competition names are mapped to the Wyscout competition labels; team names must still match the source spelling.
+
+The model returns `first5_goal_yes` and `first5_goal_no`, and the market engine supports `first_5_minutes_goal` with Yes/No selections. The chronological 60/20/20 report includes raw and calibrated Brier score, log loss and ECE for this binary market. If the historical split does not provide enough labelled calibration or test cases, the report exposes the sample count and does not pretend calibration is reliable.
+
+**Attribution:** Pappalardo, L. & Massucco, E. (2019), *Soccer match event dataset*, Figshare collection 4415000, CC BY 4.0, https://doi.org/10.6084/m9.figshare.c.4415000. Raw files are downloaded at workflow runtime and are not committed. This workflow is configured for private non-commercial research; do not use it for a paid/public commercial service without reviewing the applicable rights.
