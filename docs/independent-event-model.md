@@ -68,3 +68,15 @@ The source contains approximately 1,941 matches across England, France, Germany,
 The model returns `first5_goal_yes` and `first5_goal_no`, and the market engine supports `first_5_minutes_goal` with Yes/No selections. The chronological 60/20/20 report includes raw and calibrated Brier score, log loss and ECE for this binary market. If the historical split does not provide enough labelled calibration or test cases, the report exposes the sample count and does not pretend calibration is reliable.
 
 **Attribution:** Pappalardo, L. & Massucco, E. (2019), *Soccer match event dataset*, Figshare collection 4415000, CC BY 4.0, https://doi.org/10.6084/m9.figshare.c.4415000. Raw files are downloaded at workflow runtime and are not committed. This workflow is configured for private non-commercial research; do not use it for a paid/public commercial service without reviewing the applicable rights.
+
+
+## Combined non-commercial data refresh
+
+The automated research workflow now collects two sources at runtime:
+
+1. **Wyscout/Pappalardo CC BY 4.0 event archive** — supplies event-level first-five-minute goal/no-goal labels for the 2016–2018 competition sample.
+2. **open-matchday** — supplies current-season match statistics, including corners, cards, half-time scores and first-half goal-minute labels where available, across its published competitions. Its terms are informational/non-commercial and underlying provider terms still apply.
+
+The collector merges labels by match key and rejects conflicting values. Missing statistics remain blank; they are never changed to zero. Raw datasets stay in the runner's temporary directory and are not committed. The combined training manifest is `docs/combined-noncommercial-license-manifest.json`.
+
+Evaluation splits are now chronological **within each competition**, not globally across the entire multi-source file. This prevents the 2026/27 open-matchday dates from pushing the older Wyscout league test matches into the training window or erasing their holdout. Competitions with fewer than 30 distinct match dates do not receive a backtest split; market predictions remain subject to each feature's 100-labelled-match history gate.
