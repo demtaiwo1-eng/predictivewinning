@@ -237,7 +237,7 @@ def _score(ps, ys):
         if group: ece += len(group)/n*abs(sum(p for p,_ in group)/len(group)-sum(y for _,y in group)/len(group))
     return {"count":n,"positive_rate":sum(ys)/n,"brier":brier,"log_loss":logloss,"ece_10_bins":ece}
 
-def train_event_model(rows):
+def train_event_model(rows, decay=0.94, shrinkage=5.0):
     rows=sorted(rows,key=lambda r:r["date"])
     dates_by_comp = {comp: sorted({r["date"].date() for r in rows if r["competition"] == comp})
                      for comp in {r["competition"] for r in rows}}
@@ -248,7 +248,7 @@ def train_event_model(rows):
             splits[comp] = None
         else:
             splits[comp] = (dates[int(.60*len(dates))], dates[int(.80*len(dates))])
-    model=IndependentEventModel()
+    model=IndependentEventModel(decay=decay, shrinkage=shrinkage)
     cal_data, test_data = defaultdict(list), defaultdict(list)
     train_first5_y = defaultdict(list)
     train_market_y = defaultdict(list)
