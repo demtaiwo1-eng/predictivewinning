@@ -98,6 +98,7 @@ class IndependentEventModel:
     def __init__(self, decay=.94, shrinkage=5.0):
         self.decay, self.shrinkage = float(decay), float(shrinkage)
         self.competitions, self.calibrators, self.samples = {}, {}, {}
+        self.market_gates = {}
     def _state(self, comp, team):
         return self.competitions.setdefault(comp, {}).setdefault(team, {
             "home_for": {f: [] for f in FEATURES}, "home_against": {f: [] for f in FEATURES},
@@ -133,9 +134,15 @@ class IndependentEventModel:
             a5 = self._mean(a["away_first5"], prior5)
             raw5 = max(.001, min(.999, (h5 + a5) / 2))
             cal5 = self.calibrators.get(comp, {}).get("first5_goal_yes") or self.calibrators.get("__global__", {}).get("first5_goal_yes")
-            output["first5_goal_yes_raw"] = raw5
-            output["first5_goal_yes"] = cal5.predict(raw5) if cal5 else raw5
-            output["first5_goal_no"] = 1.0 - output["first5_goal_yes"]
+            calibrated5 = cal5.predict(raw5) if cal5 else raw5
+            gate = self.market_gates.get(comp, {}).get("first5_goal")
+            output["first5_goal_research_estimate"] = calibrated5
+            output["first5_goal_research_no_estimate"] = 1.0 - calibrated5
+            output["first5_market_eligible"] = gate is True
+            if gate is not False:
+                output["first5_goal_yes_raw"] = raw5
+                output["first5_goal_yes"] = calibrated5
+                output["first5_goal_no"] = 1.0 - calibrated5
             available += 1
         for feature, (hk, ak, lines) in FEATURES.items():
             lh, la = baseline[feature]
@@ -178,11 +185,12 @@ class IndependentEventModel:
         return {"version":"independent-event-model-v1","decay":self.decay,
                 "shrinkage":self.shrinkage,"competitions":self.competitions,
                 "calibrators":{c:{k:{"slope":v.slope,"intercept":v.intercept} for k,v in d.items()}
-                               for c,d in self.calibrators.items()}}
+                               for c,d in self.calibrators.items()}, "market_gates":self.market_gates}
     @classmethod
     def from_dict(cls, data):
         obj=cls(data["decay"],data["shrinkage"]); obj.competitions=data["competitions"]
         obj.calibrators={c:{k:_Calibrator(**v) for k,v in d.items()} for c,d in data.get("calibrators",{}).items()}
+        obj.market_gates=data.get("market_gates", {})
         return obj
 
 def _score(ps, ys):
@@ -279,6 +287,24 @@ def train_event_model(rows):
                     raw.append(p); ys.append(int(row[hk]+row[ak]>line))
                     cal.append(model.calibrators.get(comp,{}).get(key,_Calibrator()).predict(p))
                 reports[comp][key]={"raw":_score(raw,ys),"calibrated":_score(cal,ys)}
+        latest_date = max(r["date"].date() for r in rows if r["competition"] == comp)
+        metric = reports[comp]["first5_goal_yes_no"]
+        base, calibrated = metric["training_base_rate_baseline"], metric["calibrated"]
+        reasons = []
+        if calibrated.get("count", 0) < 50: reasons.append("fewer than 50 out-of-sample matches")
+        if not base.get("count") or calibrated.get("brier", 1) >= base.get("brier", 0): reasons.append("Brier score does not beat training-rate baseline")
+        if not base.get("count") or calibrated.get("log_loss", 1) >= base.get("log_loss", 0): reasons.append("log loss does not beat training-rate baseline")
+        if calibrated.get("ece_10_bins", 1) > 0.05: reasons.append("ECE exceeds 0.05")
+        if metric.get("calibration_source") == "none": reasons.append("no adequately sampled calibration")
+        age_days = (datetime.now().date() - latest_date).days
+        if age_days > 365: reasons.append("historical data is older than 365 days")
+        eligible = not reasons
+        model.market_gates[comp] = {"first5_goal": eligible, "latest_data_date": latest_date.isoformat(),
+                                    "data_age_days": age_days, "test_matches": calibrated.get("count", 0),
+                                    "reasons": reasons}
+        metric["deployment_gate"] = model.market_gates[comp]
+    for comp in model.competitions:
+        model.market_gates.setdefault(comp, {"first5_goal": False, "reasons": ["No adequate first-five holdout report"]})
     return {"model":model,"sample":{"total":len(rows),"competition_splits":{comp:({"train_end_exclusive":v[0].isoformat(),"calibration_end_exclusive":v[1].isoformat(),"test_start":v[1].isoformat()} if v else None) for comp,v in splits.items()}},
             "competition_metrics":reports,
             "method":"competition-specific event rates; same-date batch prediction; chronological 60/20/20; calibration fit only on middle slice"}
