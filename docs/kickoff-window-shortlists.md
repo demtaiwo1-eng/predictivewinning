@@ -1,18 +1,12 @@
-# Kickoff-window shortlist script
+# Non-1X2 kickoff shortlist
 
-Create a fresh JSON snapshot from permitted, public fixture/market data and run:
+The shortlist builder now ignores 1X2 and double-chance/result markets. Each proposed selection must have a SportyBet decimal price of at least 2.80 and positive model expected value.
 
-```bash
-python scripts/build_kickoff_slips.py --input data/fixtures_snapshot.json
-```
+The builder does not accept hand-entered probability as a substitute for a model. Each fixture needs model_inputs, and each market needs a supported market_type, selection, line (where applicable), and current odds.
 
-The script uses Africa/Lagos local time and creates two windows for today's matches:
-- `by_1730`: upcoming fixtures kicking off no later than 17:30.
-- `by_1800`: upcoming fixtures kicking off no later than 18:00.
+Example input:
 
-Expected input structure:
-
-```json
+\`\`\`json
 {
   "captured_at": "2026-12-06T17:10:00+01:00",
   "source_url": "https://www.sportybet.com/ng/lite",
@@ -22,19 +16,29 @@ Expected input structure:
     "away": "Away team",
     "kickoff": "2026-12-06T17:30:00+01:00",
     "status": "upcoming",
+    "model_inputs": {
+      "home_xg": 1.55,
+      "away_xg": 1.05,
+      "home_corners_rate": 5.2,
+      "away_corners_rate": 4.1,
+      "home_cards_rate": 1.8,
+      "away_cards_rate": 2.2
+    },
     "markets": [{
-      "market": "Double chance",
-      "selection": "Home or draw",
-      "odds": 1.40,
-      "probability": 0.78,
+      "market_type": "total_goals",
+      "selection": "Over",
+      "line": 2.5,
+      "odds": 2.90,
       "source": "SportyBet"
     }]
   }]
 }
-```
+\`\`\`
 
-Only include prices captured from SportyBet and probabilities produced by a validated model. The snapshot must be no more than 15 minutes old. The script excludes started, live, finished and stale fixtures, and returns up to two alternative two-leg proposals per window when enough independent fixtures have eligible positive-EV selections. If data is insufficient, it says so instead of inventing picks.
+Supported probability models are documented in [non-1x2-market-model.md](non-1x2-market-model.md). Goal markets use goal-rate inputs. Corners and cards require separate independently estimated rates; xG is never reused as a corner/card rate. Unsupported market types are excluded.
 
-Run tests with `pytest -q`.
+The script uses Africa/Lagos time, rejects stale snapshots older than 15 minutes, excludes started/live/finished fixtures, and creates up to two alternative two-leg proposals in each configured kickoff window. Each leg must independently meet the 2.80 floor. The model expected value calculation is p × odds − 1, where p is the estimated selection probability.
 
-**Booking codes:** The output intentionally sets `sportybet_booking_code` to null. SportyBet generates a real booking/share code only after a user adds the actual selections to its own betslip. This tool does not log in, place bets, or generate fake codes. Verify every price and selection in SportyBet before deciding whether to use it.
+Run tests with \`pytest -q\`.
+
+Booking codes are never fabricated. A proposal is not a bet or a SportyBet booking code. The user must verify the exact market and price in SportyBet and use SportyBet's own share/booking-code feature if available.
