@@ -45,7 +45,7 @@ jobs:
         run: python scripts/scan_non_result_markets.py --output data/non-result-market-scan.json --approved-output data/model-approved-selections.json
       - name: Audit selection readiness and blockers
         if: always()
-        run: python scripts/selection_readiness_audit.py --live-scan data/non-result-market-scan.json --output data/selection-readiness-audit.json
+        run: python scripts/selection_readiness_audit.py --live-scan data/non-result-market-scan.json --license-manifest docs/combined-noncommercial-license-manifest.json --output data/selection-readiness-audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
