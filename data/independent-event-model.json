@@ -114481,6 +114481,8 @@
     "England": {
       "first5_goal": false,
       "latest_data_date": "2018-05-13",
+      "latest_first5_label_date": "2018-05-13",
+      "first5_data_age_days": 3129,
       "data_age_days": 3129,
       "test_matches": 66,
       "reasons": [
@@ -114712,6 +114714,8 @@
     "France": {
       "first5_goal": false,
       "latest_data_date": "2018-05-19",
+      "latest_first5_label_date": "2018-05-19",
+      "first5_data_age_days": 3123,
       "data_age_days": 3123,
       "test_matches": 83,
       "reasons": [
@@ -114941,6 +114945,8 @@
     "Germany": {
       "first5_goal": false,
       "latest_data_date": "2018-05-12",
+      "latest_first5_label_date": "2018-05-12",
+      "first5_data_age_days": 3130,
       "data_age_days": 3130,
       "test_matches": 71,
       "reasons": [
@@ -115172,6 +115178,8 @@
     "Italy": {
       "first5_goal": false,
       "latest_data_date": "2018-05-20",
+      "latest_first5_label_date": "2018-05-20",
+      "first5_data_age_days": 3122,
       "data_age_days": 3122,
       "test_matches": 87,
       "reasons": [
@@ -115402,6 +115410,8 @@
     "Spain": {
       "first5_goal": false,
       "latest_data_date": "2018-05-20",
+      "latest_first5_label_date": "2018-05-20",
+      "first5_data_age_days": 3122,
       "data_age_days": 3122,
       "test_matches": 81,
       "reasons": [
@@ -115631,13 +115641,16 @@
     "ENG_2_championship": {
       "first5_goal": false,
       "latest_data_date": "2026-12-05",
+      "latest_first5_label_date": null,
+      "first5_data_age_days": null,
       "data_age_days": 1,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
         "Brier score does not beat training-rate baseline",
         "log loss does not beat training-rate baseline",
-        "ECE exceeds 0.05"
+        "ECE exceeds 0.05",
+        "no independently labelled first-five-minute history"
       ],
       "corners_over_7_5": {
         "passed": false,
@@ -115841,6 +115854,8 @@
     "GER_3_3-liga": {
       "first5_goal": false,
       "latest_data_date": "2026-12-05",
+      "latest_first5_label_date": "2026-12-05",
+      "first5_data_age_days": 1,
       "data_age_days": 1,
       "test_matches": 23,
       "reasons": [
@@ -116071,13 +116086,16 @@
     "ENG_3_league-one": {
       "first5_goal": false,
       "latest_data_date": "2026-12-05",
+      "latest_first5_label_date": null,
+      "first5_data_age_days": null,
       "data_age_days": 1,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
         "Brier score does not beat training-rate baseline",
         "log loss does not beat training-rate baseline",
-        "ECE exceeds 0.05"
+        "ECE exceeds 0.05",
+        "no independently labelled first-five-minute history"
       ],
       "corners_over_7_5": {
         "passed": false,
@@ -116278,13 +116296,16 @@
     "ENG_5_national-league": {
       "first5_goal": false,
       "latest_data_date": "2026-12-05",
+      "latest_first5_label_date": null,
+      "first5_data_age_days": null,
       "data_age_days": 1,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
         "Brier score does not beat training-rate baseline",
         "log loss does not beat training-rate baseline",
-        "ECE exceeds 0.05"
+        "ECE exceeds 0.05",
+        "no independently labelled first-five-minute history"
       ],
       "corners_over_7_5": {
         "passed": false,
@@ -116488,6 +116509,8 @@
     "ESP_1_la-liga": {
       "first5_goal": false,
       "latest_data_date": "2026-12-05",
+      "latest_first5_label_date": "2026-12-05",
+      "first5_data_age_days": 1,
       "data_age_days": 1,
       "test_matches": 17,
       "reasons": [
@@ -116700,6 +116723,8 @@
     "ITA_1_serie-a": {
       "first5_goal": false,
       "latest_data_date": "2026-12-05",
+      "latest_first5_label_date": "2026-12-05",
+      "first5_data_age_days": 1,
       "data_age_days": 1,
       "test_matches": 17,
       "reasons": [
@@ -116909,6 +116934,8 @@
     "ENG_1_premier-league": {
       "first5_goal": false,
       "latest_data_date": "2026-12-05",
+      "latest_first5_label_date": "2026-12-05",
+      "first5_data_age_days": 1,
       "data_age_days": 1,
       "test_matches": 18,
       "reasons": [
