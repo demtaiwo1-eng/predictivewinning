@@ -58,3 +58,12 @@ def test_calibrated_corners_probability_overrides_raw_poisson():
     rates = {"home_corners_rate":5.0,"away_corners_rate":4.2,
              "corners_over_8_5":0.71}
     assert estimate_market_probability("total_corners","Over",8.5,rates) == pytest.approx(.71)
+
+
+def test_first_five_minute_goal_yes_no_are_complementary():
+    rates = {"first5_goal_yes": 0.17}
+    yes = estimate_market_probability("first_5_minutes_goal", "Yes", None, rates)
+    no = estimate_market_probability("first_5_minutes_goal", "No", None, rates)
+    assert yes == pytest.approx(.17)
+    assert no == pytest.approx(.83)
+    assert yes + no == pytest.approx(1.0)
