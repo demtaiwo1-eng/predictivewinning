@@ -319,8 +319,26 @@ def train_event_model(rows, decay=0.94, shrinkage=5.0):
           "calibration_source":"competition" if "first5_goal_yes" in model.calibrators.get(comp,{}) else ("pooled_competitions" if "first5_goal_yes" in model.calibrators.get("__global__",{}) else "none")}}
         latest_date = max(r["date"].date() for r in rows if r["competition"] == comp)
         age_days = (datetime.now().date() - latest_date).days
+        first5_label_dates = [
+            r["date"].date() for r in rows
+            if r["competition"] == comp and r.get("first5_goal") is not None
+        ]
+        latest_first5_label_date = max(first5_label_dates) if first5_label_dates else None
+        first5_age_days = (
+            (datetime.now().date() - latest_first5_label_date).days
+            if latest_first5_label_date else None
+        )
         feature_gates = {}
         for feature,(hk,ak,lines) in FEATURES.items():
+            labelled_dates = [
+                r["date"].date() for r in rows
+                if r["competition"] == comp and r.get(hk) is not None and r.get(ak) is not None
+            ]
+            latest_label_date = max(labelled_dates) if labelled_dates else None
+            market_age_days = (
+                (datetime.now().date() - latest_label_date).days
+                if latest_label_date else None
+            )
             reports[comp][feature]={}
             for line in lines:
                 key=f"{feature}_over_{str(line).replace('.', '_')}"
@@ -347,13 +365,19 @@ def train_event_model(rows, decay=0.94, shrinkage=5.0):
                     reasons.append("log loss does not beat training-rate baseline")
                 if calibrated_metrics.get("ece_10_bins",1)>0.05: reasons.append("ECE exceeds 0.05")
                 if len(cal_ps)<30 or len(set(cal_ys))<2: reasons.append("insufficient calibration sample")
-                if age_days>365: reasons.append("historical data is older than 365 days")
+                if latest_label_date is None:
+                    reasons.append("no independently labelled market history")
+                elif market_age_days > 365:
+                    reasons.append("historical data is older than 365 days")
                 gate={
                     "passed":not reasons,"market_key":key,"test_matches":calibrated_metrics.get("count",0),
                     "calibration_matches":len(cal_ps),"brier":calibrated_metrics.get("brier"),
                     "baseline_brier":baseline.get("brier"),"log_loss":calibrated_metrics.get("log_loss"),
                     "baseline_log_loss":baseline.get("log_loss"),"ece":calibrated_metrics.get("ece_10_bins"),
-                    "data_age_days":age_days,"latest_data_date":latest_date.isoformat(),"reasons":reasons
+                    "data_age_days":market_age_days,
+                    "latest_label_date":latest_label_date.isoformat() if latest_label_date else None,
+                    "latest_competition_fixture_date":latest_date.isoformat(),
+                    "reasons":reasons
                 }
                 feature_gates[key]=gate
                 reports[comp][key]={"raw":_score(raw,ys),"calibrated":calibrated_metrics,
