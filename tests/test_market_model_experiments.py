@@ -114,3 +114,29 @@ def test_parameter_tuning_selects_only_positive_skill_candidate():
     chosen, _ = select_candidate(candidates)
     assert chosen["decay"] == 0.94
     assert chosen["shrinkage"] == 5
+
+
+def test_market_gap_report_tracks_freshness_per_market_label(tmp_path):
+    path = tmp_path / "freshness.csv"
+    fields = [
+        "date", "competition", "home_team", "away_team",
+        "home_corners", "away_corners", "home_cards", "away_cards",
+        "half_time_home_goals", "half_time_away_goals", "first5_goal",
+    ]
+    rows = [
+        {"date":"2024-01-01","competition":"League X","home_team":"A","away_team":"B",
+         "home_corners":"5","away_corners":"4","home_cards":"1","away_cards":"1",
+         "half_time_home_goals":"0","half_time_away_goals":"0","first5_goal":"0"},
+        {"date":"2026-12-01","competition":"League X","home_team":"C","away_team":"D",
+         "home_corners":"","away_corners":"","home_cards":"1","away_cards":"2",
+         "half_time_home_goals":"1","half_time_away_goals":"0","first5_goal":"1"},
+    ]
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+    market = build_gap_report(path)["competitions"]["League X"]
+    assert market["markets"]["corners"]["latest_label_date"] == "2024-01-01"
+    assert market["markets"]["corners"]["fresh_within_365_days"] is False
+    assert market["markets"]["cards"]["latest_label_date"] == "2026-12-01"
+    assert market["markets"]["cards"]["fresh_within_365_days"] is True
