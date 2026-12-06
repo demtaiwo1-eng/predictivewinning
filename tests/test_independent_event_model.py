@@ -57,3 +57,14 @@ def test_loader_requires_competition_and_event_labels(tmp_path):
     p.write_text("date,home_team,away_team\n2024-01-01,A,B\n",encoding="utf-8")
     with pytest.raises(ValueError,match="Missing required columns"):
         load_event_matches(p)
+
+
+def test_common_competition_alias_resolves_to_training_competition():
+    m=IndependentEventModel()
+    for row in sample(100):
+        m.update(row)
+    # Existing fixture uses League A; add a known Wyscout alias separately.
+    m.competitions["England"] = m.competitions.pop("League A")
+    p=m.predict("Premier League","Alpha","Beta")
+    assert p["competition"] == "England"
+    assert "first5_goal_yes" in p
