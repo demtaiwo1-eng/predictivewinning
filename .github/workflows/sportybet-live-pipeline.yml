@@ -4,9 +4,18 @@ on:
   push:
     branches: [feat/prediction-research-engine]
     paths:
+      - "app.py"
+      - "predictivewinning/audit.py"
+      - "predictivewinning/independent_event_model.py"
       - "predictivewinning/sportybet.py"
       - "scripts/sportybet_live_pipeline.py"
+      - "scripts/scan_non_result_markets.py"
+      - "scripts/diagnose_service.py"
+      - "scripts/request_share_code.py"
+      - "tests/test_audit.py"
+      - "tests/test_app.py"
       - "tests/test_sportybet_live_pipeline.py"
+      - "tests/test_non_result_scanner.py"
       - ".github/workflows/sportybet-live-pipeline.yml"
   workflow_dispatch:
   schedule:
