@@ -86,17 +86,32 @@ def build_gap_report(csv_path: Path) -> dict:
                 valid_nonnegative(r, home_key) and valid_nonnegative(r, away_key)
                 for r in rows
             )
+            label_dates = [
+                r["_parsed_date"] for r in rows
+                if r["_parsed_date"] is not None
+                and valid_nonnegative(r, home_key) and valid_nonnegative(r, away_key)
+            ]
+            latest_label_date = max(label_dates) if label_dates else None
+            label_age = (date.today() - latest_label_date).days if latest_label_date else None
             market_data[market] = {
                 "labelled_matches": labelled,
+                "latest_label_date": latest_label_date.isoformat() if latest_label_date else None,
+                "data_age_days": label_age,
+                "fresh_within_365_days": label_age is not None and 0 <= label_age <= 365,
                 "thresholds_supported_by_same_labels": list(lines),
                 "to_100_labelled": max(0, 100 - labelled),
                 "to_250_labelled": max(0, 250 - labelled),
                 "meets_rate_history_floor": labelled >= 100,
                 "note": "250 is a planning target for roughly 50 test labels under a 60/20/20 split; actual dated splits and missing labels determine the real count.",
             }
-        first5_count = sum(
-            str(r.get(FIRST5, "")).strip() in {"0", "1"} for r in rows
-        )
+        first5_dates = [
+            r["_parsed_date"] for r in rows
+            if r["_parsed_date"] is not None
+            and str(r.get(FIRST5, "")).strip() in {"0", "1"}
+        ]
+        first5_count = len(first5_dates)
+        latest_first5_date = max(first5_dates) if first5_dates else None
+        first5_age = (date.today() - latest_first5_date).days if latest_first5_date else None
         competitions[comp] = {
             "fixture_rows": len(rows),
             "latest_label_date": latest.isoformat() if latest else None,
@@ -105,6 +120,9 @@ def build_gap_report(csv_path: Path) -> dict:
             "markets": market_data,
             "first5_goal": {
                 "labelled_matches": first5_count,
+                "latest_label_date": latest_first5_date.isoformat() if latest_first5_date else None,
+                "data_age_days": first5_age,
+                "fresh_within_365_days": first5_age is not None and 0 <= first5_age <= 365,
                 "to_100_labelled": max(0, 100 - first5_count),
                 "to_250_labelled": max(0, 250 - first5_count),
                 "meets_rate_history_floor": first5_count >= 100,
