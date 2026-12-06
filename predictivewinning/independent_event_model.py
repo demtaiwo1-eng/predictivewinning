@@ -110,8 +110,8 @@ class IndependentEventModel:
         return (sum(v*w for v,w in zip(values,weights))+prior*self.shrinkage)/(sum(weights)+self.shrinkage)
     def predict(self, competition, home, away, country=None):
         raw_comp = str(competition).strip()
-        comp = COMPETITION_ALIASES.get(raw_comp.casefold(), raw_comp)
-        if comp not in self.competitions:
+        comp = raw_comp if raw_comp in self.competitions else None
+        if comp is None:
             def norm(value):
                 return "".join(ch for ch in str(value).casefold() if ch.isalnum())
             suffix = norm(raw_comp)
@@ -128,12 +128,14 @@ class IndependentEventModel:
             code = country_codes.get(str(country or "").strip().casefold())
             matches = []
             for key in self.competitions:
-                # Competition IDs commonly look like ITA_Serie_A. Splitting
-                # on the first underscore preserves the entire competition
-                # name; the old split(..., 2)[-1] discarded all but "A".
-                prefix, separator, remainder = key.partition("_")
                 candidates = [norm(key)]
+                prefix, separator, remainder = key.partition("_")
                 if separator:
+                    parts = remainder.split("_")
+                    # IDs such as ENG_2_championship and GER_3_3-liga
+                    # include a numeric tier before the actual competition.
+                    if len(parts) > 1 and parts[0].isdigit():
+                        remainder = "_".join(parts[1:])
                     candidates.append(norm(remainder.replace("-", " ")))
                 if suffix in candidates:
                     matches.append(key)
@@ -141,8 +143,20 @@ class IndependentEventModel:
                 matches = [key for key in matches if key.startswith(code + "_")]
             if len(matches) == 1:
                 comp = matches[0]
-        if comp not in self.competitions:
-            raise ValueError(f"Insufficient independent event history: no unambiguous historical competition match for: {raw_comp}")
+            elif len(matches) > 1:
+                raise ValueError(
+                    f"Insufficient independent event history: ambiguous historical competition match for: {raw_comp}"
+                )
+            else:
+                # Broad historical aliases are a fallback only. Prefer a
+                # country-specific, tier-specific competition whenever present.
+                alias = COMPETITION_ALIASES.get(raw_comp.casefold())
+                if alias in self.competitions:
+                    comp = alias
+        if comp is None:
+            raise ValueError(
+                f"Insufficient independent event history: no unambiguous historical competition match for: {raw_comp}"
+            )
         teams = self.competitions.get(comp, {})
         # League baseline is built only from the selected competition's history.
         baseline = {}
