@@ -132,7 +132,7 @@ class IndependentEventModel:
             h5 = self._mean(h["home_first5"], prior5)
             a5 = self._mean(a["away_first5"], prior5)
             raw5 = max(.001, min(.999, (h5 + a5) / 2))
-            cal5 = self.calibrators.get(comp, {}).get("first5_goal_yes")
+            cal5 = self.calibrators.get(comp, {}).get("first5_goal_yes") or self.calibrators.get("__global__", {}).get("first5_goal_yes")
             output["first5_goal_yes_raw"] = raw5
             output["first5_goal_yes"] = cal5.predict(raw5) if cal5 else raw5
             output["first5_goal_no"] = 1.0 - output["first5_goal_yes"]
@@ -218,6 +218,13 @@ def train_event_model(rows):
             if pred is not None and train_end <= day < cal_end: cal_data[row["competition"]].append((row,pred))
             if pred is not None and day >= cal_end: test_data[row["competition"]].append((row,pred))
         for row in batch: model.update(row)
+    global_p5, global_y5 = [], []
+    for items in cal_data.values():
+        for row, pred in items:
+            if row.get("first5_goal") is not None and "first5_goal_yes" in pred:
+                global_p5.append(pred["first5_goal_yes"]); global_y5.append(int(row["first5_goal"]))
+    if len(global_p5) >= 50 and min(sum(global_y5), len(global_y5)-sum(global_y5)) >= 10:
+        model.calibrators["__global__"] = {"first5_goal_yes": _Calibrator().fit(global_p5, global_y5)}
     reports={}
     for comp, items in cal_data.items():
         comp_cals={}
@@ -236,18 +243,20 @@ def train_event_model(rows):
         for row, pred in items:
             if row.get("first5_goal") is not None and "first5_goal_yes" in pred:
                 p5.append(pred["first5_goal_yes"]); y5.append(int(row["first5_goal"]))
-        if len(p5) >= 30 and len(set(y5)) == 2:
+        if len(p5) >= 50 and len(set(y5)) == 2 and min(sum(y5), len(y5)-sum(y5)) >= 10:
             model.calibrators[comp]["first5_goal_yes"] = _Calibrator().fit(p5, y5)
         raw5, cal5, ytest5 = [], [], []
         for row, pred in test_data.get(comp, []):
             if row.get("first5_goal") is None or "first5_goal_yes" not in pred: continue
             p = pred["first5_goal_yes"]; raw5.append(p); ytest5.append(int(row["first5_goal"]))
-            cal5.append(model.calibrators.get(comp, {}).get("first5_goal_yes", _Calibrator()).predict(p))
+            calibrator = model.calibrators.get(comp, {}).get("first5_goal_yes") or model.calibrators.get("__global__", {}).get("first5_goal_yes") or _Calibrator()
+            cal5.append(calibrator.predict(p))
         base_rate = (sum(train_first5_y[comp]) / len(train_first5_y[comp])) if train_first5_y[comp] else None
         baseline = _score([base_rate] * len(ytest5), ytest5) if base_rate is not None and ytest5 else {"count":0}
         reports[comp]={"first5_goal_yes_no":{"raw":_score(raw5,ytest5),"calibrated":_score(cal5,ytest5),
           "training_base_rate_baseline":baseline,"calibration_sample_count":len(p5),
-          "calibration_positive_count":sum(y5),"calibration_negative_count":len(y5)-sum(y5)}}
+          "calibration_positive_count":sum(y5),"calibration_negative_count":len(y5)-sum(y5),
+          "calibration_source":"competition" if "first5_goal_yes" in model.calibrators.get(comp,{}) else ("pooled_competitions" if "first5_goal_yes" in model.calibrators.get("__global__",{}) else "none")}}
         for feature,(hk,ak,lines) in FEATURES.items():
             reports[comp][feature]={}
             for line in lines:
