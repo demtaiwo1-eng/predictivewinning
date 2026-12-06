@@ -57,3 +57,18 @@ python scripts/train_historical_model.py --input data/historical-results.csv
 \`\`\`
 
 This writes a backtest report and a reusable \`data/historical-team-model.json\` artifact. The Flask endpoint \`POST /api/historical-model/predict\` accepts \`{"home_team":"Team A","away_team":"Team B"}\` and uses that artifact (override its path with \`HISTORICAL_MODEL_PATH\`). Backtests use chronological 60/20/20 splits; matches on the same date are predicted as a batch before that date's results update ratings, preventing same-day leakage. The final 20% is held out from calibration fitting.
+
+
+## Independent event models: corners, cards and first-half goals
+
+A separate competition-scoped model now estimates corner rates, card rates and first-half goal rates from their own historical labels. It does not infer corners/cards from full-time xG. Training uses chronological 60/20/20 partitions, same-date batch predictions to prevent leakage, market-specific sigmoid calibration, and untouched final-test Brier/log-loss/ECE reports by competition.
+
+Prepare a CSV containing `date,competition,home_team,away_team` plus the available pairs `home_corners,away_corners`, `home_cards,away_cards`, and `half_time_home_goals,half_time_away_goals`. Then run:
+
+```bash
+python scripts/train_independent_event_model.py --input data/licensed-event-results.csv
+```
+
+This creates `data/independent-event-model.json` and `data/independent-event-report.json`. The API endpoint `POST /api/independent-event-model/predict` accepts `competition`, `home_team` and `away_team`; its `model_inputs` can be passed to the market probability engine. `predictivewinning.markets` now uses independently estimated corners/cards/first-half rates and uses calibrated line probabilities when present. Unknown or missing rates fail closed.
+
+**Data gate:** no sufficiently large dataset has yet been verified as licensed for this product's intended deployment across all SportyBet competitions. Public datasets with CC-BY-NC or non-commercial restrictions must not be used for commercial training. See [the independent event model documentation](docs/independent-event-model.md) for current licence findings and the required data contract. No real-world event-model backtest is claimed until a permitted dataset is imported and trained.
