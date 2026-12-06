@@ -52,5 +52,7 @@ jobs:
             echo "Model artifact unchanged"
           else
             git commit -m "Refresh non-commercial first-five-minute model"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
