@@ -1,7 +1,10 @@
 """Remote live-feed and validated non-staking SportyBet share-code pipeline."""
 from __future__ import annotations
-import argparse, json
+import argparse, json, sys
 from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from predictivewinning.sportybet import SportyBetClient, SportyBetError, validate_and_book
 
 def main():
