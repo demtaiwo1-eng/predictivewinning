@@ -42,6 +42,8 @@ def test_chronological_backtest_and_market_metrics():
     assert metrics["corners_over_8_5"]["raw"]["count"] > 0
     assert metrics["cards_over_3_5"]["calibrated"]["count"] > 0
     assert metrics["first5_goal_yes_no"]["raw"]["count"] > 0
+    assert metrics["first5_goal_yes_no"]["training_base_rate_baseline"]["count"] > 0
+    assert metrics["first5_goal_yes_no"]["calibration_sample_count"] >= 30
 
 def test_artifact_round_trip():
     m=IndependentEventModel()
