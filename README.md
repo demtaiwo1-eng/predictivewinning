@@ -26,6 +26,18 @@ Set these environment variables on the web-service host (never in browser JavaSc
 
 When both are present, `POST /api/analyse` writes to Supabase and `GET /api/history` reads the latest 500 records. If Supabase is configured but unavailable, the API fails visibly instead of silently pretending the record was saved. Without these variables, local development uses the JSONL file fallback; that fallback is not durable on ephemeral hosts. `GET /api/status` reports the active audit-storage mode.
 
+## Expert selection-readiness audit
+
+Before retraining or changing any selection settings, run the read-only readiness audit:
+
+```bash
+python scripts/selection_readiness_audit.py
+```
+
+It checks historical labelled-match coverage by competition and event type, freshness, the latest model's market-specific holdout/calibration gates, and the live scanner's research/price blockers. It writes `data/selection-readiness-audit.json` with prioritised next actions. You can override paths with `--input`, `--model-report`, `--live-scan`, `--license-manifest`, and `--output`.
+
+The audit does not invent data, retrain without a licence manifest, relax thresholds, or request a booking code. After reviewing its report and supplying a rights-cleared dataset, train with `scripts/train_independent_event_model.py`, rerun the audit, and then run the live scanner. A share-code request remains a separate, single-attempt operation and requires a non-empty approved-selection file.
+
 ## Live service diagnostics and market scanning
 
 Run a read-only check of the deployed service:
