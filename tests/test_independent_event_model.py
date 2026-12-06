@@ -117,3 +117,26 @@ def test_competition_matching_keeps_ambiguous_names_blocked():
         m.update(row)
     with pytest.raises(ValueError, match="no unambiguous historical competition match"):
         m.predict("Serie A", "Alpha", "Beta")
+
+
+def test_market_freshness_uses_latest_market_label_not_latest_fixture():
+    rows = sample(420)
+    latest = dict(rows[-1])
+    latest["date"] = datetime(2026, 12, 1)
+    latest["home_corners"] = None
+    latest["away_corners"] = None
+    latest["home_cards"] = 2.0
+    latest["away_cards"] = 1.0
+    latest["half_time_home_goals"] = 1.0
+    latest["half_time_away_goals"] = 0.0
+    latest["first5_goal"] = 0
+    rows.append(latest)
+
+    report = train_event_model(rows)
+    gates = report["competition_metrics"]["League A"]
+    corner_gate = gates["corners_over_8_5"]["deployment_gate"]
+    card_gate = gates["cards_over_3_5"]["deployment_gate"]
+    assert "historical data is older than 365 days" in corner_gate["reasons"]
+    assert corner_gate["latest_label_date"] == "2025-02-23"
+    assert card_gate["latest_label_date"] == "2026-12-01"
+    assert "historical data is older than 365 days" not in card_gate["reasons"]
