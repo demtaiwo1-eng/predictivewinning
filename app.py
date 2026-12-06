@@ -7,6 +7,10 @@ from predictivewinning.model import (
 from predictivewinning.markets import market_catalog
 from predictivewinning.audit import record_prediction, read_predictions
 from scripts.build_kickoff_slips import build_report
+import json
+import os
+from pathlib import Path
+from predictivewinning.historical_model import HistoricalTeamModel, predict_upcoming
 
 app = Flask(__name__)
 
@@ -83,6 +87,22 @@ def kickoff_shortlists():
 @app.get("/api/history")
 def history():
     return jsonify(predictions=read_predictions())
+
+
+@app.post("/api/historical-model/predict")
+def historical_model_predict():
+    body = request.get_json(silent=True) or {}
+    try:
+        home, away = str(body["home_team"]).strip(), str(body["away_team"]).strip()
+        if not home or not away or home.casefold() == away.casefold():
+            raise ValueError("Enter two different team names")
+        artifact = Path(os.getenv("HISTORICAL_MODEL_PATH", "data/historical-team-model.json"))
+        if not artifact.is_file():
+            return jsonify(error="Historical model is not trained. Import licensed historical results and train it first."), 503
+        model = HistoricalTeamModel.from_dict(json.loads(artifact.read_text(encoding="utf-8")))
+        return jsonify(predict_upcoming(model, home, away))
+    except (KeyError, TypeError, ValueError, OSError, json.JSONDecodeError) as exc:
+        return jsonify(error=str(exc)), 400
 
 
 if __name__ == "__main__":
