@@ -3,11 +3,13 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import os
 from datetime import datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from predictivewinning.markets import estimate_market_probability
+from predictivewinning.independent_event_model import IndependentEventModel
 
 TZ = ZoneInfo("Africa/Lagos")
 WINDOWS = (("by_1730", time(17, 30)), ("by_1800", time(18, 0)))
@@ -30,11 +32,23 @@ def candidate_rows(snapshot: dict, now: datetime) -> list[dict]:
     if age < -60 or age > 15 * 60:
         raise ValueError("fixture/odds snapshot is not fresh (maximum age: 15 minutes)")
     rows = []
+    event_model = None
+    artifact_path = Path(os.getenv("INDEPENDENT_EVENT_MODEL_PATH", "data/independent-event-model.json"))
+    if artifact_path.is_file():
+        event_model = IndependentEventModel.from_dict(json.loads(artifact_path.read_text(encoding="utf-8")))
     for fixture in snapshot.get("fixtures", []):
         kickoff = parse_dt(fixture["kickoff"])
         if kickoff <= now.astimezone(TZ) or fixture.get("status", "upcoming").lower() not in {"upcoming", "scheduled"}:
             continue
-        rates = fixture.get("model_inputs", {})
+        rates = dict(fixture.get("model_inputs", {}))
+        if event_model is not None:
+            competition = fixture.get("competition") or fixture.get("league")
+            if competition and fixture.get("home") and fixture.get("away"):
+                try:
+                    rates.update(event_model.predict(competition, fixture["home"], fixture["away"]))
+                except ValueError:
+                    # No matching competition/team history: fail closed for this fixture.
+                    continue
         for market in fixture.get("markets", []):
             market_type = str(market.get("market_type", market.get("market", ""))).strip().lower()
             if market_type in RESULT_MARKETS or market_type in {"1x2", "match result"}:
@@ -60,7 +74,10 @@ def candidate_rows(snapshot: dict, now: datetime) -> list[dict]:
             if ev <= 0:
                 continue
             rows.append({
-                "fixture_id": str(fixture["id"]),
+                "fixture_id": str(fixture.get("id") or fixture.get("event_id") or ""),
+                "event_id": str(fixture.get("event_id") or fixture.get("id") or ""),
+                "market_id": market.get("market_id"), "specifier": market.get("specifier"),
+                "outcome_id": market.get("outcome_id"),
                 "match": f'{fixture["home"]} vs {fixture["away"]}',
                 "kickoff": kickoff.isoformat(),
                 "market": str(market.get("market_type") or market.get("market")),
