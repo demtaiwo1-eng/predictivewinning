@@ -47,3 +47,6 @@ Choose `use_scope` as `private_noncommercial` or `commercial_public` in the lice
 - **open-matchday (75 competitions)** and **Gamblistics Sport Statistics** have non-commercial restrictions, so they are not cleared for commercial/public deployment. They may only be considered for a genuinely non-commercial use if the complete licence and source conditions are satisfied.
 
 The project still needs a rights-cleared, multi-season source with adequate labelled match statistics for each competition/market. Do not combine competitions under a single league prior or claim that a sparse competition has a validated model.
+
+
+The event model withholds a competition-feature prediction until it has at least 100 labelled matches for that feature in that competition. This is a minimum availability gate, not a guarantee of calibration quality; the holdout report must still support each market line.
