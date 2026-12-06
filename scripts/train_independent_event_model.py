@@ -1,7 +1,8 @@
 """Train and evaluate independent corners/cards/first-half models."""
 from __future__ import annotations
-import argparse, json
+import argparse, json, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from predictivewinning.independent_event_model import load_event_matches, train_event_model
 from predictivewinning.data_licensing import validate_license_manifest
 
