@@ -1,6 +1,13 @@
 name: SportyBet live market feed
 
 on:
+  push:
+    branches: [feat/prediction-research-engine]
+    paths:
+      - "predictivewinning/sportybet.py"
+      - "scripts/sportybet_live_pipeline.py"
+      - "tests/test_sportybet_live_pipeline.py"
+      - ".github/workflows/sportybet-live-pipeline.yml"
   workflow_dispatch:
   schedule:
     - cron: "*/30 * * * *"
@@ -9,7 +16,7 @@ permissions:
   contents: read
 
 jobs:
-  capture:
+  test-and-capture:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -19,6 +26,8 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Run tests
+        run: pytest -q
       - name: Capture public fixtures and non-result markets
         run: python scripts/sportybet_live_pipeline.py --output data/sportybet-live-snapshot.json
       - uses: actions/upload-artifact@v4
