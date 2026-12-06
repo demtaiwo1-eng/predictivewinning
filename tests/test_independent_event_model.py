@@ -1,0 +1,54 @@
+from datetime import datetime, timedelta
+import pytest
+from predictivewinning.independent_event_model import (
+    FEATURES, IndependentEventModel, load_event_matches, train_event_model
+)
+
+def sample(n=420):
+    start=datetime(2024,1,1); rows=[]
+    for i in range(n):
+        h="Alpha" if i%2==0 else "Beta"; a="Beta" if h=="Alpha" else "Alpha"
+        rows.append({"date":start+timedelta(days=i),"competition":"League A",
+          "home_team":h,"away_team":a,
+          "home_corners":float(3+(i*7)%8),"away_corners":float(2+(i*5)%7),
+          "home_cards":float((i*3)%4),"away_cards":float((i*5)%3),
+          "half_time_home_goals":float((i*7)%3),"half_time_away_goals":float((i*11)%2)})
+    return rows
+
+def test_independent_rates_are_not_derived_from_goal_xg():
+    m=IndependentEventModel()
+    for row in sample(100): m.update(row)
+    pred=m.predict("League A","Alpha","Beta")
+    assert "home_corners_rate" in pred and "home_cards_rate" in pred
+    assert "home_first_half_goals_rate" in pred
+    assert pred["home_corners_rate"] != pred["home_first_half_goals_rate"]
+
+def test_competitions_are_isolated():
+    m=IndependentEventModel()
+    for row in sample(100):
+        m.update(row)
+    with pytest.raises(ValueError,match="Insufficient independent event history"):
+        m.predict("League B","Alpha","Beta")
+
+def test_chronological_backtest_and_market_metrics():
+    report=train_event_model(sample())
+    assert report["sample"]["total"]==420
+    assert "League A" in report["competition_metrics"]
+    metrics=report["competition_metrics"]["League A"]
+    assert "corners_over_8_5" in metrics
+    assert metrics["corners_over_8_5"]["raw"]["count"] > 0
+    assert metrics["cards_over_3_5"]["calibrated"]["count"] > 0
+
+def test_artifact_round_trip():
+    m=IndependentEventModel()
+    for row in sample(100): m.update(row)
+    a=m.predict("League A","Alpha","Beta")
+    restored=IndependentEventModel.from_dict(m.to_dict())
+    b=restored.predict("League A","Alpha","Beta")
+    assert a["home_corners_rate"]==pytest.approx(b["home_corners_rate"])
+
+def test_loader_requires_competition_and_event_labels(tmp_path):
+    p=tmp_path/"bad.csv"
+    p.write_text("date,home_team,away_team\n2024-01-01,A,B\n",encoding="utf-8")
+    with pytest.raises(ValueError,match="Missing required columns"):
+        load_event_matches(p)
