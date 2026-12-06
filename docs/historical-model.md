@@ -41,3 +41,6 @@ The report must be reviewed for sample size, class balance and calibration stabi
 
 
 Training now requires a licence manifest. Copy `docs/data-license-manifest.example.json` to `data/data-license-manifest.json`, fill it with the provider's actual licence evidence, and set `commercial_use`, `machine_learning_training` and `derived_model_deployment` to `true` only where the provider terms or written permission explicitly allow each use. This is a recorded rights gate, not a legal opinion.
+
+
+Choose `use_scope` as `private_noncommercial` or `commercial_public` in the licence manifest. A private non-commercial workflow requires explicit non-commercial, ML-training and derived-model deployment permission; a commercial/public workflow additionally requires explicit commercial permission. This prevents assuming the project's intended use.
