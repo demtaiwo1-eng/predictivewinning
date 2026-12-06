@@ -48,3 +48,17 @@ def test_csv_loader_requires_explicit_schema(tmp_path):
     p.write_text("Date,HomeTeam,AwayTeam,FTHG,FTAG\\n01/01/24,A,B,1,0\\n",encoding="utf-8")
     with pytest.raises(ValueError,match="missing columns"):
         load_matches(p)
+
+
+def test_model_artifact_round_trip_preserves_prediction():
+    original=HistoricalTeamModel()
+    for row in rows(80): original.update(row)
+    original.fit_calibration(
+        [original.predict("Alpha","Beta")["raw_probabilities"] for _ in range(30)],
+        [{"home_goals":2,"away_goals":1} for _ in range(30)]
+    )
+    restored=HistoricalTeamModel.from_dict(original.to_dict())
+    a=original.predict("Alpha","Beta")
+    b=restored.predict("Alpha","Beta")
+    assert a["home_xg"]==pytest.approx(b["home_xg"])
+    assert original.calibrated(a)==pytest.approx(restored.calibrated(b))
