@@ -33,8 +33,11 @@ Every match is predicted before its score updates team ratings. Matches on the s
 Run:
 
 \`\`\`bash
-python scripts/train_historical_model.py --input data/historical-results.csv --output data/historical-model-report.json
-python scripts/train_historical_model.py --input data/historical-results.csv --home "Team A" --away "Team B"
+python scripts/train_historical_model.py --input data/historical-results.csv --license-manifest data/data-license-manifest.json --output data/historical-model-report.json
+python scripts/train_historical_model.py --input data/historical-results.csv --license-manifest data/data-license-manifest.json --home "Team A" --away "Team B"
 \`\`\`
 
 The report must be reviewed for sample size, class balance and calibration stability by competition and season before probabilities are used for value screening. Good backtest metrics do not guarantee future performance. Do not treat a positive estimated EV as a guaranteed edge.
+
+
+Training now requires a licence manifest. Copy `docs/data-license-manifest.example.json` to `data/data-license-manifest.json`, fill it with the provider's actual licence evidence, and set `commercial_use`, `machine_learning_training` and `derived_model_deployment` to `true` only where the provider terms or written permission explicitly allow each use. This is a recorded rights gate, not a legal opinion.
