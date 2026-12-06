@@ -58,6 +58,31 @@ The experiment compares recency-decay and shrinkage settings on an early chronol
 
 Both scripts require an explicit licence manifest. The repository's combined manifest currently permits private non-commercial research only; do not use its data or derived models for commercial deployment without new verified permissions. Neither script changes approval thresholds, creates synthetic labels, approves fixtures, or requests a SportyBet share code.
 
+
+## England League One cards: source and holdout acquisition gate
+
+The near-pass market is **ENG_3_league-one / Cards Over 4.5**. Its latest report has 40 out-of-sample matches, 37 calibration matches and ECE 0.02784; the unchanged approval requirements are 50 test matches, 30 calibration matches, Brier and log loss better than baseline, ECE <= 0.05, and market-label freshness <= 365 days.
+
+Do not add rows from a compilation merely because it contains card columns. Each card observation must carry its own source ID, source URL and exact label definition, and the source registry must grant ML training permission for this competition and market.
+
+Current source findings:
+- `open-matchday` includes EFL League One card columns, but its disclaimer says upstream provider terms remain applicable. Its Football-Data provider explicitly excludes AI data-training projects. These rows are blocked from card-model training unless the rights holder provides separate written permission.
+- Football-Data.co.uk has League One match statistics, including bookings and red cards, but its current published policy excludes AI data-training projects. Do not use it to train or validate this model.
+- The Pappalardo/Massucco Wyscout dataset is CC BY 4.0, but its documented English coverage is the top division, not EFL League One.
+- The CC BY 4.0 English Football League results dataset has historical results and dates, not card labels. It can help verify fixture identities, not supply card totals.
+
+Audit a candidate source file before any model ingestion:
+
+```bash
+python scripts/audit_league_one_cards_sources.py \
+  --input data/league-one-cards-candidate.csv \
+  --registry docs/league-one-cards-source-registry.json
+```
+
+The candidate CSV must include `date,competition,home_team,away_team,home_cards,away_cards,cards_source_id,cards_source_url,cards_definition`. Only `yellow_plus_red` is accepted by the current schema. The script rejects unknown or out-of-scope sources, missing labels, bad/future dates and duplicate fixtures. It writes a source audit and an eligible-only CSV; its output is not an approval.
+
+**Current acquisition status: no independently licensed source has yet been verified for EFL League One aggregate card labels with ML-training permission.** The source registry deliberately admits zero of the known candidate sources. Do not lower gates or treat the near-pass as approved. The next valid route is a source with an explicit compatible licence or written permission covering this exact competition, card definition, ML training and derived model use.
+
 ## Live service diagnostics and market scanning
 
 Run a read-only check of the deployed service:
