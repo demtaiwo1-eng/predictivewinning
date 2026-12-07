@@ -86,7 +86,7 @@ def test_exact_price_outside_requested_odds_band_is_blocked():
     assert report["exact_market_matches"] == 1
     assert report["eligible_selection_count"] == 0
     assert report["selections"][0]["market_integrity_passed"] is False
-    assert any("2.80–5.00" in x for x in report["selections"][0]["blockers"])
+    assert any("2.80–3.60" in x for x in report["selections"][0]["blockers"])
 
 
 def test_naive_snapshot_timestamp_is_rejected():
