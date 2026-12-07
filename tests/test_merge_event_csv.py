@@ -27,3 +27,19 @@ def test_merge_rejects_conflicting_duplicate_labels(tmp_path):
         assert "Conflicting labels" in str(exc)
     else:
         raise AssertionError("Conflicting labels must fail closed")
+
+
+def test_merge_excludes_only_conflicting_field_and_reports_it(tmp_path):
+    a=tmp_path/"a.csv"; b=tmp_path/"b.csv"
+    base={"date":"2026-01-01","competition":"League X","home_team":"A","away_team":"B"}
+    write(a,[{**base,"half_time_home_goals":"0","half_time_away_goals":"1","home_corners":"5"}])
+    write(b,[{**base,"half_time_home_goals":"2","half_time_away_goals":"1","away_corners":"4"}])
+    conflicts=[]
+    rows=merge([a,b],conflict_policy="exclude",conflict_report=conflicts)
+    assert len(rows)==1
+    assert rows[0]["half_time_home_goals"]==""
+    assert rows[0]["half_time_away_goals"]=="1"
+    assert rows[0]["home_corners"]=="5"
+    assert rows[0]["away_corners"]=="4"
+    assert len(conflicts)==1
+    assert conflicts[0]["field"]=="half_time_home_goals"
