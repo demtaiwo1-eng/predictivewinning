@@ -24,6 +24,9 @@ on:
       - "tests/test_league_one_cards_sources.py"
       - "scripts/collect_league_one_cards_candidates.py"
       - "tests/test_league_one_cards_collector.py"
+      - "scripts/audit_event_market_eligibility.py"
+      - "tests/test_event_market_eligibility_audit.py"
+      - "tests/test_sportybet_upstream_diagnostics.py"
       - ".github/workflows/league-one-cards-source-audit.yml"
       - "docs/league-one-cards-source-registry.json"
       - "tests/test_data_licensing.py"
@@ -48,3 +51,5 @@ jobs:
       - run: pip install -r requirements.txt
       - run: pytest -q
       - run: python -m compileall -q predictivewinning scripts
+      - name: Audit per-competition event-market gates
+        run: python scripts/audit_event_market_eligibility.py --input data/independent-event-model.json --output data/event-market-eligibility-audit.json
