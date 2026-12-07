@@ -103,13 +103,12 @@ def scan(snapshot, model):
                     blocked.append(row)
                     continue
                 approved.append({
-                    "event_id": row["event_id"],
+                    **row,
                     "market_id": str(row["market_id"]),
-                    "specifier": row["specifier"],
                     "outcome_id": str(row["outcome_id"]),
-                    "model_probability": row["model_probability"],
                     "model_market_key": model_key,
                     "model_validation": gate,
+                    "validation_status": "validation_passed",
                 })
     return {
         "source": snapshot.get("source"),
