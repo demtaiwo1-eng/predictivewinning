@@ -19,3 +19,21 @@ def test_upstream_rejection_writes_explicit_empty_snapshot(monkeypatch, tmp_path
     assert payload["fixture_count"] == 0
     assert payload["fixtures"] == []
     assert payload["feed_error"]["code"] == "UPSTREAM_REJECTED"
+
+
+def test_fixture_window_and_page_limit_are_passed_to_public_feed(monkeypatch, tmp_path):
+    calls = {}
+    class CapturingClient:
+        def __init__(self): pass
+        def get_fixtures(self, timeline_hours=168, max_pages=10):
+            calls["timeline_hours"] = timeline_hours
+            calls["max_pages"] = max_pages
+            return {"captured_at": "2026-12-07T00:00:00+00:00", "fixture_count": 0, "fixtures": []}
+    output = tmp_path / "snapshot.json"
+    monkeypatch.setattr(pipeline, "SportyBetClient", CapturingClient)
+    monkeypatch.setattr(sys, "argv", [
+        "sportybet_live_pipeline.py", "--output", str(output), "--hours", "720", "--pages", "20"
+    ])
+    pipeline.main()
+    assert calls == {"timeline_hours": 720, "max_pages": 20}
+    assert json.loads(output.read_text(encoding="utf-8"))["fixture_count"] == 0
