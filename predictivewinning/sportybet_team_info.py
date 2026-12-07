@@ -88,9 +88,11 @@ def build_team_info_record(
     if not event_id:
         raise ValueError("Fixture has no SportyBet event ID")
 
-    event_match = re.search(r"\bID\s*:\s*(\d+)\b", str(page_header), re.IGNORECASE)
-    if not event_match or event_match.group(1) != event_id:
-        raise ValueError("Team-information page event ID does not match the live fixture")
+    provider_match = re.search(r"sr:match:(\d+)", str(source_url))
+    feed_match = re.fullmatch(r"sr:match:(\d+)", event_id)
+    if not provider_match or not feed_match or provider_match.group(1) != feed_match.group(1):
+        raise ValueError("Team-information URL provider match ID does not match the live fixture")
+    display_id_match = re.search(r"\bID\s*:\s*(\d+)\b", str(page_header), re.IGNORECASE)
 
     header = normalize_name(page_header)
     for side in ("home", "away"):
@@ -98,7 +100,6 @@ def build_team_info_record(
         if not team or team not in header:
             raise ValueError(f"Team-information page does not confirm fixture {side} team")
 
-    provider_match = re.search(r"sr:match:(\d+)", str(source_url))
     stamp = captured_at or datetime.now(timezone.utc).isoformat()
     home = [item for item in home_form if item]
     away = [item for item in away_form if item]
@@ -114,7 +115,8 @@ def build_team_info_record(
         "source_url": source_url,
         "source_type": "public_sportybet_match_details_ui",
         "source_provider": "embedded match-information provider not independently confirmed",
-        "provider_match_id": provider_match.group(1) if provider_match else None,
+        "provider_match_id": provider_match.group(1),
+        "sportybet_display_id": display_id_match.group(1) if display_id_match else None,
         "recent_form": {
             "home": home,
             "away": away,
