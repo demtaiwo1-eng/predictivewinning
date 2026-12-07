@@ -16,6 +16,7 @@
 </section>
 <section class="panel" style="margin-top:18px"><h2>Accumulator calculator</h2><p class="muted">Enter actual decimal odds and your estimated probability for each leg. This calculator does not verify SportyBet prices.</p><div class="fields"><div class="field"><label>Decimal odds (comma-separated)</label><input id="odds" placeholder="1.45, 1.62, 1.80"></div><div class="field"><label>Probability % (comma-separated)</label><input id="probs" placeholder="78, 70, 62"></div></div><button class="btn" id="calc">Calculate combined odds</button><div id="accum" class="history"></div></section>
 <section class="panel" style="margin-top:18px"><h2>Today’s kickoff shortlist</h2><p class="muted">Upload a fresh SportyBet public-fixture JSON snapshot. The app filters out started games and builds up to two alternative two-leg proposals for each local cutoff: 5:30 pm and 6:00 pm.</p><div class="fields"><div class="field"><label>Fixture and market snapshot (.json)</label><input id="snapshotFile" type="file" accept="application/json,.json"></div></div><button class="btn" id="buildShortlist">Build kickoff shortlist</button><pre id="shortlistOutput" class="history" aria-live="polite"></pre><p class="muted">No booking codes are generated here. SportyBet issues a code only after you add and confirm selections in its own betslip.</p></section>
+<section class="panel" style="margin-top:18px"><h2>Live market research feed</h2><p class="muted">Automatically refreshed fixture predictions. Every result is shown with its real validation status; pending or blocked estimates are not presented as verified picks.</p><button class="btn" id="refreshPredictions">Refresh predictions</button><div id="predictionSummary" class="muted" aria-live="polite"></div><div id="predictionFeed" style="display:grid;gap:10px;margin-top:12px"></div></section>
 <section class="panel" style="margin-top:18px"><h2>Prediction audit trail</h2><p class="muted">New model analyses are recorded locally by the API as pending predictions. Settlements and historical performance must be verified before publishing.</p><button class="btn" id="historyBtn">Load history</button><div id="history" class="history"></div></section>
 <div class="notice">18+ only. Football outcomes are uncertain. A 10,000+ accumulator is exceptionally high risk; no model can guarantee a win. Never stake money you cannot afford to lose.</div>
 <footer class="footer">PredictiveWinning · Transparent research prototype · No bookmaker account access or bet placement.</footer></main>
@@ -25,4 +26,28 @@ $('analyse').onclick=async()=>{const btn=$('analyse');btn.disabled=true;$('statu
 $('calc').onclick=()=>{const odds=$('odds').value.split(',').map(Number),probs=$('probs').value.split(',').map(x=>Number(x)/100);if(!odds.length||odds.some(x=>!Number.isFinite(x)||x<=1)||probs.length!==odds.length||probs.some(x=>!Number.isFinite(x)||x<0||x>1)){$('accum').textContent='Check that odds are >1 and probabilities are 0–100, with matching leg counts.';return}const combined=odds.reduce((a,b)=>a*b,1),p=probs.reduce((a,b)=>a*b,1);$('accum').textContent='Combined odds: '+combined.toFixed(2)+'\nNaive independent probability: '+pct(p)+'\nCaution: correlated selections invalidate the simple multiplication assumption.'};
 $('buildShortlist').onclick=async()=>{const file=$('snapshotFile').files[0];if(!file){$('shortlistOutput').textContent='Choose a fresh JSON snapshot first.';return}const btn=$('buildShortlist');btn.disabled=true;$('shortlistOutput').textContent='Checking kickoff times, odds and model probabilities…';try{const snapshot=JSON.parse(await file.text());const r=await fetch('/api/kickoff-shortlists',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({snapshot})});const d=await r.json();if(!r.ok)throw Error(d.error);$('shortlistOutput').textContent=JSON.stringify(d,null,2)}catch(e){$('shortlistOutput').textContent='Could not build shortlist: '+e.message}finally{btn.disabled=false}};
 $('historyBtn').onclick=async()=>{try{const r=await fetch('/api/history');const d=await r.json();$('history').textContent=d.predictions.length?JSON.stringify(d.predictions,null,2):'No recorded predictions yet.'}catch(e){$('history').textContent=e.message}};
+$('refreshPredictions').onclick=loadPredictions;
+async function loadPredictions(){
+ const button=$('refreshPredictions'), summary=$('predictionSummary'), feed=$('predictionFeed');
+ button.disabled=true; summary.textContent='Loading latest predictions…'; feed.replaceChildren();
+ try{
+  const response=await fetch('/api/predictions',{cache:'no-store'}), data=await response.json();
+  if(!response.ok) throw new Error(data.error||'Prediction feed unavailable');
+  if(!data.available){summary.textContent=data.message||'No live feed is available yet.';return}
+  const counts=data.status_counts||{};
+  summary.textContent=(data.prediction_count||0)+' predictions · '+Object.entries(counts).map(([k,v])=>k.replaceAll('_',' ')+': '+v).join(' · ')+' · Updated '+(data.generated_at||'time unavailable');
+  if(!data.predictions.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='No market predictions in the latest scan.';feed.append(empty);return}
+  for(const item of data.predictions){
+   const card=document.createElement('article');card.className='metric';
+   const title=document.createElement('b');title.style.fontSize='16px';title.textContent=[item.home_team,item.away_team].filter(Boolean).join(' vs ')||'Fixture details unavailable';
+   const meta=document.createElement('div');meta.className='muted';meta.textContent=[item.competition,item.kickoff,item.market_name,item.selection].filter(Boolean).join(' · ');
+   const detail=document.createElement('div');detail.style.marginTop='6px';detail.textContent='Model probability: '+(Number.isFinite(Number(item.model_probability))?(Number(item.model_probability)*100).toFixed(1)+'%':'not supplied')+' · Odds: '+(item.odds??'not supplied')+' · Status: '+String(item.validation_status||'unknown').replaceAll('_',' ');
+   const reason=document.createElement('div');reason.className='muted';reason.style.marginTop='4px';reason.textContent=item.blocked_reason||item.display_note||'No additional validation note.';
+   card.append(title,meta,detail,reason);feed.append(card);
+  }
+ }catch(error){summary.textContent=error.message}
+ finally{button.disabled=false}
+}
+loadPredictions();
+
 </script></body></html>
