@@ -29,3 +29,10 @@ def test_audit_separates_model_gate_from_live_selection_qualification():
     assert report["selection_status"] == "research_gate_pass_only_live_odds_required"
     assert report["booking_code"] is None
     assert report["wager_placed"] is False
+
+
+def test_audit_reports_the_unchanged_2_80_to_3_60_odds_band():
+    report = build_report({"version": "test-v1", "competitions": {}, "market_gates": {}})
+    requirements = report["selection_requirements"]
+    assert "2.80 and 3.60 inclusive" in requirements[1]
+    assert "5.00" not in requirements[1]
