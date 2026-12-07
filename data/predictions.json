@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-07T21:40:35.531514+00:00",
+  "generated_at": "2026-12-07T21:47:52.943848+00:00",
   "source": "SportyBet Nigeria public web feed (undocumented; unsupported)",
   "source_error": null,
-  "captured_at": "2026-12-07T21:39:53.194131+00:00",
+  "captured_at": "2026-12-07T21:47:16.378347+00:00",
   "fixture_count": 313,
   "fixtures": [
     {
@@ -17321,7 +17321,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -17351,7 +17351,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -18359,7 +18359,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -18407,7 +18407,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -18455,7 +18455,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -18503,7 +18503,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -19557,7 +19557,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -19605,7 +19605,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -19653,7 +19653,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -23285,7 +23285,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -23334,7 +23334,7 @@
       "exact_live_price": null,
       "market_blockers": [
         "market is not active or status is missing",
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -23383,7 +23383,7 @@
       "exact_live_price": null,
       "market_blockers": [
         "market is not active or status is missing",
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -24258,7 +24258,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -24306,7 +24306,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -24354,7 +24354,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -24384,7 +24384,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -24414,7 +24414,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -24444,7 +24444,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -24474,7 +24474,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -24504,7 +24504,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -24534,7 +24534,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -24564,7 +24564,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -24594,7 +24594,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -36926,7 +36926,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -36972,7 +36972,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -37018,7 +37018,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -37064,7 +37064,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -37110,7 +37110,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -37156,7 +37156,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -38055,7 +38055,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -38105,7 +38105,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -38155,7 +38155,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -38205,7 +38205,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -39146,7 +39146,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -39194,7 +39194,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -39242,7 +39242,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -39290,7 +39290,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -39320,7 +39320,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -39350,7 +39350,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -40521,7 +40521,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -40571,7 +40571,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -40619,7 +40619,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -40667,7 +40667,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -40713,7 +40713,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -40759,7 +40759,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -42536,7 +42536,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -42584,7 +42584,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -42632,7 +42632,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -42680,7 +42680,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -43309,7 +43309,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -43359,7 +43359,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -43409,7 +43409,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -43459,7 +43459,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -43987,7 +43987,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -44035,7 +44035,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -44083,7 +44083,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -44131,7 +44131,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -44760,7 +44760,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -44810,7 +44810,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -44858,7 +44858,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -44906,7 +44906,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -47950,7 +47950,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -47996,7 +47996,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -48042,7 +48042,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -48088,7 +48088,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -48178,7 +48178,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -48226,7 +48226,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -48274,7 +48274,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -48322,7 +48322,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -48370,7 +48370,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -48400,7 +48400,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -48430,7 +48430,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -49255,7 +49255,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -49303,7 +49303,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -49351,7 +49351,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -49760,7 +49760,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -49790,7 +49790,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -50378,7 +50378,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -50424,7 +50424,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -50986,7 +50986,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -51034,7 +51034,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -51082,7 +51082,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -51130,7 +51130,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -51857,7 +51857,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -51907,7 +51907,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -51955,7 +51955,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -52003,7 +52003,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -52033,7 +52033,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -52063,7 +52063,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -52740,7 +52740,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -52786,7 +52786,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -53604,7 +53604,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -53652,7 +53652,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -53700,7 +53700,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -53748,7 +53748,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -54377,7 +54377,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -54427,7 +54427,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -54477,7 +54477,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -54527,7 +54527,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -55089,7 +55089,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -55137,7 +55137,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -55185,7 +55185,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -55233,7 +55233,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -55893,7 +55893,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -55941,7 +55941,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -55989,7 +55989,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -56037,7 +56037,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -57100,7 +57100,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -57148,7 +57148,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -57196,7 +57196,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -57242,7 +57242,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -57288,7 +57288,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -61511,7 +61511,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -61541,7 +61541,7 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "live odds are outside the required 2.80\u20135.00 selection range"
+        "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
