@@ -18,6 +18,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.build_deep_odds_research import build_candidates
 from scripts.validate_market_prices import validate
+from scripts.run_expert_panel import review_selections
 
 
 def selection_key(row: dict) -> tuple[str, str, str, str]:
@@ -66,7 +67,9 @@ def run(args) -> dict:
 
     research = build_candidates(snapshot, scan)
     validation = validate(snapshot, scan)
-    eligible = eligible_approved_selections(scan, validation)
+    exact_eligible = eligible_approved_selections(scan, validation)
+    panel = review_selections(exact_eligible)
+    eligible = panel["approved_selections"]
 
     report = {
         "status": "research_complete_no_share_code_requested",
@@ -79,7 +82,12 @@ def run(args) -> dict:
         "bookmaker_consensus_only_count": research.get("market_consensus_only_count", 0),
         "scanner_approved_count": len(scan.get("approved_selections", [])),
         "exact_live_eligible_count": validation.get("eligible_selection_count", 0),
-        "intersection_eligible_count": len(eligible),
+        "intersection_eligible_count": len(exact_eligible),
+        "expert_panel_size": panel["panel_size"],
+        "expert_panel_reviewed_count": panel["reviewed_selection_count"],
+        "expert_panel_passed_count": panel["panel_passed_count"],
+        "expert_panel": panel,
+        "selection_limit": 12,
         "share_code_requested": False,
         "share_code": None,
         "wager_placed": False,
@@ -92,9 +100,13 @@ def run(args) -> dict:
     if not snapshot.get("fixtures"):
         report["status"] = "blocked_empty_live_fixture_snapshot"
         report["blockers"].append("No current fixtures were captured; stale data is not reused.")
-    if not eligible:
+    if not exact_eligible:
         report["blockers"].append(
             "No selection passed both the independent model gate and exact live market/price reconciliation."
+        )
+    elif not eligible:
+        report["blockers"].append(
+            "No exact-live-eligible selection passed all four 10-reviewer specialist teams in the 40-perspective panel."
         )
 
     _write_json(args.approved_output, {"selections": eligible})
