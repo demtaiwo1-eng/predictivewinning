@@ -6,9 +6,10 @@ from predictivewinning.sportybet import validate_and_book
 
 
 class FakeClient:
-    def __init__(self, fixture_status="not start", market_status="0"):
+    def __init__(self, fixture_status="not start", market_status="0", odds=3.0):
         self.fixture_status = fixture_status
         self.market_status = market_status
+        self.odds = odds
         self.share_called = False
 
     def get_fixtures(self, **kwargs):
@@ -28,7 +29,7 @@ class FakeClient:
                     "outcomes": [{
                         "outcome_id": "over",
                         "name": "Over 4.5",
-                        "odds": 3.0,
+                        "odds": self.odds,
                         "active": True,
                     }],
                 }],
@@ -79,4 +80,14 @@ def test_share_request_is_blocked_when_live_fixture_or_market_not_active(
 
     assert result["status"] == "validation_failed_no_booking_created"
     assert any(expected_fragment in error for error in result["errors"])
+    assert client.share_called is False
+
+
+
+def test_live_odds_above_five_block_share_request():
+    client = FakeClient(odds=5.01)
+    result = validate_and_book(client, [selection()])
+
+    assert result["status"] == "validation_failed_no_booking_created"
+    assert any("outside the 2.80–5.00 booking range" in error for error in result["errors"])
     assert client.share_called is False
