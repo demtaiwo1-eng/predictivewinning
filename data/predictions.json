@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-07T12:29:38.929214+00:00",
+  "generated_at": "2026-12-07T12:44:01.296288+00:00",
   "source": "SportyBet Nigeria public web feed (undocumented; unsupported)",
   "source_error": null,
-  "captured_at": "2026-12-07T12:28:52.995729+00:00",
+  "captured_at": "2026-12-07T12:43:31.944984+00:00",
   "fixture_count": 319,
   "fixtures": [
     {
@@ -5752,7 +5752,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.51,
+      "odds": 1.52,
       "model_probability": 0.602868,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -5774,13 +5774,13 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.08967,
+      "expected_value": -0.083641,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "live_price_research_only",
       "availability_tier": "live_market_research",
       "is_bet": false,
       "market_integrity_passed": true,
-      "exact_live_price": 1.51,
+      "exact_live_price": 1.52,
       "market_blockers": [],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -6418,7 +6418,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.53,
+      "odds": 1.52,
       "model_probability": 0.632613,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -6442,13 +6442,13 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.032102,
+      "expected_value": -0.038428,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "live_price_research_only",
       "availability_tier": "live_market_research",
       "is_bet": false,
       "market_integrity_passed": true,
-      "exact_live_price": 1.53,
+      "exact_live_price": 1.52,
       "market_blockers": [],
       "model_validation_passed": false,
       "positive_expected_value": false,
