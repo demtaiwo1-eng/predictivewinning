@@ -26,7 +26,9 @@ async function load(){
   summary.textContent=(d.fixture_count||0)+' upcoming fixtures · '+(d.prediction_count||0)+' model estimates · Updated '+(d.generated_at||'unknown time')+(d.source_error?' · Bookmaker feed: '+d.source_error.message:'');
   const items=d.predictions||[];
   if(!items.length){addText(feed,'p','No model estimates are currently available. Fixture retrieval and model coverage are checked separately.','muted');return}
-  for(const item of items){
+  const visibleItems=items.slice(0,60);
+  if(items.length>visibleItems.length) summary.textContent += ' · Showing first '+visibleItems.length+' research estimates';
+  for(const item of visibleItems){
    const card=document.createElement('article');card.className='card';
    addText(card,'b',[item.home_team,item.away_team].filter(Boolean).join(' vs ')||'Fixture');
    addText(card,'div',[item.competition,item.kickoff,item.market_name,item.selection].filter(Boolean).join(' · '),'meta');
