@@ -13,9 +13,6 @@ on:
       - "data/independent-event-model.json"
       - "predictivewinning/sportybet.py"
       - "predictivewinning/open_matchday_fixtures.py"
-      - "predictivewinning/api_football_odds.py"
-      - "scripts/fetch_api_football_odds.py"
-      - "scripts/audit_api_football_qualified_odds.py"
       - "scripts/audit_event_market_eligibility.py"
       - "scripts/sportybet_live_pipeline.py"
       - "scripts/build_deep_odds_research.py"
@@ -39,8 +36,10 @@ on:
       - "tests/test_sportybet_catalog_pagination.py"
       - "tests/test_sportybet_upstream_diagnostics.py"
       - "tests/test_open_matchday_fixtures.py"
-      - "tests/test_api_football_odds.py"
-      - "tests/test_api_football_qualified_odds.py"
+      - "scripts/import_manual_odds.py"
+      - "scripts/run_keyless_research.py"
+      - "scripts/audit_market_snapshot.py"
+      - "tests/test_import_manual_odds.py"
       - "tests/test_event_market_eligibility_audit.py"
       - "tests/test_non_result_scanner.py"
       - "tests/test_market_price_validation.py"
@@ -81,7 +80,7 @@ jobs:
         run: python scripts/sportybet_live_pipeline.py --hours 720 --pages 100 --output data/sportybet-live-snapshot.json
       - name: Run independent non-result market scanner
         run: python scripts/scan_non_result_markets.py --output data/non-result-market-scan.json --approved-output data/model-approved-selections.json --snapshot data/sportybet-live-snapshot.json
-      - name: Build 2.00–5.00 deep-odds research with market consensus and opposing model analysis
+      - name: Build 2.80–5.00 deep-odds research with market consensus and opposing model analysis
         run: python scripts/build_deep_odds_research.py --snapshot data/sportybet-live-snapshot.json --model-scan data/non-result-market-scan.json --output data/deep-odds-research.json
       - name: Reconcile exact SportyBet market IDs, outcomes and live prices
         run: python scripts/validate_market_prices.py --snapshot data/sportybet-live-snapshot.json --scan data/non-result-market-scan.json --output data/market-price-validation.json
