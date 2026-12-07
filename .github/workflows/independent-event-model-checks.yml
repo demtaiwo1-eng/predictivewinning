@@ -5,6 +5,7 @@ on:
     branches: [feat/prediction-research-engine]
     paths:
       - "predictivewinning/independent_event_model.py"
+      - "predictivewinning/sportybet_team_info.py"
       - "predictivewinning/data_licensing.py"
       - "predictivewinning/markets.py"
       - "scripts/train_independent_event_model.py"
@@ -19,6 +20,8 @@ on:
       - "scripts/build_kickoff_slips.py"
       - "app.py"
       - "tests/test_independent_event_model.py"
+      - "tests/test_sportybet_team_info.py"
+      - "tests/test_deep_odds_research.py"
       - "tests/test_market_model_experiments.py"
       - "scripts/audit_league_one_cards_sources.py"
       - "tests/test_league_one_cards_sources.py"
