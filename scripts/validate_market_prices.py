@@ -67,8 +67,8 @@ def validate(snapshot, scan, now=None):
                str(candidate.get("outcome_id") or ""))
         matches = lookup.get(key, [])
         reasons = list(reasons_global)
-        if not all(key):
-            reasons.append("one or more exact market identifiers are missing")
+        if not (key[0] and key[1] and key[3]):
+            reasons.append("event, market or outcome identifier is missing")
         if len(matches) != 1:
             reasons.append("market identity is missing or ambiguous in captured snapshot")
             fixture = market = outcome = None
@@ -122,7 +122,7 @@ def validate(snapshot, scan, now=None):
 
         market_blockers = {
             "snapshot timestamp is in the future", "snapshot is older than 15 minutes",
-            "snapshot timestamp is missing or invalid", "fixture is not confirmed upcoming",
+            "snapshot timestamp is missing or invalid", "event, market or outcome identifier is missing", "fixture is not confirmed upcoming",
             "fixture kickoff has passed", "fixture kickoff is missing or invalid",
             "fixture kickoff is missing or has passed", "market is not active or status is missing",
             "outcome is not active", "live odds are outside valid decimal-price bounds",
