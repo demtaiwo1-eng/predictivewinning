@@ -1,0 +1,116 @@
+{
+  "generated_from_model": "data/independent-event-model.json",
+  "model_version": "independent-event-model-v1",
+  "competition_count": 108,
+  "competitions_with_passing_market_gate": 5,
+  "passing_competitions": [
+    {
+      "competition": "ITA_2_serie-b",
+      "passing_markets": [
+        {
+          "market": "first_half_goals_over_1_5",
+          "test_matches": 565,
+          "calibration_matches": 558,
+          "brier": 0.2310492360633682,
+          "baseline_brier": 0.23166095750350185,
+          "log_loss": 0.6548132116484255,
+          "baseline_log_loss": 0.6564306913398507,
+          "ece": 0.025265601486423886,
+          "data_age_days": 331,
+          "latest_label_date": "2026-01-10"
+        }
+      ]
+    },
+    {
+      "competition": "AUT_1_bundesliga",
+      "passing_markets": [
+        {
+          "market": "first_half_goals_over_0_5",
+          "test_matches": 476,
+          "calibration_matches": 597,
+          "brier": 0.18265907990995434,
+          "baseline_brier": 0.182790388853585,
+          "log_loss": 0.5515605660936582,
+          "baseline_log_loss": 0.5522102519882175,
+          "ece": 0.022433264459258126,
+          "data_age_days": 304,
+          "latest_label_date": "2026-02-06"
+        }
+      ]
+    },
+    {
+      "competition": "ENG_5_national-league",
+      "passing_markets": [
+        {
+          "market": "first_half_goals_over_0_5",
+          "test_matches": 1143,
+          "calibration_matches": 1039,
+          "brier": 0.18797998768031732,
+          "baseline_brier": 0.18895971026591035,
+          "log_loss": 0.5635471963376951,
+          "baseline_log_loss": 0.5655609149445752,
+          "ece": 0.020148862154427516,
+          "data_age_days": 9,
+          "latest_label_date": "2026-11-28"
+        },
+        {
+          "market": "first_half_goals_over_1_5",
+          "test_matches": 1143,
+          "calibration_matches": 1039,
+          "brier": 0.22558862151146752,
+          "baseline_brier": 0.2276061807436503,
+          "log_loss": 0.6430500144482466,
+          "baseline_log_loss": 0.6476793566619671,
+          "ece": 0.013984854104049644,
+          "data_age_days": 9,
+          "latest_label_date": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "competition": "NED_1_eredivisie",
+      "passing_markets": [
+        {
+          "market": "first_half_goals_over_1_5",
+          "test_matches": 481,
+          "calibration_matches": 463,
+          "brier": 0.24728297675516428,
+          "baseline_brier": 0.24987680217698455,
+          "log_loss": 0.687721523391835,
+          "baseline_log_loss": 0.6929336047960831,
+          "ece": 0.03432360958035334,
+          "data_age_days": 8,
+          "latest_label_date": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "competition": "SCO_1_premiership",
+      "passing_markets": [
+        {
+          "market": "first_half_goals_over_0_5",
+          "test_matches": 228,
+          "calibration_matches": 230,
+          "brier": 0.14175433862456216,
+          "baseline_brier": 0.14915005318703953,
+          "log_loss": 0.45960397826129856,
+          "baseline_log_loss": 0.4794217980007945,
+          "ece": 0.04646040307568943,
+          "data_age_days": 5,
+          "latest_label_date": "2026-12-02"
+        }
+      ]
+    }
+  ],
+  "market_counts": {
+    "first_half_goals_over_1_5": 3,
+    "first_half_goals_over_0_5": 3
+  },
+  "odds_filter": {
+    "minimum": 2.8,
+    "maximum": 5
+  },
+  "selection_qualification": "NOT_ESTABLISHED_LIVE_ODDS_AND_EXACT_SPORTYBET_MARKET_IDS_REQUIRED",
+  "booking_code": null,
+  "wager_placed": false
+}
