@@ -66,7 +66,7 @@ def build_report(scan: dict[str, Any], fixture_feed: dict[str, Any] | None = Non
 
     for row in scan.get("blocked_value_or_price", []):
         if isinstance(row, dict):
-            predictions.append({**row, "validation_status": _status(row), "is_bet": False})
+            predictions.append(enrich({**row, "validation_status": _status(row)}, "live_market_research"))
 
     # The scanner intentionally stores only exact identifiers for validation-passed
     # selections. Preserve those identifiers and probabilities; never invent fixture
