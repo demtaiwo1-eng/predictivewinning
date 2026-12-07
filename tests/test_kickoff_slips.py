@@ -96,3 +96,60 @@ def test_shortlist_enriches_fixtures_from_server_side_event_model(tmp_path, monk
     assert rows[0]["event_id"] == "sporty-event-1"
     assert rows[0]["market_id"] == "corners"
     assert rows[0]["model_probability"] > 0
+
+
+def test_raw_sportybet_feed_requires_exact_passed_market_gate(tmp_path, monkeypatch):
+    class ApprovedModel:
+        @classmethod
+        def from_dict(cls, data): return cls()
+        def predict(self, competition, home, away, country=None):
+            return {
+                "first_half_goals_over_1_5": 0.42,
+                "market_gates": {"first_half_goals_over_1_5": {
+                    "passed": True, "test_matches": 228, "calibration_matches": 230,
+                    "brier": 0.20, "baseline_brier": 0.23,
+                    "log_loss": 0.60, "baseline_log_loss": 0.65,
+                    "ece": 0.03, "data_age_days": 5,
+                }},
+            }
+    import scripts.build_kickoff_slips as module
+    monkeypatch.setattr(module, "IndependentEventModel", ApprovedModel)
+    artifact = tmp_path / "model.json"; artifact.write_text("{}", encoding="utf-8")
+    monkeypatch.setenv("INDEPENDENT_EVENT_MODEL_PATH", str(artifact))
+    data = {"captured_at": "2026-12-06T17:10:00+01:00", "fixtures": [{
+        "event_id": "sporty-1", "home": "Home A", "away": "Away A",
+        "league": "Premiership", "country": "Scotland",
+        "kickoff": "2026-12-06T17:25:00+01:00", "status": "not start",
+        "markets": [{"market_id": "exact-market", "name": "1st Half - Total Goals",
+            "specifier": "total=1.5", "status": "0",
+            "outcomes": [{"outcome_id": "exact-outcome", "name": "Over 1.5",
+                "odds": 2.90, "active": True}]}],
+    }]}
+    rows = module.candidate_rows(data, datetime.fromisoformat("2026-12-06T17:15:00+01:00"))
+    assert len(rows) == 1
+    assert rows[0]["market_id"] == "exact-market"
+    assert rows[0]["outcome_id"] == "exact-outcome"
+    assert rows[0]["model_validation"]["passed"] is True
+    assert rows[0]["model_market_key"] == "first_half_goals_over_1_5"
+
+
+def test_raw_sportybet_feed_blocks_market_without_passed_gate(tmp_path, monkeypatch):
+    class BlockedModel:
+        @classmethod
+        def from_dict(cls, data): return cls()
+        def predict(self, competition, home, away, country=None):
+            return {"market_gates": {"first_half_goals_over_1_5": {"passed": False}}}
+    import scripts.build_kickoff_slips as module
+    monkeypatch.setattr(module, "IndependentEventModel", BlockedModel)
+    artifact = tmp_path / "model.json"; artifact.write_text("{}", encoding="utf-8")
+    monkeypatch.setenv("INDEPENDENT_EVENT_MODEL_PATH", str(artifact))
+    data = {"captured_at": "2026-12-06T17:10:00+01:00", "fixtures": [{
+        "event_id": "sporty-2", "home": "Home A", "away": "Away A",
+        "league": "Premiership", "country": "Scotland",
+        "kickoff": "2026-12-06T17:25:00+01:00", "status": "not start",
+        "markets": [{"market_id": "exact-market", "name": "1st Half - Total Goals",
+            "specifier": "total=1.5", "status": "0",
+            "outcomes": [{"outcome_id": "exact-outcome", "name": "Over 1.5",
+                "odds": 3.0, "active": True}]}],
+    }]}
+    assert module.candidate_rows(data, datetime.fromisoformat("2026-12-06T17:15:00+01:00")) == []
