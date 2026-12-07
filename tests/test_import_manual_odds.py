@@ -65,3 +65,17 @@ def test_rejects_conflicting_fixture_metadata(tmp_path):
     write_csv(path, [sample(), sample(home="Rangers")])
     with pytest.raises(ValueError, match="conflicting fixture metadata"):
         build_snapshot(path)
+
+
+def test_manual_snapshot_never_enables_share_code_or_staking(tmp_path):
+    from datetime import datetime, timezone
+    from scripts.audit_market_snapshot import build_audit
+    path = tmp_path / "odds.csv"
+    write_csv(path, [sample()])
+    captured = datetime.now(timezone.utc)
+    snapshot = build_snapshot(path, captured)
+    report = build_audit(snapshot, captured)
+    assert report["share_code_generation_enabled"] is False
+    assert report["booking_compatible"] is False
+    assert report["automatic_staking_enabled"] is False
+    assert report["booking_code"] is None
