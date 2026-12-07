@@ -105,6 +105,8 @@ def test_raw_sportybet_feed_requires_exact_passed_market_gate(tmp_path, monkeypa
         def predict(self, competition, home, away, country=None):
             return {
                 "first_half_goals_over_1_5": 0.42,
+                "home_first_half_goals_rate": 0.7,
+                "away_first_half_goals_rate": 0.6,
                 "market_gates": {"first_half_goals_over_1_5": {
                     "passed": True, "test_matches": 228, "calibration_matches": 230,
                     "brier": 0.20, "baseline_brier": 0.23,
@@ -138,7 +140,9 @@ def test_raw_sportybet_feed_blocks_market_without_passed_gate(tmp_path, monkeypa
         @classmethod
         def from_dict(cls, data): return cls()
         def predict(self, competition, home, away, country=None):
-            return {"market_gates": {"first_half_goals_over_1_5": {"passed": False}}}
+            return {"first_half_goals_over_1_5": 0.42, "home_first_half_goals_rate": 0.7,
+                    "away_first_half_goals_rate": 0.6,
+                    "market_gates": {"first_half_goals_over_1_5": {"passed": False}}}
     import scripts.build_kickoff_slips as module
     monkeypatch.setattr(module, "IndependentEventModel", BlockedModel)
     artifact = tmp_path / "model.json"; artifact.write_text("{}", encoding="utf-8")
