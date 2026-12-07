@@ -25,6 +25,7 @@ on:
       - "scripts/selection_readiness_audit.py"
       - "scripts/complete_betting_code_pipeline.py"
       - "tests/test_complete_betting_code_pipeline.py"
+      - "tests/test_sportybet_share_validation.py"
       - "tests/test_audit.py"
       - "tests/test_app.py"
       - "tests/test_sportybet_live_pipeline.py"
