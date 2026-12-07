@@ -141,8 +141,8 @@ class SportyBetClient:
     def create_share_code(self, selections):
         if not SHARE_CODE_ENABLED:
             raise SportyBetError("SHARE_CODE_DISABLED", "Non-staking share-code generation is disabled by configuration.")
-        if not selections or len(selections) > 20:
-            raise SportyBetError("INVALID_SELECTION_COUNT", "A share slip must contain 1–20 selections.")
+        if not selections or len(selections) > 12:
+            raise SportyBetError("INVALID_SELECTION_COUNT", "A share slip must contain 1–12 selections.")
         payload = {"selections":[{"eventId":s["event_id"],"marketId":s["market_id"],
             "specifier":s.get("specifier"),"outcomeId":s["outcome_id"]} for s in selections]}
         # Non-staking share reservation. Single attempt; never retry this POST.
@@ -203,9 +203,9 @@ def validate_and_book(client, selections):
         if not outcome or not outcome["active"]:
             errors.append(f"Leg {i}: exact outcome is unavailable."); continue
         odds = outcome["odds"]
-        if odds < 2.80 or odds > 5.00:
+        if odds < 2.80 or odds > 3.60:
             errors.append(
-                f"Leg {i}: live odds {odds:.2f} are outside the 2.80–5.00 booking range."
+                f"Leg {i}: live odds {odds:.2f} are outside the 2.80–3.60 booking range."
             ); continue
         try: probability = float(s["model_probability"])
         except (KeyError,TypeError,ValueError): probability = 0
