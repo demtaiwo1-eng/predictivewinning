@@ -12,7 +12,8 @@ on:
       - "scripts/evaluate_goal_model_gates.py"
       - "predictivewinning/historical_model.py"
       - "docs/openfootball-cc0-license.json"
-      - "tests/test_openfootball_collector.py"\n      - "tests/test_historical_model.py"
+      - "tests/test_openfootball_collector.py"
+      - "tests/test_historical_model.py"
       - ".github/workflows/openfootball-cc0-data.yml"
 
 permissions:
