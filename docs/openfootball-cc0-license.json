@@ -1,0 +1,18 @@
+{
+  "source_name": "OpenFootball football.json — English League One",
+  "source_url": "https://github.com/openfootball/football.json",
+  "license": "CC0-1.0",
+  "license_evidence_url": "https://github.com/openfootball/football.json/blob/master/LICENSE.md",
+  "permission_verified_by": "CC0-1.0 public-domain dedication published in the source repository LICENSE.md",
+  "accessed_on": "2026-12-07",
+  "use_scope": "commercial_public",
+  "commercial_use": true,
+  "noncommercial_use": true,
+  "machine_learning_training": true,
+  "derived_model_deployment": true,
+  "redistribute_raw_data": true,
+  "attribution_text": "OpenFootball football.json (CC0-1.0), https://github.com/openfootball/football.json",
+  "competitions": ["ENG_3_league-one"],
+  "approval_letter_required": false,
+  "scope_note": "This manifest covers only the repository's CC0-licensed match fixture/result dataset. It does not grant rights to third-party trademarks, logos, images, or unrelated provider data."
+}
