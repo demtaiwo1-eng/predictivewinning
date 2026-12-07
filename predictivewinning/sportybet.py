@@ -63,14 +63,18 @@ class SportyBetClient:
                 raise SportyBetError("NETWORK_OR_PARSE_ERROR", str(exc)) from exc
         raise SportyBetError("NETWORK_ERROR", "SportyBet request failed.")
 
-    def get_fixtures(self, timeline_hours=168, max_pages=10, market_ids=None):
+    def get_fixtures(self, timeline_hours=720, max_pages=100, market_ids=None, page_size=100):
         market_ids = market_ids or NON_RESULT_MARKET_IDS
         timeline_hours = max(12, min(int(timeline_hours), 720))
         fixtures, captured = [], datetime.now(timezone.utc).isoformat()
-        for page in range(1, max(1, min(int(max_pages), 20)) + 1):
+        page_size = max(20, min(int(page_size), 100))
+        max_pages = max(1, min(int(max_pages), 100))
+        seen_events = set()
+        pages_fetched = 0
+        for page in range(1, max_pages + 1):
             params = urllib.parse.urlencode({
                 "sportId":SPORT_ID, "marketId":",".join(market_ids),
-                "pageSize":100, "pageNum":page, "option":1,
+                "pageSize":page_size, "pageNum":page, "option":1,
                 "timeline":timeline_hours
             })
             response = self._request("/factsCenter/pcUpcomingEvents?" + params)
@@ -101,12 +105,21 @@ class SportyBetClient:
                         "status":str(event.get("matchStatus","")),
                         "league":str(tournament.get("name","")),
                         "country":str(tournament.get("categoryName","")), "markets":markets})
-            fixtures.extend(page_events)
-            if len(page_events) < 100: break
+            pages_fetched += 1
+            for fixture in page_events:
+                event_id = fixture.get("event_id")
+                if event_id and event_id not in seen_events:
+                    seen_events.add(event_id)
+                    fixtures.append(fixture)
+            if len(page_events) < page_size:
+                break
         return {"source":"SportyBet Nigeria public web feed (undocumented; unsupported)",
             "source_url":f"{BASE_URL}/ng/", "captured_at":captured, "timezone":"UTC",
             "fixtures":fixtures, "fixture_count":len(fixtures),
-            "market_ids_requested":market_ids, "official_developer_api":False}
+            "market_ids_requested":market_ids, "official_developer_api":False,
+            "coverage_scope":"all football competitions returned by the provider's upcoming-events catalogue",
+            "pages_fetched":pages_fetched, "page_size":page_size,
+            "page_limit":max_pages, "pagination_may_be_truncated":pages_fetched >= max_pages}
 
     def create_share_code(self, selections):
         if not selections or len(selections) > 20:
@@ -130,7 +143,7 @@ def _int(value):
 
 def validate_and_book(client, selections):
     """Re-fetch live data and validate exact IDs before creating the share code."""
-    live = client.get_fixtures(timeline_hours=720, max_pages=20)
+    live = client.get_fixtures(timeline_hours=720, max_pages=100)
     now = int(time.time()*1000)
     by_id = {f["event_id"]:f for f in live["fixtures"]}
     errors, resolved, seen = [], [], set()
