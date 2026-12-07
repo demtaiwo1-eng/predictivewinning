@@ -40,7 +40,7 @@ def test_form_summary_is_context_only():
 
 def test_team_info_record_requires_exact_sportybet_event_id_and_teams():
     fixture = {
-        "event_id": "12492",
+        "event_id": "sr:match:72221484",
         "home": "Fulham",
         "away": "Brentford",
         "league": "Premier League",
@@ -55,24 +55,25 @@ def test_team_info_record_requires_exact_sportybet_event_id_and_teams():
         [parse_form_card("W MUN0:4Manchester United")],
         captured_at="2026-12-07T22:00:00+00:00",
     )
-    assert record["event_id"] == "12492"
+    assert record["event_id"] == "sr:match:72221484"
     assert record["provider_match_id"] == "72221484"
+    assert record["sportybet_display_id"] == "12492"
     assert record["data_quality"]["training_eligible"] is False
     assert record["data_quality"]["model_input_eligible"] is False
 
 
 def test_team_info_record_rejects_event_id_or_team_mismatch():
-    fixture = {"event_id": "12492", "home": "Fulham", "away": "Brentford"}
+    fixture = {"event_id": "sr:match:72221484", "home": "Fulham", "away": "Brentford"}
     args = (
         fixture,
         "https://www.sportybet.com/ng/sport/football/sr:match:72221484",
-        "Fulham vs Brentford ID:99999",
+        "Fulham vs Brentford ID:12492",
         "",
         [],
         [],
     )
     import pytest
-    with pytest.raises(ValueError, match="event ID"):
+    with pytest.raises(ValueError, match="provider match ID"):
         build_team_info_record(*args)
 
 
