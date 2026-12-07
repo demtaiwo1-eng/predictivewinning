@@ -110,3 +110,13 @@ def test_cli_reuses_captured_empty_snapshot_without_second_live_request(monkeypa
     assert report["fixture_count"] == 0
     assert report["source_error"]["code"] == "UPSTREAM_REJECTED"
     assert report["approved_selections"] == []
+
+
+
+def test_odds_above_five_are_not_approved_for_share_code():
+    snapshot = sample_snapshot()
+    snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["odds"] = 5.01
+    report = scan(snapshot, FakeModel(True))
+    assert report["approved_selection_count"] == 0
+    assert report["blocked_value_or_price_count"] == 1
+    assert "between 2.80 and 5.00" in report["blocked_value_or_price"][0]["blocked_reason"]
