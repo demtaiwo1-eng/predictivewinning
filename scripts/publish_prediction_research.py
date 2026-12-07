@@ -38,6 +38,7 @@ def build_report(scan: dict[str, Any], fixture_feed: dict[str, Any] | None = Non
                str(row.get("specifier") or "").strip(), str(row.get("outcome_id") or ""))
         audit = validation_index.get(key)
         item = {**row, "availability_tier": tier, "is_bet": False}
+        item.setdefault("validation_status", "validation_pending")
         if audit:
             item["market_integrity_passed"] = bool(audit.get("market_integrity_passed"))
             item["exact_live_price"] = audit.get("captured_odds") if audit.get("market_integrity_passed") else None
