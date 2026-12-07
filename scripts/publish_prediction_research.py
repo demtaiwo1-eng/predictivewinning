@@ -46,15 +46,18 @@ def build_report(scan: dict[str, Any], fixture_feed: dict[str, Any] | None = Non
                                                          "expected value is not positive at captured price")]
             item["model_validation_passed"] = bool(audit.get("model_validation_passed"))
             item["positive_expected_value"] = bool(audit.get("positive_expected_value"))
+            item["eligible_for_share_code"] = bool(audit.get("eligible_for_share_code"))
             if item["market_integrity_passed"] and not item["model_validation_passed"]:
                 item["validation_status"] = "live_price_research_only"
-                item["display_note"] = "Exact current market and price matched; historical model gate has not passed. Research only."
+                ev_note = "positive expected value at captured price" if item["positive_expected_value"] else "no positive expected value at captured price"
+                item["display_note"] = "Exact current market and price matched; historical model gate has not passed; " + ev_note + ". Research only."
             elif not item["market_integrity_passed"]:
                 item["validation_status"] = "blocked_live_market"
                 item["display_note"] = "Live market integrity check failed; do not use this price."
         else:
             item["market_integrity_passed"] = False
             item["exact_live_price"] = None
+            item["eligible_for_share_code"] = False
             item["model_validation_passed"] = bool((row.get("model_validation") or {}).get("passed"))
             if tier == "fixture_estimate" or not row.get("market_id") or not row.get("outcome_id"):
                 item["availability_tier"] = "fixture_estimate"
