@@ -147,6 +147,9 @@ def validate_and_book(client, selections):
             errors.append(f"Leg {i}: event is not in the current upcoming feed."); continue
         if not fixture["kickoff_ms"] or fixture["kickoff_ms"] <= now:
             errors.append(f"Leg {i}: event has started or kickoff is unknown."); continue
+        fixture_status = str(fixture.get("status", "")).strip().casefold()
+        if fixture_status not in ("not start", "not_started", "not started", "0"):
+            errors.append(f"Leg {i}: fixture is not confirmed upcoming."); continue
         markets = [m for m in fixture["markets"] if m["market_id"] == market_id and
                    (s.get("specifier") is None or m["specifier"] == s.get("specifier"))]
         if not markets:
@@ -154,6 +157,8 @@ def validate_and_book(client, selections):
         if s.get("specifier") is None and len(markets) != 1:
             errors.append(f"Leg {i}: exact market specifier is required because this market has multiple lines."); continue
         market = markets[0]
+        if market.get("status") not in (0, "0"):
+            errors.append(f"Leg {i}: exact market is not confirmed active."); continue
         if market_id in RESULT_MARKET_IDS or any(x in market["name"].lower() for x in ("1x2","double chance","draw no bet")):
             errors.append(f"Leg {i}: H/D/A or result market is prohibited."); continue
         outcome = next((o for o in market["outcomes"] if o["outcome_id"] == outcome_id),None)
