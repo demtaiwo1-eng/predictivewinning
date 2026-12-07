@@ -87,14 +87,7 @@ def _capture_fixture(driver, fixture: dict, timeout: int = 8) -> dict:
     requested_url = build_match_url(fixture)
     driver.get(requested_url)
     WebDriverWait(driver, timeout).until(
-        lambda current: (
-            current.find_elements(By.CSS_SELECTOR, ".m-eventDetail")
-            and (
-                current.find_elements(By.CSS_SELECTOR, ".sr-lmt-plus-1-headtohead")
-                or current.find_elements(By.CSS_SELECTOR, ".sr-lmt-plus-1-lineups")
-                or current.find_elements(By.CSS_SELECTOR, ".sr-lmt-0-ms2-league-position-form__wrapper")
-            )
-        )
+        lambda current: current.find_elements(By.CSS_SELECTOR, ".m-eventDetail")
     )
     detail_nodes = driver.find_elements(By.CSS_SELECTOR, ".m-eventDetail")
     panel_nodes = driver.find_elements(
@@ -102,10 +95,27 @@ def _capture_fixture(driver, fixture: dict, timeout: int = 8) -> dict:
         ".sr-lmt-plus-1-headtohead, .sr-lmt-plus-1-lineups, "
         ".sr-lmt-0-ms2-league-position-form__wrapper",
     )
-    if not detail_nodes or not panel_nodes:
-        raise ValueError("The public match-information panel did not load")
+    if not detail_nodes:
+        raise ValueError("The public match-detail header did not load")
+    if not panel_nodes:
+        try:
+            WebDriverWait(driver, min(2, timeout)).until(
+                lambda current: current.find_elements(
+                    By.CSS_SELECTOR,
+                    ".sr-lmt-plus-1-headtohead, .sr-lmt-plus-1-lineups, "
+                    ".sr-lmt-0-ms2-league-position-form__wrapper",
+                )
+            )
+        except Exception:
+            pass
+        panel_nodes = driver.find_elements(
+            By.CSS_SELECTOR,
+            ".sr-lmt-plus-1-headtohead, .sr-lmt-plus-1-lineups, "
+            ".sr-lmt-0-ms2-league-position-form__wrapper",
+        )
 
     page_header = detail_nodes[0].text
+    panel_available = bool(panel_nodes)
     panel_text = " ".join(node.text for node in panel_nodes if node.text)
     context_sections = {}
     for key, selector in {
@@ -128,7 +138,8 @@ def _capture_fixture(driver, fixture: dict, timeout: int = 8) -> dict:
         context_sections=context_sections,
     )
     record["page_header"] = " ".join(page_header.split())
-    record["panel_available"] = True
+    record["panel_available"] = panel_available
+    record["panel_status"] = "available" if panel_available else "not_exposed_for_fixture"
     record["requested_url"] = requested_url
     record["resolved_url"] = driver.current_url
     record["form_card_count"] = {
@@ -168,6 +179,10 @@ def collect(snapshot: dict, max_fixtures: int = 12, pause_seconds: float = 0.5) 
         "priority_rule": "highest count of active outcomes priced 2.80–3.60, then kickoff and event ID",
         "prioritized_event_ids": [str(item.get("event_id") or "") for item in selected_fixtures],
         "captured_count": 0,
+        "panel_available_count": 0,
+        "panel_unavailable_count": 0,
+        "recent_form_card_count": 0,
+        "recent_form_provider_match_ids_count": 0,
         "records": [],
         "errors": [],
         "usage_policy": "context_only; recent-form cards have no visible dates or stable match IDs and are not model inputs or training labels",
@@ -212,11 +227,26 @@ def collect(snapshot: dict, max_fixtures: int = 12, pause_seconds: float = 0.5) 
                 time.sleep(max(0.0, float(pause_seconds)))
 
         report["captured_count"] = len(report["records"])
-        report["status"] = (
-            "captured" if report["captured_count"] == report["fixture_count_requested"]
-            else "partial" if report["captured_count"]
-            else "unavailable"
+        report["panel_available_count"] = sum(bool(item.get("panel_available")) for item in report["records"])
+        report["panel_unavailable_count"] = report["captured_count"] - report["panel_available_count"]
+        report["recent_form_card_count"] = sum(
+            len(item.get("recent_form", {}).get("home", [])) + len(item.get("recent_form", {}).get("away", []))
+            for item in report["records"]
         )
+        report["recent_form_provider_match_ids_count"] = sum(
+            int(item.get("data_quality", {}).get("recent_form_provider_match_ids_present", 0))
+            for item in report["records"]
+        )
+        if report["captured_count"] == 0:
+            report["status"] = "unavailable"
+        elif report["captured_count"] < report["fixture_count_requested"]:
+            report["status"] = "partial"
+        elif report["panel_available_count"] == 0:
+            report["status"] = "page_records_only_no_team_info_panels"
+        elif report["panel_available_count"] < report["captured_count"]:
+            report["status"] = "captured_with_partial_team_info_coverage"
+        else:
+            report["status"] = "captured"
     except Exception as exc:
         report["status"] = "browser_unavailable_or_page_blocked"
         report["errors"].append({"error_type": type(exc).__name__, "error": str(exc)[:500]})
@@ -251,6 +281,10 @@ def main() -> None:
         "status": report.get("status"),
         "fixture_count_requested": report.get("fixture_count_requested", 0),
         "captured_count": report.get("captured_count", 0),
+        "panel_available_count": report.get("panel_available_count", 0),
+        "panel_unavailable_count": report.get("panel_unavailable_count", 0),
+        "recent_form_card_count": report.get("recent_form_card_count", 0),
+        "recent_form_provider_match_ids_count": report.get("recent_form_provider_match_ids_count", 0),
         "error_count": len(report.get("errors", [])),
         "output": str(output),
         "model_inputs_added": False,

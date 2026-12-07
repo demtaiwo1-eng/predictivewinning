@@ -169,3 +169,27 @@ def test_team_info_record_reports_visible_ids_but_keeps_form_context_only():
     assert record["data_quality"]["recent_form_match_ids_verified"] is False
     assert record["data_quality"]["training_eligible"] is False
     assert record["context_sections"]["head_to_head"] == "Head to Head"
+
+
+def test_team_info_record_accepts_header_only_page_without_promoting_missing_panel():
+    fixture = {
+        "event_id": "sr:match:72221484",
+        "home": "Fulham",
+        "away": "Brentford",
+        "league": "Premier League",
+        "kickoff": "2026-12-12T10:00:00+00:00",
+    }
+    record = build_team_info_record(
+        fixture,
+        "https://www.sportybet.com/ng/sport/football/England/Premier_League/Fulham_vs_Brentford/sr:match:72221484",
+        "Saturday 12/12 10:00 Fulham vs Brentford ID:12492",
+        "",
+        [],
+        [],
+        context_sections={},
+    )
+    assert record["event_id"] == "sr:match:72221484"
+    assert record["summary_text"] == ""
+    assert record["recent_form"]["home"] == []
+    assert record["data_quality"]["training_eligible"] is False
+    assert record["data_quality"]["model_input_eligible"] is False
