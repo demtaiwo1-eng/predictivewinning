@@ -74,7 +74,9 @@ jobs:
         run: python scripts/build_deep_odds_research.py --snapshot data/sportybet-live-snapshot.json --model-scan data/non-result-market-scan.json --output data/deep-odds-research.json
       - name: Reconcile exact SportyBet market IDs, outcomes and live prices
         run: python scripts/validate_market_prices.py --snapshot data/sportybet-live-snapshot.json --scan data/non-result-market-scan.json --output data/market-price-validation.json
-      - name: Refresh upcoming fixtures and independent model estimates
+      - name: Refresh supplementary ESPN fixtures and independent model estimates (best effort)
+        timeout-minutes: 3
+        continue-on-error: true
         run: python scripts/refresh_fixture_predictions.py --output data/fixture-predictions.json
       - name: Publish bookmaker and fixture-driven predictions with explicit validation labels
         run: python scripts/publish_prediction_research.py --scan data/non-result-market-scan.json --fixture-predictions data/fixture-predictions.json --market-validation data/market-price-validation.json --output data/predictions.json
