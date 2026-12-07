@@ -32,3 +32,22 @@ def test_empty_scan_produces_valid_empty_feed():
     result = build_report({"fixture_count": 0})
     assert result["prediction_count"] == 0
     assert result["predictions"] == []
+
+
+def test_fixture_market_estimates_are_not_collapsed_when_bookmaker_ids_are_absent():
+    scan = {"approved_selections": [], "research_only": [], "blocked_value_or_price": []}
+    fixture_feed = {
+        "fixture_count": 1,
+        "fixtures": [{"event_id": "123"}],
+        "predictions": [
+            {"event_id": "123", "model_market_key": "cards_over_4_5", "selection": "Over 4.5",
+             "model_probability": 0.55, "validation_status": "validation_pending"},
+            {"event_id": "123", "model_market_key": "corners_over_8_5", "selection": "Over 8.5",
+             "model_probability": 0.62, "validation_status": "validation_pending"},
+        ],
+    }
+    report = build_report(scan, fixture_feed)
+    assert report["prediction_count"] == 2
+    assert {row["model_market_key"] for row in report["predictions"]} == {
+        "cards_over_4_5", "corners_over_8_5"
+    }
