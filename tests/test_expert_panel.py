@@ -61,3 +61,10 @@ def test_panel_does_not_exceed_twelve_or_pad_shortlist():
     assert report["reviewed_selection_count"] == 12
     assert report["maximum_selection_count"] == 12
     assert len(report["approved_selections"]) == 12
+
+
+def test_explicit_empty_specifier_is_valid_for_unsplit_market():
+    now, row = sample()
+    row["specifier"] = None
+    report = review_selection(row, now)
+    assert report["team_results"]["game_analysts"]["reviews"][8]["passed"] is True
