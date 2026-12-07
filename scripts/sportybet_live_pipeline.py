@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from predictivewinning.sportybet import SportyBetClient, SportyBetError, validate_and_book
+from predictivewinning.sportybet_sports import discover_sports
 from predictivewinning.open_matchday_fixtures import fetch_fixtures
 
 def main():
@@ -20,10 +21,17 @@ def main():
     client=SportyBetClient()
     try:
         snapshot=client.get_fixtures(timeline_hours=args.hours, max_pages=args.pages)
+        # Discover provider-issued sport IDs alongside the football feed. This is
+        # catalogue discovery only: no cross-sport selection is approved until
+        # that sport has its own labels, market taxonomy and validation gate.
+        snapshot["sport_catalogue"] = discover_sports(client)
         Path(args.output).parent.mkdir(parents=True,exist_ok=True)
         Path(args.output).write_text(json.dumps(snapshot,indent=2),encoding="utf-8")
         print(json.dumps({"status":"live_feed_captured","captured_at":snapshot["captured_at"],
-            "fixtures":snapshot["fixture_count"],"output":args.output,"official_developer_api":False},indent=2))
+            "fixtures":snapshot["fixture_count"],
+            "catalogued_sports":snapshot["sport_catalogue"]["sport_count"],
+            "sports_selection_ready":snapshot["sport_catalogue"]["selection_ready_count"],
+            "output":args.output,"official_developer_api":False},indent=2))
         if args.book:
             if not args.selections: raise SystemExit("--book requires --selections.")
             data=json.loads(Path(args.selections).read_text(encoding="utf-8"))
