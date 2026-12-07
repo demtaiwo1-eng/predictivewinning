@@ -36,14 +36,14 @@ def test_odds_range_is_inclusive_and_inactive_outcomes_are_excluded():
             "market_id": "23", "name": "Cards",
             "outcomes": [
                 {"outcome_id": "a", "name": "A", "odds": 2.8, "active": True},
-                {"outcome_id": "b", "name": "B", "odds": 5.0, "active": True},
+                {"outcome_id": "b", "name": "B", "odds": 3.6, "active": True},
                 {"outcome_id": "c", "name": "C", "odds": 3.0, "active": False},
-                {"outcome_id": "d", "name": "D", "odds": 2.79, "active": True},
+                {"outcome_id": "d", "name": "D", "odds": 3.61, "active": True},
             ],
         }],
     }]}
     report = build_candidates(snapshot)
-    assert [x["decimal_odds"] for x in report["candidates"]] == [5.0, 2.8]
+    assert [x["decimal_odds"] for x in report["candidates"]] == [3.6, 2.8]
     assert all(x["booking_eligible"] is False for x in report["candidates"])
 
 
