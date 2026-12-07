@@ -101,7 +101,7 @@ def review_selection(row, now=None):
         _check("G06 model-market fit", bool(market_key), "A model designed for this exact market is required.", True),
         _check("G07 team context", teams, "Both competing teams must be identified.", True),
         _check("G08 no result-market substitution", "match_winner" not in market_key.casefold() and "1x2" not in market_key.casefold(), "This engine is for its supported event markets, not a substituted 1X2 pick.", True),
-        _check("G09 line context", row.get("specifier") is not None, "Market line/specifier must be explicitly represented."),
+        _check("G09 line context", "specifier" in row, "Market line/specifier field must be explicitly represented; empty is valid for unsplit markets."),
         _check("G10 no unsupported tactical claim", bool(gate.get("passed") is True), "No tactical, injury or lineup claims are inferred without sourced evidence.", True),
     ]
 
