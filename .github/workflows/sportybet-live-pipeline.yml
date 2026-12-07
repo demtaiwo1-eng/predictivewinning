@@ -156,7 +156,7 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Capture up to 8 relevant public team-information panels
+      - name: Scan up to 20 public match pages for team-information panels
         timeout-minutes: 3
         run: |
           mkdir -p data
@@ -169,7 +169,7 @@ jobs:
             timeout 180s python scripts/collect_sportybet_team_info.py \
               --snapshot "$SNAPSHOT" \
               --output data/sportybet-team-info.json \
-              --max-fixtures 8 \
+              --max-fixtures 20 \
               --pause 0.2 || {
                 if [ ! -f data/sportybet-team-info.json ]; then
                   printf '{"status":"collector_timeout_or_failed","records":[],"errors":[]}\n' > data/sportybet-team-info.json
