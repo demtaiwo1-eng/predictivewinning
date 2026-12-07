@@ -72,3 +72,20 @@ All model gates remain mandatory. The separate booking validator still enforces
 its existing minimum live odds of 2.80, exact live IDs, active outcome, market-
 specific out-of-sample evidence, positive expected value and other safeguards.
 Result markets remain excluded from the feed/booking pathway. No wager is placed.
+
+
+### Probability and opposing-outcome diagnostics
+
+The deep-odds report joins independent model estimates only when event ID, market
+ID, specifier and outcome ID all match the live market. It reports raw bookmaker
+implied probability (1/odds), normalized market-consensus probability across the
+observed active outcomes, market overround, model-versus-market edge, and
+model-implied expected value where an exact model estimate exists. Every
+opposing outcome is shown with its own price and any exact-match model estimate.
+
+Normalized bookmaker probabilities are a market-consensus benchmark, not an
+independent prediction. Model estimates that fail historical validation remain
+labelled unvalidated and are diagnostic only. Markets without an exact supported
+model retain no independent probability; the report does not fill those gaps
+with invented estimates. This enrichment does not change any approval or
+booking gate.
