@@ -78,7 +78,7 @@ Result markets remain excluded from the feed/booking pathway. No wager is placed
 
 The deep-odds report joins independent model estimates only when event ID, market
 ID, specifier and outcome ID all match the live market. It reports raw bookmaker
-implied probability (1/odds), normalized market-consensus probability across the
+implied probability (1/odds), normalized bookmaker-consensus probability across the
 observed active outcomes, market overround, model-versus-market edge, and
 model-implied expected value where an exact model estimate exists. Every
 opposing outcome is shown with its own price and any exact-match model estimate.
