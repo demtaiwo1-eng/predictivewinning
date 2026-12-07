@@ -106,11 +106,12 @@ def candidate_rows(snapshot: dict, now: datetime) -> list[dict]:
                 market_options = normalized["outcomes"] if normalized else []
             for market in market_options:
                 provider = str(market.get("source_provider") or "").strip().lower()
-                if provider == "api-football":
+                if provider in {"api-football", "manual-user-supplied"}:
                     updated = market.get("odds_last_update")
                     try:
                         update_dt = datetime.fromisoformat(str(updated).replace("Z", "+00:00"))
-                        if update_dt.tzinfo is None or (now.astimezone(timezone.utc) - update_dt.astimezone(timezone.utc)).total_seconds() > 4 * 60 * 60:
+                        age_seconds = (now.astimezone(timezone.utc) - update_dt.astimezone(timezone.utc)).total_seconds()
+                        if update_dt.tzinfo is None or age_seconds < -60 or age_seconds > 4 * 60 * 60:
                             continue
                     except (TypeError, ValueError):
                         continue
