@@ -30,3 +30,29 @@ def test_provider_business_rejection_preserves_safe_diagnostics(monkeypatch):
         assert exc.request_path == "/factsCenter/pcUpcomingEvents"
     else:
         raise AssertionError("provider business rejection must fail closed")
+
+
+def test_external_provider_ids_are_never_sent_to_sportybet(monkeypatch):
+    from predictivewinning.sportybet import validate_and_book
+
+    class Client:
+        def get_fixtures(self, **kwargs):
+            return {"fixtures": []}
+        def create_share_code(self, selections):
+            raise AssertionError("must never send external provider IDs")
+
+    result = validate_and_book(Client(), [{
+        "event_id": "api-football:123",
+        "market_id": "42",
+        "outcome_id": "Over 0.5",
+        "booking_compatible": False,
+        "source_provider": "api-football",
+    }])
+    assert result["booking_code"] is None
+    assert result["wager_placed"] is False
+    assert any("external odds-provider IDs" in error for error in result["errors"])
+
+
+def test_non_staking_share_code_generation_is_enabled_by_default():
+    from predictivewinning import sportybet
+    assert sportybet.SHARE_CODE_ENABLED is True
