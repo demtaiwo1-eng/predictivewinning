@@ -35,7 +35,7 @@ async function loadPredictions(){
   if(!response.ok) throw new Error(data.error||'Prediction feed unavailable');
   if(!data.available){summary.textContent=data.message||'No live feed is available yet.';return}
   const counts=data.status_counts||{};
-  summary.textContent=(data.prediction_count||0)+' predictions · '+Object.entries(counts).map(([k,v])=>k.replaceAll('_',' ')+': '+v).join(' · ')+' · Updated '+(data.generated_at||'time unavailable');
+  summary.textContent=(data.prediction_count||0)+' predictions · '+Object.entries(counts).map(([k,v])=>k.replaceAll('_',' ')+': '+v).join(' · ')+' · Updated '+(data.generated_at||'time unavailable')+(data.source_error?' · Feed issue: '+data.source_error.message:'');
   if(!data.predictions.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='No market predictions in the latest scan.';feed.append(empty);return}
   for(const item of data.predictions){
    const card=document.createElement('article');card.className='metric';
