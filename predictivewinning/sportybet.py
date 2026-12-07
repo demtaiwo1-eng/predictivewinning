@@ -119,7 +119,7 @@ class SportyBetClient:
             "market_ids_requested":market_ids, "official_developer_api":False,
             "coverage_scope":"all football competitions returned by the provider's upcoming-events catalogue",
             "pages_fetched":pages_fetched, "page_size":page_size,
-            "page_limit":max_pages, "pagination_may_be_truncated":pages_fetched >= max_pages}
+            "page_limit":max_pages, "pagination_may_be_truncated":pages_fetched >= max_pages and len(page_events) >= page_size}
 
     def create_share_code(self, selections):
         if not selections or len(selections) > 20:
