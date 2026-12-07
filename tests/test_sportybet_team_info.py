@@ -99,3 +99,35 @@ def test_fixture_priority_uses_only_active_odds_inside_research_band():
         ]}],
     }
     assert _fixture_priority(strong) < _fixture_priority(weak)
+
+
+def test_build_match_url_uses_country_league_teams_and_exact_sr_match_id():
+    from scripts.collect_sportybet_team_info import build_match_url
+
+    fixture = {
+        "event_id": "sr:match:72221484",
+        "country": "England",
+        "league": "Premier League",
+        "home": "Fulham",
+        "away": "Brentford",
+    }
+    assert build_match_url(fixture) == (
+        "https://www.sportybet.com/ng/sport/football/England/Premier_League/"
+        "Fulham_vs_Brentford/sr:match:72221484"
+    )
+
+
+def test_build_match_url_handles_international_competition_slug():
+    from scripts.collect_sportybet_team_info import build_match_url
+
+    fixture = {
+        "event_id": "sr:match:74166058",
+        "country": "International Clubs",
+        "league": "UEFA Champions League",
+        "home": "Aston Villa",
+        "away": "PSG",
+    }
+    assert build_match_url(fixture) == (
+        "https://www.sportybet.com/ng/sport/football/International_Clubs/"
+        "UEFA_Champions_League/Aston_Villa_vs_PSG/sr:match:74166058"
+    )
