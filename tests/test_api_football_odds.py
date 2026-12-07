@@ -25,7 +25,6 @@ def test_normalizer_preserves_provider_ids_and_marks_non_bookable():
     payload = {"response": [{
         "fixture": {"id": 777, "date": future, "status": {"short": "NS"}},
         "league": {"name": "Premiership"},
-        "teams": {"home": {"name": "Celtic"}, "away": {"name": "Hearts"}},
         "update": datetime.now(timezone.utc).isoformat(),
         "bookmakers": [{
             "id": 8, "name": "Bet365",
@@ -36,7 +35,11 @@ def test_normalizer_preserves_provider_ids_and_marks_non_bookable():
             ]}],
         }],
     }]}
-    rows = client.normalize_odds_response(payload, competition)
+    fixture_index = {"777": {
+        "fixture": {"id": 777, "date": future, "status": {"short": "NS"}},
+        "teams": {"home": {"name": "Celtic"}, "away": {"name": "Hearts"}},
+    }}
+    rows = client.normalize_odds_response(payload, competition, fixture_index)
     assert len(rows) == 1
     assert rows[0]["id"] == "api-football:777"
     assert rows[0]["competition"] == "SCO_1_premiership"
