@@ -5,7 +5,7 @@ on:
     branches: [feat/prediction-research-engine]
     paths:
       - "app.py"
-      - "templates/index.html"
+      - "templates/index.html"\n      - "templates/dashboard.html"
       - "predictivewinning/audit.py"
       - "predictivewinning/independent_event_model.py"
       - "data/independent-event-model.json"
@@ -23,7 +23,7 @@ on:
       - "tests/test_app.py"
       - "tests/test_sportybet_live_pipeline.py"
       - "tests/test_sportybet_live_pipeline_script.py"
-      - "tests/test_non_result_scanner.py"
+      - "tests/test_non_result_scanner.py"\n      - "tests/test_espn_fixtures.py"
       - "tests/test_selection_readiness_audit.py"
       - ".github/workflows/sportybet-live-pipeline.yml"
   workflow_dispatch:
