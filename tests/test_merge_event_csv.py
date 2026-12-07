@@ -28,7 +28,6 @@ def test_merge_rejects_conflicting_duplicate_labels(tmp_path):
     else:
         raise AssertionError("Conflicting labels must fail closed")
 
-
 def test_merge_excludes_only_conflicting_field_and_reports_it(tmp_path):
     a=tmp_path/"a.csv"; b=tmp_path/"b.csv"
     base={"date":"2026-01-01","competition":"League X","home_team":"A","away_team":"B"}
@@ -43,3 +42,24 @@ def test_merge_excludes_only_conflicting_field_and_reports_it(tmp_path):
     assert rows[0]["away_corners"]=="4"
     assert len(conflicts)==1
     assert conflicts[0]["field"]=="half_time_home_goals"
+    assert conflicts[0]["existing_sources"]==["a.csv"]
+
+def test_canonical_match_identity_deduplicates_case_and_whitespace_variants(tmp_path):
+    a=tmp_path/"source-a.csv"; b=tmp_path/"source-b.csv"
+    write(a,[{"date":"2026-01-01","competition":"League X","home_team":"Alpha FC","away_team":"Beta FC","first5_goal":"1"}])
+    write(b,[{"date":"2026-01-01","competition":" league x ","home_team":"alpha fc","away_team":"BETA FC","home_corners":"5","away_corners":"4"}])
+    provenance=[]
+    rows=merge([a,b],provenance_report=provenance)
+    assert len(rows)==1
+    assert rows[0]["first5_goal"]=="1"
+    assert rows[0]["home_corners"]=="5"
+    assert provenance[0]["labels"]["first5_goal"]["sources"]==["source-a.csv"]
+    assert provenance[0]["labels"]["home_corners"]["sources"]==["source-b.csv"]
+
+def test_provenance_records_all_sources_for_agreeing_labels(tmp_path):
+    a=tmp_path/"source-a.csv"; b=tmp_path/"source-b.csv"
+    base={"date":"2026-01-01","competition":"League X","home_team":"A","away_team":"B","first5_goal":"1"}
+    write(a,[base]); write(b,[base])
+    provenance=[]
+    merge([a,b],provenance_report=provenance)
+    assert provenance[0]["labels"]["first5_goal"]["sources"]==["source-a.csv","source-b.csv"]
