@@ -1,6 +1,7 @@
 """Remote live-feed and validated non-staking SportyBet share-code pipeline."""
 from __future__ import annotations
 import argparse, json, sys
+from datetime import datetime, timezone
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -27,7 +28,30 @@ def main():
             print(json.dumps(result,indent=2))
             if result.get("status") != "sportybet_share_code_created": raise SystemExit(2)
     except SportyBetError as exc:
-        print(json.dumps({"status":"upstream_error","code":exc.code,"message":str(exc),"wager_placed":False},indent=2))
-        raise SystemExit(1)
+        # A public-feed outage should not break the scheduled research workflow.
+        # Publish an explicit empty snapshot: never reuse stale fixtures or invent picks.
+        fallback = {
+            "source": "SportyBet public web feed (temporarily unavailable)",
+            "source_url": None,
+            "captured_at": datetime.now(timezone.utc).isoformat(),
+            "timezone": "UTC",
+            "fixtures": [],
+            "fixture_count": 0,
+            "market_ids_requested": [],
+            "official_developer_api": False,
+            "feed_error": {"code": exc.code, "message": str(exc)},
+        }
+        output = Path(args.output)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(fallback, indent=2), encoding="utf-8")
+        print(json.dumps({
+            "status": "upstream_unavailable_no_predictions",
+            "code": exc.code,
+            "message": str(exc),
+            "fixtures": 0,
+            "output": args.output,
+            "wager_placed": False,
+        }, indent=2))
+        return
 
 if __name__=="__main__": main()
