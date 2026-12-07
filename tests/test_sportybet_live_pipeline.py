@@ -2,11 +2,11 @@ from predictivewinning.sportybet import validate_and_book
 
 def fixture():
     return {"event_id":"sr:match:123","home":"Alpha","away":"Beta",
-        "kickoff_ms":2_000_000_000_000,"kickoff":"2033-05-18T03:33:20+00:00",
-        "markets":[{"market_id":"18","name":"Over/Under","specifier":"total=2.5",
+        "kickoff_ms":2_000_000_000_000,"kickoff":"2033-05-18T03:33:20+00:00","status":"not start",
+        "markets":[{"market_id":"18","name":"Over/Under","specifier":"total=2.5","status":"0",
         "outcomes":[{"outcome_id":"12","name":"Over 2.5","odds":3.1,"active":True},
                     {"outcome_id":"13","name":"Under 2.5","odds":1.7,"active":True}]},
-        {"market_id":"18","name":"Over/Under","specifier":"total=3.5",
+        {"market_id":"18","name":"Over/Under","specifier":"total=3.5","status":"0",
          "outcomes":[{"outcome_id":"12","name":"Over 3.5","odds":2.9,"active":True}]}]}
 
 class FakeClient:
