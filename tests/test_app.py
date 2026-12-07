@@ -47,3 +47,13 @@ def test_live_prediction_feed_serves_generated_report(monkeypatch, tmp_path):
     assert response.status_code == 200
     assert payload["available"] is True
     assert payload["predictions"][0]["home_team"] == "Alpha"
+
+
+def test_application_dashboard_is_separate_from_public_landing_page():
+    client = webapp.app.test_client()
+    dashboard = client.get("/dashboard")
+    landing = client.get("/")
+    assert dashboard.status_code == 200
+    assert b"SPORTYBET BOOKING CODE" in dashboard.data
+    assert landing.status_code == 200
+    assert b"Live market research feed" not in landing.data
