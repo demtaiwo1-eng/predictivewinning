@@ -22,6 +22,11 @@ def index():
     return render_template("index.html")
 
 
+@app.get("/dashboard")
+def dashboard():
+    return render_template("dashboard.html")
+
+
 @app.get("/health")
 def health():
     return jsonify(ok=True, service="PredictiveWinning")
