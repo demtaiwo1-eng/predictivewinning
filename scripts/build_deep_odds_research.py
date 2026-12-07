@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 MIN_ODDS = 2.80
-MAX_ODDS = 5.00
+MAX_ODDS = 3.60
 
 
 def _valid_odds(value):
