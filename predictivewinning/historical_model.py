@@ -248,7 +248,9 @@ def train_evaluate(rows: list[dict]) -> dict:
             ys.append(int(total >= {"over_1_5":2,"over_2_5":3,"over_3_5":4}.get(market,0)) if market!="btts_yes" else int(row["home_goals"]>0 and row["away_goals"]>0))
         raw=[p[market] for p in test_preds]
         calibrated=[model.calibrators[market].predict(p) for p in raw]
-        base_rate=sum(ys)/len(ys)\n        metrics[market]={"raw":_metrics(raw,ys),"calibrated":_metrics(calibrated,ys),\n            "training_rate_baseline":_metrics([base_rate]*len(ys),ys),"test_positive_rate":base_rate}
+        base_rate=sum(ys)/len(ys)
+        metrics[market]={"raw":_metrics(raw,ys),"calibrated":_metrics(calibrated,ys),
+            "training_rate_baseline":_metrics([base_rate]*len(ys),ys),"test_positive_rate":base_rate}
     return {"status":"evaluated","sample":{"total":n,"train":len(train_rows),"calibration":len(calibration_rows),"test":len(test_partition),
         "train_end_date_exclusive":train_date.isoformat(),"calibration_end_date_exclusive":cal_date.isoformat(),
         "first_date":rows[0]["date"].isoformat(),"last_date":rows[-1]["date"].isoformat()},
