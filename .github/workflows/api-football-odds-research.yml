@@ -27,14 +27,14 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Run adapter and model tests
-        run: pytest -q tests/test_api_football_odds.py tests/test_kickoff_slips.py tests/test_sportybet_upstream_diagnostics.py
+        run: pytest -q tests/test_api_football_odds.py tests/test_api_football_qualified_odds.py tests/test_kickoff_slips.py tests/test_sportybet_upstream_diagnostics.py
       - name: Fetch documented pre-match odds and per-league coverage
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           API_FOOTBALL_SEASON: "2026"
         run: python scripts/fetch_api_football_odds.py --season 2026 --pages-per-league 3 --output data/api-football-odds-snapshot.json
       - name: Build independent model shortlist (research only)
-        run: python scripts/build_kickoff_slips.py --snapshot data/api-football-odds-snapshot.json --output data/api-football-qualified-research.json
+        run: python scripts/audit_api_football_qualified_odds.py --input data/api-football-odds-snapshot.json --output data/api-football-qualified-research.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
