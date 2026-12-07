@@ -31,6 +31,9 @@ def test_wfd_collector_keeps_only_mapped_competitions_and_observed_halftime():
         {"date": "2026-05-03", "competition_name": "Unknown League",
          "home_team": "A", "away_team": "B", "home_goals": 1,
          "away_goals": 0, "ht_home_goals": 1, "ht_away_goals": 0},
+        {"date": "2015-02-29", "competition_name": "English Premier League",
+         "home_team": "Invalid Date FC", "away_team": "Away FC", "home_goals": 1,
+         "away_goals": 0, "ht_home_goals": 1, "ht_away_goals": 0},
     ])
     rows = normalize_archive(archive)
     assert len(rows) == 1
