@@ -1,5 +1,8 @@
 """API-Football pre-match odds adapter for internal research and source comparison.
 
+Pre-match odds refresh on an approximately three-hour cadence; the shortlist
+builder applies a stricter four-hour per-price age check.
+
 This adapter does not create SportyBet IDs. Its provider fixture/bet/value identifiers
 are deliberately marked non-bookable. Before using these odds in a betting product,
 confirm any additional rights required by API-SPORTS terms.
