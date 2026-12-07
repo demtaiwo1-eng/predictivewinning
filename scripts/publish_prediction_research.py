@@ -22,7 +22,7 @@ def _status(row: dict[str, Any], passed: bool = False) -> str:
     return "validation_pending"
 
 
-def build_report(scan: dict[str, Any]) -> dict[str, Any]:
+def build_report(scan: dict[str, Any], fixture_feed: dict[str, Any] | None = None) -> dict[str, Any]:
     """Convert scanner output into one complete, display-ready prediction feed."""
     predictions: list[dict[str, Any]] = []
 
@@ -45,6 +45,12 @@ def build_report(scan: dict[str, Any]) -> dict[str, Any]:
                 "is_bet": False,
                 "display_note": "Passed model validation; this report does not place a bet.",
             })
+
+    # Include fixture-driven model estimates when the bookmaker feed is unavailable.
+    fixture_feed = fixture_feed or {}
+    for row in fixture_feed.get("predictions", []):
+        if isinstance(row, dict):
+            predictions.append({**row, "is_bet": False})
 
     # De-duplicate by fixture + market + outcome in case an upstream feed repeats rows.
     unique: dict[tuple[str, str, str], dict[str, Any]] = {}
@@ -70,7 +76,9 @@ def build_report(scan: dict[str, Any]) -> dict[str, Any]:
         "source": scan.get("source"),
         "source_error": scan.get("source_error"),
         "captured_at": scan.get("captured_at"),
-        "fixture_count": scan.get("fixture_count", 0),
+        "fixture_count": max(int(scan.get("fixture_count", 0) or 0), int(fixture_feed.get("fixture_count", 0) or 0)),
+        "fixtures": fixture_feed.get("fixtures", []),
+        "market_data_available": bool(scan.get("source") and "SportyBet" in str(scan.get("source")) and scan.get("fixture_count", 0)),
         "prediction_count": len(predictions),
         "status_counts": counts,
         "validation_policy": {
@@ -91,13 +99,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scan", default="data/non-result-market-scan.json")
     parser.add_argument("--output", default="data/predictions.json")
+    parser.add_argument("--fixture-predictions", default="data/fixture-predictions.json")
     args = parser.parse_args()
 
     scan_path = Path(args.scan)
     if not scan_path.is_file():
         raise SystemExit(f"Market scan not found: {scan_path}")
     scan = json.loads(scan_path.read_text(encoding="utf-8"))
-    report = build_report(scan)
+    fixture_path = Path(args.fixture_predictions)
+    fixture_feed = json.loads(fixture_path.read_text(encoding="utf-8")) if fixture_path.is_file() else {}
+    report = build_report(scan, fixture_feed)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2), encoding="utf-8")
@@ -107,6 +118,7 @@ def main() -> None:
         "prediction_count": report["prediction_count"],
         "status_counts": report["status_counts"],
         "booking_attempted": False,
+        "fixture_count": report["fixture_count"],
     }, indent=2))
 
 
