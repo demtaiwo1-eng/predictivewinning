@@ -49,7 +49,7 @@ def build_audit(snapshot, now):
         "opposing_outcome_analysis": opposing,
         "booking_code": None,
         "booking_compatible": False,
-        "share_code_generation_enabled": True,
+        "share_code_generation_enabled": snapshot.get("booking_compatible") is True,
         "automatic_staking_enabled": False,
         "betting_use_authorized": snapshot.get("betting_use_authorized", False),
         "status": "research_only_source_and_sportybet_reconciliation_required",
