@@ -53,7 +53,7 @@ def _matching_event_cards(driver, fixture: dict):
     return matches
 
 
-def _wait_for_list(driver, timeout: int = 25) -> None:
+def _wait_for_list(driver, timeout: int = 15) -> None:
     from selenium.webdriver.common.by import By
     from selenium.webdriver.support.ui import WebDriverWait
 
@@ -62,7 +62,7 @@ def _wait_for_list(driver, timeout: int = 25) -> None:
     )
 
 
-def _capture_fixture(driver, fixture: dict, timeout: int = 25) -> dict:
+def _capture_fixture(driver, fixture: dict, timeout: int = 8) -> dict:
     from selenium.webdriver.common.by import By
     from selenium.webdriver.support.ui import WebDriverWait
 
@@ -134,9 +134,9 @@ def collect(snapshot: dict, max_fixtures: int = 56, pause_seconds: float = 0.75)
         options.add_argument("--no-sandbox")
         options.add_argument("--disable-dev-shm-usage")
         options.add_argument("--window-size=1280,900")
-        options.page_load_strategy = "normal"
+        options.page_load_strategy = "eager"
         driver = webdriver.Chrome(options=options)
-        driver.set_page_load_timeout(30)
+        driver.set_page_load_timeout(20)
         driver.get(LIST_URL)
         _wait_for_list(driver)
 
@@ -160,10 +160,10 @@ def collect(snapshot: dict, max_fixtures: int = 56, pause_seconds: float = 0.75)
                 if "sr:match:" in driver.current_url:
                     try:
                         driver.back()
-                        _wait_for_list(driver, timeout=15)
+                        _wait_for_list(driver, timeout=10)
                     except Exception:
                         driver.get(LIST_URL)
-                        _wait_for_list(driver)
+                        _wait_for_list(driver, timeout=15)
                 if pause_seconds:
                     time.sleep(max(0.0, float(pause_seconds)))
 
