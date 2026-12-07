@@ -31,6 +31,8 @@ def test_exact_market_price_match_still_requires_model_gate():
     report = validate(snapshot, scan, now)
     assert report["exact_market_matches"] == 1
     assert report["eligible_selection_count"] == 1
+    assert report["selections"][0]["market_integrity_passed"] is True
+    assert report["selections"][0]["model_validation_passed"] is True
     assert report["share_code_requested"] is False
     assert report["wager_placed"] is False
 
@@ -72,4 +74,5 @@ def test_missing_market_status_is_not_assumed_active():
     report = validate(snapshot, scan, now)
     assert report["exact_market_matches"] == 1
     assert report["eligible_selection_count"] == 0
+    assert report["selections"][0]["market_integrity_passed"] is False
     assert any("status is missing" in x for x in report["selections"][0]["blockers"])
