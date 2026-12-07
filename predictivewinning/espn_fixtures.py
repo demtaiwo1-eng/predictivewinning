@@ -84,6 +84,8 @@ class ESPNFixtureClient:
         try:
             with urllib.request.urlopen(request, timeout=self.timeout) as response:
                 payload = json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            raise FixtureFeedError(f"ESPN HTTP {exc.code} for {league_slug}") from exc
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
             raise FixtureFeedError(f"ESPN fixture request failed for {league_slug}: {exc}") from exc
         if not isinstance(payload, dict) or not isinstance(payload.get("events", []), list):
@@ -101,11 +103,24 @@ class ESPNFixtureClient:
         fixtures, errors = [], []
         for slug, (competition, country) in LEAGUES.items():
             try:
-                payload = self._get(slug, date_range)
-                for event in payload.get("events", []):
-                    fixture = _event_to_fixture(event, slug, competition, country)
-                    if fixture and fixture["kickoff_ms"] > int(now.timestamp() * 1000):
-                        fixtures.append(fixture)
+                try:
+                    payloads = [self._get(slug, date_range)]
+                except FixtureFeedError as range_error:
+                    # Some ESPN edge nodes reject date ranges; fall back to one request per day.
+                    if "HTTP 400" not in str(range_error):
+                        raise
+                    payloads = []
+                    for offset in range(days + 1):
+                        day = start + timedelta(days=offset)
+                        try:
+                            payloads.append(self._get(slug, day.strftime("%Y%m%d")))
+                        except FixtureFeedError as day_error:
+                            errors.append({"competition": slug, "date": day.isoformat(), "message": str(day_error)})
+                for payload in payloads:
+                    for event in payload.get("events", []):
+                        fixture = _event_to_fixture(event, slug, competition, country)
+                        if fixture and fixture["kickoff_ms"] > int(now.timestamp() * 1000):
+                            fixtures.append(fixture)
             except FixtureFeedError as exc:
                 errors.append({"competition": slug, "message": str(exc)})
         unique = {item["event_id"]: item for item in fixtures if item["event_id"]}
