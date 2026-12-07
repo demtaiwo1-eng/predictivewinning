@@ -133,6 +133,8 @@ def test_raw_sportybet_feed_requires_exact_passed_market_gate(tmp_path, monkeypa
     assert rows[0]["outcome_id"] == "exact-outcome"
     assert rows[0]["model_validation"]["passed"] is True
     assert rows[0]["model_market_key"] == "first_half_goals_over_1_5"
+    assert rows[0]["source_provider"] == "sportybet"
+    assert rows[0]["booking_compatible"] is True
 
 
 def test_raw_sportybet_feed_blocks_market_without_passed_gate(tmp_path, monkeypatch):
