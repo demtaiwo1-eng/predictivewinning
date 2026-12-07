@@ -21,6 +21,8 @@ def main():
     report["status"] = "keyless_manual_data_research_only"
     report["api_key_required"] = False
     report["booking_compatible"] = False
+    report["share_code_generation_enabled"] = False
+    report["automatic_staking_enabled"] = False
     report["booking_code"] = None
     report["wager_placed"] = False
     report["limitations"] = list(report.get("limitations", [])) + snapshot.get("limitations", [])
