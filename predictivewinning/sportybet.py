@@ -14,6 +14,9 @@ from datetime import datetime, timezone
 BASE_URL = os.getenv("SPORTYBET_API_BASE_URL", "https://www.sportybet.com").rstrip("/")
 REGION = os.getenv("SPORTYBET_REGION", "ng").lower()
 TIMEOUT = float(os.getenv("SPORTYBET_TIMEOUT_SECONDS", "15"))
+# Enables only a non-staking share-code reservation after every live/model gate.
+# SportyBet's actual Place Bet / stake submission is deliberately not implemented.
+SHARE_CODE_ENABLED = os.getenv("SPORTYBET_SHARE_CODE_ENABLED", "true").strip().lower() in {"1", "true", "yes", "on"}
 MIN_INTERVAL = float(os.getenv("SPORTYBET_MIN_INTERVAL_SECONDS", "0.5"))
 SPORT_ID = "sr:sport:1"
 NON_RESULT_MARKET_IDS = ["18","23","24","26","27","28","29","30","31","32","33","34","36","45","55","56","57","58","59","68","71","74","75","76","77","90","93","95","98","166","172"]
@@ -136,6 +139,8 @@ class SportyBetClient:
             "page_limit":max_pages, "pagination_may_be_truncated":pages_fetched >= max_pages and len(page_events) >= page_size}
 
     def create_share_code(self, selections):
+        if not SHARE_CODE_ENABLED:
+            raise SportyBetError("SHARE_CODE_DISABLED", "Non-staking share-code generation is disabled by configuration.")
         if not selections or len(selections) > 20:
             raise SportyBetError("INVALID_SELECTION_COUNT", "A share slip must contain 1–20 selections.")
         payload = {"selections":[{"eventId":s["event_id"],"marketId":s["market_id"],
@@ -162,6 +167,11 @@ def validate_and_book(client, selections):
     by_id = {f["event_id"]:f for f in live["fixtures"]}
     errors, resolved, seen = [], [], set()
     for i, s in enumerate(selections, 1):
+        if s.get("booking_compatible") is False or (
+            s.get("source_provider") and str(s.get("source_provider")).lower() != "sportybet"
+        ):
+            errors.append(f"Leg {i}: external odds-provider IDs cannot be used to create a SportyBet share code.")
+            continue
         event_id, market_id, outcome_id = (str(s.get(k) or "") for k in ("event_id","market_id","outcome_id"))
         key = (event_id, market_id, outcome_id, s.get("specifier"))
         if not all((event_id,market_id,outcome_id)):
