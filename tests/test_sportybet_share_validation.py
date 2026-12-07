@@ -1,0 +1,82 @@
+import time
+
+import pytest
+
+from predictivewinning.sportybet import validate_and_book
+
+
+class FakeClient:
+    def __init__(self, fixture_status="not start", market_status="0"):
+        self.fixture_status = fixture_status
+        self.market_status = market_status
+        self.share_called = False
+
+    def get_fixtures(self, **kwargs):
+        return {
+            "fixtures": [{
+                "event_id": "event-1",
+                "home": "Home",
+                "away": "Away",
+                "kickoff_ms": int(time.time() * 1000) + 3_600_000,
+                "kickoff": "2099-01-01T12:00:00+00:00",
+                "status": self.fixture_status,
+                "markets": [{
+                    "market_id": "18",
+                    "name": "Total Cards",
+                    "specifier": "total=4.5",
+                    "status": self.market_status,
+                    "outcomes": [{
+                        "outcome_id": "over",
+                        "name": "Over 4.5",
+                        "odds": 3.0,
+                        "active": True,
+                    }],
+                }],
+            }],
+        }
+
+    def create_share_code(self, selections):
+        self.share_called = True
+        return {"status": "sportybet_share_code_created", "booking_code": "REALCODE"}
+
+
+def selection():
+    return {
+        "event_id": "event-1",
+        "market_id": "18",
+        "specifier": "total=4.5",
+        "outcome_id": "over",
+        "model_probability": 0.5,
+        "model_market_key": "cards_over_4_5",
+        "model_validation": {
+            "passed": True,
+            "market_key": "cards_over_4_5",
+            "test_matches": 50,
+            "calibration_matches": 30,
+            "brier": 0.20,
+            "baseline_brier": 0.25,
+            "log_loss": 0.60,
+            "baseline_log_loss": 0.70,
+            "ece": 0.02,
+            "data_age_days": 2,
+        },
+    }
+
+
+@pytest.mark.parametrize(
+    ("fixture_status", "market_status", "expected_fragment"),
+    [
+        ("inplay", "0", "fixture is not confirmed upcoming"),
+        ("not start", "1", "market is not confirmed active"),
+        ("", None, "fixture is not confirmed upcoming"),
+    ],
+)
+def test_share_request_is_blocked_when_live_fixture_or_market_not_active(
+    fixture_status, market_status, expected_fragment
+):
+    client = FakeClient(fixture_status, market_status)
+    result = validate_and_book(client, [selection()])
+
+    assert result["status"] == "validation_failed_no_booking_created"
+    assert any(expected_fragment in error for error in result["errors"])
+    assert client.share_called is False
