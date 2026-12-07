@@ -24,9 +24,7 @@ def parse_results(text, today=None, min_records=200):
         dm=DATE_RE.match(line)
         if dm:
             month=MONTHS[dm.group(1)]; day=int(dm.group(2))
-            if dm.group(3): year=int(dm.group(3))
-            elif previous_month is not None and month < previous_month: year+=1
-            previous_month=month
+            year=int(dm.group(3)) if dm.group(3) else (2025 if month>=8 else 2026)
             try: current_date=date(year,month,day)
             except ValueError: current_date=None; rejected["invalid"]+=1
             continue
