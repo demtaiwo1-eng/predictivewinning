@@ -56,8 +56,12 @@ def build_report(scan: dict[str, Any], fixture_feed: dict[str, Any] | None = Non
             item["market_integrity_passed"] = False
             item["exact_live_price"] = None
             item["model_validation_passed"] = bool((row.get("model_validation") or {}).get("passed"))
-            item["availability_tier"] = "fixture_estimate"
-            item["display_note"] = "Fixture-only model estimate. No verified bookmaker price is available."
+            if tier == "fixture_estimate" or not row.get("market_id") or not row.get("outcome_id"):
+                item["availability_tier"] = "fixture_estimate"
+                item["display_note"] = "Fixture-only model estimate. No verified bookmaker price is available."
+            else:
+                item["availability_tier"] = "live_market_unverified"
+                item["display_note"] = "A bookmaker candidate exists, but exact live-price reconciliation is unavailable. Do not use as a current price."
         return item
 
     for row in scan.get("research_only", []):
