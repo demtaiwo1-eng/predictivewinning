@@ -20,3 +20,30 @@ def test_oversized_request_is_rejected():
     response = client.post("/api/kickoff-shortlists", data=b"x" * (5 * 1024 * 1024 + 1),
                            content_type="application/json")
     assert response.status_code == 413
+
+
+def test_live_prediction_feed_returns_empty_state_when_not_generated(monkeypatch, tmp_path):
+    monkeypatch.setenv("PREDICTION_FEED_PATH", str(tmp_path / "missing.json"))
+    response = webapp.app.test_client().get("/api/predictions")
+    payload = response.get_json()
+    assert response.status_code == 200
+    assert payload["available"] is False
+    assert payload["predictions"] == []
+
+
+def test_live_prediction_feed_serves_generated_report(monkeypatch, tmp_path):
+    import json
+    feed = tmp_path / "predictions.json"
+    feed.write_text(json.dumps({
+        "generated_at": "2026-12-07T12:00:00+00:00",
+        "prediction_count": 1,
+        "status_counts": {"validation_pending": 1},
+        "predictions": [{"home_team": "Alpha", "away_team": "Beta",
+                         "validation_status": "validation_pending"}],
+    }), encoding="utf-8")
+    monkeypatch.setenv("PREDICTION_FEED_PATH", str(feed))
+    response = webapp.app.test_client().get("/api/predictions")
+    payload = response.get_json()
+    assert response.status_code == 200
+    assert payload["available"] is True
+    assert payload["predictions"][0]["home_team"] == "Alpha"
