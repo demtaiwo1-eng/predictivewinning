@@ -109,3 +109,23 @@ def test_upper_odds_boundary_is_inclusive_and_next_price_is_blocked():
     report = validate(snapshot, scan, now)
     assert report["eligible_selection_count"] == 0
     assert any("2.80–3.60" in x for x in report["selections"][0]["blockers"])
+
+
+def test_empty_specifier_is_valid_when_exact_market_identity_matches():
+    now, snapshot, scan = sample()
+    snapshot["fixtures"][0]["markets"][0]["specifier"] = None
+    scan["research_only"][0]["specifier"] = ""
+    report = validate(snapshot, scan, now)
+    assert report["exact_market_matches"] == 1
+    assert report["eligible_selection_count"] == 1
+    assert report["selections"][0]["market_integrity_passed"] is True
+
+
+def test_missing_event_market_or_outcome_identifier_fails_market_integrity():
+    now, snapshot, scan = sample()
+    scan["research_only"][0]["specifier"] = ""
+    scan["research_only"][0]["event_id"] = ""
+    report = validate(snapshot, scan, now)
+    assert report["eligible_selection_count"] == 0
+    assert report["selections"][0]["market_integrity_passed"] is False
+    assert any("identifier is missing" in x for x in report["selections"][0]["blockers"])
