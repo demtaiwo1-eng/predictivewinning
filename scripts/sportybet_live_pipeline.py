@@ -41,7 +41,13 @@ def main():
             "fixture_count": 0,
             "market_ids_requested": [],
             "official_developer_api": False,
-            "feed_error": {"code": exc.code, "message": str(exc)},
+            "feed_error": {
+                "code": exc.code, "message": str(exc),
+                "http_status": exc.status,
+                "upstream_code": exc.upstream_code,
+                "upstream_message": exc.upstream_message,
+                "request_path": exc.request_path,
+            },
         }
         output = Path(args.output)
         output.parent.mkdir(parents=True, exist_ok=True)
