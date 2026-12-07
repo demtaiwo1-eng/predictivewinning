@@ -1,8 +1,8 @@
-"""Capture visible SportyBet team-information panels with ordinary headless Chrome.
+"""Capture public SportyBet team-information panels using ordinary headless Chrome.
 
 This is a read-only public-page collector. It does not sign in, select odds, use
-proxies, evade access controls, or submit bets. Captured form cards lack dates
-and stable match IDs, so the output is context-only and never feeds probabilities.
+proxies, evade access controls, or submit bets. The match route is built from
+fixture metadata and validated against the exact sr:match identifier.
 """
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -18,63 +19,74 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from predictivewinning.sportybet_team_info import build_team_info_record, normalize_name, parse_form_card
+from predictivewinning.sportybet_team_info import build_team_info_record, parse_form_card
 
 LIST_URL = "https://www.sportybet.com/ng/sport/football"
 
 
-def _form_cards(driver, selector: str) -> list[dict]:
+def _slug_segment(value: str) -> str:
+    raw = str(value or "").replace("´", "").replace("’", "").replace("'", "")
+    ascii_value = unicodedata.normalize("NFKD", raw).encode("ascii", "ignore").decode()
+    return re.sub(r"[^A-Za-z0-9]+", "_", ascii_value).strip("_")
+
+
+def build_match_url(fixture: dict) -> str:
+    """Build the public detail route and preserve the feed's exact SR match key."""
+    event_id = str(fixture.get("event_id") or "")
+    if not re.fullmatch(r"sr:match:\d+", event_id):
+        raise ValueError("Fixture event_id must be an exact sr:match identifier")
+    segments = [
+        fixture.get("country"),
+        fixture.get("league"),
+        "{}_vs_{}".format(fixture.get("home", ""), fixture.get("away", "")),
+    ]
+    slugs = [_slug_segment(item) for item in segments]
+    if any(not item for item in slugs):
+        raise ValueError("Fixture country, league and team names are required for the public match route")
+    return "{}/{}/{}".format(LIST_URL, "/".join(slugs), event_id)
+
+
+def _form_cards_by_side(driver) -> tuple[list[dict], list[dict], list[dict], str]:
+    """Use visible card nodes and their ancestor classes; never assume score venue."""
     from selenium.webdriver.common.by import By
 
-    cards = driver.find_elements(By.CSS_SELECTOR, selector)
-    parsed = []
-    for index, element in enumerate(cards):
-        item = parse_form_card(element.text, order=index)
-        if item:
-            parsed.append(item)
-    return parsed
-
-
-def _matching_event_cards(driver, fixture: dict):
-    from selenium.webdriver.common.by import By
-
-    home = normalize_name(fixture.get("home"))
-    away = normalize_name(fixture.get("away"))
-    league = normalize_name(fixture.get("league"))
-    matches = []
-    for card in driver.find_elements(By.CSS_SELECTOR, ".m-table-cell.m-main-mid"):
-        text = normalize_name(card.text)
-        if home and away and home in text and away in text:
-            matches.append(card)
-    if len(matches) > 1 and league:
-        narrowed = [card for card in matches if league in normalize_name(card.text)]
-        if narrowed:
-            matches = narrowed
-    return matches
-
-
-def _wait_for_list(driver, timeout: int = 15) -> None:
-    from selenium.webdriver.common.by import By
-    from selenium.webdriver.support.ui import WebDriverWait
-
-    WebDriverWait(driver, timeout).until(
-        lambda current: len(current.find_elements(By.CSS_SELECTOR, ".m-table-cell.m-main-mid")) > 0
-    )
+    home, away, unassigned = [], [], []
+    mapping_method = "ancestor_class"
+    elements = driver.find_elements(By.CSS_SELECTOR, ".sr-last-matches__match")
+    for element in elements:
+        side = None
+        for level in range(1, 9):
+            try:
+                parent = element.find_element(By.XPATH, "./ancestor::*[{}]".format(level))
+            except Exception:
+                break
+            classes = (parent.get_attribute("class") or "").casefold()
+            if "srm-left" in classes or re.search(r"(^|[-_\s])left($|[-_\s])", classes):
+                side = "home"
+                break
+            if "srm-right" in classes or re.search(r"(^|[-_\s])right($|[-_\s])", classes):
+                side = "away"
+                break
+        target = home if side == "home" else away if side == "away" else unassigned
+        parsed = parse_form_card(element.text, order=len(target))
+        if parsed:
+            target.append(parsed)
+    if not home and not away and unassigned:
+        mapping_method = "unassigned_no_verified_side_marker"
+    elif not elements:
+        mapping_method = "no_recent_form_cards_found"
+    return home, away, unassigned, mapping_method
 
 
 def _capture_fixture(driver, fixture: dict, timeout: int = 8) -> dict:
     from selenium.webdriver.common.by import By
     from selenium.webdriver.support.ui import WebDriverWait
 
-    matches = _matching_event_cards(driver, fixture)
-    if len(matches) != 1:
-        raise ValueError(f"Expected one visible event card; found {len(matches)}")
-
-    before_url = driver.current_url
-    matches[0].click()
+    requested_url = build_match_url(fixture)
+    driver.get(requested_url)
     WebDriverWait(driver, timeout).until(
         lambda current: (
-            "sr:match:" in current.current_url
+            current.find_elements(By.CSS_SELECTOR, ".m-eventDetail")
             and current.find_elements(By.CSS_SELECTOR, ".sr-lmt-plus__wrapper")
         )
     )
@@ -85,8 +97,7 @@ def _capture_fixture(driver, fixture: dict, timeout: int = 8) -> dict:
 
     page_header = detail_nodes[0].text
     panel_text = " ".join(node.text for node in panel_nodes if node.text)
-    home_form = _form_cards(driver, ".sr-last-matches--left .sr-last-matches__match")
-    away_form = _form_cards(driver, ".sr-last-matches--right .sr-last-matches__match")
+    home_form, away_form, unassigned_form, side_mapping = _form_cards_by_side(driver)
 
     record = build_team_info_record(
         fixture=fixture,
@@ -99,9 +110,15 @@ def _capture_fixture(driver, fixture: dict, timeout: int = 8) -> dict:
     )
     record["page_header"] = " ".join(page_header.split())
     record["panel_available"] = True
-    record["form_card_count"] = {"home": len(home_form), "away": len(away_form)}
-    if driver.current_url == before_url:
-        raise ValueError("Match card did not open a distinct match-detail URL")
+    record["requested_url"] = requested_url
+    record["resolved_url"] = driver.current_url
+    record["form_card_count"] = {
+        "home": len(home_form),
+        "away": len(away_form),
+        "unassigned": len(unassigned_form),
+    }
+    record["recent_form_unassigned"] = unassigned_form
+    record["form_side_mapping_method"] = side_mapping
     return record
 
 
@@ -138,7 +155,7 @@ def collect(snapshot: dict, max_fixtures: int = 12, pause_seconds: float = 0.5) 
         "wager_placed": False,
         "share_code_requested": False,
     }
-    if not fixtures or max_fixtures <= 0:
+    if not selected_fixtures:
         report["status"] = "no_fixtures"
         return report
 
@@ -155,35 +172,25 @@ def collect(snapshot: dict, max_fixtures: int = 12, pause_seconds: float = 0.5) 
         options.page_load_strategy = "eager"
         driver = webdriver.Chrome(options=options)
         driver.set_page_load_timeout(20)
-        driver.get(LIST_URL)
-        _wait_for_list(driver)
 
         for fixture in selected_fixtures:
             event_id = str(fixture.get("event_id") or "")
+            requested_url = None
             try:
-                if "sr:match:" not in driver.current_url:
-                    pass
-                else:
-                    driver.get(LIST_URL)
-                    _wait_for_list(driver)
+                requested_url = build_match_url(fixture)
                 record = _capture_fixture(driver, fixture)
                 report["records"].append(record)
             except Exception as exc:
                 report["errors"].append({
                     "event_id": event_id,
-                    "event": f'{fixture.get("home", "")} vs {fixture.get("away", "")}',
+                    "event": "{} vs {}".format(fixture.get("home", ""), fixture.get("away", "")),
+                    "requested_url": requested_url,
+                    "current_url": getattr(driver, "current_url", None),
+                    "error_type": type(exc).__name__,
                     "error": str(exc)[:300],
                 })
-            finally:
-                if "sr:match:" in driver.current_url:
-                    try:
-                        driver.back()
-                        _wait_for_list(driver, timeout=10)
-                    except Exception:
-                        driver.get(LIST_URL)
-                        _wait_for_list(driver, timeout=15)
-                if pause_seconds:
-                    time.sleep(max(0.0, float(pause_seconds)))
+            if pause_seconds:
+                time.sleep(max(0.0, float(pause_seconds)))
 
         report["captured_count"] = len(report["records"])
         report["status"] = (
@@ -193,7 +200,7 @@ def collect(snapshot: dict, max_fixtures: int = 12, pause_seconds: float = 0.5) 
         )
     except Exception as exc:
         report["status"] = "browser_unavailable_or_page_blocked"
-        report["errors"].append({"error": str(exc)[:500]})
+        report["errors"].append({"error_type": type(exc).__name__, "error": str(exc)[:500]})
     finally:
         if driver is not None:
             try:
