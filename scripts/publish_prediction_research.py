@@ -55,8 +55,11 @@ def build_report(scan: dict[str, Any], fixture_feed: dict[str, Any] | None = Non
     # De-duplicate by fixture + market + outcome in case an upstream feed repeats rows.
     unique: dict[tuple[str, str, str], dict[str, Any]] = {}
     for item in predictions:
-        key = (str(item.get("event_id", "")), str(item.get("market_id", "")),
-               str(item.get("outcome_id", "")))
+        key = (
+            str(item.get("event_id", "")),
+            str(item.get("market_id") or item.get("model_market_key") or item.get("market_name") or ""),
+            str(item.get("outcome_id") or item.get("selection") or ""),
+        )
         unique[key] = item
     predictions = list(unique.values())
 
