@@ -116,6 +116,19 @@ def validate(snapshot, scan, now=None):
             ev = None
             reasons.append("model probability or price cannot support expected-value calculation")
 
+        market_blockers = {
+            "snapshot timestamp is in the future", "snapshot is older than 15 minutes",
+            "snapshot timestamp is missing or invalid", "fixture is not confirmed upcoming",
+            "fixture kickoff has passed", "fixture kickoff is missing or invalid",
+            "fixture kickoff is missing or has passed", "market is not active or status is missing",
+            "outcome is not active", "live odds are outside valid decimal-price bounds",
+            "live odds are missing or invalid", "scanned price does not match captured live price",
+            "scanned price is missing or invalid",
+        }
+        market_integrity_passed = len(matches) == 1 and not any(reason in market_blockers for reason in reasons)
+        model_gate_passed = isinstance(gate, dict) and gate.get("passed") is True
+        positive_ev = ev is not None and ev > 0
+
         results.append({
             "event_id": key[0], "market_id": key[1], "specifier": key[2],
             "outcome_id": key[3],
@@ -133,6 +146,9 @@ def validate(snapshot, scan, now=None):
                     "market identity is missing or ambiguous in captured snapshot",
                     "scanned price does not match captured live price",
                     "live odds are missing or invalid")),
+            "market_integrity_passed": market_integrity_passed,
+            "model_validation_passed": model_gate_passed,
+            "positive_expected_value": positive_ev,
             "eligible_for_share_code": not reasons,
             "blockers": reasons,
         })
