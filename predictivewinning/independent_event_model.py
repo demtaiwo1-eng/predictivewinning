@@ -45,22 +45,41 @@ def load_event_matches(path):
         reader = csv.DictReader(stream)
         missing = required - set(reader.fieldnames or [])
         if missing: raise ValueError(f"Missing required columns: {', '.join(sorted(missing))}")
+        seen = set()
         for number, raw in enumerate(reader, 2):
             row = {"date": _date(raw["date"]), "competition": raw["competition"].strip(),
                    "home_team": raw["home_team"].strip(), "away_team": raw["away_team"].strip()}
             if not all(row[k] for k in ("competition", "home_team", "away_team")):
                 raise ValueError(f"Empty competition/team at CSV row {number}")
+            identity = (row["date"].date(), " ".join(row["competition"].casefold().split()),
+                        " ".join(row["home_team"].casefold().split()),
+                        " ".join(row["away_team"].casefold().split()))
+            if identity in seen:
+                raise ValueError(f"Duplicate match identity at CSV row {number}: {identity}")
+            seen.add(identity)
             for feature, (home_key, away_key, _) in FEATURES.items():
                 for key in (home_key, away_key):
                     value = raw.get(key, "")
-                    row[key] = None if value in (None, "") else float(value)
-                    if row[key] is not None and (row[key] < 0 or not math.isfinite(row[key])):
-                        raise ValueError(f"Invalid {key} at CSV row {number}")
+                    if value in (None, ""):
+                        row[key] = None
+                        continue
+                    try:
+                        numeric = float(value)
+                    except (TypeError, ValueError):
+                        raise ValueError(f"Invalid {key} at CSV row {number}") from None
+                    if not math.isfinite(numeric) or numeric < 0 or not numeric.is_integer():
+                        raise ValueError(f"{key} must be a finite non-negative whole-number count at CSV row {number}")
+                    row[key] = int(numeric)
             first5 = raw.get("first5_goal", "")
-            row["first5_goal"] = None if first5 in (None, "") else int(first5)
-            if row["first5_goal"] not in (None, 0, 1): raise ValueError(f"Invalid first5_goal at CSV row {number}")
+            if first5 in (None, ""):
+                row["first5_goal"] = None
+            elif str(first5).strip() in ("0", "1"):
+                row["first5_goal"] = int(first5)
+            else:
+                raise ValueError(f"first5_goal must be exactly 0 or 1 at CSV row {number}")
             rows.append(row)
-    rows.sort(key=lambda r: r["date"])
+    rows.sort(key=lambda r: (r["date"], r["competition"].casefold(),
+                             r["home_team"].casefold(), r["away_team"].casefold()))
     if len(rows) < 200: raise ValueError("At least 200 match rows are required.")
     return rows
 
