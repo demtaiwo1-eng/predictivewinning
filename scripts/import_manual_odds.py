@@ -16,6 +16,8 @@ REQUIRED = {
     "market_id", "specifier", "outcome_id", "market_type", "selection",
     "line", "odds", "odds_last_update",
 }
+MIN_SELECTION_ODDS = 2.80
+MAX_SELECTION_ODDS = 3.60
 ALLOWED_COMPETITIONS = {
     "ITA_2_serie-b", "AUT_1_bundesliga", "ENG_5_national-league",
     "NED_1_eredivisie", "SCO_1_premiership",
@@ -54,8 +56,8 @@ def build_snapshot(csv_path: str | Path, captured_at: datetime | None = None) ->
                 odds, line = float(row["odds"]), float(row["line"])
             except (TypeError, ValueError):
                 raise ValueError(f"line {line_number}: odds and line must be numeric")
-            if not 1 < odds < 100:
-                raise ValueError(f"line {line_number}: odds must be between 1 and 100")
+            if not MIN_SELECTION_ODDS <= odds <= MAX_SELECTION_ODDS:
+                raise ValueError(f"line {line_number}: odds must be between {MIN_SELECTION_ODDS:.2f} and {MAX_SELECTION_ODDS:.2f}")
             if not all(str(row[key]).strip() for key in (
                 "home", "away", "market_id", "specifier", "outcome_id",
                 "market_type", "selection"
@@ -92,7 +94,7 @@ def build_snapshot(csv_path: str | Path, captured_at: datetime | None = None) ->
         "fixtures": list(fixtures.values()),
         "fixture_count": len(fixtures),
         "market_count": sum(len(f["markets"]) for f in fixtures.values()),
-        "odds_band": {"minimum": 2.80, "maximum": 3.60},
+        "odds_band": {"minimum": MIN_SELECTION_ODDS, "maximum": MAX_SELECTION_ODDS},
         "api_key_required": False,
         "external_api_called": False,
         "booking_compatible": False,
