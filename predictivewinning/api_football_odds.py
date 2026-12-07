@@ -123,7 +123,7 @@ class APIFootballClient:
                 for bet in bookmaker.get("bets") or []:
                     bet_name = bet.get("name", "")
                     for value in bet.get("values") or []:
-                        line = self._first_half_line(value.get("value") or bet_name)
+                        line = self._first_half_line(f"{bet_name} {value.get('value') or ''}")
                         if line not in (0.5, 1.5):
                             continue
                         label = str(value.get("value") or "")
