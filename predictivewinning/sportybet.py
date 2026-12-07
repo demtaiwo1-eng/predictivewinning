@@ -115,7 +115,7 @@ class SportyBetClient:
                             "name":str(market.get("desc") or market.get("name") or mid),
                             "specifier":market.get("specifier"), "status":market.get("status"),
                             "outcomes":outcomes})
-                    page_events.append({"event_id":str(event.get("eventId","")),
+                    page_events.append({"sport_id":SPORT_ID, "event_id":str(event.get("eventId","")),
                         "home":str(event.get("homeTeamName","")), "away":str(event.get("awayTeamName","")),
                         "kickoff_ms":start,
                         "kickoff":datetime.fromtimestamp(start/1000,timezone.utc).isoformat() if start else None,
@@ -185,6 +185,10 @@ def validate_and_book(client, selections):
             errors.append(f"Leg {i}: duplicate selection."); continue
         seen.add(key)
         fixture = by_id.get(event_id)
+        requested_sport = str(s.get("sport_id") or "")
+        if requested_sport != SPORT_ID:
+            errors.append(f"Leg {i}: this adapter only supports the explicitly configured football sport ID; cross-sport booking is blocked.")
+            continue
         if not fixture:
             errors.append(f"Leg {i}: event is not in the current upcoming feed."); continue
         if not fixture["kickoff_ms"] or fixture["kickoff_ms"] <= now:
@@ -218,6 +222,9 @@ def validate_and_book(client, selections):
         evidence = s.get("model_validation")
         if not isinstance(evidence, dict) or evidence.get("passed") is not True:
             errors.append(f"Leg {i}: no passed market-specific out-of-sample validation gate."); continue
+        if evidence.get("sport_id") != requested_sport:
+            errors.append(f"Leg {i}: independent model evidence is not explicitly validated for this exact sport.")
+            continue
         try:
             test_n = int(evidence["test_matches"])
             calibration_n = int(evidence["calibration_matches"])
