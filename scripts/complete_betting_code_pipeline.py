@@ -1,8 +1,8 @@
 """Final fail-closed gate between live market research and a SportyBet share code.
 
-Consumes the exact snapshot and scan produced by the live pipeline, independently
-reconciles prices/identities, intersects scanner-approved legs with exact live
-validation, and optionally requests a non-staking share code. Never stakes.
+This script reconciles exact event/market/specifier/outcome IDs, current prices,
+market-model approvals and freshness. It only requests a non-staking share code
+when explicitly asked and every check passes. It never places a wager.
 """
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ from scripts.validate_market_prices import validate
 
 
 def selection_key(row: dict) -> tuple[str, str, str, str]:
+    """Canonical exact identity; an empty specifier is valid for unsplit markets."""
     return (
         str(row.get("event_id") or ""),
         str(row.get("market_id") or ""),
@@ -30,33 +31,38 @@ def selection_key(row: dict) -> tuple[str, str, str, str]:
 
 
 def eligible_approved_selections(scan: dict, validation: dict) -> list[dict]:
-    """Return only scanner-approved selections that pass exact live validation."""
+    """Intersect scanner approvals with exact live validation, without losing valid empty specifiers."""
     allowed = {
-        (
-            str(row.get("event_id") or ""),
-            str(row.get("market_id") or ""),
-            "" if row.get("specifier") in (None, "") else str(row.get("specifier")),
-            str(row.get("outcome_id") or ""),
-        )
+        selection_key(row)
         for row in validation.get("selections", [])
         if row.get("eligible_for_share_code") is True
+        and selection_key(row)[0] and selection_key(row)[1] and selection_key(row)[3]
     }
-    result = []
+    result: list[dict] = []
     seen = set()
     for row in scan.get("approved_selections", []):
         key = selection_key(row)
-        if not all(key) or key not in allowed or key in seen:
+        if not (key[0] and key[1] and key[3]) or key not in allowed or key in seen:
             continue
         seen.add(key)
         result.append(row)
     return result
 
 
+def _write_json(path: str | Path, payload: dict) -> None:
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
 def run(args) -> dict:
-    snapshot_path = Path(args.snapshot)
-    scan_path = Path(args.scan)
-    snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
-    scan = json.loads(scan_path.read_text(encoding="utf-8"))
+    snapshot = json.loads(Path(args.snapshot).read_text(encoding="utf-8"))
+    scan = json.loads(Path(args.scan).read_text(encoding="utf-8"))
+
+    if not isinstance(snapshot, dict) or not isinstance(snapshot.get("fixtures"), list):
+        raise ValueError("Live snapshot must be an object containing a fixtures array.")
+    if not isinstance(scan, dict):
+        raise ValueError("Market scan must be a JSON object.")
 
     research = build_candidates(snapshot, scan)
     validation = validate(snapshot, scan)
@@ -91,49 +97,55 @@ def run(args) -> dict:
             "No selection passed both the independent model gate and exact live market/price reconciliation."
         )
 
-    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.approved_output).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.approved_output).write_text(
-        json.dumps({"selections": eligible}, indent=2), encoding="utf-8"
-    )
-    Path(args.research_output).write_text(json.dumps(research, indent=2), encoding="utf-8")
-    Path(args.validation_output).write_text(json.dumps(validation, indent=2), encoding="utf-8")
+    _write_json(args.approved_output, {"selections": eligible})
+    _write_json(args.research_output, research)
+    _write_json(args.validation_output, validation)
 
     if args.request_share_code:
         if report["blockers"]:
             report["status"] = "blocked_no_share_code_requested"
         else:
-            report["share_code_requested"] = True
             command = [
-                sys.executable, str(ROOT / "scripts" / "request_share_code.py"),
-                "--selections", str(Path(args.approved_output)),
+                sys.executable,
+                str(ROOT / "scripts" / "request_share_code.py"),
+                "--selections",
+                str(Path(args.approved_output)),
             ]
+            # This is a single explicit non-staking share request. The adapter does
+            # a second live fetch and never retries its POST.
+            report["share_code_requested"] = True
             completed = subprocess.run(
                 command, cwd=ROOT, text=True, capture_output=True, check=False
             )
             try:
                 share_result = json.loads(completed.stdout)
-            except json.JSONDecodeError:
+            except (json.JSONDecodeError, TypeError):
                 share_result = {
                     "status": "share_code_request_failed",
                     "message": "Share-code command returned no valid JSON.",
-                    "stdout": completed.stdout[-4000:],
-                    "stderr": completed.stderr[-4000:],
+                    "stdout": (completed.stdout or "")[-4000:],
+                    "stderr": (completed.stderr or "")[-4000:],
                 }
             report["share_code_result"] = share_result
-            if completed.returncode == 0 and share_result.get("status") == "sportybet_share_code_created":
-                report["share_code"] = share_result.get("booking_code")
+
+            if (
+                completed.returncode == 0
+                and share_result.get("status") == "sportybet_share_code_created"
+                and share_result.get("booking_code")
+            ):
+                report["share_code"] = share_result["booking_code"]
                 report["status"] = "sportybet_share_code_created"
             else:
-                # Never expose a code as usable when SportyBet reports a leg mismatch.
+                # Never expose a code if SportyBet rejects the request, a second
+                # validation fails, or the returned selection set is mismatched.
                 report["share_code"] = None
-            else:
                 report["status"] = "share_code_not_created"
                 report["blockers"].append(
-                    "SportyBet or the second live validation did not confirm a genuine share code."
+                    "SportyBet or the second live validation did not confirm a usable genuine share code."
                 )
 
-    Path(args.output).write_text(json.dumps(report, indent=2), encoding="utf-8")
+    report["wager_placed"] = False
+    _write_json(args.output, report)
     return report
 
 
@@ -146,20 +158,23 @@ def main() -> int:
     parser.add_argument("--validation-output", default="data/market-price-validation.json")
     parser.add_argument("--approved-output", default="data/live-eligible-selections.json")
     parser.add_argument(
-        "--request-share-code", action="store_true",
+        "--request-share-code",
+        action="store_true",
         help="Explicitly request a non-staking share code if every gate passes.",
     )
     args = parser.parse_args()
     try:
         report = run(args)
     except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
-        print(json.dumps({
+        report = {
             "status": "pipeline_error_fail_closed",
             "error": str(exc),
             "share_code": None,
             "share_code_requested": False,
             "wager_placed": False,
-        }, indent=2))
+        }
+        _write_json(args.output, report)
+        print(json.dumps(report, indent=2))
         return 1
     print(json.dumps(report, indent=2))
     return 0 if report["status"] in (
