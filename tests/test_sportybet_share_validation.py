@@ -15,6 +15,7 @@ class FakeClient:
     def get_fixtures(self, **kwargs):
         return {
             "fixtures": [{
+                "sport_id": "sr:sport:1",
                 "event_id": "event-1",
                 "home": "Home",
                 "away": "Away",
@@ -51,6 +52,7 @@ def selection():
         "model_market_key": "cards_over_4_5",
         "model_validation": {
             "passed": True,
+            "sport_id": "sr:sport:1",
             "market_key": "cards_over_4_5",
             "test_matches": 50,
             "calibration_matches": 30,
