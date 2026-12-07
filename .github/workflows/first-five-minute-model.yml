@@ -48,7 +48,7 @@ jobs:
       - name: Download CC-BY-4.0 World Football Database half-time labels
         run: python scripts/collect_wfd_half_time.py --output /tmp/wfd-half-time.csv
       - name: Merge independent historical labels
-        run: python scripts/merge_event_csv.py --input /tmp/wyscout-first5.csv --input /tmp/open-matchday.csv --input /tmp/wfd-half-time.csv --output /tmp/combined-event-history.csv
+        run: python scripts/merge_event_csv.py --input /tmp/wyscout-first5.csv --input /tmp/open-matchday.csv --input /tmp/wfd-half-time.csv --conflict-policy exclude --conflict-report /tmp/event-label-conflicts.json --output /tmp/combined-event-history.csv
       - name: Train competition-specific models and inspect chronological holdouts
         run: |
           python scripts/train_independent_event_model.py \
@@ -75,6 +75,7 @@ jobs:
         with:
           name: historical-market-experiment
           path: |
+            /tmp/event-label-conflicts.json
             /tmp/market-data-gap-report.json
             /tmp/market-model-experiment.json
             /tmp/independent-event-report-tuned.json
