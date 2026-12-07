@@ -224,3 +224,10 @@ python scripts/collect_sportybet_team_info.py \
 ```
 
 The deep-odds report links matching team-information records by exact SportyBet event ID and team names. Before any of these fields can influence model probabilities, the project needs a lawful historical archive with dated match identities, a documented source licence permitting model training, and chronological feature snapshots captured before each target kickoff. Do not infer dates or IDs from the order of visible form cards.
+## Variable odds availability by fixture
+
+SportyBet does not publish a fixed number of markets or priced outcomes for every fixture. The collector and research report therefore treat market/outcome counts as variable per event. They do not pad missing markets, infer unavailable prices, or reject a fixture merely because it has fewer markets than another.
+
+The deep-odds artifact now reports, for every fixture, the number of markets returned, active outcomes, active outcomes with valid prices, and outcomes within the configured 2.80–3.60 research band. It also reports per-market coverage and aggregate totals, distinguishing fixtures with no markets from markets with no active outcomes or partially missing prices. Market-normalized probabilities are calculated only when all observed active outcomes have valid prices; otherwise the report explicitly marks normalization unavailable.
+
+Research selection limits (including the maximum of 12 eventual share-code legs) are separate from feed coverage. A fixture can contribute any number of eligible candidate markets; final selection remains subject to the independent validation, exact live identity/price, freshness and positive-EV gates. The report does not fill a target count.
