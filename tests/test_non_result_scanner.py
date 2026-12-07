@@ -1,3 +1,7 @@
+import json
+import sys
+
+from scripts import scan_non_result_markets as scanner
 from scripts.scan_non_result_markets import market_feature, market_line, scan
 
 
@@ -74,3 +78,35 @@ def test_unvalidated_market_is_research_only_not_bookable():
     report = scan(sample_snapshot(), FakeModel(False))
     assert report["approved_selection_count"] == 0
     assert report["research_only_count"] == 2
+
+
+def test_cli_reuses_captured_empty_snapshot_without_second_live_request(monkeypatch, tmp_path):
+    model_path = tmp_path / "model.json"
+    model_path.write_text("{}", encoding="utf-8")
+    snapshot_path = tmp_path / "snapshot.json"
+    snapshot_path.write_text(json.dumps({
+        "source": "unavailable feed",
+        "captured_at": "2026-12-07T12:00:00+00:00",
+        "fixture_count": 0,
+        "fixtures": [],
+        "feed_error": {"code": "UPSTREAM_REJECTED", "message": "provider rejected request"},
+    }), encoding="utf-8")
+    report_path = tmp_path / "scan.json"
+    approved_path = tmp_path / "approved.json"
+
+    monkeypatch.setattr(scanner.IndependentEventModel, "from_dict", lambda _data: FakeModel())
+    def unexpected_live_request(*_args, **_kwargs):
+        raise AssertionError("The scanner must reuse the captured snapshot.")
+    monkeypatch.setattr(scanner, "SportyBetClient", unexpected_live_request)
+    monkeypatch.setattr(sys, "argv", [
+        "scan_non_result_markets.py", "--model", str(model_path),
+        "--snapshot", str(snapshot_path), "--output", str(report_path),
+        "--approved-output", str(approved_path),
+    ])
+
+    scanner.main()
+
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert report["fixture_count"] == 0
+    assert report["source_error"]["code"] == "UPSTREAM_REJECTED"
+    assert report["approved_selections"] == []
