@@ -6,7 +6,7 @@ from scripts import sportybet_live_pipeline as pipeline
 
 def test_upstream_rejection_writes_explicit_empty_snapshot(monkeypatch, tmp_path):
     class RejectedClient:
-        def get_fixtures(self):
+        def get_fixtures(self, timeline_hours=720, max_pages=100):
             raise pipeline.SportyBetError("UPSTREAM_REJECTED", "provider rejected request")
 
     output = tmp_path / "snapshot.json"
