@@ -34,7 +34,7 @@ def _score(match):
         return value
     return pair(ft), pair(ht)
 
-def collect(seasons=SEASONS, today=None, fetch=_get_json):
+def collect(seasons=SEASONS, today=None, fetch=_get_json, min_records=200):
     today = today or date.today()
     rows, seen, season_counts, source_files = [], set(), {}, []
     rejected = {"missing_final_score":0,"invalid_date":0,"future_or_unplayed":0,"duplicate":0}
@@ -66,7 +66,7 @@ def collect(seasons=SEASONS, today=None, fetch=_get_json):
         season_counts[season]=count
         source_files.append(url)
     rows.sort(key=lambda r:(r["date"],r["home_team"],r["away_team"]))
-    if len(rows)<200: raise ValueError(f"Only {len(rows)} completed unique matches; need at least 200.")
+    if len(rows)<min_records: raise ValueError(f"Only {len(rows)} completed unique matches; need at least {min_records}.")
     return rows,{"source":"OpenFootball football.json","competition":COMPETITION,"license":"CC0-1.0",
         "license_evidence_url":"https://github.com/openfootball/football.json/blob/master/LICENSE.md",
         "dataset_url":"https://github.com/openfootball/football.json",
