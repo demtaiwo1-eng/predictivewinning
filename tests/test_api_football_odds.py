@@ -43,7 +43,7 @@ def test_normalizer_preserves_provider_ids_and_marks_non_bookable():
     assert len(rows) == 1
     assert rows[0]["id"] == "api-football:777"
     assert rows[0]["competition"] == "SCO_1_premiership"
-    assert len(rows[0]["markets"]) == 2
+    assert len(rows[0]["markets"]) == 3
     assert rows[0]["markets"][0]["market_id"] == "42"
     assert rows[0]["markets"][0]["outcome_id"] == "Over 0.5"
     assert rows[0]["markets"][0]["booking_compatible"] is False
