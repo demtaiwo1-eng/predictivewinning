@@ -1,32 +1,33 @@
 from datetime import date
 import pytest
-from scripts.collect_openfootball_league_one import collect
+from scripts.collect_openfootball_league_one import parse_results
 
-def fake_fetch(url):
-    season=url.split("/")[-2]
-    return {"name":f"English League One {season.replace('-', '/')}",
-      "matches":[
-        {"date":"2025-08-01","team1":"Home FC","team2":"Away FC","score":{"ft":[2,1],"ht":[1,0]}},
-        {"date":"2025-08-02","team1":"Home FC","team2":"Away FC","score":[0,0]},
-        {"date":"2025-08-03","team1":"Home FC","team2":"Away FC","score":None},
-        {"date":"2025-08-04","team1":"Home FC","team2":"Away FC","score":{"ft":[1,0]}},
-      ]}
+SAMPLE="""= English League One 2025/26
+  Fri Aug 1 2025
+    19:00  Luton Town              v AFC Wimbledon            1-0 (0-0)
+  Sat Aug 2
+    11:30  Cardiff City            v Peterborough United      2-1 (0-1)
+    14:00  Blackpool FC            v Stevenage FC             2-3 (1-2)
+  Sat Jan 31
+    14:00  Bradford City           v Luton Town               2-1 (1-0)
+"""
 
-def test_collector_keeps_only_published_completed_scores_and_provenance():
-    rows,meta=collect(seasons=("2025-26",),today=date(2025,8,10),fetch=fake_fetch,min_records=1)
-    assert len(rows)==3
-    assert rows[0]["home_goals"]==2 and rows[0]["half_time_home_goals"]==1
-    assert rows[1]["half_time_home_goals"]==""
+def test_parser_keeps_published_scores_and_provenance():
+    rows,rejected=parse_results(SAMPLE,today=date(2026,2,1),min_records=1)
+    assert len(rows)==4
+    assert rows[0]["date"]=="2025-08-01"
+    assert rows[0]["home_goals"]==1 and rows[0]["half_time_home_goals"]=="0"
+    assert rows[-1]["date"]=="2026-01-31"
     assert rows[0]["competition"]=="ENG_3_league-one"
     assert rows[0]["license"]=="CC0-1.0"
-    assert meta["labels_excluded"]==["cards","corners","xG","bookmaker_odds"]
-    assert meta["rejected"]["missing_final_score"]==1
+    assert rejected["future"]==0
 
-def test_collector_rejects_future_matches():
-    with pytest.raises(ValueError,match="completed unique matches"):
-        collect(seasons=("2025-26",),today=date(2025,7,1),fetch=fake_fetch,min_records=1)
+def test_parser_rejects_future_results_and_deduplicates():
+    rows,rejected=parse_results(SAMPLE+"  Sat Feb 7\n    14:00  Duplicate FC            v Other FC                 1-0\n",
+        today=date(2026,2,1),min_records=1)
+    assert len(rows)==4
+    assert rejected["future"]==1
 
-def test_duplicate_matches_are_not_counted_twice():
-    rows,meta=collect(seasons=("2025-26",),today=date(2025,8,10),fetch=fake_fetch)
-    assert len(rows)==3
-    assert meta["rejected"]["duplicate"]==0
+def test_parser_rejects_insufficient_real_rows():
+    with pytest.raises(ValueError,match="need at least 5"):
+        parse_results(SAMPLE,today=date(2026,2,1),min_records=5)
