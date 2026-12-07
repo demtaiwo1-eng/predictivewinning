@@ -22,7 +22,6 @@ def test_only_exact_live_validated_scanner_approvals_survive():
             "eligible_for_share_code": True,
         }],
     }
-
     assert eligible_approved_selections(scan, validation) == [approved]
 
 
@@ -46,9 +45,45 @@ def test_duplicate_approved_legs_are_deduplicated():
         "specifier": "total=4.5",
         "outcome_id": "over",
     }
-    validation = {"selections": [{
-        **candidate, "eligible_for_share_code": True,
-    }]}
+    validation = {"selections": [{**candidate, "eligible_for_share_code": True}]}
     assert eligible_approved_selections(
         {"approved_selections": [candidate, candidate]}, validation,
     ) == [candidate]
+
+
+def test_empty_specifier_is_allowed_when_exact_identity_is_unambiguous():
+    candidate = {
+        "event_id": "event-2",
+        "market_id": "166",
+        "specifier": None,
+        "outcome_id": "yes",
+    }
+    validation_row = {
+        "event_id": "event-2",
+        "market_id": "166",
+        "specifier": "",
+        "outcome_id": "yes",
+        "eligible_for_share_code": True,
+    }
+    assert eligible_approved_selections(
+        {"approved_selections": [candidate]},
+        {"selections": [validation_row]},
+    ) == [candidate]
+
+
+def test_missing_event_market_or_outcome_id_is_never_eligible():
+    valid_validation = {"selections": [{
+        "event_id": "event-3",
+        "market_id": "166",
+        "specifier": "",
+        "outcome_id": "yes",
+        "eligible_for_share_code": True,
+    }]}
+    incomplete = [
+        {"market_id": "166", "outcome_id": "yes"},
+        {"event_id": "event-3", "outcome_id": "yes"},
+        {"event_id": "event-3", "market_id": "166"},
+    ]
+    assert eligible_approved_selections(
+        {"approved_selections": incomplete}, valid_validation,
+    ) == []
