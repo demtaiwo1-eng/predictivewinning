@@ -105,3 +105,16 @@ def test_more_than_twelve_legs_never_reaches_share_code_request():
     result = validate_and_book(client, [selection() for _ in range(13)])
     assert result["status"] == "validation_failed_no_booking_created"
     assert client.share_called is False
+
+
+def test_more_than_twelve_distinct_legs_are_rejected_before_live_fetch():
+    client = FakeClient()
+    rows = []
+    for index in range(13):
+        row = selection()
+        row["event_id"] = f"event-{index}"
+        rows.append(row)
+    result = validate_and_book(client, rows)
+    assert result["status"] == "validation_failed_no_booking_created"
+    assert "1–12 selections" in result["errors"][0]
+    assert client.share_called is False
