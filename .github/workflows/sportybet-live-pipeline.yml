@@ -46,7 +46,9 @@ jobs:
         run: python scripts/sportybet_live_pipeline.py --output data/sportybet-live-snapshot.json
       - name: Run independent non-result market scanner
         run: python scripts/scan_non_result_markets.py --output data/non-result-market-scan.json --approved-output data/model-approved-selections.json
-      - name: Publish all predictions with explicit validation labels\n        run: python scripts/publish_prediction_research.py --scan data/non-result-market-scan.json --output data/predictions.json\n      - name: Audit selection readiness and blockers
+      - name: Publish all predictions with explicit validation labels
+        run: python scripts/publish_prediction_research.py --scan data/non-result-market-scan.json --output data/predictions.json
+      - name: Audit selection readiness and blockers
         if: always()
         run: python scripts/selection_readiness_audit.py --live-scan data/non-result-market-scan.json --license-manifest docs/combined-noncommercial-license-manifest.json --output data/selection-readiness-audit.json
       - uses: actions/upload-artifact@v4
@@ -57,6 +59,7 @@ jobs:
             data/sportybet-live-snapshot.json
             data/non-result-market-scan.json
             data/model-approved-selections.json
+            data/predictions.json
             data/selection-readiness-audit.json
           if-no-files-found: ignore
           retention-days: 3
