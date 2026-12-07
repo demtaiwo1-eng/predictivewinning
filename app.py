@@ -120,6 +120,24 @@ def kickoff_shortlists():
         return jsonify(error=str(exc)), 400
 
 
+@app.get("/api/predictions")
+def live_prediction_feed():
+    """Read the latest CI-generated research feed; never triggers betting actions."""
+    feed_path = Path(os.getenv("PREDICTION_FEED_PATH", "data/predictions.json"))
+    if not feed_path.is_file():
+        return jsonify(available=False, prediction_count=0, predictions=[],
+                       message="No live prediction feed has been generated yet.")
+    try:
+        payload = json.loads(feed_path.read_text(encoding="utf-8"))
+        if not isinstance(payload, dict) or not isinstance(payload.get("predictions"), list):
+            raise ValueError("Prediction feed has an invalid structure.")
+        return jsonify(available=True, **payload)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        app.logger.warning("Live prediction feed unavailable: %s", exc)
+        return jsonify(available=False, prediction_count=0, predictions=[],
+                       error="The latest prediction feed is temporarily unavailable."), 503
+
+
 @app.get("/api/history")
 def history():
     try:
