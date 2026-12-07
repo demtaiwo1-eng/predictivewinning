@@ -14,29 +14,45 @@ concurrency:
 
 jobs:
   research-snapshot:
-    if: ${{ secrets.API_FOOTBALL_KEY != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    env:
+      API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      API_FOOTBALL_SEASON: "2026"
     steps:
+      - name: Explain missing API key
+        if: env.API_FOOTBALL_KEY == ''
+        run: echo "Skipped live odds capture; add API_FOOTBALL_KEY as a repository Actions secret."
+
       - uses: actions/checkout@v4
+        if: env.API_FOOTBALL_KEY != ''
         with:
           ref: feat/prediction-research-engine
+
       - uses: actions/setup-python@v5
+        if: env.API_FOOTBALL_KEY != ''
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install -r requirements.txt
+
+      - name: Install dependencies
+        if: env.API_FOOTBALL_KEY != ''
+        run: pip install -r requirements.txt
+
       - name: Run adapter and model tests
+        if: env.API_FOOTBALL_KEY != ''
         run: pytest -q tests/test_api_football_odds.py tests/test_api_football_qualified_odds.py tests/test_kickoff_slips.py tests/test_sportybet_upstream_diagnostics.py
+
       - name: Fetch documented pre-match odds and per-league coverage
-        env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-          API_FOOTBALL_SEASON: "2026"
+        if: env.API_FOOTBALL_KEY != ''
         run: python scripts/fetch_api_football_odds.py --season 2026 --pages-per-league 3 --output data/api-football-odds-snapshot.json
-      - name: Build independent model shortlist (research only)
+
+      - name: Build independent model shortlist and opposing outcome audit
+        if: env.API_FOOTBALL_KEY != ''
         run: python scripts/audit_api_football_qualified_odds.py --input data/api-football-odds-snapshot.json --output data/api-football-qualified-research.json
+
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && env.API_FOOTBALL_KEY != ''
         with:
           name: api-football-odds-research
           path: |
