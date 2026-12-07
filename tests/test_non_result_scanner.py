@@ -120,3 +120,44 @@ def test_odds_above_five_are_not_approved_for_share_code():
     assert report["approved_selection_count"] == 0
     assert report["blocked_value_or_price_count"] == 2
     assert any("between 2.80 and 3.60" in row["blocked_reason"] for row in report["blocked_value_or_price"])
+
+
+def test_global_limit_and_kickoff_order_are_applied_across_hours():
+    from datetime import datetime, timezone, timedelta
+
+    snapshot = sample_snapshot()
+    captured = datetime.fromisoformat(snapshot["captured_at"])
+    fixtures = []
+    for index in range(15):
+        fixture = json.loads(json.dumps(snapshot["fixtures"][0]))
+        fixture["event_id"] = f"event-{index:02d}"
+        fixture["kickoff_ms"] = int((captured + timedelta(hours=index + 1)).timestamp() * 1000)
+        fixture["kickoff"] = (captured + timedelta(hours=index + 1)).isoformat()
+        fixtures.append(fixture)
+    snapshot["fixtures"] = fixtures
+    snapshot["fixture_count"] = len(fixtures)
+
+    report = scan(snapshot, FakeModel(True))
+    assert report["qualified_before_limit_count"] == 15
+    assert report["selection_limit"] == 12
+    assert report["approved_selection_count"] == 12
+    assert [row["event_id"] for row in report["approved_selections"]] == [
+        f"event-{index:02d}" for index in range(12)
+    ]
+    assert report["selection_strategy"].startswith("Africa/Lagos")
+
+
+def test_past_fixtures_are_excluded_from_approval():
+    snapshot = sample_snapshot()
+    snapshot["fixtures"][0]["kickoff_ms"] = 1
+    report = scan(snapshot, FakeModel(True))
+    assert report["approved_selection_count"] == 0
+
+
+def test_timezone_naive_capture_timestamp_fails_closed():
+    snapshot = sample_snapshot()
+    snapshot["captured_at"] = "2026-12-07T00:00:00"
+    report = scan(snapshot, FakeModel(True))
+    assert report["approved_selection_count"] == 0
+    assert report["selection_limit"] == 12
+    assert "timezone-naive" in report["booking_status"]
