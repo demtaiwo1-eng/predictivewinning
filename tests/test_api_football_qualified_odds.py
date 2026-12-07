@@ -48,11 +48,11 @@ def test_only_fresh_market_gated_positive_ev_prices_are_reported(tmp_path, monke
     model_path.write_text(json.dumps({}), encoding="utf-8")
     monkeypatch.setenv("INDEPENDENT_EVENT_MODEL_PATH", str(model_path))
     now = datetime.fromisoformat("2026-12-07T21:00:00+01:00")
-    fresh = "2026-12-07T20:55:00+00:00"
-    stale = "2026-12-07T15:00:00+00:00"
+    fresh = "2026-12-07T19:55:00+00:00"
+    stale = "2026-12-07T14:00:00+00:00"
     snapshot = {
         "source": "API-Football documented pre-match odds API",
-        "captured_at": "2026-12-07T20:55:00+00:00",
+        "captured_at": "2026-12-07T19:55:00+00:00",
         "fixtures": [{
             "id": "api-football:777", "event_id": "api-football:777",
             "home": "Celtic", "away": "Hearts", "competition": "SCO_1_premiership",
