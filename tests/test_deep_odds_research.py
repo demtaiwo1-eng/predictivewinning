@@ -62,16 +62,18 @@ def test_joins_independent_model_only_on_exact_market_identity():
         {"event_id": "e3", "market_id": "68", "specifier": "total=0.5",
          "outcome_id": "12", "model_probability": 0.61,
          "model_validation": {"passed": False, "test_matches": 23}},
+        {"event_id": "e3", "market_id": "68", "specifier": "total=0.5",
+         "outcome_id": "13", "model_probability": 0.39,
+         "model_validation": {"passed": False, "test_matches": 23}},
         {"event_id": "e3", "market_id": "68", "specifier": "total=1.5",
          "outcome_id": "12", "model_probability": 0.91,
          "model_validation": {"passed": True}},
     ]}
     report = build_candidates(snapshot, scan)
     over = next(x for x in report["candidates"] if x["outcome_id"] == "12")
-    under = next(x for x in report["candidates"] if x["outcome_id"] == "13")
     assert over["independent_model_probability"] == 0.61
     assert over["model_validation_passed"] is False
     assert over["model_expected_value"] == round(0.61 * 2.2 - 1, 6)
-    assert over["opposing_outcomes"][0]["independent_model_probability"] is None
-    assert under["independent_model_probability"] is None
+    assert over["opposing_outcomes"][0]["independent_model_probability"] == 0.39
+    assert over["opposing_outcomes"][0]["model_validation_passed"] is False
     assert report["model_approved_count"] == 0
