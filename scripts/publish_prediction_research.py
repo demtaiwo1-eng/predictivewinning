@@ -124,3 +124,30 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def test_fixture_predictions_are_merged_without_inventing_odds_or_booking_codes():
+    scan = {
+        "source": "SportyBet public web feed (temporarily unavailable)",
+        "fixture_count": 0,
+        "approved_selections": [],
+        "research_only": [],
+        "blocked_value_or_price": [],
+        "booking_code": None,
+    }
+    fixture_feed = {
+        "fixture_count": 1,
+        "fixtures": [{"event_id": "123", "home": "Home", "away": "Away"}],
+        "predictions": [{
+            "event_id": "123", "home_team": "Home", "away_team": "Away",
+            "market_name": "Corners over 8.5", "model_probability": 0.61,
+            "validation_status": "validation_pending", "odds": None,
+            "market_id": None, "outcome_id": None,
+        }],
+    }
+    report = build_report(scan, fixture_feed)
+    assert report["fixture_count"] == 1
+    assert report["fixtures"][0]["event_id"] == "123"
+    assert report["prediction_count"] == 1
+    assert report["predictions"][0]["odds"] is None
+    assert report["booking"]["share_code_requested"] is False
