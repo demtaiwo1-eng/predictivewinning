@@ -198,7 +198,7 @@ def test_platt_calibrator_newton_fit_corrects_overconfident_probabilities():
 
 
 def test_platt_calibrator_rejects_non_binary_labels_and_sparse_samples():
-    with pytest.raises(ValueError, match="30+ examples"):
+    with pytest.raises(ValueError, match="Calibration needs 30\\+ examples"):
         _Calibrator().fit([0.4] * 20, [0, 1] * 10)
     with pytest.raises(ValueError, match="binary labels"):
         _Calibrator().fit([0.4] * 30, [0, 1] * 14 + [2, 0])
