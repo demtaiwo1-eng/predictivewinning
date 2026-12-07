@@ -11,12 +11,14 @@ from predictivewinning.sportybet import SportyBetClient, SportyBetError, validat
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--output",default="data/sportybet-live-snapshot.json")
+    parser.add_argument("--hours", type=int, default=168, help="Upcoming fixture window in hours (12–720).")
+    parser.add_argument("--pages", type=int, default=10, help="Maximum fixture pages to request (1–20).")
     parser.add_argument("--selections",help="JSON with independently model-approved exact selection IDs")
     parser.add_argument("--book",action="store_true",help="Create a non-staking SportyBet share code after fresh validation")
     args=parser.parse_args()
     client=SportyBetClient()
     try:
-        snapshot=client.get_fixtures()
+        snapshot=client.get_fixtures(timeline_hours=args.hours, max_pages=args.pages)
         Path(args.output).parent.mkdir(parents=True,exist_ok=True)
         Path(args.output).write_text(json.dumps(snapshot,indent=2),encoding="utf-8")
         print(json.dumps({"status":"live_feed_captured","captured_at":snapshot["captured_at"],
