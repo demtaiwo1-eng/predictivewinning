@@ -25,15 +25,15 @@ def test_fixture_window_and_page_limit_are_passed_to_public_feed(monkeypatch, tm
     calls = {}
     class CapturingClient:
         def __init__(self): pass
-        def get_fixtures(self, timeline_hours=168, max_pages=10):
+        def get_fixtures(self, timeline_hours=720, max_pages=100):
             calls["timeline_hours"] = timeline_hours
             calls["max_pages"] = max_pages
             return {"captured_at": "2026-12-07T00:00:00+00:00", "fixture_count": 0, "fixtures": []}
     output = tmp_path / "snapshot.json"
     monkeypatch.setattr(pipeline, "SportyBetClient", CapturingClient)
     monkeypatch.setattr(sys, "argv", [
-        "sportybet_live_pipeline.py", "--output", str(output), "--hours", "720", "--pages", "20"
+        "sportybet_live_pipeline.py", "--output", str(output), "--hours", "720", "--pages", "100"
     ])
     pipeline.main()
-    assert calls == {"timeline_hours": 720, "max_pages": 20}
+    assert calls == {"timeline_hours": 720, "max_pages": 100}
     assert json.loads(output.read_text(encoding="utf-8"))["fixture_count"] == 0
