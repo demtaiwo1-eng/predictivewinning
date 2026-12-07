@@ -70,8 +70,8 @@ class SportyBetClient:
         for page in range(1, max(1, min(int(max_pages), 20)) + 1):
             params = urllib.parse.urlencode({
                 "sportId":SPORT_ID, "marketId":",".join(market_ids),
-                "pageSize":100, "pageNum":page, "todayGames":"false",
-                "timeline":timeline_hours, "_t":int(time.time()*1000)
+                "pageSize":100, "pageNum":page, "option":1,
+                "timeline":timeline_hours
             })
             response = self._request("/factsCenter/pcUpcomingEvents?" + params)
             page_events = []
