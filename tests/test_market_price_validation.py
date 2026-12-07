@@ -95,3 +95,17 @@ def test_naive_snapshot_timestamp_is_rejected():
     report = validate(snapshot, scan, now)
     assert report["eligible_selection_count"] == 0
     assert any("timestamp is missing or invalid" in x for x in report["selections"][0]["blockers"])
+
+
+def test_upper_odds_boundary_is_inclusive_and_next_price_is_blocked():
+    now, snapshot, scan = sample()
+    snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["odds"] = 3.60
+    scan["research_only"][0]["odds"] = 3.60
+    report = validate(snapshot, scan, now)
+    assert report["eligible_selection_count"] == 1
+
+    snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["odds"] = 3.61
+    scan["research_only"][0]["odds"] = 3.61
+    report = validate(snapshot, scan, now)
+    assert report["eligible_selection_count"] == 0
+    assert any("2.80–3.60" in x for x in report["selections"][0]["blockers"])
