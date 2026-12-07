@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-07T21:47:52.943848+00:00",
+  "generated_at": "2026-12-07T21:56:58.498606+00:00",
   "source": "SportyBet Nigeria public web feed (undocumented; unsupported)",
   "source_error": null,
-  "captured_at": "2026-12-07T21:47:16.378347+00:00",
+  "captured_at": "2026-12-07T21:56:38.386285+00:00",
   "fixture_count": 313,
   "fixtures": [
     {
@@ -24182,7 +24182,7 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 2.9,
+      "odds": 2.95,
       "model_probability": 0.301784,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -24204,13 +24204,13 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.124826,
+      "expected_value": -0.109737,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "live_price_research_only",
       "availability_tier": "live_market_research",
       "is_bet": false,
       "market_integrity_passed": true,
-      "exact_live_price": 2.9,
+      "exact_live_price": 2.95,
       "market_blockers": [],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -24228,7 +24228,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.44,
+      "odds": 1.43,
       "model_probability": 0.698216,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -24250,7 +24250,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": 0.005431,
+      "expected_value": -0.001551,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -24261,7 +24261,7 @@
         "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
-      "positive_expected_value": true,
+      "positive_expected_value": false,
       "eligible_for_share_code": false,
       "display_note": "Live market integrity check failed; do not use this price."
     },
