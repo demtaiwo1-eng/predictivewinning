@@ -23,6 +23,10 @@ function renderItems(){
   (activeFilter==='live'&&item.market_integrity_passed===true)||
   (activeFilter==='fixture'&&item.availability_tier==='fixture_estimate')||
   (activeFilter==='approved'&&item.validation_status==='validation_passed'));
+ items.sort((a,b)=>{
+  const rank=x=>x.eligible_for_share_code===true?0:(x.market_integrity_passed===true&&x.positive_expected_value===true?1:(x.market_integrity_passed===true?2:3));
+  return rank(a)-rank(b)||String(a.kickoff||'').localeCompare(String(b.kickoff||''));
+ });
  if(!items.length){addText(feed,'p','No estimates in this category.','muted');return}
  for(const item of items.slice(0,80)){
   const card=document.createElement('article');card.className='card';
@@ -33,6 +37,7 @@ function renderItems(){
   addText(card,'div',item.market_integrity_passed===true?'Exact live price: '+(item.exact_live_price??item.odds??'not supplied'):'No verified live price available','meta');
   addText(card,'span',String(item.validation_status||'research_only').replaceAll('_',' '),'status');
   if(item.display_note)addText(card,'div',item.display_note,'meta');
+  addText(card,'div',item.eligible_for_share_code===true?'Share-code checks: passed':'Share-code checks: not passed','meta');
   if(item.market_blockers?.length)addText(card,'div','Market checks: '+item.market_blockers.join('; '),'meta');
   if(item.blocked_reason)addText(card,'div',item.blocked_reason,'meta');
   feed.append(card);
