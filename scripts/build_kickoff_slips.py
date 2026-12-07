@@ -4,7 +4,7 @@ import argparse
 import itertools
 import json
 import os
-from datetime import datetime, time
+from datetime import datetime, time, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -105,6 +105,15 @@ def candidate_rows(snapshot: dict, now: datetime) -> list[dict]:
                 normalized = _sportybet_first_half_market(raw_market)
                 market_options = normalized["outcomes"] if normalized else []
             for market in market_options:
+                provider = str(market.get("source_provider") or "").strip().lower()
+                if provider == "api-football":
+                    updated = market.get("odds_last_update")
+                    try:
+                        update_dt = datetime.fromisoformat(str(updated).replace("Z", "+00:00"))
+                        if update_dt.tzinfo is None or (now.astimezone(timezone.utc) - update_dt.astimezone(timezone.utc)).total_seconds() > 4 * 60 * 60:
+                            continue
+                    except (TypeError, ValueError):
+                        continue
                 market_type = str(market.get("market_type", market.get("market", ""))).strip().lower()
                 if market_type in RESULT_MARKETS:
                     continue
@@ -155,7 +164,12 @@ def candidate_rows(snapshot: dict, now: datetime) -> list[dict]:
                     "implied_probability": round(implied, 4),
                     "estimated_ev": round(ev, 4), "edge": round(edge, 4),
                     "model_market_key": model_market_key, "model_validation": model_validation,
-                    "source": market.get("source") or snapshot.get("source_url"),
+                    "source": market.get("source") or market.get("source_provider") or snapshot.get("source_url"),
+                    "source_provider": provider or ("sportybet" if market.get("source") == "SportyBet" else "unknown"),
+                    "source_bookmaker": market.get("source_bookmaker"),
+                    "source_bookmaker_id": market.get("source_bookmaker_id"),
+                    "odds_last_update": market.get("odds_last_update"),
+                    "booking_compatible": market.get("booking_compatible", provider in ("", "sportybet") and market.get("source") == "SportyBet"),
                 })
     return rows
 
