@@ -423,9 +423,16 @@ def train_event_model(rows, decay=0.94, shrinkage=5.0):
                 training_labels = train_market_y.get((comp,key),[])
                 base_rate = sum(training_labels)/len(training_labels) if training_labels else None
                 baseline = _score([base_rate]*len(ys),ys) if base_rate is not None and ys else {"count":0}
-                calibrated_metrics = _score(cal,ys)
+                raw_metrics = _score(raw, ys)
+                calibrated_metrics = _score(cal, ys)
                 reasons=[]
                 if calibrated_metrics.get("count",0)<50: reasons.append("fewer than 50 out-of-sample matches")
+                if (raw_metrics.get("count", 0) and
+                        calibrated_metrics.get("brier", float("inf")) > raw_metrics.get("brier", float("inf")) + 1e-12):
+                    reasons.append("calibration worsens out-of-sample Brier score versus raw model")
+                if (raw_metrics.get("count", 0) and
+                        calibrated_metrics.get("log_loss", float("inf")) > raw_metrics.get("log_loss", float("inf")) + 1e-12):
+                    reasons.append("calibration worsens out-of-sample log loss versus raw model")
                 if not baseline.get("count") or calibrated_metrics.get("brier",1)>=baseline.get("brier",0):
                     reasons.append("Brier score does not beat training-rate baseline")
                 if not baseline.get("count") or calibrated_metrics.get("log_loss",1)>=baseline.get("log_loss",0):
@@ -447,13 +454,20 @@ def train_event_model(rows, decay=0.94, shrinkage=5.0):
                     "reasons":reasons
                 }
                 feature_gates[key]=gate
-                reports[comp][key]={"raw":_score(raw,ys),"calibrated":calibrated_metrics,
+                reports[comp][key]={"raw":raw_metrics,"calibrated":calibrated_metrics,
                     "training_base_rate_baseline":baseline,"calibration_matches":len(cal_ps),
                     "deployment_gate":gate}
         metric = reports[comp]["first5_goal_yes_no"]
         base, calibrated = metric["training_base_rate_baseline"], metric["calibrated"]
+        raw5_metrics = metric["raw"]
         reasons = []
         if calibrated.get("count", 0) < 50: reasons.append("fewer than 50 out-of-sample matches")
+        if (raw5_metrics.get("count", 0) and
+                calibrated.get("brier", float("inf")) > raw5_metrics.get("brier", float("inf")) + 1e-12):
+            reasons.append("calibration worsens out-of-sample Brier score versus raw model")
+        if (raw5_metrics.get("count", 0) and
+                calibrated.get("log_loss", float("inf")) > raw5_metrics.get("log_loss", float("inf")) + 1e-12):
+            reasons.append("calibration worsens out-of-sample log loss versus raw model")
         if not base.get("count") or calibrated.get("brier", 1) >= base.get("brier", 0): reasons.append("Brier score does not beat training-rate baseline")
         if not base.get("count") or calibrated.get("log_loss", 1) >= base.get("log_loss", 0): reasons.append("log loss does not beat training-rate baseline")
         if calibrated.get("ece_10_bins", 1) > 0.05: reasons.append("ECE exceeds 0.05")
