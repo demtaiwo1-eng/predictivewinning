@@ -65,3 +65,11 @@ def test_inactive_outcome_is_blocked():
     snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["active"] = False
     report = validate(snapshot, scan, now)
     assert report["eligible_selection_count"] == 0
+
+def test_missing_market_status_is_not_assumed_active():
+    now, snapshot, scan = sample()
+    del snapshot["fixtures"][0]["markets"][0]["status"]
+    report = validate(snapshot, scan, now)
+    assert report["exact_market_matches"] == 1
+    assert report["eligible_selection_count"] == 0
+    assert any("status is missing" in x for x in report["selections"][0]["blockers"])
