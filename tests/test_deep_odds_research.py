@@ -9,7 +9,7 @@ def test_filters_odds_and_computes_market_consensus_and_opposition():
             "markets": [{
                 "market_id": "18", "name": "Goals", "specifier": "total=2.5",
                 "outcomes": [
-                    {"outcome_id": "o1", "name": "Over", "odds": 2.4, "active": True},
+                    {"outcome_id": "o1", "name": "Over", "odds": 3.4, "active": True},
                     {"outcome_id": "o2", "name": "Under", "odds": 1.7, "active": True},
                     {"outcome_id": "o3", "name": "Other", "odds": 5.2, "active": True},
                 ],
@@ -19,7 +19,7 @@ def test_filters_odds_and_computes_market_consensus_and_opposition():
     report = build_candidates(snapshot)
     assert report["candidate_count"] == 1
     candidate = report["candidates"][0]
-    assert candidate["decimal_odds"] == 2.4
+    assert candidate["decimal_odds"] == 3.4
     assert candidate["opposing_outcomes"][0]["name"] == "Under"
     assert candidate["raw_implied_probability"] == round(1 / 2.4, 6)
     assert candidate["market_normalized_probability"] is not None
@@ -35,15 +35,15 @@ def test_odds_range_is_inclusive_and_inactive_outcomes_are_excluded():
         "markets": [{
             "market_id": "23", "name": "Cards",
             "outcomes": [
-                {"outcome_id": "a", "name": "A", "odds": 2.0, "active": True},
+                {"outcome_id": "a", "name": "A", "odds": 2.8, "active": True},
                 {"outcome_id": "b", "name": "B", "odds": 5.0, "active": True},
                 {"outcome_id": "c", "name": "C", "odds": 3.0, "active": False},
-                {"outcome_id": "d", "name": "D", "odds": 1.99, "active": True},
+                {"outcome_id": "d", "name": "D", "odds": 2.79, "active": True},
             ],
         }],
     }]}
     report = build_candidates(snapshot)
-    assert [x["decimal_odds"] for x in report["candidates"]] == [5.0, 2.0]
+    assert [x["decimal_odds"] for x in report["candidates"]] == [5.0, 2.8]
     assert all(x["booking_eligible"] is False for x in report["candidates"])
 
 
@@ -53,8 +53,8 @@ def test_joins_independent_model_only_on_exact_market_identity():
         "markets": [{
             "market_id": "68", "name": "1st Half - Over/Under", "specifier": "total=0.5",
             "outcomes": [
-                {"outcome_id": "12", "name": "Over 0.5", "odds": 2.2, "active": True},
-                {"outcome_id": "13", "name": "Under 0.5", "odds": 1.8, "active": True},
+                {"outcome_id": "12", "name": "Over 0.5", "odds": 3.2, "active": True},
+                {"outcome_id": "13", "name": "Under 0.5", "odds": 3.0, "active": True},
             ],
         }],
     }]}
@@ -73,7 +73,7 @@ def test_joins_independent_model_only_on_exact_market_identity():
     over = next(x for x in report["candidates"] if x["outcome_id"] == "12")
     assert over["independent_model_probability"] == 0.61
     assert over["model_validation_passed"] is False
-    assert over["model_expected_value"] == round(0.61 * 2.2 - 1, 6)
+    assert over["model_expected_value"] == round(0.61 * 3.2 - 1, 6)
     assert over["opposing_outcomes"][0]["independent_model_probability"] == 0.39
     assert over["opposing_outcomes"][0]["model_validation_passed"] is False
     assert report["model_approved_count"] == 0
