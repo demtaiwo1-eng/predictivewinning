@@ -22,7 +22,7 @@ def test_filters_odds_and_computes_market_consensus_and_opposition():
     assert candidate["decimal_odds"] == 2.4
     assert candidate["opposing_outcomes"][0]["name"] == "Under"
     assert candidate["raw_implied_probability"] == round(1 / 2.4, 6)
-    assert candidate["market_fair_probability"] is not None
+    assert candidate["market_normalized_probability"] is not None
     assert candidate["independent_model_probability"] is None
     assert candidate["probability_source"] == "bookmaker_market_normalization_only"
     assert candidate["booking_eligible"] is False
