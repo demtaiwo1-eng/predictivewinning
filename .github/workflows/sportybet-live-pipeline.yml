@@ -1,3 +1,4 @@
+# Final release gate: only a manually requested, fully revalidated non-staking share code may be created.
 name: SportyBet live market feed
 
 on:
