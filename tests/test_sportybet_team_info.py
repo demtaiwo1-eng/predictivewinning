@@ -74,3 +74,27 @@ def test_team_info_record_rejects_event_id_or_team_mismatch():
     import pytest
     with pytest.raises(ValueError, match="event ID"):
         build_team_info_record(*args)
+
+
+def test_fixture_priority_uses_only_active_odds_inside_research_band():
+    from scripts.collect_sportybet_team_info import _fixture_priority
+
+    strong = {
+        "event_id": "a",
+        "kickoff": "2026-12-10",
+        "markets": [{"outcomes": [
+            {"odds": 2.8, "active": True},
+            {"odds": 3.6, "active": True},
+            {"odds": 3.2, "active": False},
+            {"odds": 4.0, "active": True},
+        ]}],
+    }
+    weak = {
+        "event_id": "b",
+        "kickoff": "2026-12-09",
+        "markets": [{"outcomes": [
+            {"odds": 2.79, "active": True},
+            {"odds": 3.61, "active": True},
+        ]}],
+    }
+    assert _fixture_priority(strong) < _fixture_priority(weak)
