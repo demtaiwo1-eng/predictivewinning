@@ -138,7 +138,7 @@ jobs:
     needs: test-and-capture
     if: needs.test-and-capture.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 7
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -154,7 +154,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Capture up to 8 relevant public team-information panels
-        timeout-minutes: 5
+        timeout-minutes: 3
         run: |
           mkdir -p data
           SNAPSHOT="$(find artifacts -type f -name 'sportybet-live-snapshot.json' -print -quit)"
