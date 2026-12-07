@@ -34,11 +34,47 @@ def _model_index(model_scan):
     return index
 
 
-def build_candidates(snapshot: dict, model_scan: dict | None = None) -> dict:
+def _team_info_index(team_info):
+    from predictivewinning.sportybet_team_info import normalize_name
+
+    index = {}
+    for row in (team_info or {}).get("records", []):
+        event_id = str(row.get("event_id") or "")
+        quality = row.get("data_quality") or {}
+        if not event_id or quality.get("event_id_exact_match") is not True:
+            continue
+        index[event_id] = row
+    return index
+
+
+def _matching_team_info(fixture, index):
+    from predictivewinning.sportybet_team_info import normalize_name
+
+    row = index.get(str(fixture.get("event_id") or ""))
+    if not row:
+        return None
+    if normalize_name(row.get("home")) != normalize_name(fixture.get("home")):
+        return None
+    if normalize_name(row.get("away")) != normalize_name(fixture.get("away")):
+        return None
+    return row
+
+
+def build_candidates(
+    snapshot: dict,
+    model_scan: dict | None = None,
+    team_info: dict | None = None,
+) -> dict:
     candidates = []
     model_index = _model_index(model_scan or {})
+    team_index = _team_info_index(team_info or {})
+    matched_team_info = {}
     model_available = model_unvalidated = market_only = 0
     for fixture in snapshot.get("fixtures", []):
+        event_id = str(fixture.get("event_id", ""))
+        team_info_row = _matching_team_info(fixture, team_index)
+        if team_info_row:
+            matched_team_info[event_id] = team_info_row
         for market in fixture.get("markets", []):
             market_id = str(market.get("market_id", ""))
             specifier = market.get("specifier")
@@ -138,6 +174,8 @@ def build_candidates(snapshot: dict, model_scan: dict | None = None) -> dict:
                     "model_expected_value": round(model_ev, 6) if model_ev is not None else None,
                     "opposing_outcomes": opposing,
                     "status": model_status,
+                    "team_info_context_available": bool(team_info_row),
+                    "team_info_context_status": "captured_context_only" if team_info_row else "not_captured_or_fixture_mismatch",
                     "booking_eligible": False,
                 })
     candidates.sort(key=lambda item: (-item["decimal_odds"], item["event"], item["market"]))
@@ -150,6 +188,12 @@ def build_candidates(snapshot: dict, model_scan: dict | None = None) -> dict:
         "independent_model_estimate_count": model_available,
         "unvalidated_model_estimate_count": model_unvalidated,
         "market_consensus_only_count": market_only,
+        "team_info_context_count": len(matched_team_info),
+        "team_info_context": {
+            "records": list(matched_team_info.values()),
+            "model_use": "context_only_not_a_probability_input",
+            "training_use": "blocked_until_dates_match_ids_and_data_rights_are_verified",
+        },
         "model_approved_count": 0,
         "booking_requests_made": 0,
         "wager_placed": False,
@@ -161,6 +205,8 @@ def build_candidates(snapshot: dict, model_scan: dict | None = None) -> dict:
             "Unvalidated model estimates are diagnostic only; they cannot be described as qualified probabilities or used for booking.",
             "Opposing outcomes show their own prices, market-normalized probabilities and any exact-match independent model estimates.",
             "All existing sample-size, calibration, baseline, freshness and positive-EV gates remain mandatory.",
+            "SportyBet team-information panels are attached as context only; recent-form cards have no visible dates or stable match IDs and are not training labels or calibrated model inputs.",
+            "Team-information context cannot change independent probabilities, market validation, booking eligibility or share-code decisions.",
             "This report never approves selections, requests share codes or places wagers.",
         ],
     }
@@ -170,11 +216,13 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--snapshot", default="data/sportybet-live-snapshot.json")
     parser.add_argument("--model-scan", default="data/non-result-market-scan.json")
+    parser.add_argument("--team-info", default="data/sportybet-team-info.json")
     parser.add_argument("--output", default="data/deep-odds-research.json")
     args = parser.parse_args()
     snapshot = json.loads(Path(args.snapshot).read_text(encoding="utf-8"))
     model_scan = json.loads(Path(args.model_scan).read_text(encoding="utf-8")) if Path(args.model_scan).is_file() else {}
-    report = build_candidates(snapshot, model_scan)
+    team_info = json.loads(Path(args.team_info).read_text(encoding="utf-8")) if Path(args.team_info).is_file() else {}
+    report = build_candidates(snapshot, model_scan, team_info)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2), encoding="utf-8")
@@ -182,7 +230,7 @@ def main() -> None:
         "status", "source_captured_at", "odds_filter", "market_scope",
         "candidate_count", "independent_model_estimate_count",
         "unvalidated_model_estimate_count", "market_consensus_only_count",
-        "model_approved_count", "booking_requests_made", "wager_placed"
+        "team_info_context_count", "model_approved_count", "booking_requests_made", "wager_placed"
     )}, indent=2))
 
 
