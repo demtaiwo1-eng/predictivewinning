@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-07T08:39:58.470919+00:00",
+  "source": "SportyBet public web feed (temporarily unavailable)",
+  "source_error": {
+    "code": "UPSTREAM_REJECTED",
+    "message": "SportyBet rejected request (bizCode=19411)."
+  },
+  "captured_at": "2026-12-07T08:39:58.326041+00:00",
+  "fixture_count": 0,
+  "prediction_count": 0,
+  "status_counts": {},
+  "validation_policy": {
+    "thresholds_changed": false,
+    "failed_predictions_hidden": false,
+    "unvalidated_predictions_are_bets": false
+  },
+  "predictions": [],
+  "booking": {
+    "attempted": false,
+    "share_code_requested": false,
+    "wager_placed": false
+  }
+}
