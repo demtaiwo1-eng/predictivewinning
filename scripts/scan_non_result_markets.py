@@ -114,6 +114,7 @@ def scan(snapshot, model):
         "source": snapshot.get("source"),
         "captured_at": snapshot.get("captured_at"),
         "fixture_count": snapshot.get("fixture_count"),
+        "source_error": snapshot.get("feed_error"),
         "minimum_odds": MIN_ODDS,
         "approved_selection_count": len(approved),
         "approved_selections": approved,
