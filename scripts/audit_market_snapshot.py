@@ -1,7 +1,7 @@
 """Report only current odds that pass model gates, odds band and positive EV.
 
-This is a research report. external-provider quotes are not SportyBet prices or IDs,
-and its terms require additional rights to be checked for betting-platform use.
+This is a research report. Manually supplied prices are not authenticated by this
+program and are not automatically compatible with SportyBet identifiers.
 """
 from __future__ import annotations
 import argparse
@@ -60,8 +60,8 @@ def build_audit(snapshot, now):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--input", default="data/external-provider-odds-snapshot.json")
-    parser.add_argument("--output", default="data/external-provider-qualified-research.json")
+    parser.add_argument("--input", default="data/manual-odds-snapshot.json")
+    parser.add_argument("--output", default="data/keyless-qualified-research.json")
     parser.add_argument("--now", help="ISO timestamp with timezone; defaults to Africa/Lagos now")
     args = parser.parse_args()
     snapshot = json.loads(Path(args.input).read_text(encoding="utf-8"))
