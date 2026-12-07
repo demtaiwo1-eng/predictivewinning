@@ -227683,8 +227683,8 @@
   "calibrators": {
     "__global__": {
       "first5_goal_yes": {
-        "slope": 0.9272604821141432,
-        "intercept": -0.1333333347200164
+        "slope": 0.5325474096037474,
+        "intercept": -1.007699301769356
       }
     },
     "England": {},
@@ -227694,165 +227694,165 @@
     "Spain": {},
     "ITA_2_serie-b": {
       "first_half_goals_over_0_5": {
-        "slope": 0.7169843219624218,
-        "intercept": 0.48631084296770893
+        "slope": -0.012816481940384481,
+        "intercept": 1.1433864885307397
       },
       "first_half_goals_over_1_5": {
-        "slope": 0.4322737979596104,
-        "intercept": -0.3694122441092844
+        "slope": -0.04847635578835306,
+        "intercept": -0.7173333791624149
       }
     },
     "AUT_1_bundesliga": {
       "first_half_goals_over_0_5": {
-        "slope": 0.8009493229547215,
-        "intercept": 0.2667772378303781
+        "slope": 0.2551220617149505,
+        "intercept": 0.91030182620346
       },
       "first_half_goals_over_1_5": {
-        "slope": 0.3428156684299082,
-        "intercept": -0.26367746371948175
+        "slope": -0.004469098876640032,
+        "intercept": -0.398640056216335
       }
     },
     "UEFA_1_champions-league": {
       "first_half_goals_over_0_5": {
-        "slope": 0.6632894680223586,
-        "intercept": 0.3888008167390558
+        "slope": 0.20673371705951127,
+        "intercept": 0.8995318145384914
       },
       "first_half_goals_over_1_5": {
-        "slope": 0.42793698062841157,
-        "intercept": -0.07545959989623521
+        "slope": 0.28616916702000894,
+        "intercept": -0.1498305992151364
       }
     },
     "ENG_5_national-league": {
       "first_half_goals_over_0_5": {
-        "slope": 0.7723352985409889,
-        "intercept": 0.4397136747750796
+        "slope": 0.07971818674344275,
+        "intercept": 1.1364674385343416
       },
       "first_half_goals_over_1_5": {
-        "slope": 0.7080104488532564,
-        "intercept": -0.23764954178761324
+        "slope": 0.47478709923284645,
+        "intercept": -0.3730828979305894
       }
     },
     "UEFA_1_europa-league": {
       "first_half_goals_over_0_5": {
-        "slope": 0.7024454563430667,
-        "intercept": 0.543591220805211
+        "slope": -0.03652698601526092,
+        "intercept": 1.3144431225765456
       },
       "first_half_goals_over_1_5": {
-        "slope": 0.2818595288748181,
-        "intercept": -0.20540401981016537
+        "slope": -0.017200033315405417,
+        "intercept": -0.38188876561986373
       }
     },
     "POR_1_primeira-liga": {
       "first_half_goals_over_0_5": {
-        "slope": 0.798486805538743,
-        "intercept": 0.3669008399541471
+        "slope": 0.4605209825154294,
+        "intercept": 0.6864402330333623
       },
       "first_half_goals_over_1_5": {
-        "slope": 0.586027773938634,
-        "intercept": -0.12518615608832126
+        "slope": 0.43495257899466844,
+        "intercept": -0.22940180222026244
       }
     },
     "UEFA_1_conference-league": {
       "first_half_goals_over_0_5": {
-        "slope": 0.5699167486859451,
-        "intercept": 0.13863956765158317
+        "slope": 0.21673920980313707,
+        "intercept": 0.5336418590099534
       },
       "first_half_goals_over_1_5": {
-        "slope": 0.46077628577046026,
-        "intercept": -0.5075420746603088
+        "slope": 0.18642359038830414,
+        "intercept": -0.6452830147632218
       }
     },
     "NED_1_eredivisie": {
       "first_half_goals_over_0_5": {
-        "slope": 0.8657335865941965,
-        "intercept": 0.35712414766524053
+        "slope": 0.34015861622087157,
+        "intercept": 0.9074435289109359
       },
       "first_half_goals_over_1_5": {
-        "slope": 0.5039217802380634,
-        "intercept": -0.11433799956195818
+        "slope": 0.25293682864114103,
+        "intercept": -0.24945536127269635
       }
     },
     "SCO_1_premiership": {
       "first_half_goals_over_0_5": {
-        "slope": 0.768013847970638,
-        "intercept": 0.6008875936273264
+        "slope": 0.18747185388903687,
+        "intercept": 1.102366121382652
       },
       "first_half_goals_over_1_5": {
-        "slope": 0.8610025917388212,
-        "intercept": 0.09908822223190568
+        "slope": 0.8347314917286156,
+        "intercept": 0.07917952519164563
       }
     },
     "ENG_2_championship": {
       "first_half_goals_over_0_5": {
-        "slope": 0.8430544987054356,
-        "intercept": 0.3425265818304311
+        "slope": 0.442938312175404,
+        "intercept": 0.6823359781678244
       },
       "first_half_goals_over_1_5": {
-        "slope": 0.6503695783015454,
-        "intercept": -0.14724860753842026
+        "slope": 0.4293506386048091,
+        "intercept": -0.3159442871626249
       }
     },
     "ESP_2_segunda-division": {
       "first_half_goals_over_0_5": {
-        "slope": 0.7129681447264482,
-        "intercept": 0.3711023205419176
+        "slope": 0.28524601162617785,
+        "intercept": 0.7189760117012044
       },
       "first_half_goals_over_1_5": {
-        "slope": 0.5730610159676282,
-        "intercept": -0.38141108616033587
+        "slope": 0.22931712462346293,
+        "intercept": -0.6663845582104855
       }
     },
     "ENG_1_premier-league": {
       "first_half_goals_over_0_5": {
-        "slope": 1.3102957015350853,
-        "intercept": 0.10547013791955724
+        "slope": 1.6409854606190206,
+        "intercept": -0.201520613893537
       },
       "first_half_goals_over_1_5": {
-        "slope": 0.10840975030131544,
-        "intercept": -0.403386696561637
+        "slope": -0.5492784935216029,
+        "intercept": -0.8077268192560559
       }
     },
     "GER_3_3-liga": {},
     "ENG_3_league-one": {
       "corners_over_7_5": {
-        "slope": 1.6433805596535818,
-        "intercept": 0.31072009202354217
+        "slope": 1.9553395078537161,
+        "intercept": -0.140200034976037
       },
       "corners_over_8_5": {
-        "slope": 1.9281647887692774,
-        "intercept": 0.9586351613573624
+        "slope": 1.9876610533700312,
+        "intercept": 0.9599091800208306
       },
       "corners_over_9_5": {
-        "slope": 1.2755882188910446,
-        "intercept": 1.1354493488446114
+        "slope": 1.1075563862964986,
+        "intercept": 1.231821147644389
       },
       "corners_over_10_5": {
-        "slope": 0.40460703380215945,
-        "intercept": 0.41625862734886776
+        "slope": 0.3785031481235007,
+        "intercept": 0.42352556758029763
       },
       "cards_over_2_5": {
-        "slope": 0.6818441720923994,
-        "intercept": 0.16230125457066494
+        "slope": 0.544722934877829,
+        "intercept": 0.3140487690205216
       },
       "cards_over_3_5": {
-        "slope": 0.9061792594323297,
-        "intercept": 0.17346282395219503
+        "slope": 0.89140754164816,
+        "intercept": 0.17517978651255536
       },
       "cards_over_4_5": {
-        "slope": 0.40498450594039337,
-        "intercept": -0.3242023349380916
+        "slope": 0.3047286120681858,
+        "intercept": -0.4085635777261851
       },
       "cards_over_5_5": {
-        "slope": 0.882281519602779,
-        "intercept": 0.09852067750592534
+        "slope": 0.8898369478663278,
+        "intercept": 0.11005417957337757
       },
       "first_half_goals_over_0_5": {
-        "slope": 0.6670880212733379,
-        "intercept": 0.9593502029270253
+        "slope": 0.039108603301714666,
+        "intercept": 1.428224124438415
       },
       "first_half_goals_over_1_5": {
-        "slope": 0.6335262598206438,
-        "intercept": -0.7179858485519272
+        "slope": 0.26761929841631565,
+        "intercept": -1.061703763267809
       }
     },
     "ESP_1_la-liga": {},
@@ -229209,33 +229209,30 @@
         ]
       },
       "first_half_goals_over_0_5": {
-        "passed": false,
+        "passed": true,
         "market_key": "first_half_goals_over_0_5",
         "test_matches": 565,
         "calibration_matches": 558,
-        "brier": 0.17679396869420289,
+        "brier": 0.17460328892499138,
         "baseline_brier": 0.17560698133548674,
-        "log_loss": 0.5401093878639032,
+        "log_loss": 0.5338575420024201,
         "baseline_log_loss": 0.5365101472241197,
-        "ece": 0.039382604377938155,
+        "ece": 0.01914595847808509,
         "data_age_days": 331,
         "latest_label_date": "2026-01-10",
         "latest_competition_fixture_date": "2026-12-06",
-        "reasons": [
-          "Brier score does not beat training-rate baseline",
-          "log loss does not beat training-rate baseline"
-        ]
+        "reasons": []
       },
       "first_half_goals_over_1_5": {
         "passed": true,
         "market_key": "first_half_goals_over_1_5",
         "test_matches": 565,
         "calibration_matches": 558,
-        "brier": 0.2310492360633682,
+        "brier": 0.23024321275164986,
         "baseline_brier": 0.23166095750350185,
-        "log_loss": 0.6548132116484255,
+        "log_loss": 0.6531847789640052,
         "baseline_log_loss": 0.6564306913398507,
-        "ece": 0.025265601486423886,
+        "ece": 0.023424588845844918,
         "data_age_days": 331,
         "latest_label_date": "2026-01-10",
         "latest_competition_fixture_date": "2026-12-06",
@@ -229437,11 +229434,11 @@
         "market_key": "first_half_goals_over_0_5",
         "test_matches": 476,
         "calibration_matches": 597,
-        "brier": 0.18265907990995434,
+        "brier": 0.1817192833212094,
         "baseline_brier": 0.182790388853585,
-        "log_loss": 0.5515605660936582,
+        "log_loss": 0.5493399664835577,
         "baseline_log_loss": 0.5522102519882175,
-        "ece": 0.022433264459258126,
+        "ece": 0.002084676602767016,
         "data_age_days": 304,
         "latest_label_date": "2026-02-06",
         "latest_competition_fixture_date": "2026-12-06",
@@ -229452,11 +229449,11 @@
         "market_key": "first_half_goals_over_1_5",
         "test_matches": 476,
         "calibration_matches": 597,
-        "brier": 0.23156438112184569,
+        "brier": 0.23203796538074314,
         "baseline_brier": 0.23041802280647514,
-        "log_loss": 0.6558480870744867,
+        "log_loss": 0.6568802473462736,
         "baseline_log_loss": 0.6534763133564135,
-        "ece": 0.031331450198713015,
+        "ece": 0.0429675322164485,
         "data_age_days": 304,
         "latest_label_date": "2026-02-06",
         "latest_competition_fixture_date": "2026-12-06",
@@ -229660,11 +229657,11 @@
         "market_key": "first_half_goals_over_0_5",
         "test_matches": 452,
         "calibration_matches": 357,
-        "brier": 0.16572089756667172,
+        "brier": 0.16464673666084356,
         "baseline_brier": 0.1640657159691724,
-        "log_loss": 0.5139260950378549,
+        "log_loss": 0.5116699938785911,
         "baseline_log_loss": 0.5101452041574381,
-        "ece": 0.047507276270611735,
+        "ece": 0.03766239074812308,
         "data_age_days": 321,
         "latest_label_date": "2026-01-20",
         "latest_competition_fixture_date": "2026-11-25",
@@ -229678,11 +229675,11 @@
         "market_key": "first_half_goals_over_1_5",
         "test_matches": 452,
         "calibration_matches": 357,
-        "brier": 0.24902231178283626,
+        "brier": 0.24765568846828806,
         "baseline_brier": 0.24669210185179363,
-        "log_loss": 0.6912559883136415,
+        "log_loss": 0.6884845104476505,
         "baseline_log_loss": 0.6865376951709358,
-        "ece": 0.019180734318955835,
+        "ece": 0.019918680637938144,
         "data_age_days": 321,
         "latest_label_date": "2026-01-20",
         "latest_competition_fixture_date": "2026-11-25",
@@ -229867,30 +229864,33 @@
         ]
       },
       "first_half_goals_over_0_5": {
-        "passed": true,
+        "passed": false,
         "market_key": "first_half_goals_over_0_5",
         "test_matches": 1143,
         "calibration_matches": 1039,
-        "brier": 0.18797998768031732,
+        "brier": 0.1891363520879841,
         "baseline_brier": 0.18895971026591035,
-        "log_loss": 0.5635471963376951,
+        "log_loss": 0.5660432954547173,
         "baseline_log_loss": 0.5655609149445752,
-        "ece": 0.020148862154427516,
+        "ece": 0.02305374601173993,
         "data_age_days": 9,
         "latest_label_date": "2026-11-28",
         "latest_competition_fixture_date": "2026-12-05",
-        "reasons": []
+        "reasons": [
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline"
+        ]
       },
       "first_half_goals_over_1_5": {
         "passed": true,
         "market_key": "first_half_goals_over_1_5",
         "test_matches": 1143,
         "calibration_matches": 1039,
-        "brier": 0.22558862151146752,
+        "brier": 0.22535969333786188,
         "baseline_brier": 0.2276061807436503,
-        "log_loss": 0.6430500144482466,
+        "log_loss": 0.6426048556243548,
         "baseline_log_loss": 0.6476793566619671,
-        "ece": 0.013984854104049644,
+        "ece": 0.01220784729204091,
         "data_age_days": 9,
         "latest_label_date": "2026-11-28",
         "latest_competition_fixture_date": "2026-12-05",
@@ -230091,17 +230091,15 @@
         "market_key": "first_half_goals_over_0_5",
         "test_matches": 106,
         "calibration_matches": 179,
-        "brier": 0.18258535197790737,
+        "brier": 0.18060143244466437,
         "baseline_brier": 0.18089558826813262,
-        "log_loss": 0.551384599830213,
+        "log_loss": 0.5473330336235956,
         "baseline_log_loss": 0.548024081711157,
-        "ece": 0.032967915708385906,
+        "ece": 0.018237106011902093,
         "data_age_days": 685,
         "latest_label_date": "2025-01-21",
         "latest_competition_fixture_date": "2026-11-26",
         "reasons": [
-          "Brier score does not beat training-rate baseline",
-          "log loss does not beat training-rate baseline",
           "historical data is older than 365 days"
         ]
       },
@@ -230110,11 +230108,11 @@
         "market_key": "first_half_goals_over_1_5",
         "test_matches": 106,
         "calibration_matches": 179,
-        "brier": 0.23730490018116904,
+        "brier": 0.2340390303012315,
         "baseline_brier": 0.23282942803173823,
-        "log_loss": 0.6677936315238231,
+        "log_loss": 0.6609500616517521,
         "baseline_log_loss": 0.6584226376961676,
-        "ece": 0.04657124374361856,
+        "ece": 0.04010724382746289,
         "data_age_days": 685,
         "latest_label_date": "2025-01-21",
         "latest_competition_fixture_date": "2026-11-26",
@@ -230312,11 +230310,11 @@
         "market_key": "first_half_goals_over_0_5",
         "test_matches": 491,
         "calibration_matches": 459,
-        "brier": 0.20557630658210313,
+        "brier": 0.203569638592364,
         "baseline_brier": 0.2016866914807085,
-        "log_loss": 0.6042171208614062,
+        "log_loss": 0.5985333090983224,
         "baseline_log_loss": 0.593360962562811,
-        "ece": 0.049431922054393465,
+        "ece": 0.03949701691394391,
         "data_age_days": 7,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
@@ -230326,22 +230324,19 @@
         ]
       },
       "first_half_goals_over_1_5": {
-        "passed": false,
+        "passed": true,
         "market_key": "first_half_goals_over_1_5",
         "test_matches": 491,
         "calibration_matches": 459,
-        "brier": 0.22663973625753417,
+        "brier": 0.22611653319819067,
         "baseline_brier": 0.22637795098277425,
-        "log_loss": 0.6456878690339859,
+        "log_loss": 0.6446058728252492,
         "baseline_log_loss": 0.6451324337503089,
-        "ece": 0.038840541605723554,
+        "ece": 0.04084812226145634,
         "data_age_days": 7,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
-        "reasons": [
-          "Brier score does not beat training-rate baseline",
-          "log loss does not beat training-rate baseline"
-        ]
+        "reasons": []
       }
     },
     "UEFA_1_conference-league": {
@@ -230538,17 +230533,15 @@
         "market_key": "first_half_goals_over_0_5",
         "test_matches": 115,
         "calibration_matches": 132,
-        "brier": 0.19853140018803014,
+        "brier": 0.19605699125891063,
         "baseline_brier": 0.19660445183726633,
-        "log_loss": 0.5867275112369964,
+        "log_loss": 0.5816117911444124,
         "baseline_log_loss": 0.5850443646400795,
-        "ece": 0.07336904233624411,
+        "ece": 0.06102772163527119,
         "data_age_days": 662,
         "latest_label_date": "2025-02-13",
         "latest_competition_fixture_date": "2026-11-26",
         "reasons": [
-          "Brier score does not beat training-rate baseline",
-          "log loss does not beat training-rate baseline",
           "ECE exceeds 0.05",
           "historical data is older than 365 days"
         ]
@@ -230558,15 +230551,16 @@
         "market_key": "first_half_goals_over_1_5",
         "test_matches": 115,
         "calibration_matches": 132,
-        "brier": 0.21092317912354044,
+        "brier": 0.2111537094204443,
         "baseline_brier": 0.21998711769936755,
-        "log_loss": 0.6130851637777033,
+        "log_loss": 0.6132755114230067,
         "baseline_log_loss": 0.6323859570616092,
-        "ece": 0.02495759360848067,
+        "ece": 0.061541720442201256,
         "data_age_days": 662,
         "latest_label_date": "2025-02-13",
         "latest_competition_fixture_date": "2026-11-26",
         "reasons": [
+          "ECE exceeds 0.05",
           "historical data is older than 365 days"
         ]
       }
@@ -230758,18 +230752,17 @@
         "market_key": "first_half_goals_over_0_5",
         "test_matches": 481,
         "calibration_matches": 463,
-        "brier": 0.14972468711907735,
+        "brier": 0.14884736789365244,
         "baseline_brier": 0.14849264001388723,
-        "log_loss": 0.4760161209027295,
+        "log_loss": 0.47456256258899077,
         "baseline_log_loss": 0.4737891555206432,
-        "ece": 0.05015959875514674,
+        "ece": 0.03300875073818791,
         "data_age_days": 8,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
           "Brier score does not beat training-rate baseline",
-          "log loss does not beat training-rate baseline",
-          "ECE exceeds 0.05"
+          "log loss does not beat training-rate baseline"
         ]
       },
       "first_half_goals_over_1_5": {
@@ -230777,11 +230770,11 @@
         "market_key": "first_half_goals_over_1_5",
         "test_matches": 481,
         "calibration_matches": 463,
-        "brier": 0.24728297675516428,
+        "brier": 0.24887349001997738,
         "baseline_brier": 0.24987680217698455,
-        "log_loss": 0.687721523391835,
+        "log_loss": 0.6909056219595561,
         "baseline_log_loss": 0.6929336047960831,
-        "ece": 0.03432360958035334,
+        "ece": 0.0496373383843414,
         "data_age_days": 8,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
@@ -230971,30 +230964,32 @@
         ]
       },
       "first_half_goals_over_0_5": {
-        "passed": true,
+        "passed": false,
         "market_key": "first_half_goals_over_0_5",
         "test_matches": 228,
         "calibration_matches": 230,
-        "brier": 0.14175433862456216,
+        "brier": 0.14135319911558533,
         "baseline_brier": 0.14915005318703953,
-        "log_loss": 0.45960397826129856,
+        "log_loss": 0.45826687060550125,
         "baseline_log_loss": 0.4794217980007945,
-        "ece": 0.04646040307568943,
+        "ece": 0.0503479300944465,
         "data_age_days": 5,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-05",
-        "reasons": []
+        "reasons": [
+          "ECE exceeds 0.05"
+        ]
       },
       "first_half_goals_over_1_5": {
         "passed": false,
         "market_key": "first_half_goals_over_1_5",
         "test_matches": 228,
         "calibration_matches": 230,
-        "brier": 0.25203621946886406,
+        "brier": 0.2516274924307265,
         "baseline_brier": 0.24806092196319585,
-        "log_loss": 0.6974753730145087,
+        "log_loss": 0.6966369624770222,
         "baseline_log_loss": 0.6896372941996854,
-        "ece": 0.05817190310387001,
+        "ece": 0.060138681387978746,
         "data_age_days": 5,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-05",
@@ -231180,32 +231175,30 @@
         ]
       },
       "first_half_goals_over_0_5": {
-        "passed": false,
+        "passed": true,
         "market_key": "first_half_goals_over_0_5",
         "test_matches": 603,
         "calibration_matches": 533,
-        "brier": 0.18105287750397486,
+        "brier": 0.1803907438547991,
         "baseline_brier": 0.18218236593365458,
-        "log_loss": 0.5492210493829702,
+        "log_loss": 0.5466091026565358,
         "baseline_log_loss": 0.5510747885463044,
-        "ece": 0.05219297864136363,
+        "ece": 0.021237687868602615,
         "data_age_days": 8,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
-        "reasons": [
-          "ECE exceeds 0.05"
-        ]
+        "reasons": []
       },
       "first_half_goals_over_1_5": {
         "passed": false,
         "market_key": "first_half_goals_over_1_5",
         "test_matches": 603,
         "calibration_matches": 533,
-        "brier": 0.23491954558332565,
+        "brier": 0.23243855782820974,
         "baseline_brier": 0.23183751788184226,
-        "log_loss": 0.6630568176022761,
+        "log_loss": 0.657790442464237,
         "baseline_log_loss": 0.6565471440069812,
-        "ece": 0.039587374240131944,
+        "ece": 0.034096404165570186,
         "data_age_days": 8,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
@@ -231410,11 +231403,11 @@
         "market_key": "first_half_goals_over_0_5",
         "test_matches": 43,
         "calibration_matches": 199,
-        "brier": 0.19837895143735054,
+        "brier": 0.19313729270696414,
         "baseline_brier": 0.19232558139534875,
-        "log_loss": 0.587015278699827,
+        "log_loss": 0.5752474769330771,
         "baseline_log_loss": 0.5734255593866212,
-        "ece": 0.1896307147828586,
+        "ece": 0.022774765932909714,
         "data_age_days": 399,
         "latest_label_date": "2025-11-03",
         "latest_competition_fixture_date": "2026-12-06",
@@ -231422,7 +231415,6 @@
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
           "log loss does not beat training-rate baseline",
-          "ECE exceeds 0.05",
           "historical data is older than 365 days"
         ]
       },
@@ -231431,18 +231423,16 @@
         "market_key": "first_half_goals_over_1_5",
         "test_matches": 43,
         "calibration_matches": 199,
-        "brier": 0.23408523298424047,
+        "brier": 0.23069983968513383,
         "baseline_brier": 0.23080176628908325,
-        "log_loss": 0.6619340158158469,
+        "log_loss": 0.654861649571651,
         "baseline_log_loss": 0.6552960638909809,
-        "ece": 0.12197227182920037,
+        "ece": 0.09237120451865857,
         "data_age_days": 399,
         "latest_label_date": "2025-11-03",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
           "fewer than 50 out-of-sample matches",
-          "Brier score does not beat training-rate baseline",
-          "log loss does not beat training-rate baseline",
           "ECE exceeds 0.05",
           "historical data is older than 365 days"
         ]
@@ -231634,11 +231624,11 @@
         "market_key": "first_half_goals_over_0_5",
         "test_matches": 162,
         "calibration_matches": 159,
-        "brier": 0.23145908719829184,
+        "brier": 0.23757760954543483,
         "baseline_brier": 0.2186623690874156,
-        "log_loss": 0.6756057074394242,
+        "log_loss": 0.6948952678670876,
         "baseline_log_loss": 0.6338716996420217,
-        "ece": 0.13159759900741164,
+        "ece": 0.14787899410329808,
         "data_age_days": 4,
         "latest_label_date": "2026-12-03",
         "latest_competition_fixture_date": "2026-12-06",
@@ -231653,15 +231643,17 @@
         "market_key": "first_half_goals_over_1_5",
         "test_matches": 162,
         "calibration_matches": 159,
-        "brier": 0.22516410923222013,
+        "brier": 0.2372887612978893,
         "baseline_brier": 0.22533849371257253,
-        "log_loss": 0.6427023876603084,
+        "log_loss": 0.6680753523061471,
         "baseline_log_loss": 0.6430838035713224,
-        "ece": 0.05630535693170731,
+        "ece": 0.09644480096694398,
         "data_age_days": 4,
         "latest_label_date": "2026-12-03",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
           "ECE exceeds 0.05"
         ]
       }
@@ -231917,11 +231909,11 @@
         "market_key": "corners_over_7_5",
         "test_matches": 40,
         "calibration_matches": 37,
-        "brier": 0.2644764060474719,
+        "brier": 0.2623833621879181,
         "baseline_brier": 0.22995716805240618,
-        "log_loss": 0.9918659756044572,
+        "log_loss": 1.0190858276962116,
         "baseline_log_loss": 0.6731548590068336,
-        "ece": 0.25245981256068734,
+        "ece": 0.2636435038820872,
         "data_age_days": 6,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
@@ -231937,11 +231929,11 @@
         "market_key": "corners_over_8_5",
         "test_matches": 40,
         "calibration_matches": 37,
-        "brier": 0.3323751063914058,
+        "brier": 0.33377909013086465,
         "baseline_brier": 0.249023683547493,
-        "log_loss": 1.275339015043659,
+        "log_loss": 1.3001210635640221,
         "baseline_log_loss": 0.6970717044828282,
-        "ece": 0.3362781539294716,
+        "ece": 0.3383669416074919,
         "data_age_days": 6,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
@@ -231957,11 +231949,11 @@
         "market_key": "corners_over_9_5",
         "test_matches": 40,
         "calibration_matches": 37,
-        "brier": 0.34215392512492643,
+        "brier": 0.34355118613942304,
         "baseline_brier": 0.25123456790123444,
-        "log_loss": 1.0222821592104607,
+        "log_loss": 1.014321311305879,
         "baseline_log_loss": 0.6958697907821696,
-        "ece": 0.31956844508650284,
+        "ece": 0.3370549232000577,
         "data_age_days": 6,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
@@ -231977,11 +231969,11 @@
         "market_key": "corners_over_10_5",
         "test_matches": 40,
         "calibration_matches": 37,
-        "brier": 0.3004803498493247,
+        "brier": 0.30066933852994115,
         "baseline_brier": 0.2434240362811791,
-        "log_loss": 0.7977324140047848,
+        "log_loss": 0.7979687407607026,
         "baseline_log_loss": 0.6799857278565662,
-        "ece": 0.2730525302032351,
+        "ece": 0.2735397008723698,
         "data_age_days": 6,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
@@ -231997,11 +231989,11 @@
         "market_key": "cards_over_2_5",
         "test_matches": 40,
         "calibration_matches": 37,
-        "brier": 0.22933817042827545,
+        "brier": 0.22889762158092464,
         "baseline_brier": 0.24002267573696132,
-        "log_loss": 0.6512783363199808,
+        "log_loss": 0.650330480071664,
         "baseline_log_loss": 0.6790364989156299,
-        "ece": 0.05985894096776759,
+        "ece": 0.07769090464431509,
         "data_age_days": 6,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
@@ -232015,11 +232007,11 @@
         "market_key": "cards_over_3_5",
         "test_matches": 40,
         "calibration_matches": 37,
-        "brier": 0.2678803731416277,
+        "brier": 0.267492565315408,
         "baseline_brier": 0.2502519526329049,
-        "log_loss": 0.7295876966900304,
+        "log_loss": 0.7287541728876782,
         "baseline_log_loss": 0.6936513399170039,
-        "ece": 0.17606327608847014,
+        "ece": 0.174679070345102,
         "data_age_days": 6,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
@@ -232035,11 +232027,11 @@
         "market_key": "cards_over_4_5",
         "test_matches": 40,
         "calibration_matches": 37,
-        "brier": 0.2357479979291869,
+        "brier": 0.2352358834813162,
         "baseline_brier": 0.23976442428823383,
-        "log_loss": 0.6647319611365096,
+        "log_loss": 0.6635466314717509,
         "baseline_log_loss": 0.6738515880052038,
-        "ece": 0.02784241393595556,
+        "ece": 0.04115498906091432,
         "data_age_days": 6,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
@@ -232052,11 +232044,11 @@
         "market_key": "cards_over_5_5",
         "test_matches": 40,
         "calibration_matches": 37,
-        "brier": 0.20587217380364606,
+        "brier": 0.20610337641701587,
         "baseline_brier": 0.1931846812799195,
-        "log_loss": 0.6136060281588687,
+        "log_loss": 0.6142415158116562,
         "baseline_log_loss": 0.5802281192558698,
-        "ece": 0.1457350915667438,
+        "ece": 0.14620220371196874,
         "data_age_days": 6,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
@@ -232072,11 +232064,11 @@
         "market_key": "first_half_goals_over_0_5",
         "test_matches": 40,
         "calibration_matches": 37,
-        "brier": 0.25625079860206956,
+        "brier": 0.25362255793032773,
         "baseline_brier": 0.22777777777777763,
-        "log_loss": 0.7358597795411808,
+        "log_loss": 0.7199540658667323,
         "baseline_log_loss": 0.6480666213041449,
-        "ece": 0.15116584777930092,
+        "ece": 0.1608131758589343,
         "data_age_days": 6,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
@@ -232092,11 +232084,11 @@
         "market_key": "first_half_goals_over_1_5",
         "test_matches": 40,
         "calibration_matches": 37,
-        "brier": 0.24538911839417482,
+        "brier": 0.24562212355852342,
         "baseline_brier": 0.22810531620055427,
-        "log_loss": 0.7000965717567449,
+        "log_loss": 0.6961782255841459,
         "baseline_log_loss": 0.648808366886265,
-        "ece": 0.12466731665043898,
+        "ece": 0.13374666857773307,
         "data_age_days": 6,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
@@ -232332,8 +232324,6 @@
       "test_matches": 18,
       "reasons": [
         "fewer than 50 out-of-sample matches",
-        "Brier score does not beat training-rate baseline",
-        "log loss does not beat training-rate baseline",
         "ECE exceeds 0.05"
       ],
       "corners_over_7_5": {
