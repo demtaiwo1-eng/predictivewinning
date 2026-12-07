@@ -14,7 +14,51 @@ from predictivewinning.independent_event_model import IndependentEventModel
 TZ = ZoneInfo("Africa/Lagos")
 WINDOWS = (("by_1730", time(17, 30)), ("by_1800", time(18, 0)))
 MIN_SELECTION_ODDS = 2.80
+MAX_SELECTION_ODDS = 5.00
 RESULT_MARKETS = {"1x2", "match_result", "home_draw_away", "home win", "draw", "away win", "double chance", "double_chance", "draw no bet", "draw_no_bet"}
+
+
+def _is_upcoming(status: object) -> bool:
+    return str(status or "").strip().casefold() in {
+        "upcoming", "scheduled", "not start", "not_started", "not started", "0"
+    }
+
+
+def _sportybet_first_half_market(market: dict) -> dict | None:
+    """Normalize only an unambiguous SportyBet first-half total-goals market."""
+    import re
+    name = str(market.get("name") or market.get("desc") or "").casefold()
+    first_half = any(token in name for token in ("first half", "1st half", "1st-half", "1h "))
+    if not first_half or any(token in name for token in ("corner", "card", "booking")):
+        return None
+    if not any(token in name for token in ("goal", "over/under", "over under", "total")):
+        return None
+    if str(market.get("status", "")).strip().casefold() not in {"0", "active"}:
+        return None
+    specifier = str(market.get("specifier") or "")
+    match = re.search(r"(?:total|goals?)\s*=\s*(\d+(?:\.\d+)?)", specifier, re.I)
+    if not match:
+        match = re.search(r"\b(0\.5|1\.5)\b", name)
+    if not match or float(match.group(1)) not in {0.5, 1.5}:
+        return None
+    line = float(match.group(1))
+    outcomes = []
+    for outcome in market.get("outcomes", []):
+        label = str(outcome.get("name") or outcome.get("desc") or "").strip()
+        found = re.match(r"^(over|under)(?:\s+\d+(?:\.\d+)?)?\b", label, re.I)
+        if not found or outcome.get("active") is not True:
+            continue
+        outcomes.append({
+            "market_type": "first_half_total_goals",
+            "selection": found.group(1).title(),
+            "line": line,
+            "odds": outcome.get("odds"),
+            "market_id": str(market.get("market_id") or market.get("id") or ""),
+            "specifier": market.get("specifier"),
+            "outcome_id": str(outcome.get("outcome_id") or outcome.get("id") or ""),
+            "source": "SportyBet",
+        })
+    return {"outcomes": outcomes} if outcomes else None
 
 
 def parse_dt(value: str) -> datetime:
@@ -37,63 +81,82 @@ def candidate_rows(snapshot: dict, now: datetime) -> list[dict]:
     if artifact_path.is_file():
         event_model = IndependentEventModel.from_dict(json.loads(artifact_path.read_text(encoding="utf-8")))
     for fixture in snapshot.get("fixtures", []):
-        kickoff = parse_dt(fixture["kickoff"])
-        if kickoff <= now.astimezone(TZ) or fixture.get("status", "upcoming").lower() not in {"upcoming", "scheduled"}:
+        kickoff_value = fixture.get("kickoff")
+        if not kickoff_value or not _is_upcoming(fixture.get("status")):
+            continue
+        kickoff = parse_dt(kickoff_value)
+        if kickoff <= now.astimezone(TZ):
             continue
         rates = dict(fixture.get("model_inputs", {}))
-        if event_model is not None:
-            competition = fixture.get("competition") or fixture.get("league")
-            if competition and fixture.get("home") and fixture.get("away"):
-                try:
-                    rates.update(event_model.predict(competition, fixture["home"], fixture["away"]))
-                except ValueError:
-                    # Keep other independently modelled markets (for example goals);
-                    # corner/card/half markets still fail closed without their own rates.
-                    pass
+        competition = fixture.get("competition") or fixture.get("league")
+        country = fixture.get("country")
+        if event_model is not None and competition and fixture.get("home") and fixture.get("away"):
+            try:
+                rates.update(event_model.predict(competition, fixture["home"], fixture["away"], country=country))
+            except ValueError:
+                pass
         fixture_id = str(fixture.get("id") or fixture.get("event_id") or "")
         if not fixture_id:
             continue
-        for market in fixture.get("markets", []):
-            market_type = str(market.get("market_type", market.get("market", ""))).strip().lower()
-            if market_type in RESULT_MARKETS or market_type in {"1x2", "match result"}:
-                continue
-            try:
-                odds = float(market["odds"])
-                if odds < MIN_SELECTION_ODDS:
+        for raw_market in fixture.get("markets", []):
+            if raw_market.get("market_type"):
+                market_options = [raw_market]
+            else:
+                normalized = _sportybet_first_half_market(raw_market)
+                market_options = normalized["outcomes"] if normalized else []
+            for market in market_options:
+                market_type = str(market.get("market_type", market.get("market", ""))).strip().lower()
+                if market_type in RESULT_MARKETS:
                     continue
-                if not market.get("market_type"):
+                try:
+                    odds = float(market["odds"])
+                    if not MIN_SELECTION_ODDS <= odds <= MAX_SELECTION_ODDS:
+                        continue
+                    if not market_type:
+                        continue
+                    probability = estimate_market_probability(
+                        market_type, str(market["selection"]),
+                        float(market["line"]) if market.get("line") is not None else None, rates
+                    )
+                except (KeyError, TypeError, ValueError):
                     continue
-                probability = estimate_market_probability(
-                    market["market_type"], str(market["selection"]),
-                    float(market["line"]) if market.get("line") is not None else None,
-                    rates,
-                )
-            except (KeyError, TypeError, ValueError):
-                continue
-            if not 0 < probability < 1:
-                continue
-            implied = 1 / odds
-            edge = probability - implied
-            ev = probability * odds - 1
-            if ev <= 0:
-                continue
-            rows.append({
-                "fixture_id": fixture_id,
-                "event_id": str(fixture.get("event_id") or fixture.get("id") or ""),
-                "market_id": market.get("market_id"), "specifier": market.get("specifier"),
-                "outcome_id": market.get("outcome_id"),
-                "match": f'{fixture["home"]} vs {fixture["away"]}',
-                "kickoff": kickoff.isoformat(),
-                "market": str(market.get("market_type") or market.get("market")),
-                "selection": str(market["selection"]),
-                "line": market.get("line"),
-                "odds": round(odds, 3),
-                "model_probability": round(probability, 4),
-                "implied_probability": round(implied, 4),
-                "estimated_ev": round(ev, 4),
-                "edge": round(edge, 4),
-                "source": market.get("source") or snapshot.get("source_url"),
-            })
+                if not 0 < probability < 1:
+                    continue
+                model_validation = None
+                model_market_key = None
+                if market_type == "first_half_total_goals":
+                    model_market_key = f"first_half_goals_over_{str(float(market['line'])).replace('.', '_')}"
+                    gate = (rates.get("market_gates") or {}).get(model_market_key)
+                    if not isinstance(gate, dict) or gate.get("passed") is not True:
+                        continue
+                    model_validation = {
+                        "passed": True, "market_key": model_market_key,
+                        "test_matches": gate.get("test_matches"),
+                        "calibration_matches": gate.get("calibration_matches"),
+                        "brier": gate.get("brier"), "baseline_brier": gate.get("baseline_brier"),
+                        "log_loss": gate.get("log_loss"), "baseline_log_loss": gate.get("baseline_log_loss"),
+                        "ece": gate.get("ece"), "data_age_days": gate.get("data_age_days"),
+                    }
+                implied = 1 / odds
+                edge = probability - implied
+                ev = probability * odds - 1
+                if ev <= 0:
+                    continue
+                rows.append({
+                    "fixture_id": fixture_id,
+                    "event_id": str(fixture.get("event_id") or fixture.get("id") or ""),
+                    "market_id": market.get("market_id"), "specifier": market.get("specifier"),
+                    "outcome_id": market.get("outcome_id"),
+                    "match": f'{fixture["home"]} vs {fixture["away"]}',
+                    "kickoff": kickoff.isoformat(),
+                    "market": market_type, "selection": str(market["selection"]),
+                    "line": market.get("line"), "odds": round(odds, 3),
+                    "model_probability": round(probability, 4),
+                    "implied_probability": round(implied, 4),
+                    "estimated_ev": round(ev, 4), "edge": round(edge, 4),
+                    "model_market_key": model_market_key, "model_validation": model_validation,
+                    "source": market.get("source") or snapshot.get("source_url"),
+                })
     return rows
 
 
@@ -131,6 +194,7 @@ def build_report(snapshot: dict, now: datetime) -> dict:
         "generated_at": now.astimezone(TZ).isoformat(),
         "timezone": "Africa/Lagos",
         "minimum_selection_odds": MIN_SELECTION_ODDS,
+        "maximum_selection_odds": MAX_SELECTION_ODDS,
         "source_url": snapshot.get("source_url"),
         "snapshot_captured_at": snapshot.get("captured_at"),
         "windows": {},
