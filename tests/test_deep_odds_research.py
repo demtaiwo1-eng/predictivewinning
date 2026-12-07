@@ -77,3 +77,52 @@ def test_joins_independent_model_only_on_exact_market_identity():
     assert over["opposing_outcomes"][0]["independent_model_probability"] == 0.39
     assert over["opposing_outcomes"][0]["model_validation_passed"] is False
     assert report["model_approved_count"] == 0
+
+
+def test_team_info_is_attached_as_context_without_changing_model_or_booking_decisions():
+    snapshot = {"fixtures": [{
+        "event_id": "e3", "home": "Home", "away": "Away",
+        "markets": [{
+            "market_id": "68", "name": "1st Half - Over/Under", "specifier": "total=0.5",
+            "outcomes": [
+                {"outcome_id": "12", "name": "Over 0.5", "odds": 3.2, "active": True},
+                {"outcome_id": "13", "name": "Under 0.5", "odds": 3.0, "active": True},
+            ],
+        }],
+    }]}
+    scan = {"research_only": [{
+        "event_id": "e3", "market_id": "68", "specifier": "total=0.5",
+        "outcome_id": "12", "model_probability": 0.61,
+        "model_validation": {"passed": False, "test_matches": 23},
+    }]}
+    team_info = {"records": [{
+        "event_id": "e3", "home": "Home", "away": "Away",
+        "source_url": "https://www.sportybet.com/ng/sport/football/example/sr:match:123",
+        "recent_form": {"home": [{"result": "W", "match_date": None, "match_id": None}], "away": []},
+        "data_quality": {"event_id_exact_match": True, "model_input_eligible": False},
+    }]}
+    report = build_candidates(snapshot, scan, team_info)
+    candidate = next(x for x in report["candidates"] if x["outcome_id"] == "12")
+    assert report["team_info_context_count"] == 1
+    assert candidate["team_info_context_available"] is True
+    assert candidate["independent_model_probability"] == 0.61
+    assert candidate["model_validation_passed"] is False
+    assert candidate["booking_eligible"] is False
+    assert report["team_info_context"]["model_use"] == "context_only_not_a_probability_input"
+
+
+def test_team_info_fixture_mismatch_is_not_attached():
+    snapshot = {"fixtures": [{
+        "event_id": "e4", "home": "Home", "away": "Away",
+        "markets": [{
+            "market_id": "18", "name": "Goals",
+            "outcomes": [{"outcome_id": "o1", "name": "Over", "odds": 3.1, "active": True}],
+        }],
+    }]}
+    team_info = {"records": [{
+        "event_id": "e4", "home": "Other Home", "away": "Away",
+        "data_quality": {"event_id_exact_match": True},
+    }]}
+    report = build_candidates(snapshot, team_info=team_info)
+    assert report["team_info_context_count"] == 0
+    assert report["candidates"][0]["team_info_context_available"] is False
