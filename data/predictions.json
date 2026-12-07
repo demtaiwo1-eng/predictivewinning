@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-07T21:23:56.607213+00:00",
+  "generated_at": "2026-12-07T21:28:09.765035+00:00",
   "source": "SportyBet Nigeria public web feed (undocumented; unsupported)",
   "source_error": null,
-  "captured_at": "2026-12-07T21:23:21.774157+00:00",
+  "captured_at": "2026-12-07T21:27:41.695436+00:00",
   "fixture_count": 313,
   "fixtures": [
     {
@@ -4393,8 +4393,8 @@
   "status_counts": {
     "validation_pending": 1874,
     "validation_passed": 40,
-    "live_price_research_only": 118,
-    "blocked_live_market": 2
+    "blocked_live_market": 114,
+    "live_price_research_only": 6
   },
   "validation_policy": {
     "thresholds_changed": false,
@@ -17315,16 +17315,18 @@
       "model_validation": null,
       "expected_value": -0.14095,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.55,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72513374",
@@ -17343,16 +17345,18 @@
       "model_validation": null,
       "expected_value": 0.021201,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.54,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401883094",
@@ -18349,16 +18353,18 @@
       },
       "expected_value": 0.208132,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.2,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945486",
@@ -18395,16 +18401,18 @@
       },
       "expected_value": -0.229048,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.71,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945486",
@@ -18441,16 +18449,18 @@
       },
       "expected_value": 0.20812,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.87,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945486",
@@ -18487,16 +18497,18 @@
       },
       "expected_value": -0.352278,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.83,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401880099",
@@ -19539,16 +19551,18 @@
       },
       "expected_value": -0.142599,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.42,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478772",
@@ -19585,16 +19599,18 @@
       },
       "expected_value": 0.020983,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.72,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478772",
@@ -19631,16 +19647,18 @@
       },
       "expected_value": -0.187189,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.0,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401880094",
@@ -23261,16 +23279,18 @@
       },
       "expected_value": -0.076385,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.46,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478776",
@@ -23313,7 +23333,8 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "market is not active or status is missing"
+        "market is not active or status is missing",
+        "live odds are outside the required 2.80\u20135.00 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -23361,7 +23382,8 @@
       "market_integrity_passed": false,
       "exact_live_price": null,
       "market_blockers": [
-        "market is not active or status is missing"
+        "market is not active or status is missing",
+        "live odds are outside the required 2.80\u20135.00 selection range"
       ],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -24230,16 +24252,18 @@
       },
       "expected_value": 0.005431,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.44,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945468",
@@ -24276,16 +24300,18 @@
       },
       "expected_value": 0.146268,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.88,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945468",
@@ -24322,16 +24348,18 @@
       },
       "expected_value": -0.289685,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.82,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72513364",
@@ -24350,16 +24378,18 @@
       "model_validation": null,
       "expected_value": -0.46307,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.0,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72513364",
@@ -24378,16 +24408,18 @@
       "model_validation": null,
       "expected_value": 0.346024,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.84,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72513376",
@@ -24406,16 +24438,18 @@
       "model_validation": null,
       "expected_value": -0.079533,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.0,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72513376",
@@ -24434,16 +24468,18 @@
       "model_validation": null,
       "expected_value": 0.003966,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.86,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72513380",
@@ -24462,16 +24498,18 @@
       "model_validation": null,
       "expected_value": -0.238022,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.25,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72513380",
@@ -24490,16 +24528,18 @@
       "model_validation": null,
       "expected_value": 0.11767,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.69,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72513366",
@@ -24518,16 +24558,18 @@
       "model_validation": null,
       "expected_value": -0.186771,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.98,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72513366",
@@ -24546,16 +24588,18 @@
       "model_validation": null,
       "expected_value": 0.10195,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.87,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401884709",
@@ -36876,16 +36920,18 @@
       },
       "expected_value": 0.012485,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.55,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72221484",
@@ -36920,16 +36966,18 @@
       },
       "expected_value": -0.071462,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.54,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72221488",
@@ -36964,16 +37012,18 @@
       },
       "expected_value": -0.094884,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.4,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72221488",
@@ -37008,16 +37058,18 @@
       },
       "expected_value": -0.00341,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.6,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72221490",
@@ -37052,16 +37104,18 @@
       },
       "expected_value": -0.016281,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.55,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72221490",
@@ -37096,16 +37150,18 @@
       },
       "expected_value": -0.047947,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.55,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401878313",
@@ -37993,16 +38049,18 @@
       },
       "expected_value": -0.198389,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.3,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478784",
@@ -38041,16 +38099,18 @@
       },
       "expected_value": 0.074931,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.65,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478784",
@@ -38089,16 +38149,18 @@
       },
       "expected_value": -0.023189,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.86,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478784",
@@ -38137,16 +38199,18 @@
       },
       "expected_value": -0.121559,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.85,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401876370",
@@ -39076,16 +39140,18 @@
       },
       "expected_value": 0.610554,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.65,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945480",
@@ -39122,16 +39188,18 @@
       },
       "expected_value": -0.407712,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.51,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945480",
@@ -39168,16 +39236,18 @@
       },
       "expected_value": 0.279289,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.05,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945480",
@@ -39214,16 +39284,18 @@
       },
       "expected_value": -0.372153,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.67,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72513372",
@@ -39242,16 +39314,18 @@
       "model_validation": null,
       "expected_value": 0.082992,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.05,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72513372",
@@ -39270,16 +39344,18 @@
       "model_validation": null,
       "expected_value": -0.141485,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.82,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401878742",
@@ -40439,16 +40515,18 @@
       },
       "expected_value": -0.357073,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.75,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478778",
@@ -40487,16 +40565,18 @@
       },
       "expected_value": 0.360118,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.15,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478778",
@@ -40533,16 +40613,18 @@
       },
       "expected_value": -0.110384,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.7,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478778",
@@ -40579,16 +40661,18 @@
       },
       "expected_value": -0.022773,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.05,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72221492",
@@ -40623,16 +40707,18 @@
       },
       "expected_value": -0.168745,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.1,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72221492",
@@ -40667,16 +40753,18 @@
       },
       "expected_value": 0.075412,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.78,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401899492",
@@ -42442,16 +42530,18 @@
       },
       "expected_value": -0.357359,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.6,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945470",
@@ -42488,16 +42578,18 @@
       },
       "expected_value": 0.15183,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.53,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945470",
@@ -42534,16 +42626,18 @@
       },
       "expected_value": -0.023056,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.05,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945470",
@@ -42580,16 +42674,18 @@
       },
       "expected_value": -0.110149,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.7,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401882775",
@@ -43207,16 +43303,18 @@
       },
       "expected_value": -0.327682,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.83,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478768",
@@ -43255,16 +43353,18 @@
       },
       "expected_value": 0.296857,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.05,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478768",
@@ -43303,16 +43403,18 @@
       },
       "expected_value": -0.282999,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.8,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478768",
@@ -43351,16 +43453,18 @@
       },
       "expected_value": 0.143166,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.9,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401875007",
@@ -43877,16 +43981,18 @@
       },
       "expected_value": -0.154555,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.35,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945478",
@@ -43923,16 +44029,18 @@
       },
       "expected_value": 0.043585,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.63,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945478",
@@ -43969,16 +44077,18 @@
       },
       "expected_value": -0.1386,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.05,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945478",
@@ -44015,16 +44125,18 @@
       },
       "expected_value": -0.025928,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.68,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401882776",
@@ -44642,16 +44754,18 @@
       },
       "expected_value": -0.099902,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.45,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478766",
@@ -44690,16 +44804,18 @@
       },
       "expected_value": -0.000471,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.58,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478766",
@@ -44736,16 +44852,18 @@
       },
       "expected_value": -0.058053,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.8,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478766",
@@ -44782,16 +44900,18 @@
       },
       "expected_value": -0.08951,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.91,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401878746",
@@ -47824,16 +47944,18 @@
       },
       "expected_value": -0.000799,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.55,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72221476",
@@ -47868,16 +47990,18 @@
       },
       "expected_value": -0.06952,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.53,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72221478",
@@ -47912,16 +48036,18 @@
       },
       "expected_value": -0.00404,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.55,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72221478",
@@ -47956,16 +48082,18 @@
       },
       "expected_value": -0.055387,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.55,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72221494",
@@ -48044,16 +48172,18 @@
       },
       "expected_value": -0.156283,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.36,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945472",
@@ -48090,16 +48220,18 @@
       },
       "expected_value": -0.412261,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.0,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945472",
@@ -48136,16 +48268,18 @@
       },
       "expected_value": 0.306342,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.85,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945472",
@@ -48182,16 +48316,18 @@
       },
       "expected_value": -0.065389,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.81,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945472",
@@ -48228,16 +48364,18 @@
       },
       "expected_value": -0.08592,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.89,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72513370",
@@ -48256,16 +48394,18 @@
       "model_validation": null,
       "expected_value": 0.047341,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.55,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72513370",
@@ -48284,16 +48424,18 @@
       "model_validation": null,
       "expected_value": -0.092512,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.54,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401884706",
@@ -49107,16 +49249,18 @@
       },
       "expected_value": -0.089037,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.44,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478770",
@@ -49153,16 +49297,18 @@
       },
       "expected_value": -0.094685,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.73,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478770",
@@ -49199,16 +49345,18 @@
       },
       "expected_value": -0.051374,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.99,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401876369",
@@ -49606,16 +49754,18 @@
       "model_validation": null,
       "expected_value": -0.260701,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.8,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72513368",
@@ -49634,16 +49784,18 @@
       "model_validation": null,
       "expected_value": 0.20802,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.05,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401879208",
@@ -50220,16 +50372,18 @@
       },
       "expected_value": -0.031358,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.4,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72221480",
@@ -50264,16 +50418,18 @@
       },
       "expected_value": -0.039797,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.61,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401874761",
@@ -50824,16 +50980,18 @@
       },
       "expected_value": 0.031177,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.55,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945484",
@@ -50870,16 +51028,18 @@
       },
       "expected_value": -0.08275,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.54,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945484",
@@ -50916,16 +51076,18 @@
       },
       "expected_value": -0.338488,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.94,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945484",
@@ -50962,16 +51124,18 @@
       },
       "expected_value": 0.166455,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.77,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401882768",
@@ -51687,16 +51851,18 @@
       },
       "expected_value": -0.119293,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.65,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478782",
@@ -51735,16 +51901,18 @@
       },
       "expected_value": 0.008163,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.51,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478782",
@@ -51781,16 +51949,18 @@
       },
       "expected_value": 0.107555,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.75,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478782",
@@ -51827,16 +51997,18 @@
       },
       "expected_value": -0.276791,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.97,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72513378",
@@ -51855,16 +52027,18 @@
       "model_validation": null,
       "expected_value": -0.178556,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.0,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72513378",
@@ -51883,16 +52057,18 @@
       "model_validation": null,
       "expected_value": 0.090165,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.85,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401884702",
@@ -52558,16 +52734,18 @@
       },
       "expected_value": -0.132729,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.3,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72221482",
@@ -52602,16 +52780,18 @@
       },
       "expected_value": 0.021598,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.64,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401876368",
@@ -53418,16 +53598,18 @@
       },
       "expected_value": -0.067766,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.65,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945482",
@@ -53464,16 +53646,18 @@
       },
       "expected_value": -0.021197,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.51,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945482",
@@ -53510,16 +53694,18 @@
       },
       "expected_value": 0.291161,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.77,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945482",
@@ -53556,16 +53742,18 @@
       },
       "expected_value": -0.472466,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.95,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401882769",
@@ -54183,16 +54371,18 @@
       },
       "expected_value": -0.213031,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.81,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478780",
@@ -54231,16 +54421,18 @@
       },
       "expected_value": 0.158681,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.05,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478780",
@@ -54279,16 +54471,18 @@
       },
       "expected_value": -0.049923,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.84,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478780",
@@ -54327,16 +54521,18 @@
       },
       "expected_value": -0.095567,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.87,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401875032",
@@ -54887,16 +55083,18 @@
       },
       "expected_value": 0.599421,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.5,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945466",
@@ -54933,16 +55131,18 @@
       },
       "expected_value": -0.434436,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.57,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945466",
@@ -54979,16 +55179,18 @@
       },
       "expected_value": -0.129441,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.88,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945466",
@@ -55025,16 +55227,18 @@
       },
       "expected_value": -0.022776,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.82,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401882289",
@@ -55683,16 +55887,18 @@
       },
       "expected_value": -0.24905,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.5,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945476",
@@ -55729,16 +55935,18 @@
       },
       "expected_value": 0.098403,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.57,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945476",
@@ -55775,16 +55983,18 @@
       },
       "expected_value": -0.260072,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.05,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:71945476",
@@ -55821,16 +56031,18 @@
       },
       "expected_value": 0.08001,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.69,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401879205",
@@ -56882,16 +57094,18 @@
       },
       "expected_value": 0.079607,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.4,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478774",
@@ -56928,16 +57142,18 @@
       },
       "expected_value": 0.020629,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.82,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72478774",
@@ -56974,16 +57190,18 @@
       },
       "expected_value": -0.169884,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.89,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:75807060",
@@ -57018,16 +57236,18 @@
       },
       "expected_value": 0.028648,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.65,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:75807060",
@@ -57062,16 +57282,18 @@
       },
       "expected_value": -0.082253,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.5,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401880825",
@@ -61283,16 +61505,18 @@
       "model_validation": null,
       "expected_value": -0.297666,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 1.71,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": false,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; no positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "sr:match:72513382",
@@ -61311,16 +61535,18 @@
       "model_validation": null,
       "expected_value": 0.296412,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "live_price_research_only",
+      "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
       "is_bet": false,
-      "market_integrity_passed": true,
-      "exact_live_price": 2.2,
-      "market_blockers": [],
+      "market_integrity_passed": false,
+      "exact_live_price": null,
+      "market_blockers": [
+        "live odds are outside the required 2.80\u20135.00 selection range"
+      ],
       "model_validation_passed": false,
       "positive_expected_value": true,
       "eligible_for_share_code": false,
-      "display_note": "Exact current market and price matched; historical model gate has not passed; positive expected value at captured price. Research only."
+      "display_note": "Live market integrity check failed; do not use this price."
     },
     {
       "event_id": "401884700",
