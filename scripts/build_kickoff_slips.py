@@ -14,7 +14,7 @@ from predictivewinning.independent_event_model import IndependentEventModel
 TZ = ZoneInfo("Africa/Lagos")
 WINDOWS = (("by_1730", time(17, 30)), ("by_1800", time(18, 0)))
 MIN_SELECTION_ODDS = 2.80
-MAX_SELECTION_ODDS = 5.00
+MAX_SELECTION_ODDS = 3.60
 RESULT_MARKETS = {"1x2", "match_result", "home_draw_away", "home win", "draw", "away win", "double chance", "double_chance", "draw no bet", "draw_no_bet"}
 
 
@@ -215,7 +215,7 @@ def build_report(snapshot: dict, now: datetime) -> dict:
         "windows": {},
         "limitations": [
             "No H/D/A markets are considered; every proposed leg must be a supported alternative market.",
-            "Every individual selection must have odds of at least 2.80 and positive model expected value.",
+            "Every individual selection must have odds of between 2.80 and 3.60 inclusive, with positive model expected value.",
             "Goal, corner, card and half markets require the corresponding independent model rates.",
             "Model rates require historical data, opponent adjustment, calibration and out-of-sample backtesting.",
             "Proposals are not booking codes or bets; verify current SportyBet price and event status before use.",
