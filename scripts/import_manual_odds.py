@@ -92,7 +92,7 @@ def build_snapshot(csv_path: str | Path, captured_at: datetime | None = None) ->
         "fixtures": list(fixtures.values()),
         "fixture_count": len(fixtures),
         "market_count": sum(len(f["markets"]) for f in fixtures.values()),
-        "odds_band": {"minimum": 2.80, "maximum": 5.00},
+        "odds_band": {"minimum": 2.80, "maximum": 3.60},
         "api_key_required": False,
         "external_api_called": False,
         "booking_compatible": False,
