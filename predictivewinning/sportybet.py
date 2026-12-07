@@ -20,9 +20,13 @@ NON_RESULT_MARKET_IDS = ["18","23","24","26","27","28","29","30","31","32","33",
 RESULT_MARKET_IDS = {"1","10","11","12","13","14","15","16","35","37","60","63","64","65","78","83","85","86","87"}
 
 class SportyBetError(RuntimeError):
-    def __init__(self, code, message, status=None):
+    def __init__(self, code, message, status=None, upstream_code=None,
+                 upstream_message=None, request_path=None):
         super().__init__(message)
         self.code, self.status = code, status
+        self.upstream_code = None if upstream_code is None else str(upstream_code)
+        self.upstream_message = upstream_message
+        self.request_path = request_path
 
 class SportyBetClient:
     def __init__(self, base_url=BASE_URL, region=REGION):
@@ -49,8 +53,18 @@ class SportyBetClient:
                 if not isinstance(result, dict):
                     raise SportyBetError("MALFORMED_RESPONSE", "Upstream response was not a JSON object.")
                 biz = result.get("bizCode")
-                if biz is not None and int(biz) != 10000:
-                    raise SportyBetError("UPSTREAM_REJECTED", f"SportyBet rejected request (bizCode={biz}).")
+                if biz is not None and str(biz) != "10000":
+                    # Preserve the provider's diagnostic envelope. Do not retry
+                    # or mutate parameters to evade an explicit business rejection.
+                    upstream_message = next((result.get(key) for key in
+                        ("bizMsg", "bizMessage", "message", "msg")
+                        if isinstance(result.get(key), str) and result.get(key).strip()), None)
+                    detail = f"SportyBet rejected {path} (bizCode={biz})"
+                    if upstream_message:
+                        detail += f": {upstream_message[:240]}"
+                    raise SportyBetError("UPSTREAM_REJECTED", detail,
+                        upstream_code=biz, upstream_message=upstream_message,
+                        request_path=path.split("?", 1)[0])
                 return result
             except urllib.error.HTTPError as exc:
                 if method == "GET" and attempt + 1 < attempts and (exc.code == 429 or exc.code >= 500):
