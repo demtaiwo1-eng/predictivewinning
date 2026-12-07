@@ -165,8 +165,10 @@ def validate_and_book(client, selections):
         if not outcome or not outcome["active"]:
             errors.append(f"Leg {i}: exact outcome is unavailable."); continue
         odds = outcome["odds"]
-        if odds < 2.80:
-            errors.append(f"Leg {i}: live odds {odds:.2f} are below the 2.80 minimum."); continue
+        if odds < 2.80 or odds > 5.00:
+            errors.append(
+                f"Leg {i}: live odds {odds:.2f} are outside the 2.80–5.00 booking range."
+            ); continue
         try: probability = float(s["model_probability"])
         except (KeyError,TypeError,ValueError): probability = 0
         if not 0 < probability < 1:
