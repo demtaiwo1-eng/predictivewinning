@@ -58,10 +58,10 @@ jobs:
         run: pytest -q
       - name: Capture public fixtures and non-result markets
         run: python scripts/sportybet_live_pipeline.py --output data/sportybet-live-snapshot.json
-      - name: Build 2.00–5.00 deep-odds research shortlist with opposing outcomes
-        run: python scripts/build_deep_odds_research.py --snapshot data/sportybet-live-snapshot.json --output data/deep-odds-research.json
       - name: Run independent non-result market scanner
         run: python scripts/scan_non_result_markets.py --output data/non-result-market-scan.json --approved-output data/model-approved-selections.json --snapshot data/sportybet-live-snapshot.json
+      - name: Build 2.00–5.00 deep-odds research with market consensus and opposing model analysis
+        run: python scripts/build_deep_odds_research.py --snapshot data/sportybet-live-snapshot.json --model-scan data/non-result-market-scan.json --output data/deep-odds-research.json
       - name: Reconcile exact SportyBet market IDs, outcomes and live prices
         run: python scripts/validate_market_prices.py --snapshot data/sportybet-live-snapshot.json --scan data/non-result-market-scan.json --output data/market-price-validation.json
       - name: Refresh upcoming fixtures and independent model estimates
