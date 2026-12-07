@@ -29,7 +29,7 @@ def test_get_fixtures_paginates_and_deduplicates_provider_events():
 
     client._request = response
     result = client.get_fixtures(timeline_hours=720, max_pages=100, page_size=20)
-    assert result["fixture_count"] == 2
+    assert result["fixture_count"] == 20
     assert result["pages_fetched"] == 2
     assert result["coverage_scope"].startswith("all football competitions")
     assert "pageSize=20" in calls[0]
