@@ -22,13 +22,47 @@ def _status(row: dict[str, Any], passed: bool = False) -> str:
     return "validation_pending"
 
 
-def build_report(scan: dict[str, Any], fixture_feed: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Convert scanner output into one complete, display-ready prediction feed."""
+def build_report(scan: dict[str, Any], fixture_feed: dict[str, Any] | None = None,
+                 market_validation: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Publish live-price research separately from fixture-only estimates and approved picks."""
     predictions: list[dict[str, Any]] = []
+    market_validation = market_validation or {}
+    validation_index = {
+        (str(row.get("event_id") or ""), str(row.get("market_id") or ""),
+         str(row.get("specifier") or "").strip(), str(row.get("outcome_id") or "")): row
+        for row in market_validation.get("selections", []) if isinstance(row, dict)
+    }
+
+    def enrich(row: dict[str, Any], tier: str) -> dict[str, Any]:
+        key = (str(row.get("event_id") or ""), str(row.get("market_id") or ""),
+               str(row.get("specifier") or "").strip(), str(row.get("outcome_id") or ""))
+        audit = validation_index.get(key)
+        item = {**row, "availability_tier": tier, "is_bet": False}
+        if audit:
+            item["market_integrity_passed"] = bool(audit.get("market_integrity_passed"))
+            item["exact_live_price"] = audit.get("captured_odds") if audit.get("market_integrity_passed") else None
+            item["market_blockers"] = [reason for reason in audit.get("blockers", [])
+                                       if reason not in ("historical model validation gate has not passed",
+                                                         "expected value is not positive at captured price")]
+            item["model_validation_passed"] = bool(audit.get("model_validation_passed"))
+            item["positive_expected_value"] = bool(audit.get("positive_expected_value"))
+            if item["market_integrity_passed"] and not item["model_validation_passed"]:
+                item["validation_status"] = "live_price_research_only"
+                item["display_note"] = "Exact current market and price matched; historical model gate has not passed. Research only."
+            elif not item["market_integrity_passed"]:
+                item["validation_status"] = "blocked_live_market"
+                item["display_note"] = "Live market integrity check failed; do not use this price."
+        else:
+            item["market_integrity_passed"] = False
+            item["exact_live_price"] = None
+            item["model_validation_passed"] = bool((row.get("model_validation") or {}).get("passed"))
+            item["availability_tier"] = "fixture_estimate"
+            item["display_note"] = "Fixture-only model estimate. No verified bookmaker price is available."
+        return item
 
     for row in scan.get("research_only", []):
         if isinstance(row, dict):
-            predictions.append({**row, "validation_status": _status(row), "is_bet": False})
+            predictions.append(enrich({**row, "validation_status": _status(row)}, "live_market_research"))
 
     for row in scan.get("blocked_value_or_price", []):
         if isinstance(row, dict):
@@ -39,18 +73,17 @@ def build_report(scan: dict[str, Any], fixture_feed: dict[str, Any] | None = Non
     # names, prices, or outcomes that were not present in the source scan.
     for row in scan.get("approved_selections", []):
         if isinstance(row, dict):
-            predictions.append({
+            predictions.append(enrich({
                 **row,
                 "validation_status": "validation_passed",
-                "is_bet": False,
                 "display_note": "Passed model validation; this report does not place a bet.",
-            })
+            }, "approved_candidate"))
 
     # Include fixture-driven model estimates when the bookmaker feed is unavailable.
     fixture_feed = fixture_feed or {}
     for row in fixture_feed.get("predictions", []):
         if isinstance(row, dict):
-            predictions.append({**row, "is_bet": False})
+            predictions.append(enrich(row, "fixture_estimate"))
 
     # De-duplicate by fixture + market + outcome in case an upstream feed repeats rows.
     unique: dict[tuple[str, str, str], dict[str, Any]] = {}
@@ -103,6 +136,7 @@ def main() -> None:
     parser.add_argument("--scan", default="data/non-result-market-scan.json")
     parser.add_argument("--output", default="data/predictions.json")
     parser.add_argument("--fixture-predictions", default="data/fixture-predictions.json")
+    parser.add_argument("--market-validation", default="data/market-price-validation.json")
     args = parser.parse_args()
 
     scan_path = Path(args.scan)
@@ -111,7 +145,9 @@ def main() -> None:
     scan = json.loads(scan_path.read_text(encoding="utf-8"))
     fixture_path = Path(args.fixture_predictions)
     fixture_feed = json.loads(fixture_path.read_text(encoding="utf-8")) if fixture_path.is_file() else {}
-    report = build_report(scan, fixture_feed)
+    validation_path = Path(args.market_validation)
+    market_validation = json.loads(validation_path.read_text(encoding="utf-8")) if validation_path.is_file() else {}
+    report = build_report(scan, fixture_feed, market_validation)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2), encoding="utf-8")
