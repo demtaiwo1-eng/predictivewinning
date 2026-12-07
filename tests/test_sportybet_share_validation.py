@@ -84,10 +84,24 @@ def test_share_request_is_blocked_when_live_fixture_or_market_not_active(
 
 
 
-def test_live_odds_above_five_block_share_request():
-    client = FakeClient(odds=5.01)
+def test_live_odds_above_requested_ceiling_block_share_request():
+    client = FakeClient(odds=3.61)
     result = validate_and_book(client, [selection()])
 
     assert result["status"] == "validation_failed_no_booking_created"
-    assert any("outside the 2.80–5.00 booking range" in error for error in result["errors"])
+    assert any("outside the 2.80–3.60 booking range" in error for error in result["errors"])
+    assert client.share_called is False
+
+
+def test_upper_odds_boundary_3_60_is_accepted_by_final_share_validation():
+    client = FakeClient(odds=3.60)
+    result = validate_and_book(client, [selection()])
+    assert result["status"] == "sportybet_share_code_created"
+    assert client.share_called is True
+
+
+def test_more_than_twelve_legs_never_reaches_share_code_request():
+    client = FakeClient()
+    result = validate_and_book(client, [selection() for _ in range(13)])
+    assert result["status"] == "validation_failed_no_booking_created"
     assert client.share_called is False
