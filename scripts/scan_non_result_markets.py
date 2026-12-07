@@ -137,7 +137,7 @@ def main():
     parser.add_argument("--approved-output", default="data/model-approved-selections.json")
     parser.add_argument("--snapshot", help="Use an existing captured fixture snapshot instead of making a second live request.")
     parser.add_argument("--hours", type=int, default=168)
-    parser.add_argument("--pages", type=int, default=10)
+    parser.add_argument("--pages", type=int, default=100)
     args = parser.parse_args()
     model_path = Path(args.model)
     if not model_path.is_file():
