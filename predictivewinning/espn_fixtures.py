@@ -1,0 +1,176 @@
+"""Public ESPN soccer scoreboard adapter and competition mapping.
+
+ESPN's public site scoreboard is used for fixtures only. It supplies no
+bookmaker market IDs or odds, and is not represented as an official developer API.
+"""
+from __future__ import annotations
+
+import json
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
+LEAGUES = {
+    "eng.1": ("ENG_1_premier-league", "England"),
+    "eng.2": ("ENG_2_championship", "England"),
+    "eng.3": ("ENG_3_league-one", "England"),
+    "eng.4": ("ENG_4_league-two", "England"),
+    "esp.1": ("ESP_1_la-liga", "Spain"),
+    "esp.2": ("ESP_2_segunda-division", "Spain"),
+    "ita.1": ("ITA_1_serie-a", "Italy"),
+    "ita.2": ("ITA_2_serie-b", "Italy"),
+    "ger.1": ("GER_1_bundesliga", "Germany"),
+    "fra.1": ("FRA_1_ligue-1", "France"),
+    "sco.1": ("SCO_1_premiership", "Scotland"),
+    "uefa.champions": ("UEFA_1_champions-league", "Europe"),
+    "uefa.europa": ("UEFA_1_europa-league", "Europe"),
+    "uefa.europa.conf": ("UEFA_1_conference-league", "Europe"),
+}
+
+class FixtureFeedError(RuntimeError):
+    pass
+
+def _event_to_fixture(event: dict, league_slug: str, competition: str, country: str):
+    competitions = event.get("competitions") or []
+    comp = competitions[0] if competitions else {}
+    competitors = comp.get("competitors") or []
+    home = next((x for x in competitors if x.get("homeAway") == "home"), None)
+    away = next((x for x in competitors if x.get("homeAway") == "away"), None)
+    if not home or not away:
+        return None
+    home_team = home.get("team") or {}
+    away_team = away.get("team") or {}
+    kickoff = comp.get("startDate") or event.get("date")
+    if not kickoff:
+        return None
+    try:
+        start = datetime.fromisoformat(str(kickoff).replace("Z", "+00:00"))
+        if start.tzinfo is None:
+            start = start.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+    status = (comp.get("status") or {}).get("type") or {}
+    if status.get("completed") or status.get("state") in ("in", "post"):
+        return None
+    return {
+        "event_id": str(event.get("id") or ""),
+        "home": str(home_team.get("displayName") or home_team.get("name") or ""),
+        "away": str(away_team.get("displayName") or away_team.get("name") or ""),
+        "kickoff": start.astimezone(timezone.utc).isoformat(),
+        "kickoff_ms": int(start.timestamp() * 1000),
+        "league": competition,
+        "country": country,
+        "source_competition": league_slug,
+        "status": str(status.get("name") or "STATUS_SCHEDULED"),
+        "markets": [],
+        "source": "ESPN public scoreboard",
+        "market_data_available": False,
+    }
+
+class ESPNFixtureClient:
+    def __init__(self, timeout: float = 12.0, base_url: str = ESPN_BASE):
+        self.timeout = timeout
+        self.base_url = base_url.rstrip("/")
+
+    def _get(self, league_slug: str, dates: str) -> dict:
+        query = urllib.parse.urlencode({"dates": dates, "limit": 500})
+        url = f"{self.base_url}/{urllib.parse.quote(league_slug, safe='.')}/scoreboard?{query}"
+        request = urllib.request.Request(url, headers={
+            "Accept": "application/json",
+            "User-Agent": "PredictiveWinning-fixture-reader/1.0",
+        })
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+            raise FixtureFeedError(f"ESPN fixture request failed for {league_slug}: {exc}") from exc
+        if not isinstance(payload, dict) or not isinstance(payload.get("events", []), list):
+            raise FixtureFeedError(f"ESPN returned an invalid scoreboard for {league_slug}.")
+        return payload
+
+    def get_fixtures(self, days: int = 14, now: datetime | None = None) -> dict:
+        now = now or datetime.now(timezone.utc)
+        if now.tzinfo is None:
+            raise ValueError("now must be timezone-aware")
+        days = max(1, min(int(days), 30))
+        start = now.astimezone(timezone.utc).date()
+        end = (now + timedelta(days=days)).astimezone(timezone.utc).date()
+        date_range = f"{start:%Y%m%d}-{end:%Y%m%d}"
+        fixtures, errors = [], []
+        for slug, (competition, country) in LEAGUES.items():
+            try:
+                payload = self._get(slug, date_range)
+                for event in payload.get("events", []):
+                    fixture = _event_to_fixture(event, slug, competition, country)
+                    if fixture and fixture["kickoff_ms"] > int(now.timestamp() * 1000):
+                        fixtures.append(fixture)
+            except FixtureFeedError as exc:
+                errors.append({"competition": slug, "message": str(exc)})
+        unique = {item["event_id"]: item for item in fixtures if item["event_id"]}
+        ordered = sorted(unique.values(), key=lambda item: item["kickoff_ms"])
+        if not ordered and errors:
+            raise FixtureFeedError("No upcoming fixtures were retrieved; " + "; ".join(x["message"] for x in errors[:3]))
+        return {
+            "source": "ESPN public soccer scoreboard (fixture data only)",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer",
+            "captured_at": datetime.now(timezone.utc).isoformat(),
+            "timezone": "UTC",
+            "fixture_count": len(ordered),
+            "fixtures": ordered,
+            "market_data_available": False,
+            "fixture_errors": errors,
+            "booking_code": None,
+        }
+
+def predict_fixture_markets(snapshot: dict, model) -> list[dict]:
+    """Produce transparent event-model estimates; never invent odds or booking IDs."""
+    rows = []
+    for fixture in snapshot.get("fixtures", []):
+        try:
+            estimate = model.predict(
+                fixture.get("league", ""), fixture.get("home", ""),
+                fixture.get("away", ""), country=fixture.get("country"),
+            )
+        except (ValueError, KeyError):
+            continue
+        base = {
+            "event_id": fixture.get("event_id"),
+            "home_team": fixture.get("home"),
+            "away_team": fixture.get("away"),
+            "competition": fixture.get("league"),
+            "kickoff": fixture.get("kickoff"),
+            "source": snapshot.get("source"),
+            "odds": None,
+            "market_id": None,
+            "outcome_id": None,
+            "is_bet": False,
+            "team_sample": estimate.get("team_sample"),
+        }
+        for key, probability in estimate.items():
+            if key.endswith("_over_7_5") or key.endswith("_over_8_5") or key.endswith("_over_9_5") or key.endswith("_over_10_5") or key.endswith("_over_2_5") or key.endswith("_over_3_5") or key.endswith("_over_4_5") or key.endswith("_over_5_5") or key.endswith("_over_0_5") or key.endswith("_over_1_5"):
+                if not isinstance(probability, (int, float)):
+                    continue
+                gate = (estimate.get("market_gates") or {}).get(key)
+                feature, line = key.rsplit("_over_", 1)
+                label = {"corners": "Corners", "cards": "Cards", "first_half_goals": "First-half goals"}.get(feature, feature.replace("_", " ").title())
+                rows.append({
+                    **base, "model_market_key": key, "market_name": f"{label} over {line.replace('_', '.')}",
+                    "selection": f"Over {line.replace('_', '.')}",
+                    "model_probability": round(float(probability), 6),
+                    "model_validation": gate if isinstance(gate, dict) else None,
+                    "validation_status": "validation_passed" if isinstance(gate, dict) and gate.get("passed") is True else "validation_pending",
+                    "blocked_reason": None if isinstance(gate, dict) and gate.get("passed") is True else "Research estimate only: this market has not passed its deployment validation gate.",
+                })
+        if "first5_goal_research_estimate" in estimate:
+            gate = (estimate.get("market_gates") or {}).get("first5_goal")
+            probability = float(estimate["first5_goal_research_estimate"])
+            rows.append({
+                **base, "model_market_key": "first5_goal", "market_name": "Goal in first five minutes",
+                "selection": "Yes", "model_probability": round(probability, 6),
+                "model_validation": {"passed": gate is True, "reasons": [] if gate is True else ["First-five deployment gate has not passed."]},
+                "validation_status": "validation_passed" if gate is True else "validation_pending",
+                "blocked_reason": None if gate is True else "Research estimate only: first-five deployment gate has not passed.",
+            })
+    return rows
