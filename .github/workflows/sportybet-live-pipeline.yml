@@ -13,6 +13,8 @@ on:
       - "scripts/sportybet_live_pipeline.py"
       - "scripts/scan_non_result_markets.py"
       - "scripts/publish_prediction_research.py"
+      - "predictivewinning/espn_fixtures.py"
+      - "scripts/refresh_fixture_predictions.py"
       - "tests/test_publish_prediction_research.py"
       - "scripts/diagnose_service.py"
       - "scripts/request_share_code.py"
@@ -52,8 +54,10 @@ jobs:
         run: python scripts/sportybet_live_pipeline.py --output data/sportybet-live-snapshot.json
       - name: Run independent non-result market scanner
         run: python scripts/scan_non_result_markets.py --output data/non-result-market-scan.json --approved-output data/model-approved-selections.json --snapshot data/sportybet-live-snapshot.json
-      - name: Publish all predictions with explicit validation labels
-        run: python scripts/publish_prediction_research.py --scan data/non-result-market-scan.json --output data/predictions.json
+      - name: Refresh upcoming fixtures and independent model estimates
+        run: python scripts/refresh_fixture_predictions.py --output data/fixture-predictions.json
+      - name: Publish bookmaker and fixture-driven predictions with explicit validation labels
+        run: python scripts/publish_prediction_research.py --scan data/non-result-market-scan.json --fixture-predictions data/fixture-predictions.json --output data/predictions.json
       - name: Persist latest display-safe prediction feed on this branch
         run: |
           git config user.name "github-actions[bot]"
@@ -77,6 +81,7 @@ jobs:
             data/non-result-market-scan.json
             data/model-approved-selections.json
             data/predictions.json
+            data/fixture-predictions.json
             data/selection-readiness-audit.json
           if-no-files-found: ignore
           retention-days: 3
