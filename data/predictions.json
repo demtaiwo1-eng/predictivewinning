@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-07T22:23:44.909687+00:00",
+  "generated_at": "2026-12-07T22:41:19.151543+00:00",
   "source": "SportyBet Nigeria public web feed (undocumented; unsupported)",
   "source_error": null,
-  "captured_at": "2026-12-07T22:23:13.568811+00:00",
+  "captured_at": "2026-12-07T22:40:33.906592+00:00",
   "fixture_count": 313,
   "fixtures": [
     {
@@ -54570,7 +54570,7 @@
       "specifier": "total=10.5",
       "outcome_id": "12",
       "selection": "Over 10.5",
-      "odds": 1.84,
+      "odds": 1.91,
       "model_probability": 0.516346,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -54594,7 +54594,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.049923,
+      "expected_value": -0.013779,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -54620,7 +54620,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.87,
+      "odds": 1.8,
       "model_probability": 0.483654,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -54644,7 +54644,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.095567,
+      "expected_value": -0.129423,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
