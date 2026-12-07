@@ -73,13 +73,69 @@ def build_candidates(
     team_index = _team_info_index(team_info or {})
     matched_team_info = {}
     model_available = model_unvalidated = market_only = 0
+    fixture_coverage = []
+    market_coverage = []
     for fixture in snapshot.get("fixtures", []):
         event_id = str(fixture.get("event_id", ""))
+        fixture_markets = fixture.get("markets", []) or []
+        fixture_active_outcomes = [
+            outcome
+            for market in fixture_markets
+            for outcome in (market.get("outcomes", []) or [])
+            if outcome.get("active")
+        ]
+        fixture_priced_outcomes = [
+            outcome for outcome in fixture_active_outcomes
+            if _valid_odds(outcome.get("odds")) is not None
+        ]
+        fixture_band_outcomes = [
+            outcome for outcome in fixture_priced_outcomes
+            if MIN_ODDS <= _valid_odds(outcome.get("odds")) <= MAX_ODDS
+        ]
+        fixture_coverage.append({
+            "event_id": event_id,
+            "event": f'{fixture.get("home", "")} vs {fixture.get("away", "")}',
+            "kickoff": fixture.get("kickoff"),
+            "market_count": len(fixture_markets),
+            "active_outcome_count": len(fixture_active_outcomes),
+            "priced_active_outcome_count": len(fixture_priced_outcomes),
+            "odds_in_research_band_count": len(fixture_band_outcomes),
+            "markets_with_active_prices": sum(
+                any(item.get("active") and _valid_odds(item.get("odds")) is not None
+                    for item in (market.get("outcomes", []) or []))
+                for market in fixture_markets
+            ),
+            "coverage_status": (
+                "no_markets" if not fixture_markets else
+                "no_active_prices" if not fixture_active_outcomes else
+                "partial_active_prices" if len(fixture_priced_outcomes) < len(fixture_active_outcomes) else
+                "priced"
+            ),
+        })
         team_info_row = _matching_team_info(fixture, team_index)
         if team_info_row:
             matched_team_info[event_id] = team_info_row
-        for market in fixture.get("markets", []):
+        for market in fixture_markets:
             market_id = str(market.get("market_id", ""))
+            market_outcomes = market.get("outcomes", []) or []
+            active_market_outcomes = [item for item in market_outcomes if item.get("active")]
+            priced_market_outcomes = [
+                item for item in active_market_outcomes
+                if _valid_odds(item.get("odds")) is not None
+            ]
+            market_coverage.append({
+                "event_id": event_id,
+                "market_id": market_id,
+                "market": market.get("name"),
+                "specifier": market.get("specifier"),
+                "active_outcome_count": len(active_market_outcomes),
+                "priced_active_outcome_count": len(priced_market_outcomes),
+                "coverage_status": (
+                    "no_active_outcomes" if not active_market_outcomes else
+                    "partial_active_prices" if len(priced_market_outcomes) < len(active_market_outcomes) else
+                    "priced"
+                ),
+            })
             specifier = market.get("specifier")
             outcomes = market.get("outcomes", [])
             active_prices = []
@@ -188,6 +244,23 @@ def build_candidates(
         "odds_filter": {"minimum_decimal": MIN_ODDS, "maximum_decimal": MAX_ODDS},
         "market_scope": "all supported non-result markets in the supplied live snapshot",
         "candidate_count": len(candidates),
+        "fixture_odds_coverage": {
+            "fixture_count": len(fixture_coverage),
+            "fixtures_with_markets": sum(row["market_count"] > 0 for row in fixture_coverage),
+            "fixtures_without_markets": sum(row["market_count"] == 0 for row in fixture_coverage),
+            "fixtures_with_no_priced_active_outcomes": sum(row["priced_active_outcome_count"] == 0 for row in fixture_coverage),
+            "total_markets_observed": sum(row["market_count"] for row in fixture_coverage),
+            "total_active_outcomes_observed": sum(row["active_outcome_count"] for row in fixture_coverage),
+            "total_priced_active_outcomes": sum(row["priced_active_outcome_count"] for row in fixture_coverage),
+            "total_outcomes_in_research_odds_band": sum(row["odds_in_research_band_count"] for row in fixture_coverage),
+            "market_coverage_status_counts": {
+                status: sum(row["coverage_status"] == status for row in market_coverage)
+                for status in ("priced", "partial_active_prices", "no_active_outcomes")
+            },
+            "per_fixture": fixture_coverage,
+            "per_market": market_coverage,
+            "policy": "variable_market_and_outcome_counts_are_expected; never pad, infer, or assume a fixed number of odds per fixture",
+        },
         "independent_model_estimate_count": model_available,
         "unvalidated_model_estimate_count": model_unvalidated,
         "market_consensus_only_count": market_only,
@@ -231,7 +304,7 @@ def main() -> None:
     output.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps({key: report[key] for key in (
         "status", "source_captured_at", "odds_filter", "market_scope",
-        "candidate_count", "independent_model_estimate_count",
+        "candidate_count", "fixture_odds_coverage", "independent_model_estimate_count",
         "unvalidated_model_estimate_count", "market_consensus_only_count",
         "team_info_context_count", "model_approved_count", "booking_requests_made", "wager_placed"
     )}, indent=2))
