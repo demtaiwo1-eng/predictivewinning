@@ -55,3 +55,20 @@ A code is accepted only when SportyBet itself returns data.shareCode. The respon
 The SportyBet feed supplies fixtures, markets and odds; it does not provide independent xG, corner or card estimates. The existing Poisson model requires those estimates. The pipeline refuses to derive a supposed model probability from bookmaker odds alone. A verified historical results/statistics provider, training data, calibration and walk-forward evaluation are still needed before the application can automatically identify the strongest candidates without a supplied model-probability file.
 
 18+ only. Betting carries financial risk. No prediction or accumulator is guaranteed.
+
+
+## Deep-odds research shortlist
+
+The live-feed workflow also runs `scripts/build_deep_odds_research.py` and publishes
+`data/deep-odds-research.json`. The discovery band is inclusive **2.00–5.00
+decimal odds**, across all supported non-result markets present in the captured
+snapshot. Each candidate includes the exact event, market, specifier and outcome
+IDs, the quoted price, and the other outcomes in that same market so the model
+can examine the opposing case.
+
+This report is strictly a research shortlist. It does not infer probabilities
+from odds, assign expected value, approve selections, or request a share code.
+All model gates remain mandatory. The separate booking validator still enforces
+its existing minimum live odds of 2.80, exact live IDs, active outcome, market-
+specific out-of-sample evidence, positive expected value and other safeguards.
+Result markets remain excluded from the feed/booking pathway. No wager is placed.
