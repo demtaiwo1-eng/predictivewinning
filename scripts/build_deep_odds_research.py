@@ -7,7 +7,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from predictivewinning.sportybet_team_info import normalize_name
 
 MIN_ODDS = 2.80
 MAX_ODDS = 3.60
@@ -35,8 +42,6 @@ def _model_index(model_scan):
 
 
 def _team_info_index(team_info):
-    from predictivewinning.sportybet_team_info import normalize_name
-
     index = {}
     for row in (team_info or {}).get("records", []):
         event_id = str(row.get("event_id") or "")
@@ -48,8 +53,6 @@ def _team_info_index(team_info):
 
 
 def _matching_team_info(fixture, index):
-    from predictivewinning.sportybet_team_info import normalize_name
-
     row = index.get(str(fixture.get("event_id") or ""))
     if not row:
         return None
