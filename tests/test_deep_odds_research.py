@@ -126,3 +126,49 @@ def test_team_info_fixture_mismatch_is_not_attached():
     report = build_candidates(snapshot, team_info=team_info)
     assert report["team_info_context_count"] == 0
     assert report["candidates"][0]["team_info_context_available"] is False
+
+
+def test_variable_odds_coverage_is_reported_per_fixture_without_padding():
+    snapshot = {"fixtures": [
+        {
+            "event_id": "many", "home": "A", "away": "B",
+            "markets": [
+                {"market_id": "1", "name": "Market one", "outcomes": [
+                    {"outcome_id": "a", "name": "A", "odds": 3.0, "active": True},
+                    {"outcome_id": "b", "name": "B", "odds": 1.5, "active": True},
+                ]},
+                {"market_id": "2", "name": "Market two", "outcomes": [
+                    {"outcome_id": "c", "name": "C", "odds": 3.2, "active": True},
+                    {"outcome_id": "d", "name": "D", "odds": None, "active": True},
+                    {"outcome_id": "e", "name": "E", "odds": 4.0, "active": False},
+                ]},
+            ],
+        },
+        {
+            "event_id": "few", "home": "C", "away": "D",
+            "markets": [{"market_id": "3", "name": "Sparse market", "outcomes": [
+                {"outcome_id": "f", "name": "F", "odds": 2.9, "active": True},
+            ]}],
+        },
+        {"event_id": "none", "home": "E", "away": "F", "markets": []},
+    ]}
+    report = build_candidates(snapshot)
+    coverage = report["fixture_odds_coverage"]
+    assert coverage["fixture_count"] == 3
+    assert coverage["fixtures_with_markets"] == 2
+    assert coverage["fixtures_without_markets"] == 1
+    assert coverage["total_markets_observed"] == 3
+    assert coverage["total_active_outcomes_observed"] == 5
+    assert coverage["total_priced_active_outcomes"] == 4
+    assert coverage["total_outcomes_in_research_odds_band"] == 3
+    per_fixture = {row["event_id"]: row for row in coverage["per_fixture"]}
+    assert per_fixture["many"]["market_count"] == 2
+    assert per_fixture["many"]["active_outcome_count"] == 3
+    assert per_fixture["many"]["priced_active_outcome_count"] == 2
+    assert per_fixture["many"]["coverage_status"] == "partial_active_prices"
+    assert per_fixture["few"]["market_count"] == 1
+    assert per_fixture["few"]["odds_in_research_band_count"] == 1
+    assert per_fixture["none"]["market_count"] == 0
+    assert per_fixture["none"]["coverage_status"] == "no_markets"
+    assert len(report["candidates"]) == 3
+    assert coverage["policy"].startswith("variable_market_and_outcome_counts_are_expected")
