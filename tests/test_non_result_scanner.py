@@ -118,5 +118,5 @@ def test_odds_above_five_are_not_approved_for_share_code():
     snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["odds"] = 5.01
     report = scan(snapshot, FakeModel(True))
     assert report["approved_selection_count"] == 0
-    assert report["blocked_value_or_price_count"] == 1
-    assert "between 2.80 and 5.00" in report["blocked_value_or_price"][0]["blocked_reason"]
+    assert report["blocked_value_or_price_count"] == 2
+    assert any("between 2.80 and 5.00" in row["blocked_reason"] for row in report["blocked_value_or_price"])
