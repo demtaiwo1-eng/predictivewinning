@@ -19304,45 +19304,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "FK Astana": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            2.0
-          ]
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            1.0
-          ]
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            0.0,
-            0.0
-          ]
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            2.0,
-            0.0
-          ]
-        },
-        "played": 5,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Sevilla FC": {
         "home_for": {
           "corners": [],
@@ -19522,6 +19483,45 @@
           ]
         },
         "played": 19,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "FK Astana": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            2.0
+          ]
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            1.0
+          ]
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            2.0,
+            0.0
+          ]
+        },
+        "played": 5,
         "home_first5": [],
         "away_first5": []
       },
@@ -21976,61 +21976,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "FK Shakhtar Donetsk": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            1.0,
-            1.0,
-            2.0,
-            0.0,
-            2.0,
-            1.0
-          ]
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            3.0,
-            0.0,
-            0.0,
-            0.0,
-            2.0,
-            1.0,
-            2.0
-          ]
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            2.0
-          ]
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            2.0,
-            2.0,
-            2.0,
-            2.0,
-            1.0,
-            0.0
-          ]
-        },
-        "played": 13,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Feyenoord Rotterdam": {
         "home_for": {
           "corners": [],
@@ -22093,6 +22038,61 @@
           ]
         },
         "played": 18,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "FK Shakhtar Donetsk": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            1.0,
+            1.0,
+            2.0,
+            0.0,
+            2.0,
+            1.0
+          ]
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            3.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            1.0,
+            2.0
+          ]
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            2.0
+          ]
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            1.0,
+            0.0
+          ]
+        },
+        "played": 13,
         "home_first5": [],
         "away_first5": []
       },
@@ -88607,323 +88607,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "AZ": {
-        "home_for": {
-          "corners": [
-            9.0,
-            8.0,
-            11.0,
-            5.0,
-            3.0,
-            7.0
-          ],
-          "cards": [
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            3.0,
-            1.0
-          ],
-          "first_half_goals": [
-            2.0,
-            2.0,
-            1.0,
-            1.0,
-            1.0,
-            1.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            3.0,
-            0.0,
-            0.0,
-            0.0,
-            3.0,
-            1.0,
-            2.0,
-            1.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            2.0,
-            0.0,
-            3.0,
-            1.0,
-            2.0,
-            2.0,
-            2.0,
-            1.0,
-            2.0,
-            1.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            2.0,
-            2.0,
-            2.0,
-            1.0,
-            2.0,
-            0.0,
-            2.0,
-            1.0,
-            1.0,
-            0.0,
-            1.0
-          ]
-        },
-        "home_against": {
-          "corners": [
-            7.0,
-            4.0,
-            2.0,
-            2.0,
-            6.0,
-            0.0
-          ],
-          "cards": [
-            1.0,
-            0.0,
-            1.0,
-            1.0,
-            4.0,
-            6.0
-          ],
-          "first_half_goals": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            2.0,
-            0.0,
-            3.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            2.0,
-            1.0,
-            0.0,
-            0.0,
-            1.0,
-            1.0,
-            2.0,
-            0.0,
-            2.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            1.0,
-            1.0,
-            1.0,
-            1.0,
-            0.0,
-            0.0,
-            3.0,
-            1.0,
-            0.0,
-            0.0,
-            2.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "away_for": {
-          "corners": [
-            9.0,
-            15.0,
-            3.0,
-            6.0,
-            6.0,
-            8.0,
-            4.0,
-            11.0
-          ],
-          "cards": [
-            2.0,
-            1.0,
-            2.0,
-            3.0,
-            2.0,
-            2.0,
-            1.0,
-            1.0
-          ],
-          "first_half_goals": [
-            0.0,
-            0.0,
-            1.0,
-            1.0,
-            0.0,
-            0.0,
-            1.0,
-            1.0,
-            1.0,
-            0.0,
-            1.0,
-            2.0,
-            0.0,
-            0.0,
-            1.0,
-            2.0,
-            1.0,
-            2.0,
-            1.0,
-            0.0,
-            1.0,
-            1.0,
-            0.0,
-            1.0,
-            2.0,
-            0.0,
-            0.0,
-            2.0,
-            0.0,
-            2.0,
-            2.0,
-            1.0,
-            0.0,
-            1.0,
-            0.0,
-            2.0,
-            0.0,
-            0.0,
-            0.0,
-            2.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            1.0,
-            1.0,
-            0.0,
-            1.0,
-            0.0,
-            1.0,
-            0.0,
-            1.0,
-            0.0
-          ]
-        },
-        "away_against": {
-          "corners": [
-            3.0,
-            1.0,
-            4.0,
-            7.0,
-            3.0,
-            1.0,
-            5.0,
-            2.0
-          ],
-          "cards": [
-            4.0,
-            1.0,
-            1.0,
-            1.0,
-            4.0,
-            1.0,
-            6.0,
-            2.0
-          ],
-          "first_half_goals": [
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            1.0,
-            1.0,
-            1.0,
-            0.0,
-            0.0,
-            3.0,
-            2.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            1.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            2.0,
-            1.0,
-            0.0,
-            1.0,
-            1.0,
-            0.0,
-            0.0,
-            2.0,
-            0.0,
-            2.0,
-            2.0,
-            0.0,
-            1.0,
-            2.0,
-            1.0,
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            2.0,
-            1.0,
-            2.0,
-            1.0,
-            1.0,
-            1.0
-          ]
-        },
-        "played": 113,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Almere City FC": {
         "home_for": {
           "corners": [],
@@ -89297,6 +88980,323 @@
           ]
         },
         "played": 99,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "AZ": {
+        "home_for": {
+          "corners": [
+            9.0,
+            8.0,
+            11.0,
+            5.0,
+            3.0,
+            7.0
+          ],
+          "cards": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            3.0,
+            1.0
+          ],
+          "first_half_goals": [
+            2.0,
+            2.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            3.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            1.0,
+            2.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            3.0,
+            1.0,
+            2.0,
+            2.0,
+            2.0,
+            1.0,
+            2.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            2.0,
+            2.0,
+            2.0,
+            1.0,
+            2.0,
+            0.0,
+            2.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0
+          ]
+        },
+        "home_against": {
+          "corners": [
+            7.0,
+            4.0,
+            2.0,
+            2.0,
+            6.0,
+            0.0
+          ],
+          "cards": [
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            4.0,
+            6.0
+          ],
+          "first_half_goals": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            3.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            2.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            3.0,
+            1.0,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "away_for": {
+          "corners": [
+            9.0,
+            15.0,
+            3.0,
+            6.0,
+            6.0,
+            8.0,
+            4.0,
+            11.0
+          ],
+          "cards": [
+            2.0,
+            1.0,
+            2.0,
+            3.0,
+            2.0,
+            2.0,
+            1.0,
+            1.0
+          ],
+          "first_half_goals": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            2.0,
+            0.0,
+            0.0,
+            1.0,
+            2.0,
+            1.0,
+            2.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            2.0,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            2.0,
+            2.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "away_against": {
+          "corners": [
+            3.0,
+            1.0,
+            4.0,
+            7.0,
+            3.0,
+            1.0,
+            5.0,
+            2.0
+          ],
+          "cards": [
+            4.0,
+            1.0,
+            1.0,
+            1.0,
+            4.0,
+            1.0,
+            6.0,
+            2.0
+          ],
+          "first_half_goals": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            3.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            2.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            2.0,
+            2.0,
+            0.0,
+            1.0,
+            2.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            1.0,
+            2.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "played": 113,
         "home_first5": [],
         "away_first5": []
       },
@@ -107916,6 +107916,132 @@
         "home_first5": [],
         "away_first5": []
       },
+      "Arsenal FC": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            0.0,
+            0.0,
+            2.0,
+            1.0,
+            3.0,
+            1.0,
+            2.0,
+            0.0,
+            1.0
+          ]
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            3.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "played": 21,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "SL Benfica": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ]
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            2.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0
+          ]
+        },
+        "played": 13,
+        "home_first5": [],
+        "away_first5": []
+      },
       "AS Roma": {
         "home_for": {
           "corners": [],
@@ -108147,132 +108273,6 @@
           ]
         },
         "played": 36,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Arsenal FC": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            0.0,
-            0.0,
-            2.0,
-            1.0,
-            3.0,
-            1.0,
-            2.0,
-            0.0,
-            1.0
-          ]
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            0.0
-          ]
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            3.0,
-            0.0,
-            0.0,
-            0.0,
-            2.0,
-            0.0,
-            1.0,
-            1.0,
-            1.0,
-            0.0
-          ]
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            0.0,
-            2.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            1.0,
-            1.0,
-            0.0,
-            0.0
-          ]
-        },
-        "played": 21,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "SL Benfica": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            1.0,
-            1.0,
-            0.0,
-            1.0,
-            1.0,
-            0.0
-          ]
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            2.0,
-            0.0,
-            0.0,
-            2.0,
-            0.0,
-            0.0
-          ]
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            2.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0
-          ]
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            1.0,
-            1.0,
-            1.0,
-            0.0,
-            1.0
-          ]
-        },
-        "played": 13,
         "home_first5": [],
         "away_first5": []
       },
@@ -109098,116 +109098,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "SSC Napoli": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            0.0,
-            1.0,
-            1.0,
-            1.0,
-            1.0,
-            0.0,
-            2.0
-          ]
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            3.0,
-            0.0,
-            0.0,
-            2.0
-          ]
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            1.0,
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            1.0,
-            0.0,
-            2.0,
-            1.0,
-            1.0,
-            2.0,
-            0.0
-          ]
-        },
-        "played": 16,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Granada CF": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            0.0,
-            1.0,
-            0.0,
-            2.0
-          ]
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            1.0,
-            0.0,
-            1.0,
-            0.0
-          ]
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            1.0,
-            1.0,
-            1.0,
-            0.0
-          ]
-        },
-        "played": 10,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Shakhtar Donetsk": {
         "home_for": {
           "corners": [],
@@ -109315,6 +109205,116 @@
           ]
         },
         "played": 16,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "SSC Napoli": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            2.0
+          ]
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            0.0,
+            0.0,
+            2.0
+          ]
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            1.0,
+            0.0,
+            2.0,
+            1.0,
+            1.0,
+            2.0,
+            0.0
+          ]
+        },
+        "played": 16,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Granada CF": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            2.0
+          ]
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        "played": 10,
         "home_first5": [],
         "away_first5": []
       },
@@ -109649,6 +109649,59 @@
         "home_first5": [],
         "away_first5": []
       },
+      "Celtic FC": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            2.0,
+            2.0,
+            1.0,
+            2.0,
+            0.0,
+            0.0
+          ]
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            2.0,
+            1.0,
+            2.0,
+            2.0,
+            2.0,
+            1.0
+          ]
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            2.0,
+            2.0,
+            2.0,
+            1.0,
+            1.0
+          ]
+        },
+        "played": 12,
+        "home_first5": [],
+        "away_first5": []
+      },
       "CSKA Sofia": {
         "home_for": {
           "corners": [],
@@ -109725,59 +109778,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "Celtic FC": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            0.0,
-            2.0,
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            2.0,
-            2.0,
-            1.0,
-            2.0,
-            0.0,
-            0.0
-          ]
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            2.0,
-            1.0,
-            2.0,
-            2.0,
-            2.0,
-            1.0
-          ]
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            2.0,
-            2.0,
-            2.0,
-            1.0,
-            1.0
-          ]
-        },
-        "played": 12,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Dundalk FC": {
         "home_for": {
           "corners": [],
@@ -109811,6 +109811,47 @@
           "cards": [],
           "first_half_goals": [
             2.0,
+            1.0,
+            2.0
+          ]
+        },
+        "played": 6,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Hapoel Be'er Sheva": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            2.0,
+            0.0
+          ]
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            2.0,
+            0.0
+          ]
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
             1.0,
             2.0
           ]
@@ -109960,47 +110001,6 @@
           0,
           0
         ]
-      },
-      "Hapoel Be'er Sheva": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            2.0,
-            0.0
-          ]
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            2.0,
-            0.0
-          ]
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            0.0,
-            0.0
-          ]
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            1.0,
-            2.0
-          ]
-        },
-        "played": 6,
-        "home_first5": [],
-        "away_first5": []
       },
       "Lech Pozna\u0144": {
         "home_for": {
@@ -110407,76 +110407,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "AZ Alkmaar": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            2.0,
-            0.0,
-            0.0,
-            2.0,
-            1.0,
-            1.0,
-            0.0,
-            1.0
-          ]
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            1.0,
-            0.0,
-            1.0,
-            0.0,
-            1.0,
-            0.0,
-            1.0
-          ]
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            2.0
-          ]
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            0.0,
-            0.0,
-            3.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            0.0
-          ]
-        },
-        "played": 22,
-        "home_first5": [
-          0,
-          0
-        ],
-        "away_first5": [
-          0,
-          0,
-          0
-        ]
-      },
       "Slovan Liberec": {
         "home_for": {
           "corners": [],
@@ -110609,6 +110539,76 @@
         "played": 12,
         "home_first5": [],
         "away_first5": []
+      },
+      "AZ Alkmaar": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            2.0,
+            0.0,
+            0.0,
+            2.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0
+          ]
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ]
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0
+          ]
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "played": 22,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          0,
+          0,
+          0
+        ]
       },
       "Standard Li\u00e8ge": {
         "home_for": {
@@ -111169,49 +111169,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "FC Barcelona": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            0.0,
-            0.0
-          ]
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            2.0,
-            1.0,
-            0.0
-          ]
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            3.0,
-            1.0,
-            0.0,
-            1.0
-          ]
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            1.0,
-            0.0,
-            0.0
-          ]
-        },
-        "played": 7,
-        "home_first5": [],
-        "away_first5": []
-      },
       "FC Sheriff": {
         "home_for": {
           "corners": [],
@@ -111266,6 +111223,49 @@
           ]
         },
         "played": 14,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "FC Barcelona": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            2.0,
+            1.0,
+            0.0
+          ]
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            3.0,
+            1.0,
+            0.0,
+            1.0
+          ]
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "played": 7,
         "home_first5": [],
         "away_first5": []
       },
@@ -130851,6 +130851,57 @@
         "home_first5": [],
         "away_first5": []
       },
+      "Feyenoord": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            1.0,
+            2.0,
+            2.0,
+            2.0,
+            1.0
+          ]
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            1.0,
+            2.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "played": 11,
+        "home_first5": [],
+        "away_first5": []
+      },
       "FC K\u00f8benhavn": {
         "home_for": {
           "corners": [],
@@ -130913,57 +130964,6 @@
           ]
         },
         "played": 18,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Feyenoord": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            1.0,
-            2.0,
-            2.0,
-            2.0,
-            1.0
-          ]
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            1.0,
-            2.0,
-            0.0,
-            1.0,
-            0.0
-          ]
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            1.0,
-            0.0,
-            1.0,
-            1.0
-          ]
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ]
-        },
-        "played": 11,
         "home_first5": [],
         "away_first5": []
       },
@@ -131118,6 +131118,47 @@
         "home_first5": [],
         "away_first5": []
       },
+      "Anorthosis Famagusta": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            2.0,
+            1.0
+          ]
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            2.0,
+            1.0
+          ]
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            0.0,
+            1.0
+          ]
+        },
+        "played": 6,
+        "home_first5": [],
+        "away_first5": []
+      },
       "CSKA Sofia": {
         "home_for": {
           "corners": [],
@@ -131162,47 +131203,6 @@
           0,
           0
         ]
-      },
-      "Anorthosis Famagusta": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            2.0,
-            1.0
-          ]
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            1.0,
-            0.0
-          ]
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            2.0,
-            1.0
-          ]
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            0.0,
-            1.0
-          ]
-        },
-        "played": 6,
-        "home_first5": [],
-        "away_first5": []
       },
       "FC Flora": {
         "home_for": {
@@ -132963,45 +132963,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "FC Vaduz": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            0.0
-          ]
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            0.0
-          ]
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            1.0,
-            0.0
-          ]
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            1.0,
-            1.0
-          ]
-        },
-        "played": 5,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Apollon Limassol": {
         "home_for": {
           "corners": [],
@@ -133033,6 +132994,45 @@
           "corners": [],
           "cards": [],
           "first_half_goals": [
+            1.0,
+            1.0
+          ]
+        },
+        "played": 5,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "FC Vaduz": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            0.0
+          ]
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            0.0
+          ]
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
             1.0,
             1.0
           ]
@@ -133472,41 +133472,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "AFC Ajax": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0
-          ]
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0
-          ]
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            0.0
-          ]
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            1.0
-          ]
-        },
-        "played": 3,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Ferencv\u00e1rosi TC": {
         "home_for": {
           "corners": [],
@@ -133594,6 +133559,41 @@
           ]
         },
         "played": 9,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "AFC Ajax": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0
+          ]
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0
+          ]
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            0.0
+          ]
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            1.0
+          ]
+        },
+        "played": 3,
         "home_first5": [],
         "away_first5": []
       },
@@ -135065,47 +135065,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "CS Petrocub": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            1.0,
-            0.0,
-            0.0
-          ]
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            2.0,
-            1.0,
-            0.0
-          ]
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": [
-            0.0,
-            1.0,
-            0.0
-          ]
-        },
-        "played": 6,
-        "home_first5": [],
-        "away_first5": []
-      },
       "FC St. Gallen": {
         "home_for": {
           "corners": [],
@@ -135141,6 +135100,47 @@
             3.0,
             1.0,
             1.0
+          ]
+        },
+        "played": 6,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "CS Petrocub": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            2.0,
+            1.0,
+            0.0
+          ]
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": [
+            0.0,
+            1.0,
+            0.0
           ]
         },
         "played": 6,
@@ -135492,37 +135492,6 @@
           0
         ]
       },
-      "Monaco": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 4,
-        "home_first5": [
-          0,
-          0
-        ],
-        "away_first5": [
-          1,
-          0
-        ]
-      },
       "Copenhagen": {
         "home_for": {
           "corners": [],
@@ -135581,6 +135550,37 @@
           0
         ],
         "away_first5": [
+          0
+        ]
+      },
+      "Monaco": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 4,
+        "home_first5": [
+          0,
+          0
+        ],
+        "away_first5": [
+          1,
           0
         ]
       },
@@ -150855,56 +150855,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "SC United Bantams": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 2,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Charlotte Independ. 2": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 3,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Salem City": {
         "home_for": {
           "corners": [],
@@ -150952,6 +150902,56 @@
           "first_half_goals": []
         },
         "played": 2,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "SC United Bantams": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 2,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Charlotte Independ. 2": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
         "home_first5": [],
         "away_first5": []
       },
@@ -151855,56 +151855,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "RKC SC": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 2,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Chicago Dutch Lions": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 2,
-        "home_first5": [],
-        "away_first5": []
-      },
       "River Light": {
         "home_for": {
           "corners": [],
@@ -151931,6 +151881,56 @@
         "away_first5": []
       },
       "Rockford Raptors": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 2,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "RKC SC": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 2,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Chicago Dutch Lions": {
         "home_for": {
           "corners": [],
           "cards": [],
@@ -153155,7 +153155,7 @@
         "home_first5": [],
         "away_first5": []
       },
-      "Southern California": {
+      "Almaden": {
         "home_for": {
           "corners": [],
           "cards": [],
@@ -153180,7 +153180,7 @@
         "home_first5": [],
         "away_first5": []
       },
-      "Almaden": {
+      "Southern California": {
         "home_for": {
           "corners": [],
           "cards": [],
@@ -173238,56 +173238,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "VVV-Venlo": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 17,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Heracles Almelo": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 18,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Vitesse": {
         "home_for": {
           "corners": [],
@@ -173335,6 +173285,56 @@
           "first_half_goals": []
         },
         "played": 17,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "VVV-Venlo": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 17,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Heracles Almelo": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 18,
         "home_first5": [],
         "away_first5": []
       },
@@ -195578,6 +195578,56 @@
         "home_first5": [],
         "away_first5": []
       },
+      "Saarbr\u00fccken": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 1,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Hertha Berlin": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
+        "home_first5": [],
+        "away_first5": []
+      },
       "SG Sonnenhof Gro\u00dfaspch": {
         "home_for": {
           "corners": [],
@@ -195629,56 +195679,6 @@
         "away_first5": []
       },
       "Bayer Leverkusen": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 3,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Saarbr\u00fccken": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 1,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Hertha Berlin": {
         "home_for": {
           "corners": [],
           "cards": [],
@@ -196053,56 +196053,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "SSV Jeddeloh II": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 2,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "1. FC Heidenheim 1846": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 1,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Schott": {
         "home_for": {
           "corners": [],
@@ -196200,6 +196150,56 @@
           "first_half_goals": []
         },
         "played": 3,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "SSV Jeddeloh II": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 2,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "1. FC Heidenheim 1846": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 1,
         "home_first5": [],
         "away_first5": []
       },
@@ -198219,224 +198219,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "PAOK": {
-        "home_for": {
-          "corners": [
-            3.0,
-            3.0,
-            7.0,
-            4.0,
-            8.0,
-            8.0
-          ],
-          "cards": [
-            0.0,
-            3.0,
-            2.0,
-            3.0,
-            4.0,
-            1.0
-          ],
-          "first_half_goals": [
-            2.0,
-            2.0,
-            1.0,
-            0.0,
-            1.0,
-            1.0
-          ]
-        },
-        "home_against": {
-          "corners": [
-            1.0,
-            7.0,
-            2.0,
-            3.0,
-            3.0,
-            2.0
-          ],
-          "cards": [
-            0.0,
-            1.0,
-            2.0,
-            7.0,
-            4.0,
-            3.0
-          ],
-          "first_half_goals": [
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            1.0,
-            0.0
-          ]
-        },
-        "away_for": {
-          "corners": [
-            6.0,
-            2.0,
-            5.0,
-            9.0,
-            4.0,
-            4.0
-          ],
-          "cards": [
-            1.0,
-            2.0,
-            2.0,
-            2.0,
-            5.0,
-            2.0
-          ],
-          "first_half_goals": [
-            1.0,
-            0.0,
-            2.0,
-            0.0,
-            0.0,
-            0.0
-          ]
-        },
-        "away_against": {
-          "corners": [
-            2.0,
-            5.0,
-            7.0,
-            5.0,
-            5.0,
-            4.0
-          ],
-          "cards": [
-            1.0,
-            4.0,
-            4.0,
-            3.0,
-            2.0,
-            4.0
-          ],
-          "first_half_goals": [
-            1.0,
-            2.0,
-            0.0,
-            1.0,
-            0.0,
-            1.0
-          ]
-        },
-        "played": 13,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Levadiakos": {
-        "home_for": {
-          "corners": [
-            5.0,
-            8.0,
-            4.0,
-            9.0,
-            3.0,
-            3.0
-          ],
-          "cards": [
-            3.0,
-            0.0,
-            3.0,
-            5.0,
-            0.0,
-            5.0
-          ],
-          "first_half_goals": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            2.0,
-            1.0
-          ]
-        },
-        "home_against": {
-          "corners": [
-            5.0,
-            2.0,
-            9.0,
-            2.0,
-            8.0,
-            1.0
-          ],
-          "cards": [
-            4.0,
-            3.0,
-            2.0,
-            6.0,
-            1.0,
-            4.0
-          ],
-          "first_half_goals": [
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ]
-        },
-        "away_for": {
-          "corners": [
-            1.0,
-            4.0,
-            2.0,
-            4.0,
-            6.0,
-            7.0
-          ],
-          "cards": [
-            0.0,
-            4.0,
-            0.0,
-            4.0,
-            0.0,
-            3.0
-          ],
-          "first_half_goals": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0
-          ]
-        },
-        "away_against": {
-          "corners": [
-            3.0,
-            9.0,
-            2.0,
-            5.0,
-            10.0,
-            6.0
-          ],
-          "cards": [
-            0.0,
-            3.0,
-            1.0,
-            3.0,
-            4.0,
-            3.0
-          ],
-          "first_half_goals": [
-            2.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ]
-        },
-        "played": 13,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Panetolikos": {
         "home_for": {
           "corners": [
@@ -198648,6 +198430,224 @@
             1.0,
             2.0,
             1.0,
+            0.0
+          ]
+        },
+        "played": 13,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "PAOK": {
+        "home_for": {
+          "corners": [
+            3.0,
+            3.0,
+            7.0,
+            4.0,
+            8.0,
+            8.0
+          ],
+          "cards": [
+            0.0,
+            3.0,
+            2.0,
+            3.0,
+            4.0,
+            1.0
+          ],
+          "first_half_goals": [
+            2.0,
+            2.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "home_against": {
+          "corners": [
+            1.0,
+            7.0,
+            2.0,
+            3.0,
+            3.0,
+            2.0
+          ],
+          "cards": [
+            0.0,
+            1.0,
+            2.0,
+            7.0,
+            4.0,
+            3.0
+          ],
+          "first_half_goals": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "away_for": {
+          "corners": [
+            6.0,
+            2.0,
+            5.0,
+            9.0,
+            4.0,
+            4.0
+          ],
+          "cards": [
+            1.0,
+            2.0,
+            2.0,
+            2.0,
+            5.0,
+            2.0
+          ],
+          "first_half_goals": [
+            1.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "away_against": {
+          "corners": [
+            2.0,
+            5.0,
+            7.0,
+            5.0,
+            5.0,
+            4.0
+          ],
+          "cards": [
+            1.0,
+            4.0,
+            4.0,
+            3.0,
+            2.0,
+            4.0
+          ],
+          "first_half_goals": [
+            1.0,
+            2.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ]
+        },
+        "played": 13,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Levadiakos": {
+        "home_for": {
+          "corners": [
+            5.0,
+            8.0,
+            4.0,
+            9.0,
+            3.0,
+            3.0
+          ],
+          "cards": [
+            3.0,
+            0.0,
+            3.0,
+            5.0,
+            0.0,
+            5.0
+          ],
+          "first_half_goals": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            1.0
+          ]
+        },
+        "home_against": {
+          "corners": [
+            5.0,
+            2.0,
+            9.0,
+            2.0,
+            8.0,
+            1.0
+          ],
+          "cards": [
+            4.0,
+            3.0,
+            2.0,
+            6.0,
+            1.0,
+            4.0
+          ],
+          "first_half_goals": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "away_for": {
+          "corners": [
+            1.0,
+            4.0,
+            2.0,
+            4.0,
+            6.0,
+            7.0
+          ],
+          "cards": [
+            0.0,
+            4.0,
+            0.0,
+            4.0,
+            0.0,
+            3.0
+          ],
+          "first_half_goals": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "away_against": {
+          "corners": [
+            3.0,
+            9.0,
+            2.0,
+            5.0,
+            10.0,
+            6.0
+          ],
+          "cards": [
+            0.0,
+            3.0,
+            1.0,
+            3.0,
+            4.0,
+            3.0
+          ],
+          "first_half_goals": [
+            2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
             0.0
           ]
         },
@@ -207219,56 +207219,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "CDC Montalegre": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 1,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Ponte da Barca": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 2,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Caldas": {
         "home_for": {
           "corners": [],
@@ -207366,6 +207316,56 @@
           "first_half_goals": []
         },
         "played": 3,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "CDC Montalegre": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 1,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Ponte da Barca": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 2,
         "home_first5": [],
         "away_first5": []
       },
@@ -208519,106 +208519,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "SC Barreiro": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 1,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "FC Madalena": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 2,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "SC Vianense": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 4,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Minas de Argozelo": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 1,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Sacavenense": {
         "home_for": {
           "corners": [],
@@ -208745,6 +208645,106 @@
         "away_first5": []
       },
       "Pacos de Brandao": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 1,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "SC Barreiro": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 1,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "FC Madalena": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 2,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "SC Vianense": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 4,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Minas de Argozelo": {
         "home_for": {
           "corners": [],
           "cards": [],
@@ -209494,31 +209494,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "Lusitania FC": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 3,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Vinhais": {
         "home_for": {
           "corners": [],
@@ -209566,6 +209541,31 @@
           "first_half_goals": []
         },
         "played": 1,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Lusitania FC": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 3,
         "home_first5": [],
         "away_first5": []
       },
@@ -209969,31 +209969,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "Casa Pia": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 2,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Academico Viseu": {
         "home_for": {
           "corners": [],
@@ -210016,6 +209991,31 @@
           "first_half_goals": []
         },
         "played": 1,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Casa Pia": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 2,
         "home_first5": [],
         "away_first5": []
       },
@@ -210698,6 +210698,56 @@
       }
     },
     "NED_CUP_knvb-beker": {
+      "Achilles Veen": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 2,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "SV Poortugaal": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 1,
+        "home_first5": [],
+        "away_first5": []
+      },
       "ADO '20": {
         "home_for": {
           "corners": [],
@@ -210774,56 +210824,6 @@
         "away_first5": []
       },
       "VV Scherpenzeel": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 1,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Achilles Veen": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 2,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "SV Poortugaal": {
         "home_for": {
           "corners": [],
           "cards": [],
@@ -210948,56 +210948,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "HZVV": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 1,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "LAC Frisia 1883": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 2,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Harkemase Boys": {
         "home_for": {
           "corners": [],
@@ -211045,6 +210995,56 @@
           "first_half_goals": []
         },
         "played": 3,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "HZVV": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 1,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "LAC Frisia 1883": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 2,
         "home_first5": [],
         "away_first5": []
       },
@@ -211798,56 +211798,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "HVV Hollandia": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 1,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "RKSV Halsteren": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 2,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Hoogeveen": {
         "home_for": {
           "corners": [],
@@ -211895,6 +211845,56 @@
           "first_half_goals": []
         },
         "played": 1,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "HVV Hollandia": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 1,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "RKSV Halsteren": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 2,
         "home_first5": [],
         "away_first5": []
       },
@@ -212173,56 +212173,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "SV Lierop": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 1,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Zwaluwen '30": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 2,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Sparta Nijkerk": {
         "home_for": {
           "corners": [],
@@ -212270,6 +212220,56 @@
           "first_half_goals": []
         },
         "played": 1,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "SV Lierop": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 1,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Zwaluwen '30": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 2,
         "home_first5": [],
         "away_first5": []
       },
@@ -212998,31 +212998,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "G.A. Eagles": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 2,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Helmond Sport": {
         "home_for": {
           "corners": [],
@@ -213049,6 +213024,31 @@
         "away_first5": []
       },
       "Willem II": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 2,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "G.A. Eagles": {
         "home_for": {
           "corners": [],
           "cards": [],
@@ -214779,56 +214779,6 @@
         "home_first5": [],
         "away_first5": []
       },
-      "PSIM Yogyakarta": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 12,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Persita": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 12,
-        "home_first5": [],
-        "away_first5": []
-      },
       "Persik Kediri": {
         "home_for": {
           "corners": [],
@@ -214855,6 +214805,56 @@
         "away_first5": []
       },
       "Dewa United": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 12,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "PSIM Yogyakarta": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 12,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Persita": {
         "home_for": {
           "corners": [],
           "cards": [],
@@ -225395,6 +225395,31 @@
         "home_first5": [],
         "away_first5": []
       },
+      "Mansfield": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 2,
+        "home_first5": [],
+        "away_first5": []
+      },
       "MK Dons": {
         "home_for": {
           "corners": [],
@@ -225442,31 +225467,6 @@
           "first_half_goals": []
         },
         "played": 1,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Mansfield": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 2,
         "home_first5": [],
         "away_first5": []
       },
@@ -227694,7 +227694,7 @@
     "Spain": {},
     "ITA_2_serie-b": {
       "first_half_goals_over_0_5": {
-        "slope": -0.012816481940384481,
+        "slope": -0.012816481940384499,
         "intercept": 1.1433864885307397
       },
       "first_half_goals_over_1_5": {
@@ -227704,22 +227704,22 @@
     },
     "AUT_1_bundesliga": {
       "first_half_goals_over_0_5": {
-        "slope": 0.2551220617149505,
+        "slope": 0.25512206171495055,
         "intercept": 0.91030182620346
       },
       "first_half_goals_over_1_5": {
-        "slope": -0.004469098876640032,
-        "intercept": -0.398640056216335
+        "slope": -0.004469098876640061,
+        "intercept": -0.3986400562163351
       }
     },
     "UEFA_1_champions-league": {
       "first_half_goals_over_0_5": {
-        "slope": 0.20673371705951127,
-        "intercept": 0.8995318145384914
+        "slope": 0.2067337170595114,
+        "intercept": 0.8995318145384912
       },
       "first_half_goals_over_1_5": {
         "slope": 0.28616916702000894,
-        "intercept": -0.1498305992151364
+        "intercept": -0.14983059921513642
       }
     },
     "ENG_5_national-league": {
@@ -227734,8 +227734,8 @@
     },
     "UEFA_1_europa-league": {
       "first_half_goals_over_0_5": {
-        "slope": -0.03652698601526092,
-        "intercept": 1.3144431225765456
+        "slope": -0.03652698601526185,
+        "intercept": 1.3144431225765465
       },
       "first_half_goals_over_1_5": {
         "slope": -0.017200033315405417,
@@ -227744,8 +227744,8 @@
     },
     "POR_1_primeira-liga": {
       "first_half_goals_over_0_5": {
-        "slope": 0.4605209825154294,
-        "intercept": 0.6864402330333623
+        "slope": 0.46052098251542933,
+        "intercept": 0.6864402330333624
       },
       "first_half_goals_over_1_5": {
         "slope": 0.43495257899466844,
@@ -227754,18 +227754,18 @@
     },
     "UEFA_1_conference-league": {
       "first_half_goals_over_0_5": {
-        "slope": 0.21673920980313707,
-        "intercept": 0.5336418590099534
+        "slope": 0.21673920980313752,
+        "intercept": 0.533641859009953
       },
       "first_half_goals_over_1_5": {
-        "slope": 0.18642359038830414,
+        "slope": 0.1864235903883042,
         "intercept": -0.6452830147632218
       }
     },
     "NED_1_eredivisie": {
       "first_half_goals_over_0_5": {
-        "slope": 0.34015861622087157,
-        "intercept": 0.9074435289109359
+        "slope": 0.340158616220872,
+        "intercept": 0.9074435289109355
       },
       "first_half_goals_over_1_5": {
         "slope": 0.25293682864114103,
@@ -227816,43 +227816,43 @@
     "ENG_3_league-one": {
       "corners_over_7_5": {
         "slope": 1.9553395078537161,
-        "intercept": -0.140200034976037
+        "intercept": -0.1402000349760372
       },
       "corners_over_8_5": {
-        "slope": 1.9876610533700312,
-        "intercept": 0.9599091800208306
+        "slope": 1.9876610533700307,
+        "intercept": 0.9599091800208311
       },
       "corners_over_9_5": {
-        "slope": 1.1075563862964986,
-        "intercept": 1.231821147644389
+        "slope": 1.1075563862964988,
+        "intercept": 1.2318211476443888
       },
       "corners_over_10_5": {
         "slope": 0.3785031481235007,
         "intercept": 0.42352556758029763
       },
       "cards_over_2_5": {
-        "slope": 0.544722934877829,
-        "intercept": 0.3140487690205216
+        "slope": 0.5447229348778293,
+        "intercept": 0.31404876902052126
       },
       "cards_over_3_5": {
         "slope": 0.89140754164816,
         "intercept": 0.17517978651255536
       },
       "cards_over_4_5": {
-        "slope": 0.3047286120681858,
-        "intercept": -0.4085635777261851
+        "slope": 0.30472861206818574,
+        "intercept": -0.4085635777261853
       },
       "cards_over_5_5": {
         "slope": 0.8898369478663278,
-        "intercept": 0.11005417957337757
+        "intercept": 0.11005417957337761
       },
       "first_half_goals_over_0_5": {
-        "slope": 0.039108603301714666,
-        "intercept": 1.428224124438415
+        "slope": 0.03910860330171445,
+        "intercept": 1.4282241244384153
       },
       "first_half_goals_over_1_5": {
-        "slope": 0.26761929841631565,
-        "intercept": -1.061703763267809
+        "slope": 0.2676192984163158,
+        "intercept": -1.0617037632678088
       }
     },
     "ESP_1_la-liga": {},
@@ -229218,7 +229218,7 @@
         "baseline_brier": 0.17560698133548674,
         "log_loss": 0.5338575420024201,
         "baseline_log_loss": 0.5365101472241197,
-        "ece": 0.01914595847808509,
+        "ece": 0.019145958478085312,
         "data_age_days": 331,
         "latest_label_date": "2026-01-10",
         "latest_competition_fixture_date": "2026-12-06",
@@ -229229,9 +229229,9 @@
         "market_key": "first_half_goals_over_1_5",
         "test_matches": 565,
         "calibration_matches": 558,
-        "brier": 0.23024321275164986,
+        "brier": 0.2302432127516499,
         "baseline_brier": 0.23166095750350185,
-        "log_loss": 0.6531847789640052,
+        "log_loss": 0.6531847789640053,
         "baseline_log_loss": 0.6564306913398507,
         "ece": 0.023424588845844918,
         "data_age_days": 331,
@@ -229439,7 +229439,7 @@
         "baseline_brier": 0.182790388853585,
         "log_loss": 0.5493399664835577,
         "baseline_log_loss": 0.5522102519882175,
-        "ece": 0.002084676602767016,
+        "ece": 0.0020846766027671267,
         "data_age_days": 304,
         "latest_label_date": "2026-02-06",
         "latest_competition_fixture_date": "2026-12-06",
@@ -230109,7 +230109,7 @@
         "market_key": "first_half_goals_over_1_5",
         "test_matches": 106,
         "calibration_matches": 179,
-        "brier": 0.2340390303012315,
+        "brier": 0.23403903030123155,
         "baseline_brier": 0.23282942803173823,
         "log_loss": 0.6609500616517521,
         "baseline_log_loss": 0.6584226376961676,
@@ -230315,7 +230315,7 @@
         "baseline_brier": 0.2016866914807085,
         "log_loss": 0.5985333090983224,
         "baseline_log_loss": 0.593360962562811,
-        "ece": 0.03949701691394391,
+        "ece": 0.039497016913943805,
         "data_age_days": 7,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
@@ -230538,7 +230538,7 @@
         "baseline_brier": 0.19660445183726633,
         "log_loss": 0.5816117911444124,
         "baseline_log_loss": 0.5850443646400795,
-        "ece": 0.06102772163527119,
+        "ece": 0.06102772163527116,
         "data_age_days": 662,
         "latest_label_date": "2025-02-13",
         "latest_competition_fixture_date": "2026-11-26",
@@ -230757,7 +230757,7 @@
         "calibration_matches": 463,
         "brier": 0.14884736789365244,
         "baseline_brier": 0.14849264001388723,
-        "log_loss": 0.47456256258899077,
+        "log_loss": 0.4745625625889907,
         "baseline_log_loss": 0.4737891555206432,
         "ece": 0.03300875073818791,
         "data_age_days": 8,
@@ -230775,7 +230775,7 @@
         "calibration_matches": 463,
         "brier": 0.24887349001997738,
         "baseline_brier": 0.24987680217698455,
-        "log_loss": 0.6909056219595561,
+        "log_loss": 0.690905621959556,
         "baseline_log_loss": 0.6929336047960831,
         "ece": 0.0496373383843414,
         "data_age_days": 8,
@@ -231942,7 +231942,7 @@
         "baseline_brier": 0.249023683547493,
         "log_loss": 1.3001210635640221,
         "baseline_log_loss": 0.6970717044828282,
-        "ece": 0.3383669416074919,
+        "ece": 0.338366941607492,
         "data_age_days": 6,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
@@ -232006,7 +232006,7 @@
         "calibration_matches": 37,
         "brier": 0.22889762158092464,
         "baseline_brier": 0.24002267573696132,
-        "log_loss": 0.650330480071664,
+        "log_loss": 0.6503304800716639,
         "baseline_log_loss": 0.6790364989156299,
         "ece": 0.07769090464431509,
         "data_age_days": 6,
@@ -232043,11 +232043,11 @@
         "market_key": "cards_over_4_5",
         "test_matches": 40,
         "calibration_matches": 37,
-        "brier": 0.2352358834813162,
+        "brier": 0.2352358834813161,
         "baseline_brier": 0.23976442428823383,
-        "log_loss": 0.6635466314717509,
+        "log_loss": 0.6635466314717507,
         "baseline_log_loss": 0.6738515880052038,
-        "ece": 0.04115498906091432,
+        "ece": 0.041154989060914415,
         "data_age_days": 6,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
@@ -232106,7 +232106,7 @@
         "baseline_brier": 0.22810531620055427,
         "log_loss": 0.6961782255841459,
         "baseline_log_loss": 0.648808366886265,
-        "ece": 0.13374666857773307,
+        "ece": 0.13374666857773304,
         "data_age_days": 6,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
