@@ -13,7 +13,7 @@ def fake_fetch(url):
       ]}
 
 def test_collector_keeps_only_published_completed_scores_and_provenance():
-    rows,meta=collect(seasons=("2025-26",),today=date(2025,8,10),fetch=fake_fetch)
+    rows,meta=collect(seasons=("2025-26",),today=date(2025,8,10),fetch=fake_fetch,min_records=1)
     assert len(rows)==3
     assert rows[0]["home_goals"]==2 and rows[0]["half_time_home_goals"]==1
     assert rows[1]["half_time_home_goals"]==""
@@ -24,7 +24,7 @@ def test_collector_keeps_only_published_completed_scores_and_provenance():
 
 def test_collector_rejects_future_matches():
     with pytest.raises(ValueError,match="completed unique matches"):
-        collect(seasons=("2025-26",),today=date(2025,7,1),fetch=fake_fetch)
+        collect(seasons=("2025-26",),today=date(2025,7,1),fetch=fake_fetch,min_records=1)
 
 def test_duplicate_matches_are_not_counted_twice():
     rows,meta=collect(seasons=("2025-26",),today=date(2025,8,10),fetch=fake_fetch)
