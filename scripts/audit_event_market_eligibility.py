@@ -9,6 +9,9 @@ import argparse
 import json
 from pathlib import Path
 
+MIN_SELECTION_ODDS = 2.80
+MAX_SELECTION_ODDS = 3.60
+
 MARKETS = (
     "corners_over_7_5", "corners_over_8_5", "corners_over_9_5", "corners_over_10_5",
     "cards_over_2_5", "cards_over_3_5", "cards_over_4_5", "cards_over_5_5",
@@ -66,7 +69,7 @@ def build_report(model: dict) -> dict:
         "selection_status": "research_gate_pass_only_live_odds_required",
         "selection_requirements": [
             "A passing market-specific out-of-sample gate",
-            "Current, timestamped bookmaker odds between 2.80 and 5.00 inclusive",
+            f"Current, timestamped bookmaker odds between {MIN_SELECTION_ODDS:.2f} and {MAX_SELECTION_ODDS:.2f} inclusive",
             "Exact event, market, specifier and outcome identifiers verified against the live bookmaker feed",
             "Independent probability with positive expected value at the current price",
         ],
