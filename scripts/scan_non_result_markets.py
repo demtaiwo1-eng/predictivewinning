@@ -18,7 +18,7 @@ from predictivewinning.independent_event_model import IndependentEventModel
 from predictivewinning.sportybet import SportyBetClient, SportyBetError
 
 MIN_ODDS = 2.80
-MAX_ODDS = 5.00
+MAX_ODDS = 3.60
 
 
 def market_feature(name: str):
