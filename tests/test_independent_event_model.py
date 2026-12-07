@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 import pytest
 from predictivewinning.independent_event_model import (
-    FEATURES, IndependentEventModel, load_event_matches, train_event_model
+    FEATURES, IndependentEventModel, load_event_matches, train_event_model, _Calibrator
 )
 
 def sample(n=420):
@@ -174,3 +174,31 @@ def test_numeric_tier_prefix_is_removed_for_competition_name_matching():
         m.update(row)
     prediction = m.predict("3. Liga", "Alpha", "Beta", country="Germany")
     assert prediction["competition"] == "GER_3_3-liga"
+
+
+
+def test_platt_calibrator_newton_fit_corrects_overconfident_probabilities():
+    probabilities = [0.1] * 100 + [0.9] * 100
+    # Deliberately less extreme observed frequencies than the raw model claims.
+    labels = [1] * 30 + [0] * 70 + [1] * 70 + [0] * 30
+    calibrator = _Calibrator().fit(probabilities, labels)
+    calibrated = [calibrator.predict(p) for p in probabilities]
+
+    def brier(ps):
+        return sum((p-y)**2 for p, y in zip(ps, labels)) / len(labels)
+
+    def log_loss(ps):
+        import math
+        return -sum(y*math.log(max(p, 1e-9)) + (1-y)*math.log(max(1-p, 1e-9))
+                    for p, y in zip(ps, labels)) / len(labels)
+
+    assert all(0 < p < 1 for p in calibrated)
+    assert brier(calibrated) < brier(probabilities)
+    assert log_loss(calibrated) < log_loss(probabilities)
+
+
+def test_platt_calibrator_rejects_non_binary_labels_and_sparse_samples():
+    with pytest.raises(ValueError, match="30+ examples"):
+        _Calibrator().fit([0.4] * 20, [0, 1] * 10)
+    with pytest.raises(ValueError, match="binary labels"):
+        _Calibrator().fit([0.4] * 30, [0, 1] * 14 + [2, 0])
