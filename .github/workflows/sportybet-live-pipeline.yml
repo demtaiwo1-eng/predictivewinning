@@ -69,6 +69,8 @@ jobs:
             echo "Prediction feed unchanged"
           else
             git commit -m "Refresh prediction research feed [skip ci]"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
       - name: Audit selection readiness and blockers
