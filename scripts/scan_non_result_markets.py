@@ -132,6 +132,7 @@ def main():
     parser.add_argument("--model", default="data/independent-event-model.json")
     parser.add_argument("--output", default="data/non-result-market-scan.json")
     parser.add_argument("--approved-output", default="data/model-approved-selections.json")
+    parser.add_argument("--snapshot", help="Use an existing captured fixture snapshot instead of making a second live request.")
     parser.add_argument("--hours", type=int, default=168)
     parser.add_argument("--pages", type=int, default=10)
     args = parser.parse_args()
@@ -139,10 +140,21 @@ def main():
     if not model_path.is_file():
         raise SystemExit(f"Model artifact not found: {model_path}")
     model = IndependentEventModel.from_dict(json.loads(model_path.read_text(encoding="utf-8")))
-    try:
-        snapshot = SportyBetClient().get_fixtures(args.hours, args.pages)
-    except SportyBetError as exc:
-        raise SystemExit(f"SportyBet feed unavailable ({exc.code}): {exc}")
+    if args.snapshot:
+        snapshot_path = Path(args.snapshot)
+        if not snapshot_path.is_file():
+            raise SystemExit(f"Fixture snapshot not found: {snapshot_path}")
+        try:
+            snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise SystemExit(f"Fixture snapshot is unreadable: {exc}")
+        if not isinstance(snapshot, dict) or not isinstance(snapshot.get("fixtures"), list):
+            raise SystemExit("Fixture snapshot must contain a fixtures array.")
+    else:
+        try:
+            snapshot = SportyBetClient().get_fixtures(args.hours, args.pages)
+        except SportyBetError as exc:
+            raise SystemExit(f"SportyBet feed unavailable ({exc.code}): {exc}")
     report = scan(snapshot, model)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
