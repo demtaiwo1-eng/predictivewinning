@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+from datetime import date
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -63,6 +64,12 @@ def normalize_archive(archive: bytes) -> list[dict]:
                 ht_home = (row.get("ht_home_goals") or "").strip()
                 ht_away = (row.get("ht_away_goals") or "").strip()
                 if not competition or not date or not home or not away:
+                    continue
+                try:
+                    date.fromisoformat(date)
+                except ValueError:
+                    # Public datasets can contain malformed calendar dates; never
+                    # pass these rows into the chronological model splitter.
                     continue
                 # Keep only explicitly observed complete half-time labels.
                 if not ht_home or not ht_away:
