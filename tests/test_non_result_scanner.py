@@ -64,6 +64,9 @@ def test_only_gate_approved_positive_value_selections_are_exported():
     assert report["approved_selection_count"] == 1
     assert report["approved_selections"][0]["event_id"] == "sr:match:123"
     assert report["approved_selections"][0]["model_market_key"] == "corners_over_8_5"
+    assert report["approved_selections"][0]["home_team"] == "Alpha"
+    assert report["approved_selections"][0]["away_team"] == "Beta"
+    assert report["approved_selections"][0]["market_name"] == "Corners - Over/Under"
     assert report["research_only_count"] == 0
 
 
