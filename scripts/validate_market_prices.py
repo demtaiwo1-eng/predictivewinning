@@ -85,8 +85,8 @@ def validate(snapshot, scan, now=None):
                         reasons.append("fixture kickoff is missing or has passed")
                 except (TypeError, ValueError):
                     reasons.append("fixture kickoff is missing or invalid")
-            if str(market.get("status")) not in ("0", "None", "null"):
-                reasons.append("market is not active")
+            if market.get("status") not in (0, "0"):
+                reasons.append("market is not active or status is missing")
             if outcome.get("active") is not True:
                 reasons.append("outcome is not active")
             try:
