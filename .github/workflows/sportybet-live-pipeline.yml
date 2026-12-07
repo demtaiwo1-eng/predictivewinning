@@ -5,6 +5,7 @@ on:
     branches: [feat/prediction-research-engine]
     paths:
       - "app.py"
+      - "templates/index.html"
       - "predictivewinning/audit.py"
       - "predictivewinning/independent_event_model.py"
       - "data/independent-event-model.json"
