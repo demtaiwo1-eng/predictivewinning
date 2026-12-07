@@ -9,7 +9,7 @@ import argparse
 import json
 from pathlib import Path
 
-MIN_ODDS = 2.00
+MIN_ODDS = 2.80
 MAX_ODDS = 5.00
 
 
