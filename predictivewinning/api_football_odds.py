@@ -173,14 +173,22 @@ class APIFootballClient:
                 for row in fixtures_payload.get("response", [])
                 if row.get("fixture", {}).get("id") is not None
             }
-            for page in range(1, max(1, min(int(max_pages_per_league), 20)) + 1):
+            page_limit = max(1, min(int(max_pages_per_league), 20))
+            pages_fetched = 0
+            total_pages = 1
+            for page in range(1, page_limit + 1):
                 payload = self.get("odds", {
                     "league": status["league_id"], "season": season, "page": page,
                 })
                 fixtures.extend(self.normalize_odds_response(payload, status, fixture_index))
+                pages_fetched += 1
                 paging = payload.get("paging") or {}
-                if int(paging.get("current", page)) >= int(paging.get("total", page)):
+                total_pages = int(paging.get("total", page))
+                if int(paging.get("current", page)) >= total_pages:
                     break
+            status["odds_pages_fetched"] = pages_fetched
+            status["odds_pages_available"] = total_pages
+            status["odds_pagination_may_be_truncated"] = pages_fetched < total_pages
         return {
             "source": "API-Football documented pre-match odds API",
             "source_url": "https://www.api-football.com/documentation-v3",
