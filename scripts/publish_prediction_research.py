@@ -68,6 +68,7 @@ def build_report(scan: dict[str, Any]) -> dict[str, Any]:
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source": scan.get("source"),
+        "source_error": scan.get("source_error"),
         "captured_at": scan.get("captured_at"),
         "fixture_count": scan.get("fixture_count", 0),
         "prediction_count": len(predictions),
