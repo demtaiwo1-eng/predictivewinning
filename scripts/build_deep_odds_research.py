@@ -156,7 +156,7 @@ def build_candidates(snapshot: dict, model_scan: dict | None = None) -> dict:
         "candidates": candidates,
         "notes": [
             "Raw implied probability is 1/decimal odds and includes bookmaker margin.",
-            "Market fair probability is normalized across observed active outcomes only; it is a bookmaker-consensus benchmark, not an independent forecast.",
+            "Market-normalized probability is normalized across observed active outcomes only; it is a bookmaker-consensus benchmark, not an independent forecast.",
             "Independent model estimates are joined only on exact event, market, specifier and outcome identifiers.",
             "Unvalidated model estimates are diagnostic only; they cannot be described as qualified probabilities or used for booking.",
             "Opposing outcomes show their own prices, market-normalized probabilities and any exact-match independent model estimates.",
