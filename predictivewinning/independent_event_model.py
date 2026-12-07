@@ -74,22 +74,75 @@ def _over_sum_probability(home_rate, away_rate, line):
     return sum(x*y for i,x in enumerate(a) for j,y in enumerate(b) if i+j > line)
 
 class _Calibrator:
+    """Regularised Platt scaling fitted with damped Newton steps and line search."""
     def __init__(self, slope=1.0, intercept=0.0):
         self.slope, self.intercept = float(slope), float(intercept)
+
     def predict(self, p):
         p = min(max(float(p), 1e-6), 1-1e-6)
         z = max(-30, min(30, self.slope*math.log(p/(1-p))+self.intercept))
         return 1/(1+math.exp(-z))
+
+    @staticmethod
+    def _objective(slope, intercept, xs, ys):
+        total = 0.0
+        for x, y in zip(xs, ys):
+            z = max(-30.0, min(30.0, slope*x + intercept))
+            total += max(z, 0.0) - y*z + math.log1p(math.exp(-abs(z)))
+        return total / len(xs) + 0.001 * (slope - 1.0) ** 2
+
     def fit(self, ps, ys):
         if len(ps) < 30 or len(ps) != len(ys) or len(set(ys)) < 2:
             raise ValueError("Calibration needs 30+ examples from both outcome classes.")
-        xs = [math.log(min(max(p,1e-6),1-1e-6)/(1-min(max(p,1e-6),1-1e-6))) for p in ps]
+        xs = [
+            math.log(min(max(float(p), 1e-6), 1-1e-6) /
+                     (1-min(max(float(p), 1e-6), 1-1e-6)))
+            for p in ps
+        ]
+        if any(not math.isfinite(x) for x in xs) or any(y not in (0, 1) for y in ys):
+            raise ValueError("Calibration inputs must be finite probabilities and binary labels.")
+
         slope, intercept = 1.0, 0.0
-        for _ in range(1800):
-            probs = [1/(1+math.exp(-max(-30,min(30,slope*x+intercept)))) for x in xs]
-            gs = sum((p-y)*x for p,x,y in zip(probs,xs,ys))/len(xs) + .002*(slope-1)
-            gi = sum(p-y for p,y in zip(probs,ys))/len(ys)
-            slope -= .02*gs; intercept -= .02*gi
+        current = self._objective(slope, intercept, xs, ys)
+        for _ in range(100):
+            g_s = g_i = h_ss = h_si = h_ii = 0.0
+            n = len(xs)
+            for x, y in zip(xs, ys):
+                z = max(-30.0, min(30.0, slope*x + intercept))
+                q = 1.0 / (1.0 + math.exp(-z))
+                w = max(q * (1.0 - q), 1e-9)
+                error = q - y
+                g_s += error * x
+                g_i += error
+                h_ss += w * x * x
+                h_si += w * x
+                h_ii += w
+            g_s = g_s / n + 0.002 * (slope - 1.0)
+            g_i /= n
+            h_ss = h_ss / n + 0.002 + 1e-9
+            h_si /= n
+            h_ii = h_ii / n + 1e-9
+            determinant = h_ss * h_ii - h_si * h_si
+            if not math.isfinite(determinant) or determinant <= 1e-12:
+                break
+            step_s = (h_ii * g_s - h_si * g_i) / determinant
+            step_i = (h_ss * g_i - h_si * g_s) / determinant
+            if max(abs(step_s), abs(step_i)) < 1e-8:
+                break
+
+            accepted = False
+            scale = 1.0
+            for _ in range(30):
+                candidate_s = max(-10.0, min(10.0, slope - scale * step_s))
+                candidate_i = max(-10.0, min(10.0, intercept - scale * step_i))
+                candidate = self._objective(candidate_s, candidate_i, xs, ys)
+                if math.isfinite(candidate) and candidate <= current + 1e-12:
+                    slope, intercept, current = candidate_s, candidate_i, candidate
+                    accepted = True
+                    break
+                scale *= 0.5
+            if not accepted:
+                break
         self.slope, self.intercept = slope, intercept
         return self
 
