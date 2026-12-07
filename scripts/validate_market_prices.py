@@ -16,7 +16,7 @@ MAX_SNAPSHOT_AGE_SECONDS = 15 * 60
 MIN_VALID_ODDS = 1.01
 MAX_VALID_ODDS = 1000.0
 MIN_SELECTION_ODDS = 2.80
-MAX_SELECTION_ODDS = 5.00
+MAX_SELECTION_ODDS = 3.60
 
 
 def parse_time(value: str) -> datetime:
@@ -96,7 +96,7 @@ def validate(snapshot, scan, now=None):
                 if not math.isfinite(live_odds) or not MIN_VALID_ODDS <= live_odds <= MAX_VALID_ODDS:
                     reasons.append("live odds are outside valid decimal-price bounds")
                 elif not MIN_SELECTION_ODDS <= live_odds <= MAX_SELECTION_ODDS:
-                    reasons.append("live odds are outside the required 2.80–5.00 selection range")
+                    reasons.append("live odds are outside the required 2.80–3.60 selection range")
             except (TypeError, ValueError):
                 live_odds = None
                 reasons.append("live odds are missing or invalid")
@@ -126,7 +126,7 @@ def validate(snapshot, scan, now=None):
             "fixture kickoff has passed", "fixture kickoff is missing or invalid",
             "fixture kickoff is missing or has passed", "market is not active or status is missing",
             "outcome is not active", "live odds are outside valid decimal-price bounds",
-            "live odds are missing or invalid", "live odds are outside the required 2.80–5.00 selection range",
+            "live odds are missing or invalid", "live odds are outside the required 2.80–3.60 selection range",
             "scanned price does not match captured live price",
             "scanned price is missing or invalid",
         }
