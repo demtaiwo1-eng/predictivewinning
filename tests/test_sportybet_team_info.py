@@ -1,0 +1,76 @@
+from predictivewinning.sportybet_team_info import (
+    build_team_info_record, parse_form_card, summarize_form
+)
+
+
+def test_parse_form_card_keeps_date_and_match_id_missing():
+    row = parse_form_card("D EVE2:2Everton", order=0)
+    assert row["result"] == "D"
+    assert row["opponent_code"] == "EVE"
+    assert row["opponent_name"] == "Everton"
+    assert row["team_goals"] == 2
+    assert row["opponent_goals"] == 2
+    assert row["match_date"] is None
+    assert row["match_id"] is None
+    assert row["historical_label_eligible"] is False
+
+
+def test_parse_form_card_uses_result_to_orient_score_without_claiming_venue():
+    row = parse_form_card("W MUN0:4Manchester United")
+    assert row["team_goals"] == 4
+    assert row["opponent_goals"] == 0
+    assert row["score_consistent_with_result"] is True
+    assert "venue" not in row
+
+
+def test_parse_form_card_rejects_incomplete_or_unrecognized_text():
+    assert parse_form_card("Everton 2:2 Fulham") is None
+    assert parse_form_card("D Everton") is None
+
+
+def test_form_summary_is_context_only():
+    rows = [parse_form_card("W MUN0:4Manchester United"), parse_form_card("D EVE2:2Everton")]
+    summary = summarize_form(rows)
+    assert summary["wins"] == 1
+    assert summary["draws"] == 1
+    assert summary["points"] == 4
+    assert summary["model_input_eligible"] is False
+    assert summary["dates_verified"] is False
+
+
+def test_team_info_record_requires_exact_sportybet_event_id_and_teams():
+    fixture = {
+        "event_id": "12492",
+        "home": "Fulham",
+        "away": "Brentford",
+        "league": "Premier League",
+        "kickoff": "2026-12-12T10:00:00+00:00",
+    }
+    record = build_team_info_record(
+        fixture,
+        "https://www.sportybet.com/ng/sport/football/England/Premier_League/Fulham_vs_Brentford/sr:match:72221484",
+        "Saturday 12/12 10:00 Fulham vs Brentford ID:12492",
+        "Head to Head 1.1 Scored 1.9",
+        [parse_form_card("D EVE2:2Everton")],
+        [parse_form_card("W MUN0:4Manchester United")],
+        captured_at="2026-12-07T22:00:00+00:00",
+    )
+    assert record["event_id"] == "12492"
+    assert record["provider_match_id"] == "72221484"
+    assert record["data_quality"]["training_eligible"] is False
+    assert record["data_quality"]["model_input_eligible"] is False
+
+
+def test_team_info_record_rejects_event_id_or_team_mismatch():
+    fixture = {"event_id": "12492", "home": "Fulham", "away": "Brentford"}
+    args = (
+        fixture,
+        "https://www.sportybet.com/ng/sport/football/sr:match:72221484",
+        "Fulham vs Brentford ID:99999",
+        "",
+        [],
+        [],
+    )
+    import pytest
+    with pytest.raises(ValueError, match="event ID"):
+        build_team_info_record(*args)
