@@ -163,6 +163,10 @@ def _int(value):
 
 def validate_and_book(client, selections):
     """Re-fetch live data and validate exact IDs before creating the share code."""
+    if not selections or len(selections) > 12:
+        return {"status": "validation_failed_no_booking_created",
+                "errors": ["A share slip must contain 1–12 selections."],
+                "wager_placed": False, "booking_code": None}
     live = client.get_fixtures(timeline_hours=720, max_pages=100)
     now = int(time.time()*1000)
     by_id = {f["event_id"]:f for f in live["fixtures"]}
