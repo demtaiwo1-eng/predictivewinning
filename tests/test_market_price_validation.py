@@ -12,14 +12,14 @@ def sample():
             "markets": [{
                 "market_id": "18", "name": "Over/Under", "specifier": "total=2.5",
                 "status": 0, "outcomes": [
-                    {"outcome_id": "12", "name": "Over 2.5", "odds": 2.1, "active": True}
+                    {"outcome_id": "12", "name": "Over 2.5", "odds": 3.1, "active": True}
                 ]
             }]
         }]
     }
     scan = {"approved_selections": [], "research_only": [{
         "event_id": "event-1", "market_id": "18", "specifier": "total=2.5",
-        "outcome_id": "12", "odds": 2.1, "selection": "Over 2.5",
+        "outcome_id": "12", "odds": 3.1, "selection": "Over 2.5",
         "model_probability": 0.6, "model_market_key": "goals_over_2_5",
         "model_validation": {"passed": True}
     }]}
@@ -39,7 +39,7 @@ def test_exact_market_price_match_still_requires_model_gate():
 
 def test_mismatched_price_is_blocked():
     now, snapshot, scan = sample()
-    scan["research_only"][0]["odds"] = 2.3
+    scan["research_only"][0]["odds"] = 3.3
     report = validate(snapshot, scan, now)
     assert report["exact_market_matches"] == 0
     assert report["eligible_selection_count"] == 0
@@ -76,3 +76,22 @@ def test_missing_market_status_is_not_assumed_active():
     assert report["eligible_selection_count"] == 0
     assert report["selections"][0]["market_integrity_passed"] is False
     assert any("status is missing" in x for x in report["selections"][0]["blockers"])
+
+ 
+def test_exact_price_outside_requested_odds_band_is_blocked():
+    now, snapshot, scan = sample()
+    snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["odds"] = 2.79
+    scan["research_only"][0]["odds"] = 2.79
+    report = validate(snapshot, scan, now)
+    assert report["exact_market_matches"] == 1
+    assert report["eligible_selection_count"] == 0
+    assert report["selections"][0]["market_integrity_passed"] is False
+    assert any("2.80–5.00" in x for x in report["selections"][0]["blockers"])
+
+
+def test_naive_snapshot_timestamp_is_rejected():
+    now, snapshot, scan = sample()
+    snapshot["captured_at"] = "2026-12-07T09:10:00"
+    report = validate(snapshot, scan, now)
+    assert report["eligible_selection_count"] == 0
+    assert any("timestamp is missing or invalid" in x for x in report["selections"][0]["blockers"])
