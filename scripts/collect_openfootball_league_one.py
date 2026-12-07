@@ -1,92 +1,79 @@
 #!/usr/bin/env python3
-"""Collect completed EFL League One score records from the CC0 OpenFootball dataset.
-
-Only final/half-time goals are read. No cards, corners, odds, or inferred labels.
-The source licence is CC0-1.0; see docs/openfootball-cc0-license.json.
-"""
+"""Collect English League One completed scores from OpenFootball's CC0 dataset."""
 from __future__ import annotations
-import argparse, csv, json, urllib.request
-from datetime import date, datetime, timezone
+import argparse,csv,json,re,urllib.request
+from datetime import date,datetime,timezone
 from pathlib import Path
 
-BASE = "https://raw.githubusercontent.com/openfootball/football.json/master"
-SEASONS = ("2010-11","2011-12","2012-13","2013-14","2014-15","2015-16",
-           "2018-19","2019-20","2020-21","2024-25","2025-26")
-COMPETITION = "ENG_3_league-one"
+URL="https://raw.githubusercontent.com/openfootball/england/master/2025-26/3-league1.txt"
+COMPETITION="ENG_3_league-one"
+DATE_RE=re.compile(r"^\s{2,}(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+([A-Z][a-z]{2})\s+(\d{1,2})(?:\s+(\d{4}))?\s*$")
+MATCH_RE=re.compile(r"^\s*(?:\d{2}:\d{2}\s+)?(.+?)\s+v\s+(.+?)\s+(\d+)-(\d+)(?:\s+\((\d+)-(\d+)\))?\s*$")
+MONTHS={m:i for i,m in enumerate(("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),1)}
 
-def _get_json(url: str):
-    request = urllib.request.Request(url, headers={"User-Agent":"PredictiveWinning-CC0-collector/1.0"})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.loads(response.read().decode("utf-8"))
+def fetch_text(url=URL):
+    req=urllib.request.Request(url,headers={"User-Agent":"PredictiveWinning-CC0-collector/1.0"})
+    with urllib.request.urlopen(req,timeout=30) as response:
+        return response.read().decode("utf-8")
 
-def _score(match):
-    score = match.get("score")
-    if isinstance(score, dict):
-        ft = score.get("ft")
-        ht = score.get("ht")
-    elif isinstance(score, list):
-        ft, ht = score, None
-    else:
-        return None, None
-    def pair(value):
-        if not isinstance(value, list) or len(value) != 2: return None
-        if any(not isinstance(x, int) or x < 0 for x in value): return None
-        return value
-    return pair(ft), pair(ht)
-
-def collect(seasons=SEASONS, today=None, fetch=_get_json, min_records=200):
-    today = today or date.today()
-    rows, seen, season_counts, source_files = [], set(), {}, []
-    rejected = {"missing_final_score":0,"invalid_date":0,"future_or_unplayed":0,"duplicate":0}
-    for season in seasons:
-        url=f"{BASE}/{season}/en.3.json"
-        payload=fetch(url)
-        if payload.get("name") != f"English League One {season.replace('-', '/')}" and "League One" not in str(payload.get("name","")):
-            raise ValueError(f"Unexpected competition payload for {season}: {payload.get('name')!r}")
-        count=0
-        for match in payload.get("matches",[]):
-            try: match_date=date.fromisoformat(str(match["date"]))
-            except (KeyError,ValueError): rejected["invalid_date"]+=1; continue
-            ft,ht=_score(match)
-            if ft is None: rejected["missing_final_score"]+=1; continue
-            if match_date > today: rejected["future_or_unplayed"]+=1; continue
-            home=str(match.get("team1","")).strip(); away=str(match.get("team2","")).strip()
-            if not home or not away or home.casefold()==away.casefold():
-                rejected["invalid_date"]+=1; continue
-            key=(match_date.isoformat(),home.casefold(),away.casefold())
-            if key in seen: rejected["duplicate"]+=1; continue
-            seen.add(key)
-            rows.append({"date":match_date.isoformat(),"competition":COMPETITION,
-                         "home_team":home,"away_team":away,"home_goals":ft[0],"away_goals":ft[1],
-                         "half_time_home_goals":ht[0] if ht else "",
-                         "half_time_away_goals":ht[1] if ht else "",
-                         "source_id":"openfootball-football-json","source_url":url,
-                         "license":"CC0-1.0"})
-            count+=1
-        season_counts[season]=count
-        source_files.append(url)
+def parse_results(text, today=None, min_records=200):
+    today=today or date.today()
+    rows=[]; seen=set(); current_date=None; previous_month=None; year=2025
+    rejected={"unplayed_or_postponed":0,"invalid":0,"duplicate":0,"future":0}
+    for line in text.splitlines():
+        dm=DATE_RE.match(line)
+        if dm:
+            month=MONTHS[dm.group(1)]; day=int(dm.group(2))
+            if dm.group(3): year=int(dm.group(3))
+            elif previous_month is not None and month < previous_month: year+=1
+            previous_month=month
+            try: current_date=date(year,month,day)
+            except ValueError: current_date=None; rejected["invalid"]+=1
+            continue
+        mm=MATCH_RE.match(line)
+        if not mm: continue
+        if current_date is None: rejected["invalid"]+=1; continue
+        home,away=mm.group(1).strip(),mm.group(2).strip()
+        hg,ag=int(mm.group(3)),int(mm.group(4))
+        ht_h,ht_a=mm.group(5),mm.group(6)
+        if not home or not away or home.casefold()==away.casefold():
+            rejected["invalid"]+=1; continue
+        if current_date>today: rejected["future"]+=1; continue
+        key=(current_date.isoformat(),home.casefold(),away.casefold())
+        if key in seen: rejected["duplicate"]+=1; continue
+        seen.add(key)
+        rows.append({"date":current_date.isoformat(),"competition":COMPETITION,
+          "home_team":home,"away_team":away,"home_goals":hg,"away_goals":ag,
+          "half_time_home_goals":ht_h or "","half_time_away_goals":ht_a or "",
+          "source_id":"openfootball-england","source_url":URL,"license":"CC0-1.0"})
     rows.sort(key=lambda r:(r["date"],r["home_team"],r["away_team"]))
-    if len(rows)<min_records: raise ValueError(f"Only {len(rows)} completed unique matches; need at least {min_records}.")
-    return rows,{"source":"OpenFootball football.json","competition":COMPETITION,"license":"CC0-1.0",
-        "license_evidence_url":"https://github.com/openfootball/football.json/blob/master/LICENSE.md",
-        "dataset_url":"https://github.com/openfootball/football.json",
-        "seasons":list(seasons),"source_files":source_files,"season_match_counts":season_counts,
-        "record_count":len(rows),"first_match_date":rows[0]["date"],"last_match_date":rows[-1]["date"],
-        "age_days":(today-date.fromisoformat(rows[-1]["date"])).days,
-        "collected_at_utc":datetime.now(timezone.utc).isoformat(),"rejected":rejected,
-        "labels_included":["full_time_home_goals","full_time_away_goals","half_time_home_goals_if_published","half_time_away_goals_if_published"],
-        "labels_excluded":["cards","corners","xG","bookmaker_odds"],
-        "data_policy":"CC0 public-domain results; no approval letter or API key required. Verify source attribution and licence before each use."}
+    if len(rows)<min_records:
+        raise ValueError(f"Only {len(rows)} completed unique matches; need at least {min_records}.")
+    return rows,rejected
+
+def collect(today=None,fetch=fetch_text,min_records=200):
+    raw=fetch()
+    rows,rejected=parse_results(raw,today=today,min_records=min_records)
+    last=date.fromisoformat(rows[-1]["date"])
+    meta={"source":"OpenFootball england","competition":COMPETITION,"season":"2025/26",
+      "license":"CC0-1.0","license_evidence_url":"https://github.com/openfootball/england/blob/master/LICENSE.md",
+      "dataset_url":URL,"record_count":len(rows),"first_match_date":rows[0]["date"],
+      "last_match_date":rows[-1]["date"],"age_days":((today or date.today())-last).days,
+      "collected_at_utc":datetime.now(timezone.utc).isoformat(),"rejected":rejected,
+      "labels_included":["full_time_home_goals","full_time_away_goals","half_time_scores_when_published"],
+      "labels_excluded":["cards","corners","xG","bookmaker_odds"],
+      "data_policy":"CC0 public-domain scores; no approval letter or API key required."}
+    return rows,meta
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__)
+    p=argparse.ArgumentParser()
     p.add_argument("--output",default="data/openfootball-league-one.csv")
     p.add_argument("--metadata",default="data/openfootball-league-one-metadata.json")
     args=p.parse_args()
     rows,meta=collect()
     Path(args.output).parent.mkdir(parents=True,exist_ok=True)
     with open(args.output,"w",newline="",encoding="utf-8") as f:
-        writer=csv.DictWriter(f,fieldnames=list(rows[0])); writer.writeheader(); writer.writerows(rows)
+        w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
     Path(args.metadata).write_text(json.dumps(meta,indent=2),encoding="utf-8")
-    print(json.dumps({k:meta[k] for k in ("record_count","first_match_date","last_match_date","age_days","season_match_counts")},indent=2))
-if __name__=="__main__": main()
+    print(json.dumps(meta,indent=2))
+if __name__=="__main__":main()
