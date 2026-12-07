@@ -212,18 +212,18 @@ The public Nigeria match-details page exposes a team-information widget alongsid
 
 The recent-form cards inspected did **not** expose match dates or stable historical match IDs. Aggregate head-to-head percentages and scored/conceded averages are summaries, not individual match-result labels. Therefore the collector stores them as provenance-tagged research context only. It explicitly marks all form records as ineligible training labels and model inputs; this data cannot alter independent probabilities or pass any selection gate.
 
-The live workflow attempts to collect up to 56 visible event panels with ordinary headless Chrome, matching the page's displayed SportyBet event ID and both team names to the live feed. The collector is best-effort and non-blocking: if the page layout changes, the browser is unavailable, or the provider blocks access, the betting research workflow continues without this context. No login, odds selection, betslip submission, share-code request or wager is performed by the collector.
+After the core live pipeline completes, an isolated post-pipeline job attempts to collect up to 12 visible event panels with ordinary headless Chrome. It prioritizes fixtures with the most active outcomes priced 2.80–3.60, then matches the page's displayed SportyBet event ID and both team names to the live feed. This optional job cannot block or alter the core model/market selection gates. If the page layout changes, the browser is unavailable, or the provider blocks access, the core pipeline remains unaffected. No login, odds selection, betslip submission, share-code request or wager is performed by the collector.
 
-Run it manually against an existing snapshot:
+Run the collector manually against an existing snapshot (the default is the 12 highest-priority fixtures):
 
 ```bash
 python scripts/collect_sportybet_team_info.py \
   --snapshot data/sportybet-live-snapshot.json \
   --output data/sportybet-team-info.json \
-  --max-fixtures 56
+  --max-fixtures 12
 ```
 
-The deep-odds report links matching team-information records by exact SportyBet event ID and team names. Before any of these fields can influence model probabilities, the project needs a lawful historical archive with dated match identities, a documented source licence permitting model training, and chronological feature snapshots captured before each target kickoff. Do not infer dates or IDs from the order of visible form cards.
+The optional `sportybet-team-info-context` artifact contains the captured team records and a second deep-odds report linked by exact SportyBet event ID and team names. Before any of these fields can influence model probabilities, the project needs a lawful historical archive with dated match identities, a documented source licence permitting model training, and chronological feature snapshots captured before each target kickoff. Do not infer dates or IDs from the order of visible form cards.
 ## Variable odds availability by fixture
 
 SportyBet does not publish a fixed number of markets or priced outcomes for every fixture. The collector and research report therefore treat market/outcome counts as variable per event. They do not pad missing markets, infer unavailable prices, or reject a fixture merely because it has fewer markets than another.
