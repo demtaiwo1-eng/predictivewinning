@@ -51,3 +51,44 @@ def test_fixture_market_estimates_are_not_collapsed_when_bookmaker_ids_are_absen
     assert {row["model_market_key"] for row in report["predictions"]} == {
         "cards_over_4_5", "corners_over_8_5"
     }
+
+def test_exact_live_price_research_is_published_without_approving_a_bet():
+    scan = {
+        "fixture_count": 1,
+        "research_only": [{
+            "event_id": "evt-1", "market_id": "18", "specifier": "total=2.5",
+            "outcome_id": "12", "home_team": "Alpha", "away_team": "Beta",
+            "market_name": "Over/Under", "selection": "Over 2.5", "odds": 2.1,
+            "model_probability": 0.6, "model_validation": {"passed": False},
+            "blocked_reason": "Market-specific validation gate has not passed.",
+        }],
+        "approved_selections": [], "blocked_value_or_price": [],
+    }
+    validation = {"selections": [{
+        "event_id": "evt-1", "market_id": "18", "specifier": "total=2.5",
+        "outcome_id": "12", "captured_odds": 2.1, "market_integrity_passed": True,
+        "model_validation_passed": False, "positive_expected_value": True,
+        "blockers": ["historical model validation gate has not passed"],
+    }]}
+    report = build_report(scan, market_validation=validation)
+    item = report["predictions"][0]
+    assert item["availability_tier"] == "live_market_research"
+    assert item["validation_status"] == "live_price_research_only"
+    assert item["market_integrity_passed"] is True
+    assert item["exact_live_price"] == 2.1
+    assert item["model_validation_passed"] is False
+    assert item["is_bet"] is False
+    assert report["booking"]["share_code_requested"] is False
+
+
+def test_fixture_only_estimates_never_receive_a_live_price():
+    fixture_feed = {"fixture_count": 1, "predictions": [{
+        "event_id": "evt-2", "home_team": "Gamma", "away_team": "Delta",
+        "market_name": "Corners over 8.5", "model_probability": 0.62,
+        "market_id": None, "outcome_id": None, "odds": None,
+    }]}
+    report = build_report({"fixture_count": 0}, fixture_feed)
+    item = report["predictions"][0]
+    assert item["availability_tier"] == "fixture_estimate"
+    assert item["exact_live_price"] is None
+    assert item["market_integrity_passed"] is False
