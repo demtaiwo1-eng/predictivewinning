@@ -12,7 +12,7 @@ from predictivewinning.independent_event_model import IndependentEventModel
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default="data/independent-event-model.json")
-    parser.add_argument("--output", default="data/predictions.json")
+    parser.add_argument("--output", default="data/fixture-predictions.json")
     parser.add_argument("--days", type=int, default=14)
     args = parser.parse_args()
     snapshot = ESPNFixtureClient().get_fixtures(days=args.days)
