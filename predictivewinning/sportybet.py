@@ -154,7 +154,8 @@ class SportyBetClient:
         return {"booking_code":code,"share_url":data.get("shareURL"),
             "deadline_ms":_int(data.get("deadline")), "returned_outcomes":data.get("outcomes") or [],
             "unavailable_outcomes":data.get("unavailableOutcomes") or [],
-            "status":"sportybet_share_code_created","wager_placed":False}
+            "status":"sportybet_share_code_created","share_code_generation_enabled":True,
+            "automatic_staking_enabled":False,"stake_submitted":False,"wager_placed":False}
 
 def _int(value):
     try: return int(value)
