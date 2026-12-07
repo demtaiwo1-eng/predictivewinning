@@ -79,3 +79,10 @@ def test_manual_snapshot_never_enables_share_code_or_staking(tmp_path):
     assert report["booking_compatible"] is False
     assert report["automatic_staking_enabled"] is False
     assert report["booking_code"] is None
+
+
+def test_rejects_manual_odds_outside_requested_band(tmp_path):
+    path = tmp_path / "odds.csv"
+    write_csv(path, [sample(odds="3.61")])
+    with pytest.raises(ValueError, match="between 2.80 and 3.60"):
+        build_snapshot(path)
