@@ -199,3 +199,28 @@ The Flask app is WSGI-ready. On Render, create a Web Service connected to this r
 The historical and event-model artifacts are refreshed through GitHub Actions and stored on the feature branch. First-five predictions remain research-only because no competition currently meets the live calibration and freshness gate.
 
 **Persistence status:** the prediction audit trail now has a dedicated Supabase table and backend-only REST integration. Production durability becomes active only after the web-service environment is given both Supabase variables above. Never put the service-role key in the frontend or repository.
+
+## SportyBet team-information panel (context-only capture)
+
+The public Nigeria match-details page exposes a team-information widget alongside the live market page. A read-only browser inspection confirmed these visible fields on an upcoming match:
+
+- Head-to-head summary and previous-meeting counts
+- Win-probability percentages and scored/conceded averages
+- Recent form cards for both teams, with W/D/L, opponent and score
+- Manager, venue, venue capacity, season-goal totals and top scorers
+- A usual-lineup/recent-matches view
+
+The recent-form cards inspected did **not** expose match dates or stable historical match IDs. Aggregate head-to-head percentages and scored/conceded averages are summaries, not individual match-result labels. Therefore the collector stores them as provenance-tagged research context only. It explicitly marks all form records as ineligible training labels and model inputs; this data cannot alter independent probabilities or pass any selection gate.
+
+The live workflow attempts to collect up to 56 visible event panels with ordinary headless Chrome, matching the page's displayed SportyBet event ID and both team names to the live feed. The collector is best-effort and non-blocking: if the page layout changes, the browser is unavailable, or the provider blocks access, the betting research workflow continues without this context. No login, odds selection, betslip submission, share-code request or wager is performed by the collector.
+
+Run it manually against an existing snapshot:
+
+```bash
+python scripts/collect_sportybet_team_info.py \
+  --snapshot data/sportybet-live-snapshot.json \
+  --output data/sportybet-team-info.json \
+  --max-fixtures 56
+```
+
+The deep-odds report links matching team-information records by exact SportyBet event ID and team names. Before any of these fields can influence model probabilities, the project needs a lawful historical archive with dated match identities, a documented source licence permitting model training, and chronological feature snapshots captured before each target kickoff. Do not infer dates or IDs from the order of visible form cards.
