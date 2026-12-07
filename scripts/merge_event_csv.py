@@ -15,7 +15,7 @@ LABEL_FIELDS=FIELDS[4:]
 
 
 def _identity(value):
-    return re.sub(r"\\s+", " ", str(value or "").strip()).casefold()
+    return re.sub(r"\s+", " ", str(value or "").strip()).casefold()
 
 
 def _match_key(row):
