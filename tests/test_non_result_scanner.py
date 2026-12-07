@@ -115,8 +115,8 @@ def test_cli_reuses_captured_empty_snapshot_without_second_live_request(monkeypa
 
 def test_odds_above_five_are_not_approved_for_share_code():
     snapshot = sample_snapshot()
-    snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["odds"] = 5.01
+    snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["odds"] = 3.61
     report = scan(snapshot, FakeModel(True))
     assert report["approved_selection_count"] == 0
     assert report["blocked_value_or_price_count"] == 2
-    assert any("between 2.80 and 5.00" in row["blocked_reason"] for row in report["blocked_value_or_price"])
+    assert any("between 2.80 and 3.60" in row["blocked_reason"] for row in report["blocked_value_or_price"])
