@@ -18,6 +18,7 @@ from predictivewinning.independent_event_model import IndependentEventModel
 from predictivewinning.sportybet import SportyBetClient, SportyBetError
 
 MIN_ODDS = 2.80
+MAX_ODDS = 5.00
 
 
 def market_feature(name: str):
@@ -94,8 +95,10 @@ def scan(snapshot, model):
                     row["blocked_reason"] = "Market-specific out-of-sample validation gate has not passed."
                     research.append(row)
                     continue
-                if odds < MIN_ODDS:
-                    row["blocked_reason"] = f"Live odds below minimum {MIN_ODDS:.2f}."
+                if odds < MIN_ODDS or odds > MAX_ODDS:
+                    row["blocked_reason"] = (
+                        f"Live odds must be between {MIN_ODDS:.2f} and {MAX_ODDS:.2f}."
+                    )
                     blocked.append(row)
                     continue
                 if probability * odds <= 1:
