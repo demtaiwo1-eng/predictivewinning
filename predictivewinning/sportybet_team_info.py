@@ -1,8 +1,8 @@
 """Safe parsing and quality gates for SportyBet's public team-information panel.
 
-Recent-form cards are context only: the public panel omits their match dates and
-stable historical match IDs. They must never be treated as independently
-verified training labels or as calibrated model inputs.
+Recent-form cards expose provider match IDs in the rendered DOM, but not match
+dates. IDs are retained as provenance for later reconciliation; they are not
+independently verified historical labels or calibrated model inputs.
 """
 from __future__ import annotations
 
@@ -14,14 +14,16 @@ def normalize_name(value: str) -> str:
     return " ".join(re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).split())
 
 
-def parse_form_card(value: str, order: int = 0) -> dict | None:
-    """Parse a visible W/D/L + opponent + score card, without inventing dates."""
+def parse_form_card(value: str, order: int = 0, provider_match_id: str | None = None) -> dict | None:
+    """Parse a W/D/L + opponent + score card and preserve its visible provider ID."""
     text = " ".join(str(value or "").split())
     result_match = re.match(r"^([WDL])(?:\s+|$)", text, re.IGNORECASE)
     score_match = re.search(r"(\d{1,2})\s*:\s*(\d{1,2})", text)
     if not result_match or not score_match:
         return None
 
+    raw_id = str(provider_match_id or "").strip()
+    provider_id = raw_id if re.fullmatch(r"\d+", raw_id) else None
     result = result_match.group(1).upper()
     prefix = text[result_match.end():score_match.start()].strip()
     suffix = text[score_match.end():].strip()
@@ -50,7 +52,9 @@ def parse_form_card(value: str, order: int = 0) -> dict | None:
         "opponent_goals": opponent_goals,
         "score_consistent_with_result": consistent,
         "match_date": None,
-        "match_id": None,
+        "match_id": provider_id,
+        "match_id_source": "data-sr-match-id" if provider_id else None,
+        "match_id_verified": False,
         "historical_label_eligible": False,
     }
 
@@ -69,6 +73,7 @@ def summarize_form(cards: list[dict]) -> dict:
         "goals_for": sum(int(card.get("team_goals", 0)) for card in valid),
         "goals_against": sum(int(card.get("opponent_goals", 0)) for card in valid),
         "dates_verified": False,
+        "provider_match_ids_present": sum(bool(card.get("match_id")) for card in valid),
         "match_ids_verified": False,
         "model_input_eligible": False,
     }
@@ -82,6 +87,7 @@ def build_team_info_record(
     home_form: list[dict],
     away_form: list[dict],
     captured_at: str | None = None,
+    context_sections: dict | None = None,
 ) -> dict:
     """Bind the page snapshot to one exact SportyBet event or fail closed."""
     event_id = str(fixture.get("event_id") or "").strip()
@@ -103,6 +109,7 @@ def build_team_info_record(
     stamp = captured_at or datetime.now(timezone.utc).isoformat()
     home = [item for item in home_form if item]
     away = [item for item in away_form if item]
+    provider_ids_present = sum(bool(item.get("match_id")) for item in home + away)
 
     return {
         "event_id": event_id,
@@ -114,23 +121,22 @@ def build_team_info_record(
         "captured_at": stamp,
         "source_url": source_url,
         "source_type": "public_sportybet_match_details_ui",
-        "source_provider": "embedded match-information provider not independently confirmed",
+        "source_provider": "SportyBet page with Sportradar-branded match-information widget; underlying API provenance not independently verified",
         "provider_match_id": provider_match.group(1),
         "sportybet_display_id": display_id_match.group(1) if display_id_match else None,
-        "recent_form": {
-            "home": home,
-            "away": away,
-        },
+        "recent_form": {"home": home, "away": away},
         "recent_form_summary": {
             "home": summarize_form(home),
             "away": summarize_form(away),
         },
+        "context_sections": context_sections or {},
         "summary_text": " ".join(str(panel_text or "").split()),
         "data_quality": {
             "event_id_exact_match": True,
             "team_names_confirmed": True,
             "recent_form_dates_available": False,
-            "recent_form_match_ids_available": False,
+            "recent_form_provider_match_ids_present": provider_ids_present,
+            "recent_form_match_ids_verified": False,
             "historical_labels_verified": False,
             "training_eligible": False,
             "model_input_eligible": False,

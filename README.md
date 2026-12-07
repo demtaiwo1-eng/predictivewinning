@@ -202,28 +202,28 @@ The historical and event-model artifacts are refreshed through GitHub Actions an
 
 ## SportyBet team-information panel (context-only capture)
 
-The public Nigeria match-details page exposes a team-information widget alongside the live market page. A read-only browser inspection confirmed these visible fields on an upcoming match:
+The public Nigeria match-details page exposes a Sportradar-branded team-information widget. A live browser inspection confirmed these visible sections and fields:
 
-- Head-to-head summary and previous-meeting counts
-- Win-probability percentages and scored/conceded averages
-- Recent form cards for both teams, with W/D/L, opponent and score
-- Manager, venue, venue capacity, season-goal totals and top scorers
-- A usual-lineup/recent-matches view
+- Head-to-head summary, previous-meeting counts, win-probability percentages and scored/conceded averages
+- Recent form cards for both teams with W/D/L, opponent and score
+- Each recent-form card exposes a provider match identifier in its \`data-sr-match-id\` attribute
+- League-position/form summaries, usual lineup, recent-match lineup samples, managers, venue and top scorers where supplied by the page
 
-The recent-form cards inspected did **not** expose match dates or stable historical match IDs. Aggregate head-to-head percentages and scored/conceded averages are summaries, not individual match-result labels. Therefore the collector stores them as provenance-tagged research context only. It explicitly marks all form records as ineligible training labels and model inputs; this data cannot alter independent probabilities or pass any selection gate.
+The recent-form cards do **not** expose match dates. Their provider IDs are captured as provenance, but they are not yet independently resolved to dated historical events with verified team identities and final results. Therefore all form cards and aggregate summaries remain context-only, are marked ineligible as training labels and model inputs, and cannot change model probabilities or pass a selection gate. The result letters and displayed scores are retained as page context only; they are not silently promoted to independent labels.
 
-After the core live pipeline completes, an isolated post-pipeline job attempts to collect up to 12 visible event panels with ordinary headless Chrome. It prioritizes fixtures with the most active outcomes priced 2.80–3.60, then matches the page's displayed SportyBet event ID and both team names to the live feed. This optional job cannot block or alter the core model/market selection gates. If the page layout changes, the browser is unavailable, or the provider blocks access, the core pipeline remains unaffected. No login, odds selection, betslip submission, share-code request or wager is performed by the collector.
+The read-only collector opens each exact live-feed match route, verifies the \`sr:match\` ID and both team names against the fixture, and records capture time, source URL, visible provider match IDs, head-to-head text, lineup text and form/league-position context. It prioritizes up to eight fixtures with the most active outcomes priced 2.80–3.60. It uses ordinary headless Chrome and does not sign in, select odds, submit a betslip, request a share code, or place a wager. The optional context job cannot block or alter the core live-market selection pipeline.
 
-Run the collector manually against an existing snapshot (the default is the 12 highest-priority fixtures):
+Run the collector manually against an existing snapshot:
 
-```bash
-python scripts/collect_sportybet_team_info.py \
-  --snapshot data/sportybet-live-snapshot.json \
-  --output data/sportybet-team-info.json \
-  --max-fixtures 12
-```
+\`\`\`bash
+python scripts/collect_sportybet_team_info.py \\
+  --snapshot data/sportybet-live-snapshot.json \\
+  --output data/sportybet-team-info.json \\
+  --max-fixtures 8
+\`\`\`
 
-The optional `sportybet-team-info-context` artifact contains the captured team records and a second deep-odds report linked by exact SportyBet event ID and team names. Before any of these fields can influence model probabilities, the project needs a lawful historical archive with dated match identities, a documented source licence permitting model training, and chronological feature snapshots captured before each target kickoff. Do not infer dates or IDs from the order of visible form cards.
+Before any recent-form card can become a historical model row, the project must resolve its provider match ID to a dated historical event and independently verify competition, home team, away team, final score/result, and the source's permission for model training. The target fixture's feature snapshot must also be captured before kickoff. No date may be inferred from card order, and no provider ID alone is sufficient to establish an eligible label.
+
 ## Variable odds availability by fixture
 
 SportyBet does not publish a fixed number of markets or priced outcomes for every fixture. The collector and research report therefore treat market/outcome counts as variable per event. They do not pad missing markets, infer unavailable prices, or reject a fixture merely because it has fewer markets than another.

@@ -68,7 +68,9 @@ def _form_cards_by_side(driver) -> tuple[list[dict], list[dict], list[dict], str
                 side = "away"
                 break
         target = home if side == "home" else away if side == "away" else unassigned
-        parsed = parse_form_card(element.text, order=len(target))
+        card_text = element.get_attribute("textContent") or element.text
+        provider_match_id = element.get_attribute("data-sr-match-id")
+        parsed = parse_form_card(card_text, order=len(target), provider_match_id=provider_match_id)
         if parsed:
             target.append(parsed)
     if not home and not away and unassigned:
@@ -87,16 +89,32 @@ def _capture_fixture(driver, fixture: dict, timeout: int = 8) -> dict:
     WebDriverWait(driver, timeout).until(
         lambda current: (
             current.find_elements(By.CSS_SELECTOR, ".m-eventDetail")
-            and current.find_elements(By.CSS_SELECTOR, ".sr-lmt-plus__wrapper")
+            and (
+                current.find_elements(By.CSS_SELECTOR, ".sr-lmt-plus-1-headtohead")
+                or current.find_elements(By.CSS_SELECTOR, ".sr-lmt-plus-1-lineups")
+                or current.find_elements(By.CSS_SELECTOR, ".sr-lmt-0-ms2-league-position-form__wrapper")
+            )
         )
     )
     detail_nodes = driver.find_elements(By.CSS_SELECTOR, ".m-eventDetail")
-    panel_nodes = driver.find_elements(By.CSS_SELECTOR, ".sr-lmt-plus__wrapper")
+    panel_nodes = driver.find_elements(
+        By.CSS_SELECTOR,
+        ".sr-lmt-plus-1-headtohead, .sr-lmt-plus-1-lineups, "
+        ".sr-lmt-0-ms2-league-position-form__wrapper",
+    )
     if not detail_nodes or not panel_nodes:
         raise ValueError("The public match-information panel did not load")
 
     page_header = detail_nodes[0].text
     panel_text = " ".join(node.text for node in panel_nodes if node.text)
+    context_sections = {}
+    for key, selector in {
+        "head_to_head": ".sr-lmt-plus-1-headtohead",
+        "lineups": ".sr-lmt-plus-1-lineups",
+        "league_position_and_form": ".sr-lmt-0-ms2-league-position-form__wrapper",
+    }.items():
+        nodes = driver.find_elements(By.CSS_SELECTOR, selector)
+        context_sections[key] = " ".join(node.text for node in nodes if node.text)
     home_form, away_form, unassigned_form, side_mapping = _form_cards_by_side(driver)
 
     record = build_team_info_record(
@@ -107,6 +125,7 @@ def _capture_fixture(driver, fixture: dict, timeout: int = 8) -> dict:
         home_form=home_form,
         away_form=away_form,
         captured_at=datetime.now(timezone.utc).isoformat(),
+        context_sections=context_sections,
     )
     record["page_header"] = " ".join(page_header.split())
     record["panel_available"] = True
@@ -235,6 +254,7 @@ def main() -> None:
         "error_count": len(report.get("errors", [])),
         "output": str(output),
         "model_inputs_added": False,
+        "error_samples": report.get("errors", [])[:3],
         "wager_placed": False,
     }, indent=2))
 
