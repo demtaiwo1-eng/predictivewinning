@@ -72,6 +72,36 @@
       "reason": "The dataset documents results and team history, not match card counts. It can help cross-check fixture dates and team identity only, not create card labels."
     },
     {
+      "source_id": "matchdaysync_public_downloads",
+      "source_name": "MatchDaySync public competition-season CSV downloads",
+      "source_url": "https://matchdaysync.com/developers",
+      "license": "Public reference downloads; redistribution and other use rights are not granted by public access",
+      "license_evidence_url": "https://matchdaysync.com/developers",
+      "machine_learning_training": false,
+      "competition_coverage": [
+        "ENG_3_league-one"
+      ],
+      "market_coverage": [
+        "cards"
+      ],
+      "reason": "League One card statistics are displayed and downloadable, but the developer page says public access does not grant redistribution or resale rights and source-specific rights must be resolved. No ML training permission is established."
+    },
+    {
+      "source_id": "footiqo_historical_database",
+      "source_name": "Footiqo England League One historical results and cards database",
+      "source_url": "https://footiqo.com/database/leagues/england-league-one/",
+      "license": "No explicit ML training licence verified",
+      "license_evidence_url": "https://footiqo.com/database/leagues/england-league-one/",
+      "machine_learning_training": false,
+      "competition_coverage": [
+        "ENG_3_league-one"
+      ],
+      "market_coverage": [
+        "cards"
+      ],
+      "reason": "The site advertises football data for AI/ML modelling and CSV export, but the reviewed page does not establish a licence granting machine-learning training, retention of derived models, or rights to the underlying data. Hold pending explicit written permission."
+    },
+    {
       "source_id": "written_provider_permission",
       "source_name": "Future provider with written ML training permission",
       "source_url": "",
