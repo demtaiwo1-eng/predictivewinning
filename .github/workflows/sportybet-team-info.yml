@@ -1,0 +1,66 @@
+name: SportyBet team-information research
+
+on:
+  workflow_run:
+    workflows: ["SportyBet live market feed"]
+    types: [completed]
+    branches: [feat/prediction-research-engine]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  collect-team-context:
+    if: \${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/prediction-research-engine
+      - uses: actions/download-artifact@v4
+        with:
+          name: sportybet-live-market-snapshot
+          path: artifacts
+          run-id: \${{ github.event.workflow_run.id }}
+          github-token: \${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Capture up to 12 relevant public team-information panels
+        timeout-minutes: 5
+        run: |
+          mkdir -p data
+          SNAPSHOT="$(find artifacts -type f -name 'sportybet-live-snapshot.json' -print -quit)"
+          SCAN="$(find artifacts -type f -name 'non-result-market-scan.json' -print -quit)"
+          if [ -z "$SNAPSHOT" ] || [ -z "$SCAN" ]; then
+            printf '{"status":"upstream_artifact_missing","records":[],"errors":[]}\n' > data/sportybet-team-info.json
+            echo "Required live-feed artifact files were not found."
+          else
+            timeout 240s python scripts/collect_sportybet_team_info.py \
+              --snapshot "$SNAPSHOT" \
+              --output data/sportybet-team-info.json \
+              --max-fixtures 12 \
+              --pause 0.5 || {
+                if [ ! -f data/sportybet-team-info.json ]; then
+                  printf '{"status":"collector_timeout_or_failed","records":[],"errors":[]}\n' > data/sportybet-team-info.json
+                fi
+              }
+            python scripts/build_deep_odds_research.py \
+              --snapshot "$SNAPSHOT" \
+              --model-scan "$SCAN" \
+              --team-info data/sportybet-team-info.json \
+              --output data/deep-odds-research-with-team-info.json
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sportybet-team-info-context
+          path: |
+            data/sportybet-team-info.json
+            data/deep-odds-research-with-team-info.json
+          if-no-files-found: ignore
+          retention-days: 3
