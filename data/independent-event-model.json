@@ -228795,6 +228795,7 @@
       "data_age_days": 3123,
       "test_matches": 81,
       "reasons": [
+        "calibration worsens out-of-sample log loss versus raw model",
         "historical data is older than 365 days"
       ],
       "corners_over_7_5": {
@@ -230542,6 +230543,8 @@
         "latest_label_date": "2025-02-13",
         "latest_competition_fixture_date": "2026-11-26",
         "reasons": [
+          "calibration worsens out-of-sample Brier score versus raw model",
+          "calibration worsens out-of-sample log loss versus raw model",
           "ECE exceeds 0.05",
           "historical data is older than 365 days"
         ]
@@ -231633,6 +231636,8 @@
         "latest_label_date": "2026-12-03",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
+          "calibration worsens out-of-sample Brier score versus raw model",
+          "calibration worsens out-of-sample log loss versus raw model",
           "Brier score does not beat training-rate baseline",
           "log loss does not beat training-rate baseline",
           "ECE exceeds 0.05"
@@ -231652,6 +231657,8 @@
         "latest_label_date": "2026-12-03",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
+          "calibration worsens out-of-sample Brier score versus raw model",
+          "calibration worsens out-of-sample log loss versus raw model",
           "Brier score does not beat training-rate baseline",
           "log loss does not beat training-rate baseline",
           "ECE exceeds 0.05"
@@ -231919,6 +231926,8 @@
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
           "fewer than 50 out-of-sample matches",
+          "calibration worsens out-of-sample Brier score versus raw model",
+          "calibration worsens out-of-sample log loss versus raw model",
           "Brier score does not beat training-rate baseline",
           "log loss does not beat training-rate baseline",
           "ECE exceeds 0.05"
@@ -231939,6 +231948,8 @@
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
           "fewer than 50 out-of-sample matches",
+          "calibration worsens out-of-sample Brier score versus raw model",
+          "calibration worsens out-of-sample log loss versus raw model",
           "Brier score does not beat training-rate baseline",
           "log loss does not beat training-rate baseline",
           "ECE exceeds 0.05"
@@ -231959,6 +231970,8 @@
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
           "fewer than 50 out-of-sample matches",
+          "calibration worsens out-of-sample Brier score versus raw model",
+          "calibration worsens out-of-sample log loss versus raw model",
           "Brier score does not beat training-rate baseline",
           "log loss does not beat training-rate baseline",
           "ECE exceeds 0.05"
@@ -231979,6 +231992,8 @@
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
           "fewer than 50 out-of-sample matches",
+          "calibration worsens out-of-sample Brier score versus raw model",
+          "calibration worsens out-of-sample log loss versus raw model",
           "Brier score does not beat training-rate baseline",
           "log loss does not beat training-rate baseline",
           "ECE exceeds 0.05"
@@ -232017,6 +232032,7 @@
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
           "fewer than 50 out-of-sample matches",
+          "calibration worsens out-of-sample Brier score versus raw model",
           "Brier score does not beat training-rate baseline",
           "log loss does not beat training-rate baseline",
           "ECE exceeds 0.05"
@@ -232074,6 +232090,8 @@
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
           "fewer than 50 out-of-sample matches",
+          "calibration worsens out-of-sample Brier score versus raw model",
+          "calibration worsens out-of-sample log loss versus raw model",
           "Brier score does not beat training-rate baseline",
           "log loss does not beat training-rate baseline",
           "ECE exceeds 0.05"
@@ -232094,6 +232112,8 @@
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
           "fewer than 50 out-of-sample matches",
+          "calibration worsens out-of-sample Brier score versus raw model",
+          "calibration worsens out-of-sample log loss versus raw model",
           "Brier score does not beat training-rate baseline",
           "log loss does not beat training-rate baseline",
           "ECE exceeds 0.05"

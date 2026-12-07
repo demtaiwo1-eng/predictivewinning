@@ -2,275 +2,30 @@
   "sample": {
     "total": 39932,
     "competition_splits": {
-      "ENG_4_league-two": null,
-      "POL_2_division-1": {
-        "train_end_exclusive": "2026-10-30",
-        "calibration_end_exclusive": "2026-11-22",
-        "test_start": "2026-11-22"
-      },
-      "KOR_1_k-league-1": {
-        "train_end_exclusive": "2026-10-11",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "GER_1_bundesliga": {
-        "train_end_exclusive": "2026-10-30",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "POR_2_liga-portugal-2": {
-        "train_end_exclusive": "2026-10-26",
-        "calibration_end_exclusive": "2026-11-22",
-        "test_start": "2026-11-22"
-      },
-      "GRE_1_super-league": {
-        "train_end_exclusive": "2026-10-24",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "UEFA_1_champions-league": {
-        "train_end_exclusive": "2020-05-04",
-        "calibration_end_exclusive": "2023-09-19",
-        "test_start": "2023-09-19"
-      },
-      "JPN_1_j1-league": {
-        "train_end_exclusive": "2026-08-15",
-        "calibration_end_exclusive": "2026-10-17",
-        "test_start": "2026-10-17"
-      },
-      "Italy": {
-        "train_end_exclusive": "2018-02-05",
-        "calibration_end_exclusive": "2018-04-03",
-        "test_start": "2018-04-03"
-      },
-      "BEL_2_challenger-pro-league": {
-        "train_end_exclusive": "2026-10-30",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "FRA_2_ligue-2": {
-        "train_end_exclusive": "2026-10-19",
-        "calibration_end_exclusive": "2026-11-06",
-        "test_start": "2026-11-06"
-      },
-      "ENG_CUP_fa-cup": null,
-      "COL_1_primera-a": {
-        "train_end_exclusive": "2026-08-30",
-        "calibration_end_exclusive": "2026-10-17",
-        "test_start": "2026-10-17"
-      },
-      "UEFA_1_europa-league": {
-        "train_end_exclusive": "2023-05-02",
-        "calibration_end_exclusive": "2024-05-08",
-        "test_start": "2024-05-08"
-      },
-      "SVK_1_nike-liga": {
-        "train_end_exclusive": "2026-10-18",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "NOR_1_eliteserien": {
-        "train_end_exclusive": "2026-10-30",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "MEX_1_liga-mx": {
-        "train_end_exclusive": "2026-10-18",
-        "calibration_end_exclusive": "2026-11-09",
-        "test_start": "2026-11-09"
-      },
-      "CYP_1_first-division": {
-        "train_end_exclusive": "2026-10-30",
-        "calibration_end_exclusive": "2026-11-27",
-        "test_start": "2026-11-27"
-      },
-      "GRE_2_super-league-2": {
-        "train_end_exclusive": "2026-11-01",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "POR_CUP_taca-de-portugal": null,
-      "ESP_CUP_copa-del-rey": null,
-      "ITA_2_serie-b": {
-        "train_end_exclusive": "2018-09-17",
-        "calibration_end_exclusive": "2024-03-02",
-        "test_start": "2024-03-02"
-      },
-      "World_Cup": null,
-      "NED_2_eerste-divisie": {
-        "train_end_exclusive": "2026-10-16",
-        "calibration_end_exclusive": "2026-11-07",
-        "test_start": "2026-11-07"
-      },
-      "ENG_6_national-league-south": null,
-      "IRE_3_national-league": null,
-      "THA_1_thai-league-1": {
-        "train_end_exclusive": "2026-11-01",
-        "calibration_end_exclusive": "2026-11-22",
-        "test_start": "2026-11-22"
-      },
-      "POL_3_division-2": {
-        "train_end_exclusive": "2026-11-06",
-        "calibration_end_exclusive": "2026-11-22",
-        "test_start": "2026-11-22"
-      },
-      "SCO_3_league-one": null,
-      "ENG_2_championship": {
-        "train_end_exclusive": "2024-03-07",
-        "calibration_end_exclusive": "2025-03-13",
-        "test_start": "2025-03-13"
-      },
-      "IND_1_super-league": {
-        "train_end_exclusive": "2026-11-07",
-        "calibration_end_exclusive": "2026-11-28",
-        "test_start": "2026-11-28"
-      },
-      "FRA_1_ligue-1": {
-        "train_end_exclusive": "2026-10-26",
-        "calibration_end_exclusive": "2026-11-20",
-        "test_start": "2026-11-20"
-      },
-      "AUT_CUP_ofb-cup": null,
-      "POR_1_primeira-liga": {
-        "train_end_exclusive": "2023-08-26",
-        "calibration_end_exclusive": "2025-03-01",
-        "test_start": "2025-03-01"
-      },
-      "GER_3_3-liga": {
-        "train_end_exclusive": "2026-10-18",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "HKG_1_premier-league": null,
-      "SWE_1_allsvenskan": {
-        "train_end_exclusive": "2026-10-24",
-        "calibration_end_exclusive": "2026-11-07",
-        "test_start": "2026-11-07"
-      },
-      "CZE_1_chance-liga": {
-        "train_end_exclusive": "2026-10-31",
-        "calibration_end_exclusive": "2026-11-27",
-        "test_start": "2026-11-27"
-      },
-      "MEX_2_liga-expansion": {
-        "train_end_exclusive": "2026-10-04",
-        "calibration_end_exclusive": "2026-10-31",
-        "test_start": "2026-10-31"
-      },
-      "ENG_6_national-league-north": null,
-      "IRE_2_first-division": {
-        "train_end_exclusive": "2026-09-04",
-        "calibration_end_exclusive": "2026-09-26",
-        "test_start": "2026-09-26"
-      },
-      "WAL_1_cymru-premier": null,
       "CRO_1_hnl": {
         "train_end_exclusive": "2026-10-18",
         "calibration_end_exclusive": "2026-11-07",
         "test_start": "2026-11-07"
       },
-      "FIN_1_veikkausliiga": {
-        "train_end_exclusive": "2026-09-13",
-        "calibration_end_exclusive": "2026-10-17",
-        "test_start": "2026-10-17"
+      "BUL_1_efbet-liga": {
+        "train_end_exclusive": "2026-10-11",
+        "calibration_end_exclusive": "2026-11-20",
+        "test_start": "2026-11-20"
+      },
+      "BEL_U21_pro-league": null,
+      "SVK_1_nike-liga": {
+        "train_end_exclusive": "2026-10-18",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
       },
       "UEFA_1_conference-league": {
         "train_end_exclusive": "2023-09-20",
         "calibration_end_exclusive": "2024-05-08",
         "test_start": "2024-05-08"
       },
-      "BRA_2_serie-b": {
-        "train_end_exclusive": "2026-08-24",
-        "calibration_end_exclusive": "2026-10-03",
-        "test_start": "2026-10-03"
-      },
-      "ARG_1_liga-profesional": {
-        "train_end_exclusive": "2026-08-11",
-        "calibration_end_exclusive": "2026-10-05",
-        "test_start": "2026-10-05"
-      },
-      "WAL_3_cymru-south": null,
-      "ENG_1_premier-league": {
-        "train_end_exclusive": "2025-12-27",
-        "calibration_end_exclusive": "2026-05-04",
-        "test_start": "2026-05-04"
-      },
-      "SAU_1_pro-league": {
-        "train_end_exclusive": "2026-10-17",
-        "calibration_end_exclusive": "2026-10-30",
-        "test_start": "2026-10-30"
-      },
-      "MKD_1_1-mfl": {
-        "train_end_exclusive": "2026-10-17",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "BRA_1_serie-a": {
-        "train_end_exclusive": "2026-09-06",
-        "calibration_end_exclusive": "2026-10-25",
-        "test_start": "2026-10-25"
-      },
-      "NED_1_eredivisie": {
-        "train_end_exclusive": "2023-10-08",
-        "calibration_end_exclusive": "2025-04-04",
-        "test_start": "2025-04-04"
-      },
-      "SCO_2_championship": {
-        "train_end_exclusive": "2026-10-17",
-        "calibration_end_exclusive": "2026-11-07",
-        "test_start": "2026-11-07"
-      },
+      "SCO_CUP_league-cup": null,
       "SUI_CUP_swiss-cup": null,
-      "BOL_1_division-profesional": {
-        "train_end_exclusive": "2026-08-28",
-        "calibration_end_exclusive": "2026-10-26",
-        "test_start": "2026-10-26"
-      },
-      "ITA_CUP_coppa-italia": null,
-      "KAZ_1_premier-league": {
-        "train_end_exclusive": "2026-09-12",
-        "calibration_end_exclusive": "2026-10-14",
-        "test_start": "2026-10-14"
-      },
-      "England": {
-        "train_end_exclusive": "2018-01-22",
-        "calibration_end_exclusive": "2018-04-07",
-        "test_start": "2018-04-07"
-      },
-      "ESP_2_segunda-division": {
-        "train_end_exclusive": "2025-03-05",
-        "calibration_end_exclusive": "2025-10-04",
-        "test_start": "2025-10-04"
-      },
-      "AUS_1_a-league": null,
-      "RUS_1_premier-liga": {
-        "train_end_exclusive": "2026-10-25",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "ENG_CUP_efl-cup": null,
-      "ENG_5_national-league": {
-        "train_end_exclusive": "2021-10-12",
-        "calibration_end_exclusive": "2023-10-24",
-        "test_start": "2023-10-24"
-      },
-      "IDN_1_liga-1": {
-        "train_end_exclusive": "2026-10-30",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "NED_CUP_knvb-beker": null,
-      "France": {
-        "train_end_exclusive": "2018-02-02",
-        "calibration_end_exclusive": "2018-03-18",
-        "test_start": "2018-03-18"
-      },
-      "SCO_CUP_scottish-cup": null,
-      "BUL_1_efbet-liga": {
-        "train_end_exclusive": "2026-10-11",
-        "calibration_end_exclusive": "2026-11-20",
-        "test_start": "2026-11-20"
-      },
+      "European_Championship": null,
       "UKR_1_premier-league": {
         "train_end_exclusive": "2026-10-25",
         "calibration_end_exclusive": "2026-11-22",
@@ -281,158 +36,403 @@
         "calibration_end_exclusive": "2018-04-02",
         "test_start": "2018-04-02"
       },
-      "ENG_3_league-one": {
-        "train_end_exclusive": "2026-10-24",
-        "calibration_end_exclusive": "2026-11-20",
-        "test_start": "2026-11-20"
-      },
-      "European_Championship": null,
-      "USA_1_mls": {
-        "train_end_exclusive": "2026-09-10",
-        "calibration_end_exclusive": "2026-10-24",
-        "test_start": "2026-10-24"
-      },
-      "GER_2_2-bundesliga": {
-        "train_end_exclusive": "2026-10-24",
-        "calibration_end_exclusive": "2026-11-20",
-        "test_start": "2026-11-20"
-      },
-      "SCO_CUP_league-cup": null,
-      "ROU_1_liga-1": {
-        "train_end_exclusive": "2026-10-24",
-        "calibration_end_exclusive": "2026-11-20",
-        "test_start": "2026-11-20"
-      },
-      "WAL_2_cymru-north": null,
-      "ISR_1_premier-league": {
+      "RUS_1_premier-liga": {
         "train_end_exclusive": "2026-10-25",
-        "calibration_end_exclusive": "2026-11-27",
-        "test_start": "2026-11-27"
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "MEX_2_liga-expansion": {
+        "train_end_exclusive": "2026-10-04",
+        "calibration_end_exclusive": "2026-10-31",
+        "test_start": "2026-10-31"
+      },
+      "POR_CUP_taca-de-portugal": null,
+      "ITA_2_serie-b": {
+        "train_end_exclusive": "2018-09-17",
+        "calibration_end_exclusive": "2024-03-02",
+        "test_start": "2024-03-02"
+      },
+      "ENG_1_premier-league": {
+        "train_end_exclusive": "2025-12-27",
+        "calibration_end_exclusive": "2026-05-04",
+        "test_start": "2026-05-04"
+      },
+      "SCO_4_league-two": null,
+      "WAL_2_cymru-north": null,
+      "ARG_1_liga-profesional": {
+        "train_end_exclusive": "2026-08-11",
+        "calibration_end_exclusive": "2026-10-05",
+        "test_start": "2026-10-05"
       },
       "POL_1_ekstraklasa": {
         "train_end_exclusive": "2026-10-30",
         "calibration_end_exclusive": "2026-11-22",
         "test_start": "2026-11-22"
       },
-      "ITA_1_serie-a": {
-        "train_end_exclusive": "2026-10-27",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "ENG_U21_professional-development-league": {
-        "train_end_exclusive": "2026-10-18",
-        "calibration_end_exclusive": "2026-11-10",
-        "test_start": "2026-11-10"
-      },
-      "MAR_1_botola-pro": {
-        "train_end_exclusive": "2026-10-30",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "USA_2_usl-championship": {
-        "train_end_exclusive": "2026-08-20",
-        "calibration_end_exclusive": "2026-09-27",
-        "test_start": "2026-09-27"
-      },
-      "ARG_2_primera-nacional": {
-        "train_end_exclusive": "2026-08-21",
-        "calibration_end_exclusive": "2026-09-28",
-        "test_start": "2026-09-28"
-      },
-      "GER_CUP_dfb-pokal": null,
-      "SUI_1_super-league": {
-        "train_end_exclusive": "2026-10-10",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "ESP_1_la-liga": {
-        "train_end_exclusive": "2026-10-18",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "AUT_1_bundesliga": {
-        "train_end_exclusive": "2020-02-20",
-        "calibration_end_exclusive": "2023-05-12",
-        "test_start": "2023-05-12"
-      },
-      "SVN_1_prva-liga": {
-        "train_end_exclusive": "2026-10-17",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "RSA_1_premiership": {
-        "train_end_exclusive": "2026-09-19",
-        "calibration_end_exclusive": "2026-11-24",
-        "test_start": "2026-11-24"
-      },
-      "ENG_7_northern-premier-league": null,
-      "TUR_1_super-lig": {
-        "train_end_exclusive": "2026-10-23",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "BEL_U21_pro-league": null,
-      "TUR_2_1-lig": {
-        "train_end_exclusive": "2026-10-31",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "CHI_1_primera-division": {
-        "train_end_exclusive": "2026-08-14",
-        "calibration_end_exclusive": "2026-10-02",
-        "test_start": "2026-10-02"
-      },
-      "ISL_1_besta-deild-karla": {
-        "train_end_exclusive": "2026-08-17",
-        "calibration_end_exclusive": "2026-09-14",
-        "test_start": "2026-09-14"
+      "SWE_1_allsvenskan": {
+        "train_end_exclusive": "2026-10-24",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
       },
       "IRE_1_premier-division": {
         "train_end_exclusive": "2026-09-04",
         "calibration_end_exclusive": "2026-10-09",
         "test_start": "2026-10-09"
       },
-      "USA_3_usl-league-two": null,
-      "SCO_4_league-two": null,
-      "SCO_1_premiership": {
-        "train_end_exclusive": "2024-02-07",
-        "calibration_end_exclusive": "2025-02-15",
-        "test_start": "2025-02-15"
+      "SAU_1_pro-league": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-10-30",
+        "test_start": "2026-10-30"
+      },
+      "KAZ_1_premier-league": {
+        "train_end_exclusive": "2026-09-12",
+        "calibration_end_exclusive": "2026-10-14",
+        "test_start": "2026-10-14"
+      },
+      "ENG_CUP_fa-cup": null,
+      "England": {
+        "train_end_exclusive": "2018-01-22",
+        "calibration_end_exclusive": "2018-04-07",
+        "test_start": "2018-04-07"
+      },
+      "CYP_1_first-division": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-27",
+        "test_start": "2026-11-27"
+      },
+      "SCO_3_league-one": null,
+      "ENG_6_national-league-south": null,
+      "CHN_1_super-league": {
+        "train_end_exclusive": "2026-07-17",
+        "calibration_end_exclusive": "2026-08-23",
+        "test_start": "2026-08-23"
+      },
+      "JPN_1_j1-league": {
+        "train_end_exclusive": "2026-08-15",
+        "calibration_end_exclusive": "2026-10-17",
+        "test_start": "2026-10-17"
+      },
+      "BEL_2_challenger-pro-league": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "NED_1_eredivisie": {
+        "train_end_exclusive": "2023-10-08",
+        "calibration_end_exclusive": "2025-04-04",
+        "test_start": "2025-04-04"
+      },
+      "SVN_1_prva-liga": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
       },
       "EGY_1_premier-league": {
         "train_end_exclusive": "2026-10-12",
         "calibration_end_exclusive": "2026-10-29",
         "test_start": "2026-10-29"
       },
-      "CHN_1_super-league": {
-        "train_end_exclusive": "2026-07-17",
-        "calibration_end_exclusive": "2026-08-23",
-        "test_start": "2026-08-23"
-      },
-      "BEL_1_pro-league": {
-        "train_end_exclusive": "2026-10-10",
-        "calibration_end_exclusive": "2026-11-06",
-        "test_start": "2026-11-06"
-      },
-      "HUN_1_nb-i": {
-        "train_end_exclusive": "2026-10-10",
-        "calibration_end_exclusive": "2026-11-07",
-        "test_start": "2026-11-07"
-      },
-      "Germany": {
-        "train_end_exclusive": "2018-02-04",
-        "calibration_end_exclusive": "2018-03-17",
-        "test_start": "2018-03-17"
+      "FIN_1_veikkausliiga": {
+        "train_end_exclusive": "2026-09-13",
+        "calibration_end_exclusive": "2026-10-17",
+        "test_start": "2026-10-17"
       },
       "ENG_U21_premier-league-2": {
         "train_end_exclusive": "2026-10-19",
         "calibration_end_exclusive": "2026-11-07",
         "test_start": "2026-11-07"
       },
+      "POL_2_division-1": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-22",
+        "test_start": "2026-11-22"
+      },
+      "GRE_1_super-league": {
+        "train_end_exclusive": "2026-10-24",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "WAL_1_cymru-premier": null,
+      "ISL_1_besta-deild-karla": {
+        "train_end_exclusive": "2026-08-17",
+        "calibration_end_exclusive": "2026-09-14",
+        "test_start": "2026-09-14"
+      },
+      "World_Cup": null,
+      "ESP_2_segunda-division": {
+        "train_end_exclusive": "2025-03-05",
+        "calibration_end_exclusive": "2025-10-04",
+        "test_start": "2025-10-04"
+      },
+      "MEX_1_liga-mx": {
+        "train_end_exclusive": "2026-10-18",
+        "calibration_end_exclusive": "2026-11-09",
+        "test_start": "2026-11-09"
+      },
+      "USA_2_usl-championship": {
+        "train_end_exclusive": "2026-08-20",
+        "calibration_end_exclusive": "2026-09-27",
+        "test_start": "2026-09-27"
+      },
+      "GER_2_2-bundesliga": {
+        "train_end_exclusive": "2026-10-24",
+        "calibration_end_exclusive": "2026-11-20",
+        "test_start": "2026-11-20"
+      },
       "DEN_1_superliga": {
         "train_end_exclusive": "2026-10-11",
         "calibration_end_exclusive": "2026-11-06",
         "test_start": "2026-11-06"
+      },
+      "FRA_2_ligue-2": {
+        "train_end_exclusive": "2026-10-19",
+        "calibration_end_exclusive": "2026-11-06",
+        "test_start": "2026-11-06"
+      },
+      "FRA_1_ligue-1": {
+        "train_end_exclusive": "2026-10-26",
+        "calibration_end_exclusive": "2026-11-20",
+        "test_start": "2026-11-20"
+      },
+      "USA_3_usl-league-two": null,
+      "POL_3_division-2": {
+        "train_end_exclusive": "2026-11-06",
+        "calibration_end_exclusive": "2026-11-22",
+        "test_start": "2026-11-22"
+      },
+      "HUN_1_nb-i": {
+        "train_end_exclusive": "2026-10-10",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "ARG_2_primera-nacional": {
+        "train_end_exclusive": "2026-08-21",
+        "calibration_end_exclusive": "2026-09-28",
+        "test_start": "2026-09-28"
+      },
+      "POR_2_liga-portugal-2": {
+        "train_end_exclusive": "2026-10-26",
+        "calibration_end_exclusive": "2026-11-22",
+        "test_start": "2026-11-22"
+      },
+      "GER_CUP_dfb-pokal": null,
+      "MAR_1_botola-pro": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "IRE_2_first-division": {
+        "train_end_exclusive": "2026-09-04",
+        "calibration_end_exclusive": "2026-09-26",
+        "test_start": "2026-09-26"
+      },
+      "POR_1_primeira-liga": {
+        "train_end_exclusive": "2023-08-26",
+        "calibration_end_exclusive": "2025-03-01",
+        "test_start": "2025-03-01"
+      },
+      "CHI_1_primera-division": {
+        "train_end_exclusive": "2026-08-14",
+        "calibration_end_exclusive": "2026-10-02",
+        "test_start": "2026-10-02"
+      },
+      "RSA_1_premiership": {
+        "train_end_exclusive": "2026-09-19",
+        "calibration_end_exclusive": "2026-11-24",
+        "test_start": "2026-11-24"
+      },
+      "ENG_5_national-league": {
+        "train_end_exclusive": "2021-10-12",
+        "calibration_end_exclusive": "2023-10-24",
+        "test_start": "2023-10-24"
+      },
+      "ITA_CUP_coppa-italia": null,
+      "WAL_3_cymru-south": null,
+      "ENG_7_northern-premier-league": null,
+      "BEL_1_pro-league": {
+        "train_end_exclusive": "2026-10-10",
+        "calibration_end_exclusive": "2026-11-06",
+        "test_start": "2026-11-06"
+      },
+      "ENG_3_league-one": {
+        "train_end_exclusive": "2026-10-24",
+        "calibration_end_exclusive": "2026-11-20",
+        "test_start": "2026-11-20"
+      },
+      "IDN_1_liga-1": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "BRA_1_serie-a": {
+        "train_end_exclusive": "2026-09-06",
+        "calibration_end_exclusive": "2026-10-25",
+        "test_start": "2026-10-25"
+      },
+      "KOR_1_k-league-1": {
+        "train_end_exclusive": "2026-10-11",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "ENG_6_national-league-north": null,
+      "ESP_1_la-liga": {
+        "train_end_exclusive": "2026-10-18",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "GRE_2_super-league-2": {
+        "train_end_exclusive": "2026-11-01",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "IRE_3_national-league": null,
+      "SCO_2_championship": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "France": {
+        "train_end_exclusive": "2018-02-02",
+        "calibration_end_exclusive": "2018-03-18",
+        "test_start": "2018-03-18"
+      },
+      "UEFA_1_champions-league": {
+        "train_end_exclusive": "2020-05-04",
+        "calibration_end_exclusive": "2023-09-19",
+        "test_start": "2023-09-19"
+      },
+      "NED_CUP_knvb-beker": null,
+      "BRA_2_serie-b": {
+        "train_end_exclusive": "2026-08-24",
+        "calibration_end_exclusive": "2026-10-03",
+        "test_start": "2026-10-03"
+      },
+      "ESP_CUP_copa-del-rey": null,
+      "MKD_1_1-mfl": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "COL_1_primera-a": {
+        "train_end_exclusive": "2026-08-30",
+        "calibration_end_exclusive": "2026-10-17",
+        "test_start": "2026-10-17"
+      },
+      "NOR_1_eliteserien": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "Germany": {
+        "train_end_exclusive": "2018-02-04",
+        "calibration_end_exclusive": "2018-03-17",
+        "test_start": "2018-03-17"
+      },
+      "ROU_1_liga-1": {
+        "train_end_exclusive": "2026-10-24",
+        "calibration_end_exclusive": "2026-11-20",
+        "test_start": "2026-11-20"
+      },
+      "SCO_1_premiership": {
+        "train_end_exclusive": "2024-02-07",
+        "calibration_end_exclusive": "2025-02-15",
+        "test_start": "2025-02-15"
+      },
+      "GER_1_bundesliga": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "AUT_1_bundesliga": {
+        "train_end_exclusive": "2020-02-20",
+        "calibration_end_exclusive": "2023-05-12",
+        "test_start": "2023-05-12"
+      },
+      "CZE_1_chance-liga": {
+        "train_end_exclusive": "2026-10-31",
+        "calibration_end_exclusive": "2026-11-27",
+        "test_start": "2026-11-27"
+      },
+      "ENG_CUP_efl-cup": null,
+      "NED_2_eerste-divisie": {
+        "train_end_exclusive": "2026-10-16",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "SUI_1_super-league": {
+        "train_end_exclusive": "2026-10-10",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "UEFA_1_europa-league": {
+        "train_end_exclusive": "2023-05-02",
+        "calibration_end_exclusive": "2024-05-08",
+        "test_start": "2024-05-08"
+      },
+      "ENG_4_league-two": null,
+      "GER_3_3-liga": {
+        "train_end_exclusive": "2026-10-18",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "HKG_1_premier-league": null,
+      "USA_1_mls": {
+        "train_end_exclusive": "2026-09-10",
+        "calibration_end_exclusive": "2026-10-24",
+        "test_start": "2026-10-24"
+      },
+      "ISR_1_premier-league": {
+        "train_end_exclusive": "2026-10-25",
+        "calibration_end_exclusive": "2026-11-27",
+        "test_start": "2026-11-27"
+      },
+      "TUR_2_1-lig": {
+        "train_end_exclusive": "2026-10-31",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "IND_1_super-league": {
+        "train_end_exclusive": "2026-11-07",
+        "calibration_end_exclusive": "2026-11-28",
+        "test_start": "2026-11-28"
+      },
+      "Italy": {
+        "train_end_exclusive": "2018-02-05",
+        "calibration_end_exclusive": "2018-04-03",
+        "test_start": "2018-04-03"
+      },
+      "ENG_U21_professional-development-league": {
+        "train_end_exclusive": "2026-10-18",
+        "calibration_end_exclusive": "2026-11-10",
+        "test_start": "2026-11-10"
+      },
+      "THA_1_thai-league-1": {
+        "train_end_exclusive": "2026-11-01",
+        "calibration_end_exclusive": "2026-11-22",
+        "test_start": "2026-11-22"
+      },
+      "ENG_2_championship": {
+        "train_end_exclusive": "2024-03-07",
+        "calibration_end_exclusive": "2025-03-13",
+        "test_start": "2025-03-13"
+      },
+      "AUT_CUP_ofb-cup": null,
+      "SCO_CUP_scottish-cup": null,
+      "AUS_1_a-league": null,
+      "ITA_1_serie-a": {
+        "train_end_exclusive": "2026-10-27",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "TUR_1_super-lig": {
+        "train_end_exclusive": "2026-10-23",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "BOL_1_division-profesional": {
+        "train_end_exclusive": "2026-08-28",
+        "calibration_end_exclusive": "2026-10-26",
+        "test_start": "2026-10-26"
       }
     }
   },
@@ -2888,6 +2888,7 @@
           "data_age_days": 3123,
           "test_matches": 81,
           "reasons": [
+            "calibration worsens out-of-sample log loss versus raw model",
             "historical data is older than 365 days"
           ],
           "corners_over_7_5": {
@@ -7340,6 +7341,8 @@
             "latest_label_date": "2025-02-13",
             "latest_competition_fixture_date": "2026-11-26",
             "reasons": [
+              "calibration worsens out-of-sample Brier score versus raw model",
+              "calibration worsens out-of-sample log loss versus raw model",
               "ECE exceeds 0.05",
               "historical data is older than 365 days"
             ]
@@ -7676,6 +7679,8 @@
           "latest_label_date": "2025-02-13",
           "latest_competition_fixture_date": "2026-11-26",
           "reasons": [
+            "calibration worsens out-of-sample Brier score versus raw model",
+            "calibration worsens out-of-sample log loss versus raw model",
             "ECE exceeds 0.05",
             "historical data is older than 365 days"
           ]
@@ -10412,6 +10417,8 @@
             "latest_label_date": "2026-12-03",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
+              "calibration worsens out-of-sample Brier score versus raw model",
+              "calibration worsens out-of-sample log loss versus raw model",
               "Brier score does not beat training-rate baseline",
               "log loss does not beat training-rate baseline",
               "ECE exceeds 0.05"
@@ -10431,6 +10438,8 @@
             "latest_label_date": "2026-12-03",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
+              "calibration worsens out-of-sample Brier score versus raw model",
+              "calibration worsens out-of-sample log loss versus raw model",
               "Brier score does not beat training-rate baseline",
               "log loss does not beat training-rate baseline",
               "ECE exceeds 0.05"
@@ -10806,6 +10815,8 @@
           "latest_label_date": "2026-12-03",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
+            "calibration worsens out-of-sample Brier score versus raw model",
+            "calibration worsens out-of-sample log loss versus raw model",
             "Brier score does not beat training-rate baseline",
             "log loss does not beat training-rate baseline",
             "ECE exceeds 0.05"
@@ -10849,6 +10860,8 @@
           "latest_label_date": "2026-12-03",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
+            "calibration worsens out-of-sample Brier score versus raw model",
+            "calibration worsens out-of-sample log loss versus raw model",
             "Brier score does not beat training-rate baseline",
             "log loss does not beat training-rate baseline",
             "ECE exceeds 0.05"
@@ -11526,6 +11539,8 @@
             "latest_competition_fixture_date": "2026-12-05",
             "reasons": [
               "fewer than 50 out-of-sample matches",
+              "calibration worsens out-of-sample Brier score versus raw model",
+              "calibration worsens out-of-sample log loss versus raw model",
               "Brier score does not beat training-rate baseline",
               "log loss does not beat training-rate baseline",
               "ECE exceeds 0.05"
@@ -11546,6 +11561,8 @@
             "latest_competition_fixture_date": "2026-12-05",
             "reasons": [
               "fewer than 50 out-of-sample matches",
+              "calibration worsens out-of-sample Brier score versus raw model",
+              "calibration worsens out-of-sample log loss versus raw model",
               "Brier score does not beat training-rate baseline",
               "log loss does not beat training-rate baseline",
               "ECE exceeds 0.05"
@@ -11566,6 +11583,8 @@
             "latest_competition_fixture_date": "2026-12-05",
             "reasons": [
               "fewer than 50 out-of-sample matches",
+              "calibration worsens out-of-sample Brier score versus raw model",
+              "calibration worsens out-of-sample log loss versus raw model",
               "Brier score does not beat training-rate baseline",
               "log loss does not beat training-rate baseline",
               "ECE exceeds 0.05"
@@ -11586,6 +11605,8 @@
             "latest_competition_fixture_date": "2026-12-05",
             "reasons": [
               "fewer than 50 out-of-sample matches",
+              "calibration worsens out-of-sample Brier score versus raw model",
+              "calibration worsens out-of-sample log loss versus raw model",
               "Brier score does not beat training-rate baseline",
               "log loss does not beat training-rate baseline",
               "ECE exceeds 0.05"
@@ -11624,6 +11645,7 @@
             "latest_competition_fixture_date": "2026-12-05",
             "reasons": [
               "fewer than 50 out-of-sample matches",
+              "calibration worsens out-of-sample Brier score versus raw model",
               "Brier score does not beat training-rate baseline",
               "log loss does not beat training-rate baseline",
               "ECE exceeds 0.05"
@@ -11681,6 +11703,8 @@
             "latest_competition_fixture_date": "2026-12-05",
             "reasons": [
               "fewer than 50 out-of-sample matches",
+              "calibration worsens out-of-sample Brier score versus raw model",
+              "calibration worsens out-of-sample log loss versus raw model",
               "Brier score does not beat training-rate baseline",
               "log loss does not beat training-rate baseline",
               "ECE exceeds 0.05"
@@ -11701,6 +11725,8 @@
             "latest_competition_fixture_date": "2026-12-05",
             "reasons": [
               "fewer than 50 out-of-sample matches",
+              "calibration worsens out-of-sample Brier score versus raw model",
+              "calibration worsens out-of-sample log loss versus raw model",
               "Brier score does not beat training-rate baseline",
               "log loss does not beat training-rate baseline",
               "ECE exceeds 0.05"
@@ -11747,6 +11773,8 @@
           "latest_competition_fixture_date": "2026-12-05",
           "reasons": [
             "fewer than 50 out-of-sample matches",
+            "calibration worsens out-of-sample Brier score versus raw model",
+            "calibration worsens out-of-sample log loss versus raw model",
             "Brier score does not beat training-rate baseline",
             "log loss does not beat training-rate baseline",
             "ECE exceeds 0.05"
@@ -11791,6 +11819,8 @@
           "latest_competition_fixture_date": "2026-12-05",
           "reasons": [
             "fewer than 50 out-of-sample matches",
+            "calibration worsens out-of-sample Brier score versus raw model",
+            "calibration worsens out-of-sample log loss versus raw model",
             "Brier score does not beat training-rate baseline",
             "log loss does not beat training-rate baseline",
             "ECE exceeds 0.05"
@@ -11835,6 +11865,8 @@
           "latest_competition_fixture_date": "2026-12-05",
           "reasons": [
             "fewer than 50 out-of-sample matches",
+            "calibration worsens out-of-sample Brier score versus raw model",
+            "calibration worsens out-of-sample log loss versus raw model",
             "Brier score does not beat training-rate baseline",
             "log loss does not beat training-rate baseline",
             "ECE exceeds 0.05"
@@ -11879,6 +11911,8 @@
           "latest_competition_fixture_date": "2026-12-05",
           "reasons": [
             "fewer than 50 out-of-sample matches",
+            "calibration worsens out-of-sample Brier score versus raw model",
+            "calibration worsens out-of-sample log loss versus raw model",
             "Brier score does not beat training-rate baseline",
             "log loss does not beat training-rate baseline",
             "ECE exceeds 0.05"
@@ -11966,6 +12000,7 @@
           "latest_competition_fixture_date": "2026-12-05",
           "reasons": [
             "fewer than 50 out-of-sample matches",
+            "calibration worsens out-of-sample Brier score versus raw model",
             "Brier score does not beat training-rate baseline",
             "log loss does not beat training-rate baseline",
             "ECE exceeds 0.05"
@@ -12096,6 +12131,8 @@
           "latest_competition_fixture_date": "2026-12-05",
           "reasons": [
             "fewer than 50 out-of-sample matches",
+            "calibration worsens out-of-sample Brier score versus raw model",
+            "calibration worsens out-of-sample log loss versus raw model",
             "Brier score does not beat training-rate baseline",
             "log loss does not beat training-rate baseline",
             "ECE exceeds 0.05"
@@ -12140,6 +12177,8 @@
           "latest_competition_fixture_date": "2026-12-05",
           "reasons": [
             "fewer than 50 out-of-sample matches",
+            "calibration worsens out-of-sample Brier score versus raw model",
+            "calibration worsens out-of-sample log loss versus raw model",
             "Brier score does not beat training-rate baseline",
             "log loss does not beat training-rate baseline",
             "ECE exceeds 0.05"
