@@ -10,7 +10,7 @@ import os
 import re
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 
 BASE_URL = "https://v3.football.api-sports.io"
 SEASON = int(os.getenv("API_FOOTBALL_SEASON", "2026"))
@@ -89,14 +89,17 @@ class APIFootballClient:
         match = re.search(r"(?:over|under)\s*(\d+(?:\.\d+)?)", text)
         return float(match.group(1)) if match else None
 
-    def normalize_odds_response(self, payload, competition):
+    def normalize_odds_response(self, payload, competition, fixture_index=None):
         fixtures = {}
+        fixture_index = fixture_index or {}
         for item in payload.get("response", []):
             fixture = item.get("fixture") or {}
-            league = item.get("league") or {}
-            teams = item.get("teams") or {}
             fixture_id = fixture.get("id")
-            kickoff = fixture.get("date")
+            fixture_meta = fixture_index.get(str(fixture_id), {})
+            fixture_meta_core = fixture_meta.get("fixture") or {}
+            league = item.get("league") or fixture_meta.get("league") or {}
+            teams = item.get("teams") or fixture_meta.get("teams") or {}
+            kickoff = fixture.get("date") or fixture_meta_core.get("date")
             if not fixture_id or not kickoff:
                 continue
             try:
@@ -105,7 +108,7 @@ class APIFootballClient:
                 continue
             if kickoff_dt.tzinfo is None or kickoff_dt <= datetime.now(timezone.utc):
                 continue
-            status = (fixture.get("status") or {}).get("short")
+            status = (fixture.get("status") or fixture_meta_core.get("status") or {}).get("short")
             if status not in (None, "", "NS", "TBD"):
                 continue
             key = str(fixture_id)
@@ -158,11 +161,23 @@ class APIFootballClient:
             coverage.append(status)
             if not status.get("odds_coverage"):
                 continue
+            today = datetime.now(timezone.utc).date()
+            fixtures_payload = self.get("fixtures", {
+                "league": status["league_id"], "season": season,
+                "from": today.isoformat(),
+                "to": (today + timedelta(days=14)).isoformat(),
+                "timezone": "UTC",
+            })
+            fixture_index = {
+                str(row.get("fixture", {}).get("id")): row
+                for row in fixtures_payload.get("response", [])
+                if row.get("fixture", {}).get("id") is not None
+            }
             for page in range(1, max(1, min(int(max_pages_per_league), 20)) + 1):
                 payload = self.get("odds", {
                     "league": status["league_id"], "season": season, "page": page,
                 })
-                fixtures.extend(self.normalize_odds_response(payload, status))
+                fixtures.extend(self.normalize_odds_response(payload, status, fixture_index))
                 paging = payload.get("paging") or {}
                 if int(paging.get("current", page)) >= int(paging.get("total", page)):
                     break
