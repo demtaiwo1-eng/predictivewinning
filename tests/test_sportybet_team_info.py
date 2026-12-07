@@ -66,7 +66,7 @@ def test_team_info_record_rejects_event_id_or_team_mismatch():
     fixture = {"event_id": "sr:match:72221484", "home": "Fulham", "away": "Brentford"}
     args = (
         fixture,
-        "https://www.sportybet.com/ng/sport/football/sr:match:72221484",
+        "https://www.sportybet.com/ng/sport/football/sr:match:99999",
         "Fulham vs Brentford ID:12492",
         "",
         [],
