@@ -1,0 +1,56 @@
+name: OpenFootball CC0 League One data audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "35 5 * * 2"
+  push:
+    branches: [feat/prediction-research-engine]
+    paths:
+      - "scripts/collect_openfootball_league_one.py"
+      - "docs/openfootball-cc0-license.json"
+      - "tests/test_openfootball_collector.py"
+      - ".github/workflows/openfootball-cc0-data.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  collect-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test collector and full project
+        run: |
+          pip install -r requirements.txt
+          pytest -q
+      - name: Collect CC0 League One completed results
+        run: |
+          python scripts/collect_openfootball_league_one.py \
+            --output /tmp/openfootball-league-one.csv \
+            --metadata /tmp/openfootball-league-one-metadata.json
+      - name: Enforce freshness and source licence
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import date
+          m=json.load(open("/tmp/openfootball-league-one-metadata.json"))
+          license=json.load(open("docs/openfootball-cc0-license.json"))
+          assert license["license"] == "CC0-1.0"
+          assert license["machine_learning_training"] is True
+          assert license["derived_model_deployment"] is True
+          assert m["record_count"] >= 200
+          assert 0 <= m["age_days"] <= 365, f"dataset stale: {m['age_days']} days"
+          print(json.dumps({k:m[k] for k in ("record_count","first_match_date","last_match_date","age_days","season_match_counts")},indent=2))
+          PY
+      - name: Publish provenance and dataset report
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfootball-cc0-league-one-audit
+          path: /tmp/openfootball-league-one-metadata.json
+          if-no-files-found: error
+          retention-days: 14
