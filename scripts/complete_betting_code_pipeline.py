@@ -121,9 +121,12 @@ def run(args) -> dict:
                     "stderr": completed.stderr[-4000:],
                 }
             report["share_code_result"] = share_result
-            report["share_code"] = share_result.get("booking_code")
             if completed.returncode == 0 and share_result.get("status") == "sportybet_share_code_created":
+                report["share_code"] = share_result.get("booking_code")
                 report["status"] = "sportybet_share_code_created"
+            else:
+                # Never expose a code as usable when SportyBet reports a leg mismatch.
+                report["share_code"] = None
             else:
                 report["status"] = "share_code_not_created"
                 report["blockers"].append(
