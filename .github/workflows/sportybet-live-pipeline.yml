@@ -63,7 +63,7 @@ jobs:
       - name: Refresh upcoming fixtures and independent model estimates
         run: python scripts/refresh_fixture_predictions.py --output data/fixture-predictions.json
       - name: Publish bookmaker and fixture-driven predictions with explicit validation labels
-        run: python scripts/publish_prediction_research.py --scan data/non-result-market-scan.json --fixture-predictions data/fixture-predictions.json --output data/predictions.json
+        run: python scripts/publish_prediction_research.py --scan data/non-result-market-scan.json --fixture-predictions data/fixture-predictions.json --market-validation data/market-price-validation.json --output data/predictions.json
       - name: Persist latest display-safe prediction feed on this branch
         run: |
           git config user.name "github-actions[bot]"
