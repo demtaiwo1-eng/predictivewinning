@@ -105,7 +105,7 @@ def build_candidates(snapshot: dict, model_scan: dict | None = None) -> dict:
                         "odds": other_odds,
                         "active": True,
                         "raw_implied_probability": round(1.0 / other_odds, 6),
-                        "market_fair_probability": round(normalized[other_id], 6) if other_id in normalized else None,
+                        "market_normalized_probability": round(normalized[other_id], 6) if other_id in normalized else None,
                         "independent_model_probability": round(other_probability, 6) if other_probability is not None else None,
                         "model_validation_passed": bool(
                             isinstance(other_model.get("model_validation"), dict)
@@ -127,7 +127,8 @@ def build_candidates(snapshot: dict, model_scan: dict | None = None) -> dict:
                     "decimal_odds": odds,
                     "raw_implied_probability": round(raw_implied, 6),
                     "market_overround": round(implied_sum - 1.0, 6) if can_normalize else None,
-                    "market_fair_probability": round(normalized[outcome_id], 6) if outcome_id in normalized else None,
+                    "market_normalization_status": "normalized_across_observed_active_outcomes" if can_normalize else "unavailable_incomplete_active_prices",
+                    "market_normalized_probability": round(normalized[outcome_id], 6) if outcome_id in normalized else None,
                     "probability_source": "bookmaker_market_normalization_only" if model_probability is None else "independent_event_model_plus_bookmaker_comparison",
                     "independent_model_probability": round(model_probability, 6) if model_probability is not None else None,
                     "model_validation_passed": validation_passed,
