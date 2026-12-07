@@ -195,3 +195,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Trigger a fresh branch-level live-pipeline validation run; selection thresholds are unchanged.
