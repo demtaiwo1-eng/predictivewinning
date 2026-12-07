@@ -9,7 +9,7 @@ from __future__ import annotations
 import argparse
 import csv
 import io
-from datetime import date
+from datetime import date as date_type
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -66,7 +66,7 @@ def normalize_archive(archive: bytes) -> list[dict]:
                 if not competition or not date or not home or not away:
                     continue
                 try:
-                    date.fromisoformat(date)
+                    date_type.fromisoformat(date)
                 except ValueError:
                     # Public datasets can contain malformed calendar dates; never
                     # pass these rows into the chronological model splitter.
