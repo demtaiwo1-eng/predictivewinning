@@ -105,14 +105,32 @@ def _capture_fixture(driver, fixture: dict, timeout: int = 8) -> dict:
     return record
 
 
-def collect(snapshot: dict, max_fixtures: int = 56, pause_seconds: float = 0.75) -> dict:
+def _fixture_priority(fixture: dict) -> tuple:
+    """Prioritize fixtures with the most active prices in the configured research band."""
+    eligible = 0
+    for market in fixture.get("markets", []):
+        for outcome in market.get("outcomes", []):
+            try:
+                odds = float(outcome.get("odds"))
+            except (TypeError, ValueError):
+                continue
+            if outcome.get("active") and 2.80 <= odds <= 3.60:
+                eligible += 1
+    return (-eligible, str(fixture.get("kickoff") or ""), str(fixture.get("event_id") or ""))
+
+
+def collect(snapshot: dict, max_fixtures: int = 12, pause_seconds: float = 0.5) -> dict:
     fixtures = (snapshot or {}).get("fixtures") or []
+    prioritized_fixtures = sorted(fixtures, key=_fixture_priority)
+    selected_fixtures = prioritized_fixtures[:max(0, int(max_fixtures))]
     report = {
         "status": "not_started",
         "source_url": LIST_URL,
         "captured_at": datetime.now(timezone.utc).isoformat(),
         "source_snapshot_captured_at": (snapshot or {}).get("captured_at"),
-        "fixture_count_requested": min(len(fixtures), max(0, int(max_fixtures))),
+        "fixture_count_requested": len(selected_fixtures),
+        "priority_rule": "highest count of active outcomes priced 2.80–3.60, then kickoff and event ID",
+        "prioritized_event_ids": [str(item.get("event_id") or "") for item in selected_fixtures],
         "captured_count": 0,
         "records": [],
         "errors": [],
@@ -140,7 +158,7 @@ def collect(snapshot: dict, max_fixtures: int = 56, pause_seconds: float = 0.75)
         driver.get(LIST_URL)
         _wait_for_list(driver)
 
-        for fixture in fixtures[:max_fixtures]:
+        for fixture in selected_fixtures:
             event_id = str(fixture.get("event_id") or "")
             try:
                 if "sr:match:" not in driver.current_url:
@@ -189,8 +207,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--snapshot", default="data/sportybet-live-snapshot.json")
     parser.add_argument("--output", default="data/sportybet-team-info.json")
-    parser.add_argument("--max-fixtures", type=int, default=56)
-    parser.add_argument("--pause", type=float, default=0.75)
+    parser.add_argument("--max-fixtures", type=int, default=12)
+    parser.add_argument("--pause", type=float, default=0.5)
     args = parser.parse_args()
 
     snapshot_path = Path(args.snapshot)
