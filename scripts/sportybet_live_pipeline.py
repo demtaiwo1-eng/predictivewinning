@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from predictivewinning.sportybet import SportyBetClient, SportyBetError, validate_and_book
+from predictivewinning.open_matchday_fixtures import fetch_fixtures
 
 def main():
     parser=argparse.ArgumentParser()
@@ -30,33 +31,51 @@ def main():
             print(json.dumps(result,indent=2))
             if result.get("status") != "sportybet_share_code_created": raise SystemExit(2)
     except SportyBetError as exc:
-        # A public-feed outage should not break the scheduled research workflow.
-        # Publish an explicit empty snapshot: never reuse stale fixtures or invent picks.
-        fallback = {
-            "source": "SportyBet public web feed (temporarily unavailable)",
-            "source_url": None,
-            "captured_at": datetime.now(timezone.utc).isoformat(),
-            "timezone": "UTC",
-            "fixtures": [],
-            "fixture_count": 0,
-            "market_ids_requested": [],
-            "official_developer_api": False,
-            "feed_error": {
+        # Use a fixture-only, non-commercial fallback for research continuity.
+        # It has no bookmaker odds or market IDs and can never qualify/book a leg.
+        try:
+            fallback = fetch_fixtures()
+            fallback["feed_error"] = {
                 "code": exc.code, "message": str(exc),
                 "http_status": exc.status,
                 "upstream_code": exc.upstream_code,
                 "upstream_message": exc.upstream_message,
                 "request_path": exc.request_path,
-            },
-        }
+            }
+            status = "fixture_fallback_no_odds"
+        except Exception as fallback_error:
+            # Never reuse stale fixtures or invent picks when both feeds fail.
+            fallback = {
+                "source": "SportyBet and fixture fallback unavailable",
+                "source_url": None,
+                "captured_at": datetime.now(timezone.utc).isoformat(),
+                "timezone": "UTC",
+                "fixtures": [],
+                "fixture_count": 0,
+                "market_ids_requested": [],
+                "official_developer_api": False,
+                "feed_error": {
+                    "code": exc.code, "message": str(exc),
+                    "http_status": exc.status,
+                    "upstream_code": exc.upstream_code,
+                    "upstream_message": exc.upstream_message,
+                    "request_path": exc.request_path,
+                },
+                "fallback_error": str(fallback_error)[:240],
+                "fallback_mode": "unavailable_no_predictions",
+                "wager_placed": False,
+            }
+            status = "upstream_unavailable_no_predictions"
         output = Path(args.output)
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(fallback, indent=2), encoding="utf-8")
         print(json.dumps({
-            "status": "upstream_unavailable_no_predictions",
+            "status": status,
             "code": exc.code,
             "message": str(exc),
-            "fixtures": 0,
+            "fixtures": fallback.get("fixture_count", 0),
+            "fallback_mode": fallback.get("fallback_mode", "unavailable_no_predictions"),
+            "odds_available": False,
             "output": args.output,
             "wager_placed": False,
         }, indent=2))
