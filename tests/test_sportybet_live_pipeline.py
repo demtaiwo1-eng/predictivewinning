@@ -1,7 +1,7 @@
 from predictivewinning.sportybet import validate_and_book
 
 def fixture():
-    return {"event_id":"sr:match:123","home":"Alpha","away":"Beta",
+    return {"sport_id":"sr:sport:1","event_id":"sr:match:123","home":"Alpha","away":"Beta",
         "kickoff_ms":2_000_000_000_000,"kickoff":"2033-05-18T03:33:20+00:00","status":"not start",
         "markets":[{"market_id":"18","name":"Over/Under","specifier":"total=2.5","status":"0",
         "outcomes":[{"outcome_id":"12","name":"Over 2.5","odds":3.1,"active":True},
@@ -18,9 +18,9 @@ class FakeClient:
                 "status":"sportybet_share_code_created","wager_placed":False}
 
 def leg(**kwargs):
-    value={"event_id":"sr:match:123","market_id":"18","specifier":"total=2.5",
+    value={"sport_id":"sr:sport:1","event_id":"sr:match:123","market_id":"18","specifier":"total=2.5",
            "outcome_id":"12","model_probability":0.4,"model_market_key":"corners_over_8_5",
-           "model_validation":{"passed":True,"market_key":"corners_over_8_5","test_matches":80,
+           "model_validation":{"passed":True,"sport_id":"sr:sport:1","market_key":"corners_over_8_5","test_matches":80,
              "calibration_matches":40,"brier":0.12,"baseline_brier":0.18,
              "log_loss":0.38,"baseline_log_loss":0.52,"ece":0.03,"data_age_days":2}}
     value.update(kwargs)
@@ -66,4 +66,15 @@ def test_non_finite_validation_metrics_fail_closed():
 
 def test_ambiguous_market_without_exact_specifier_fails_closed():
     c=FakeClient(); r=validate_and_book(c,[leg(specifier=None)])
+    assert r["status"]=="validation_failed_no_booking_created" and c.calls==0
+
+
+def test_cross_sport_selection_is_rejected_before_share_request():
+    c=FakeClient(); r=validate_and_book(c,[leg(sport_id="sr:sport:2")])
+    assert r["status"]=="validation_failed_no_booking_created" and c.calls==0
+
+def test_model_evidence_for_different_sport_is_rejected():
+    evidence=leg()["model_validation"]
+    evidence["sport_id"]="sr:sport:2"
+    c=FakeClient(); r=validate_and_book(c,[leg(model_validation=evidence)])
     assert r["status"]=="validation_failed_no_booking_created" and c.calls==0
