@@ -23,6 +23,8 @@ on:
       - "scripts/diagnose_service.py"
       - "scripts/request_share_code.py"
       - "scripts/selection_readiness_audit.py"
+      - "scripts/complete_betting_code_pipeline.py"
+      - "tests/test_complete_betting_code_pipeline.py"
       - "tests/test_audit.py"
       - "tests/test_app.py"
       - "tests/test_sportybet_live_pipeline.py"
@@ -33,6 +35,12 @@ on:
       - "tests/test_selection_readiness_audit.py"
       - ".github/workflows/sportybet-live-pipeline.yml"
   workflow_dispatch:
+    inputs:
+      request_share_code:
+        description: "Request a non-staking SportyBet share code only if every gate passes"
+        required: false
+        type: boolean
+        default: false
   schedule:
     - cron: "*/30 * * * *"
 
@@ -84,6 +92,12 @@ jobs:
       - name: Audit selection readiness and blockers
         if: always()
         run: python scripts/selection_readiness_audit.py --live-scan data/non-result-market-scan.json --license-manifest docs/combined-noncommercial-license-manifest.json --output data/selection-readiness-audit.json
+      - name: Final fail-closed betting-code readiness reconciliation
+        if: success()
+        run: python scripts/complete_betting_code_pipeline.py
+      - name: Request a genuine non-staking share code (manual dispatch only)
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.request_share_code == true
+        run: python scripts/complete_betting_code_pipeline.py --request-share-code
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -94,6 +108,8 @@ jobs:
             data/non-result-market-scan.json
             data/market-price-validation.json
             data/model-approved-selections.json
+            data/live-eligible-selections.json
+            data/betting-code-readiness.json
             data/predictions.json
             data/fixture-predictions.json
             data/selection-readiness-audit.json
