@@ -14,6 +14,10 @@ def test_get_fixtures_paginates_and_deduplicates_provider_events():
                  "estimateStartTime": 2000000000000, "matchStatus": "not start", "markets": []},
                 {"eventId": "other", "homeTeamName": "C", "awayTeamName": "D",
                  "estimateStartTime": 2000000000000, "matchStatus": "not start", "markets": []},
+            ] + [
+                {"eventId": f"page-one-{i}", "homeTeamName": "E", "awayTeamName": "F",
+                 "estimateStartTime": 2000000000000, "matchStatus": "not start", "markets": []}
+                for i in range(18)
             ]
         else:
             events = [
