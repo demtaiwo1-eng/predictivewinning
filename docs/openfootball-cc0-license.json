@@ -1,8 +1,8 @@
 {
-  "source_name": "OpenFootball football.json — English League One",
-  "source_url": "https://github.com/openfootball/football.json",
+  "source_name": "OpenFootball England — English League One 2025/26",
+  "source_url": "https://github.com/openfootball/england",
   "license": "CC0-1.0",
-  "license_evidence_url": "https://github.com/openfootball/football.json/blob/master/LICENSE.md",
+  "license_evidence_url": "https://github.com/openfootball/england/blob/master/LICENSE.md",
   "permission_verified_by": "CC0-1.0 public-domain dedication published in the source repository LICENSE.md",
   "accessed_on": "2026-12-07",
   "use_scope": "commercial_public",
@@ -11,8 +11,9 @@
   "machine_learning_training": true,
   "derived_model_deployment": true,
   "redistribute_raw_data": true,
-  "attribution_text": "OpenFootball football.json (CC0-1.0), https://github.com/openfootball/football.json",
+  "attribution_text": "OpenFootball England (CC0-1.0), https://github.com/openfootball/england",
   "competitions": ["ENG_3_league-one"],
+  "season": "2025/26",
   "approval_letter_required": false,
-  "scope_note": "This manifest covers only the repository's CC0-licensed match fixture/result dataset. It does not grant rights to third-party trademarks, logos, images, or unrelated provider data."
+  "scope_note": "This manifest covers only the repository's CC0-licensed match results. It does not grant rights to third-party trademarks, logos, images, or unrelated provider data."
 }
