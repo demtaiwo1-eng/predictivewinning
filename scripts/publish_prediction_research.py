@@ -46,6 +46,14 @@ def build_report(scan: dict[str, Any]) -> dict[str, Any]:
                 "display_note": "Passed model validation; this report does not place a bet.",
             })
 
+    # De-duplicate by fixture + market + outcome in case an upstream feed repeats rows.
+    unique: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for item in predictions:
+        key = (str(item.get("event_id", "")), str(item.get("market_id", "")),
+               str(item.get("outcome_id", "")))
+        unique[key] = item
+    predictions = list(unique.values())
+
     predictions.sort(key=lambda item: (
         str(item.get("kickoff") or ""),
         str(item.get("competition") or ""),
