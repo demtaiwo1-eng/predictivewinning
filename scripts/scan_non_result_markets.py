@@ -9,6 +9,8 @@ import json
 import re
 import sys
 from pathlib import Path
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -19,6 +21,31 @@ from predictivewinning.sportybet import SportyBetClient, SportyBetError
 
 MIN_ODDS = 2.80
 MAX_ODDS = 3.60
+SELECTION_LIMIT = 12
+LAGOS = ZoneInfo("Africa/Lagos")
+
+
+def _capture_time(snapshot):
+    raw = snapshot.get("captured_at")
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    try:
+        value = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if value.tzinfo is None or value.utcoffset() is None:
+        return None
+    return value.astimezone(timezone.utc)
+
+
+def _kickoff_time(fixture):
+    try:
+        milliseconds = int(fixture.get("kickoff_ms"))
+        if milliseconds <= 0:
+            return None
+        return datetime.fromtimestamp(milliseconds / 1000, tz=timezone.utc)
+    except (TypeError, ValueError, OverflowError, OSError):
+        return None
 
 
 def market_feature(name: str):
@@ -39,8 +66,22 @@ def market_line(specifier):
 
 def scan(snapshot, model):
     approved, research, blocked = [], [], []
+    captured_at = _capture_time(snapshot)
+    if captured_at is None:
+        return {
+            "source": snapshot.get("source"), "captured_at": snapshot.get("captured_at"),
+            "fixture_count": snapshot.get("fixture_count"), "source_error": snapshot.get("feed_error"),
+            "minimum_odds": MIN_ODDS, "maximum_odds": MAX_ODDS,
+            "selection_limit": SELECTION_LIMIT, "approved_selection_count": 0,
+            "qualified_before_limit_count": 0, "approved_selections": [],
+            "research_only_count": 0, "research_only": [],
+            "blocked_value_or_price_count": 0, "blocked_value_or_price": [],
+            "hourly_qualification_counts": {}, "selection_strategy": "Africa/Lagos kickoff-hour expansion",
+            "booking_code": None, "booking_status": "Not requested; invalid or timezone-naive capture timestamp.",
+        }
     for fixture in snapshot.get("fixtures", []):
-        if not fixture.get("event_id") or not fixture.get("kickoff_ms"):
+        kickoff_at = _kickoff_time(fixture)
+        if not fixture.get("event_id") or kickoff_at is None or kickoff_at < captured_at:
             continue
         for market in fixture.get("markets", []):
             feature = market_feature(market.get("name", ""))
@@ -80,6 +121,8 @@ def scan(snapshot, model):
                     "away_team": fixture.get("away"),
                     "competition": fixture.get("league"),
                     "kickoff": fixture.get("kickoff"),
+                    "kickoff_ms": int(fixture["kickoff_ms"]),
+                    "kickoff_hour_lagos": kickoff_at.astimezone(LAGOS).replace(minute=0, second=0, microsecond=0).isoformat(),
                     "market_id": market.get("market_id"),
                     "market_name": market.get("name"),
                     "specifier": market.get("specifier"),
@@ -113,12 +156,26 @@ def scan(snapshot, model):
                     "model_validation": gate,
                     "validation_status": "validation_passed",
                 })
+    qualified_before_limit = len(approved)
+    approved.sort(key=lambda row: (
+        row["kickoff_ms"], row["event_id"], row["market_id"], row["outcome_id"]
+    ))
+    hourly_counts = {}
+    for row in approved:
+        hour = row["kickoff_hour_lagos"]
+        hourly_counts[hour] = hourly_counts.get(hour, 0) + 1
+    approved = approved[:SELECTION_LIMIT]
     return {
         "source": snapshot.get("source"),
         "captured_at": snapshot.get("captured_at"),
         "fixture_count": snapshot.get("fixture_count"),
         "source_error": snapshot.get("feed_error"),
         "minimum_odds": MIN_ODDS,
+        "maximum_odds": MAX_ODDS,
+        "selection_limit": SELECTION_LIMIT,
+        "qualified_before_limit_count": qualified_before_limit,
+        "selection_strategy": "Africa/Lagos kickoff-hour expansion; chronological within and across hours",
+        "hourly_qualification_counts": hourly_counts,
         "approved_selection_count": len(approved),
         "approved_selections": approved,
         "research_only_count": len(research),
