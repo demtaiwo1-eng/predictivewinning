@@ -49,16 +49,16 @@ jobs:
             --eligible-output /tmp/league-one-cards-eligible.csv
       - name: Generate current model readiness report
         run: |
-          python scripts/selection_readiness_audit.py \\
-            --model-report data/independent-event-report.json \\
-            --live-scan /tmp/no-live-scan.json \\
+          python scripts/selection_readiness_audit.py \
+            --model-report data/independent-event-report.json \
+            --live-scan /tmp/no-live-scan.json \
             --output /tmp/selection-readiness-audit.json
       - name: Build evidence-based recovery plan (no threshold changes or booking request)
         run: |
-          python scripts/league_one_cards_recovery.py \\
-            --readiness /tmp/selection-readiness-audit.json \\
-            --registry docs/league-one-cards-source-registry.json \\
-            --source-audit /tmp/league-one-cards-source-audit.json \\
+          python scripts/league_one_cards_recovery.py \
+            --readiness /tmp/selection-readiness-audit.json \
+            --registry docs/league-one-cards-source-registry.json \
+            --source-audit /tmp/league-one-cards-source-audit.json \
             --output /tmp/league-one-cards-recovery-plan.json
       - name: Publish non-raw audit metadata only
         uses: actions/upload-artifact@v4
