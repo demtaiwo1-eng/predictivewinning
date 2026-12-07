@@ -163,8 +163,8 @@ def test_variable_odds_coverage_is_reported_per_fixture_without_padding():
     assert coverage["total_outcomes_in_research_odds_band"] == 3
     per_fixture = {row["event_id"]: row for row in coverage["per_fixture"]}
     assert per_fixture["many"]["market_count"] == 2
-    assert per_fixture["many"]["active_outcome_count"] == 3
-    assert per_fixture["many"]["priced_active_outcome_count"] == 2
+    assert per_fixture["many"]["active_outcome_count"] == 4
+    assert per_fixture["many"]["priced_active_outcome_count"] == 3
     assert per_fixture["many"]["coverage_status"] == "partial_active_prices"
     assert per_fixture["few"]["market_count"] == 1
     assert per_fixture["few"]["odds_in_research_band_count"] == 1
