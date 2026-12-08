@@ -43,7 +43,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p /tmp/openfootball/source /tmp/openfootball/world /tmp/openfootball/england
+          mkdir -p /tmp/openfootball
           download_snapshot() {
             local repo="$1" target="$2"
             local url="https://github.com/openfootball/${repo}.git"
@@ -55,31 +55,36 @@ jobs:
             sha256sum "/tmp/openfootball/${target}.zip" | awk '{print $1}' > "/tmp/openfootball/${target}-sha256.txt"
             unzip -q "/tmp/openfootball/${target}.zip" -d "/tmp/openfootball/${target}"
           }
-          download_snapshot football.json source
-          download_snapshot world world
-          download_snapshot england england
+          # Each repository has its own immutable pin and archive checksum.
+          # The football.json repository is stored under football-json to avoid a dotted directory name.
+          download_snapshot football.json football-json
+          for repo in world england europe espana italy south-america internationals champions-league euro austria; do
+            download_snapshot "$repo" "$repo"
+          done
       - name: Combine source trees and import observed goal labels
         run: |
           set -euo pipefail
-          ROOT="$(find /tmp/openfootball/source -mindepth 1 -maxdepth 1 -type d | head -n 1)"
-          WORLD_ROOT="$(find /tmp/openfootball/world -mindepth 1 -maxdepth 1 -type d | head -n 1)"
-          ENGLAND_ROOT="$(find /tmp/openfootball/england -mindepth 1 -maxdepth 1 -type d | head -n 1)"
-          mkdir -p /tmp/openfootball/combined/world /tmp/openfootball/combined/england /tmp/openfootball/combined/football-json
-          cp -a "$ROOT"/. /tmp/openfootball/combined/football-json/
-          cp -a "$WORLD_ROOT"/. /tmp/openfootball/combined/world/
-          cp -a "$ENGLAND_ROOT"/. /tmp/openfootball/combined/england/
+          mkdir -p /tmp/openfootball/combined
+          for repo in football-json world england europe espana italy south-america internationals champions-league euro austria; do
+            ROOT="$(find "/tmp/openfootball/$repo" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+            test -n "$ROOT"
+            mkdir -p "/tmp/openfootball/combined/$repo"
+            cp -a "$ROOT"/. "/tmp/openfootball/combined/$repo/"
+          done
           python scripts/import_openfootball_cc0.py --input-dir /tmp/openfootball/combined --output /tmp/openfootball/unverified-openfootball.csv --coverage /tmp/openfootball/openfootball-cc0-coverage.json
           python - <<'PY'
           import json
           from pathlib import Path
           base = Path("/tmp/openfootball")
-          specs = {
-              "openfootball/football.json": ("source", "football.json"),
-              "openfootball/world": ("world", "world"),
-              "openfootball/england": ("england", "england"),
+          repos = {
+              "openfootball/football.json": ("football-json", "football.json"),
+              **{f"openfootball/{name}": (name, name) for name in (
+                  "world", "england", "europe", "espana", "italy", "south-america",
+                  "internationals", "champions-league", "euro", "austria"
+              )},
           }
           manifest = {}
-          for source_id, (target, repo) in specs.items():
+          for source_id, (target, repo) in repos.items():
               manifest[source_id] = {
                   "repository": f"https://github.com/openfootball/{repo}",
                   "license": "CC0-1.0",
