@@ -21,6 +21,8 @@ from predictivewinning.sportybet import SportyBetClient, SportyBetError
 
 MIN_ODDS = 1.50
 MAX_ODDS = 6.00
+APPROVAL_MIN_ODDS = 2.80
+APPROVAL_MAX_ODDS = 3.60
 SELECTION_LIMIT = 12
 def _capture_time(snapshot):
     raw = snapshot.get("captured_at")
@@ -117,6 +119,8 @@ def scan(snapshot, model, source_registry=None):
             "source": snapshot.get("source"), "captured_at": snapshot.get("captured_at"),
             "fixture_count": snapshot.get("fixture_count"), "source_error": snapshot.get("feed_error"),
             "minimum_odds": MIN_ODDS, "maximum_odds": MAX_ODDS,
+            "approval_minimum_odds": APPROVAL_MIN_ODDS,
+            "approval_maximum_odds": APPROVAL_MAX_ODDS,
             "selection_limit": SELECTION_LIMIT, "approved_selection_count": 0,
             "qualified_before_limit_count": 0, "approved_selections": [],
             "research_only_count": 0, "research_only": [],
@@ -232,6 +236,13 @@ def scan(snapshot, model, source_registry=None):
                     )
                     blocked.append(row)
                     continue
+                if odds < APPROVAL_MIN_ODDS or odds > APPROVAL_MAX_ODDS:
+                    row["blocked_reason"] = (
+                        f"Share-code approval odds must be between "
+                        f"{APPROVAL_MIN_ODDS:.2f} and {APPROVAL_MAX_ODDS:.2f}."
+                    )
+                    blocked.append(row)
+                    continue
                 if probability * odds <= 1:
                     row["blocked_reason"] = "No positive expected value at the current live price."
                     blocked.append(row)
@@ -258,6 +269,8 @@ def scan(snapshot, model, source_registry=None):
         "snapshot_age_seconds": snapshot_age_seconds,
         "minimum_odds": MIN_ODDS,
         "maximum_odds": MAX_ODDS,
+        "approval_minimum_odds": APPROVAL_MIN_ODDS,
+        "approval_maximum_odds": APPROVAL_MAX_ODDS,
         "selection_limit": SELECTION_LIMIT,
         "qualified_before_limit_count": qualified_before_limit,
         "selection_strategy": "Full fixture set; chronological UTC kickoff order",
