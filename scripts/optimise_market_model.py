@@ -115,10 +115,11 @@ def main() -> int:
     parser.add_argument("--report", type=Path, default=Path("data/independent-event-report-tuned.json"))
     parser.add_argument("--model", type=Path, default=Path("data/independent-event-model-tuned.json"))
     parser.add_argument("--experiment-report", type=Path, default=Path("data/market-model-experiment.json"))
+    parser.add_argument("--future-quarantine-report", type=Path, default=Path("data/future-dated-training-rows-quarantine.json"))
     args = parser.parse_args()
 
     licence = validate_license_manifest(args.license_manifest)
-    rows = load_event_matches(args.input)
+    rows = load_event_matches(args.input, quarantine_path=args.future_quarantine_report)
     unique_dates = sorted({row["date"].date() for row in rows})
     cutoff_index = int(len(unique_dates) * 0.60)
     if cutoff_index < 1 or cutoff_index >= len(unique_dates):
@@ -188,6 +189,7 @@ def main() -> int:
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.model.parent.mkdir(parents=True, exist_ok=True)
     args.experiment_report.parent.mkdir(parents=True, exist_ok=True)
+    args.future_quarantine_report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(final, indent=2, default=str), encoding="utf-8")
     args.model.write_text(json.dumps(model.to_dict(), indent=2), encoding="utf-8")
     args.experiment_report.write_text(json.dumps(experiment, indent=2), encoding="utf-8")
