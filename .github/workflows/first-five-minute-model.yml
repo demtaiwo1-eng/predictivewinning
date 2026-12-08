@@ -53,9 +53,9 @@ jobs:
       - name: Download Wyscout first-five-minute event labels
         run: python scripts/collect_wyscout_first5.py --download --data-dir /tmp/wyscout --output /tmp/wyscout-first5.csv
       - name: Download current open-matchday match statistics and preserve exact source archive
-        run: python scripts/collect_open_matchday.py --output /tmp/open-matchday.csv --archive-output /tmp/open-matchday-source.zip
+        run: python scripts/collect_open_matchday.py --output /tmp/open-matchday.csv --archive-output /tmp/open-matchday-source.zip --archive-commit-output /tmp/open-matchday-source-commit.txt
       - name: Audit La Liga card-label candidates without admitting unverified data
-        run: python scripts/audit_la_liga_cards_candidates.py --archive /tmp/open-matchday-source.zip --output /tmp/la-liga-cards-candidate-audit.json
+        run: python scripts/audit_la_liga_cards_candidates.py --archive /tmp/open-matchday-source.zip --source-commit "$(cat /tmp/open-matchday-source-commit.txt)" --output /tmp/la-liga-cards-candidate-audit.json
       - name: Download CC-BY-4.0 World Football Database half-time labels
         run: python scripts/collect_wfd_half_time.py --output /tmp/wfd-half-time.csv
       - name: Download and import OpenFootball CC0 results with pinned provenance
@@ -160,6 +160,7 @@ jobs:
           path: |
             /tmp/event-label-conflicts.json
             /tmp/la-liga-cards-candidate-audit.json
+            /tmp/open-matchday-source-commit.txt
             /tmp/event-label-provenance.json
             /tmp/market-data-gap-report.json
             /tmp/market-model-experiment.json
