@@ -108,7 +108,7 @@ def test_rejects_mismatched_provider_sport_identity():
                     "markets": [],
                 }],
             }]}}
-    result = collect(WrongSportClient(), snapshot)
+    result = collect(WrongSportClient(), snapshot, pause_seconds=0)
     assert result["multi_sport_fixture_count"] == 0
 
 def test_rate_limit_stops_further_requests_and_marks_remaining_sports_deferred():
