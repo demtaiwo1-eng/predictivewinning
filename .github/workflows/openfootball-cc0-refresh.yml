@@ -8,6 +8,7 @@ on:
       - "scripts/import_openfootball_cc0.py"
       - "tests/test_openfootball_import.py"
       - "docs/openfootball-cc0-license-manifest.json"
+      - "README.md"
   workflow_dispatch:
   schedule:
     - cron: "17 4 * * 1"
