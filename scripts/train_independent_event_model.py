@@ -45,15 +45,22 @@ def main():
     p.add_argument("--report",default="data/independent-event-report.json")
     p.add_argument("--model",default="data/independent-event-model.json")
     p.add_argument("--cards-source-registry",default="docs/league-one-cards-source-registry.json")
+    p.add_argument("--future-quarantine-report",default="data/future-dated-training-rows-quarantine.json")
     a=p.parse_args()
     licence=validate_license_manifest(a.license_manifest)
     league_one_cards_admission=validate_league_one_cards_training_rows(a.input,a.cards_source_registry)
-    rows=load_event_matches(a.input)
+    rows=load_event_matches(a.input, quarantine_path=a.future_quarantine_report)
+    quarantine=json.loads(Path(a.future_quarantine_report).read_text(encoding="utf-8"))
     result=train_event_model(rows)
     model=result.pop("model")
     result["data_policy"]="Licence manifest checked for the declared private-noncommercial or commercial-public scope, ML training and derived-model deployment."
     result["licence_manifest"]=licence
     result["league_one_cards_admission"]=league_one_cards_admission
+    result["future_date_quarantine"]={
+        "report_path":a.future_quarantine_report,
+        "quarantined_row_count":quarantine["quarantined_row_count"],
+        "training_rows_after_quarantine":len(rows),
+    }
     result["feature_coverage"]={k:sum(1 for r in rows if r.get(v[0]) is not None and r.get(v[1]) is not None) for k,v in __import__("predictivewinning.independent_event_model",fromlist=["FEATURES"]).FEATURES.items()}
     result["feature_coverage"]["first5_goal_labelled"]=sum(1 for r in rows if r.get("first5_goal") is not None)
     Path(a.model).parent.mkdir(parents=True,exist_ok=True)
