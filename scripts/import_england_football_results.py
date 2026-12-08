@@ -14,8 +14,8 @@ SOURCE_ID = "seanelvidge/England-football-results"
 SOURCE_FILE = "League_Results.csv"
 SOURCE_URL = "https://github.com/seanelvidge/England-football-results"
 LICENSE = "CC-BY-4.0+maintainer-written-permission"
-SEASON = "2025/2026"
-DIVISION_PATTERN = re.compile(r"^\s*league\s*one\s*$", re.I)
+SEASON = "2025/2026"\n\ndef normalize_season(value: str) -> str:\n    match = re.fullmatch(r"\\s*(\\d{4})\\s*/\\s*(\\d{2}|\\d{4})\\s*", value or "")\n    if not match:\n        return ""\n    start, end = match.groups()\n    return start + "/" + (end if len(end) == 4 else start[:2] + end)
+DIVISION_PATTERN = re.compile(r"^(?:(?:english|efl)\\s+)?league\\s*(?:one|1)$", re.I)
 
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
@@ -103,9 +103,9 @@ def main():
     parser.add_argument("--sha256", required=True)
     parser.add_argument("--permission-reference", required=True,
         help="Owner's reference to received written permission; do not paste private correspondence.")
-    args = parser.parse_args()
+    parser.add_argument("--minimum-rows", type=int, default=1)\n    args = parser.parse_args()
     rows, rejected = import_rows(args.input, commit=args.commit,
-        expected_sha256=args.sha256, permission_reference=args.permission_reference)
+        expected_sha256=args.sha256, permission_reference=args.permission_reference)\n    if len(rows) < args.minimum_rows:\n        raise SystemExit("FAIL-CLOSED: too few eligible source rows: " + str(len(rows)) + "; rejected=" + json.dumps(rejected))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     fields = list(rows[0]) if rows else ["date","competition","home_team","away_team",
         "home_goals","away_goals","source_id","source_url","source_license","source_file",
