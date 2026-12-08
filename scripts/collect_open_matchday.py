@@ -50,12 +50,16 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--archive",help="Existing open-matchday ZIP; omit to download current public snapshot")
     p.add_argument("--output",default="data/open-matchday-noncommercial.csv")
+    p.add_argument("--archive-output", help="Optional copy of the exact downloaded ZIP for independent source audit")
     a=p.parse_args()
     if a.archive:
         archive=Path(a.archive).read_bytes()
     else:
         req=urllib.request.Request(URL,headers={"User-Agent":"PredictiveWinning-noncommercial-research/1.0"})
         with urllib.request.urlopen(req,timeout=90) as response: archive=response.read()
+    if a.archive_output:
+        archive_path=Path(a.archive_output); archive_path.parent.mkdir(parents=True,exist_ok=True)
+        archive_path.write_bytes(archive)
     with zipfile.ZipFile(io.BytesIO(archive)) as z:
         names=[n for n in z.namelist() if re.search(r"/data/[^/]+/results_\d+\.csv$",n)]
         rows=[]
