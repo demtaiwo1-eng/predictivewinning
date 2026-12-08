@@ -20,6 +20,7 @@ on:
       - "scripts/sportybet_live_pipeline.py"
       - "scripts/collect_multisport_fixtures.py"
       - "tests/test_collect_multisport_fixtures.py"
+      - "tests/test_multisport_scanner_guard.py"
       - "scripts/build_deep_odds_research.py"
       - "tests/test_deep_odds_research.py"
       - "scripts/scan_non_result_markets.py"
