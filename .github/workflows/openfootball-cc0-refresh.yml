@@ -62,22 +62,22 @@ jobs:
           pytest -q tests/test_openfootball_import.py tests/test_openfootball_coverage_audit.py tests/test_independent_event_model.py tests/test_data_licensing.py
       - name: Report observed market-label coverage (no inferred labels)
         run: |
-          python - <<'PY'
           python scripts/audit_openfootball_coverage.py --input /tmp/openfootball/openfootball-cc0.csv --output /tmp/openfootball/competition-market-coverage.json
-          import csv,json
+          python - <<'PY'
+          import csv, json
           from pathlib import Path
-          p=Path("/tmp/openfootball/openfootball-cc0.csv")
-          counts={"rows":0,"full_time":0,"half_time":0,"corners":0,"cards":0,"first5":0}
-          with p.open(newline="",encoding="utf-8") as f:
+          p = Path("/tmp/openfootball/openfootball-cc0.csv")
+          counts = {"rows": 0, "full_time": 0, "half_time": 0, "corners": 0, "cards": 0, "first5": 0}
+          with p.open(newline="", encoding="utf-8") as f:
               for r in csv.DictReader(f):
-                  counts["rows"]+=1
-                  counts["full_time"]+=bool(r["home_goals"]!="" and r["away_goals"]!="")
-                  counts["half_time"]+=bool(r["half_time_home_goals"]!="" and r["half_time_away_goals"]!="")
-                  counts["corners"]+=bool(r["home_corners"]!="" and r["away_corners"]!="")
-                  counts["cards"]+=bool(r["home_cards"]!="" and r["away_cards"]!="")
-                  counts["first5"]+=r["first5_goal"] in ("0","1")
-          Path("/tmp/openfootball/label-eligibility.json").write_text(json.dumps(counts,indent=2))
-          print(json.dumps(counts,indent=2))
+                  counts["rows"] += 1
+                  counts["full_time"] += int(bool(r["home_goals"] and r["away_goals"]))
+                  counts["half_time"] += int(bool(r["half_time_home_goals"] and r["half_time_away_goals"]))
+                  counts["corners"] += int(bool(r["home_corners"] and r["away_corners"]))
+                  counts["cards"] += int(bool(r["home_cards"] and r["away_cards"]))
+                  counts["first5"] += int(r["first5_goal"] in ("0", "1"))
+          Path("/tmp/openfootball/label-eligibility.json").write_text(json.dumps(counts, indent=2))
+          print(json.dumps(counts, indent=2))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
