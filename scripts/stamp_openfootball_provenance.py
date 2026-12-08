@@ -32,6 +32,12 @@ def stamp(input_csv: Path, output_csv: Path, provenance_path: Path, registry_pat
             raise ValueError(f"Repository mismatch for {source_id}")
         if item.get("license") != source.get("license") or source.get("license") != "CC0-1.0":
             raise ValueError(f"License mismatch for {source_id}")
+        archive_path = Path(str(item.get("archive_path", "")))
+        if not archive_path.is_file():
+            raise ValueError(f"Downloaded archive is missing for {source_id}")
+        actual_digest = hashlib.sha256(archive_path.read_bytes()).hexdigest()
+        if actual_digest != digest:
+            raise ValueError(f"Archive checksum mismatch for {source_id}")
     fields = None
     rows = []
     with input_csv.open(newline="", encoding="utf-8-sig") as stream:
