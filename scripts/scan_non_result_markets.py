@@ -6,6 +6,7 @@ selection file; unvalidated estimates are retained separately for research.
 from __future__ import annotations
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -113,8 +114,23 @@ def scan(snapshot, model):
                 base_probability = prediction.get(model_key)
                 if base_probability is None:
                     continue
-                probability = float(base_probability if is_over else 1.0 - base_probability)
-                odds = float(outcome.get("odds", 0))
+                try:
+                    probability = float(base_probability if is_over else 1.0 - base_probability)
+                except (TypeError, ValueError, OverflowError):
+                    continue
+                if not math.isfinite(probability) or not 0.0 < probability < 1.0:
+                    research.append({
+                        "event_id": fixture.get("event_id"),
+                        "market_id": market.get("market_id"),
+                        "outcome_id": outcome.get("outcome_id"),
+                        "selection": label,
+                        "blocked_reason": "Independent model probability is missing, non-finite, or outside (0, 1).",
+                    })
+                    continue
+                try:
+                    odds = float(outcome.get("odds", 0))
+                except (TypeError, ValueError, OverflowError):
+                    odds = float("nan")
                 row = {
                     "event_id": fixture["event_id"],
                     "home_team": fixture.get("home"),
@@ -137,6 +153,14 @@ def scan(snapshot, model):
                 if not isinstance(gate, dict) or gate.get("passed") is not True:
                     row["blocked_reason"] = "Market-specific out-of-sample validation gate has not passed."
                     research.append(row)
+                    continue
+                if not math.isfinite(odds) or odds <= 1.0:
+                    row["blocked_reason"] = "Live decimal odds are missing, non-finite, or invalid."
+                    blocked.append(row)
+                    continue
+                if not row["event_id"] or not row["market_id"] or not row["outcome_id"]:
+                    row["blocked_reason"] = "Exact event, market, and outcome identifiers are required."
+                    blocked.append(row)
                     continue
                 if odds < MIN_ODDS or odds > MAX_ODDS:
                     row["blocked_reason"] = (
