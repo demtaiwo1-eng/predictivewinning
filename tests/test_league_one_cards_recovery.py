@@ -8,7 +8,8 @@ def audit():
 
 def registry(allowed=False):
     return {"competition_id":"ENG_3_league-one","market":"cards","sources":[{"source_id":"provider_x",
-      "machine_learning_training":allowed,"competition_coverage":["ENG_3_league-one"],"market_coverage":["cards"],
+      "machine_learning_training":allowed,"access_cost_usd":0,"subscription_required":False,
+      "payment_card_required":False,"paid_upgrade_required_for_scope":False,"competition_coverage":["ENG_3_league-one"],"market_coverage":["cards"],
       "license":"Written licence","license_evidence_url":"https://provider.example/permission",
       "source_url":"https://provider.example/data"}]}
 
@@ -32,4 +33,19 @@ def test_source_audit_zero_rows_is_reported():
 
 def test_wrong_market_scope_is_rejected():
     r=registry(True); r["sources"][0]["market_coverage"]=["results"]
+    assert permitted_sources(r)==[]
+
+
+def test_recovery_rejects_paid_or_unverified_sources():
+    r=registry(True)
+    r["sources"][0]["access_cost_usd"]=29.99
+    assert permitted_sources(r)==[]
+    r=registry(True)
+    r["sources"][0]["subscription_required"]=True
+    assert permitted_sources(r)==[]
+    r=registry(True)
+    r["sources"][0]["payment_card_required"]=True
+    assert permitted_sources(r)==[]
+    r=registry(True)
+    r["sources"][0]["paid_upgrade_required_for_scope"]=True
     assert permitted_sources(r)==[]
