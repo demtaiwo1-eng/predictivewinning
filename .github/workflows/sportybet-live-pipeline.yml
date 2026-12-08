@@ -18,6 +18,8 @@ on:
       - "predictivewinning/open_matchday_fixtures.py"
       - "scripts/audit_event_market_eligibility.py"
       - "scripts/sportybet_live_pipeline.py"
+      - "scripts/collect_multisport_fixtures.py"
+      - "tests/test_collect_multisport_fixtures.py"
       - "scripts/build_deep_odds_research.py"
       - "tests/test_deep_odds_research.py"
       - "scripts/scan_non_result_markets.py"
@@ -104,7 +106,7 @@ jobs:
         run: node --test tests/js/scanner-contract.test.mjs
       - name: Capture public fixtures and non-result markets
         run: python scripts/sportybet_live_pipeline.py --hours 168 --pages 100 --output data/sportybet-live-snapshot.json
-      - name: Run independent non-result market scanner
+      - name: Capture all discovered non-football sports as research-only fixtures\n        run: python scripts/collect_multisport_fixtures.py --snapshot data/sportybet-live-snapshot.json --hours 168 --pages 100\n      - name: Run independent non-result market scanner
         run: python scripts/scan_non_result_markets.py --output data/non-result-market-scan.json --approved-output data/model-approved-selections.json --snapshot data/sportybet-live-snapshot.json
       - name: Independently verify scanner output in Node.js
         run: node scripts/verify_scanner_contract.mjs --scan data/non-result-market-scan.json
