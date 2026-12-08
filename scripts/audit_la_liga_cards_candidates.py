@@ -27,6 +27,15 @@ MIN_TEST = 50
 MIN_CALIBRATION = 30
 
 
+def load_source_registry(path: Path) -> dict:
+    registry = json.loads(path.read_text(encoding="utf-8"))
+    if registry.get("competition") != "ESP_1_la-liga" or registry.get("market") != "cards_over_2_5":
+        raise ValueError("La Liga cards source registry has the wrong competition or market scope.")
+    if registry.get("registry_version") != 1 or not isinstance(registry.get("sources"), list):
+        raise ValueError("La Liga cards source registry version or source list is invalid.")
+    return registry
+
+
 def _count(value: str) -> bool:
     try:
         n = float(value)
@@ -83,11 +92,14 @@ def _split(rows: list[dict]) -> dict:
         "calibration_negative": negative,
     }
 
-def audit_archive(archive_path: Path, as_of: date | None = None, source_commit: str | None = None) -> dict:
+def audit_archive(archive_path: Path, as_of: date | None = None, source_commit: str | None = None, registry_path: Path | None = None) -> dict:
     as_of = as_of or datetime.now(timezone.utc).date()
     if source_commit is not None and not re.fullmatch(r"[0-9a-f]{40}", source_commit):
         raise ValueError("source_commit must be a full 40-character Git commit SHA.")
     digest = hashlib.sha256(archive_path.read_bytes()).hexdigest()
+    registry_path = registry_path or Path("docs/la-liga-cards-source-registry.json")
+    registry = load_source_registry(registry_path)
+    registry_digest = hashlib.sha256(registry_path.read_bytes()).hexdigest()
     by_season: dict[str, list[dict]] = {}
     with zipfile.ZipFile(archive_path) as archive:
         names = sorted(
@@ -167,6 +179,9 @@ def audit_archive(archive_path: Path, as_of: date | None = None, source_commit: 
         "source_disclaimer": "https://github.com/oladeeayo/open-matchday/blob/master/DISCLAIMER.md",
         "archive_sha256": digest,
         "source_commit_sha": source_commit,
+        "source_registry": str(registry_path),
+        "source_registry_sha256": registry_digest,
+        "open_matchday_rights_status": next((s.get("rights_status") for s in registry["sources"] if s.get("source_id") == "open_matchday_compilation"), "not_registered"),
         "as_of_date_utc": as_of.isoformat(),
         "seasons": seasons,
         "complete_card_candidate_matches": total_candidates,
@@ -191,8 +206,9 @@ def main() -> None:
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--as-of-date", type=date.fromisoformat)
     parser.add_argument("--source-commit", help="Immutable 40-character upstream commit SHA")
+    parser.add_argument("--registry", type=Path, default=Path("docs/la-liga-cards-source-registry.json"))
     args = parser.parse_args()
-    report = audit_archive(args.archive, args.as_of_date, args.source_commit)
+    report = audit_archive(args.archive, args.as_of_date, args.source_commit, args.registry)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
