@@ -106,20 +106,20 @@ def test_import_tree_preserves_world_and_england_source_attribution(tmp_path: Pa
     england.mkdir()
     world.mkdir()
     (england / "league-one.txt").write_text(
-        "= English League One 2024/2025\\n"
-        "# Date Mon Aug 01 2024 - Sat May 31 2025 (303d)\\n"
-        "# Teams 2\\n# Matches 1\\n"
-        "» Matchday 1\\n"
-        "10.08.\\n"
-        " 15:00 Alpha FC v Beta FC 2-1 (1-0)\\n",
+        "= English League One 2024/2025\n"
+        "# Date Mon Aug 01 2024 - Sat May 31 2025 (303d)\n"
+        "# Teams 2\n# Matches 1\n"
+        "» Matchday 1\n"
+        "10.08.\n"
+        " 15:00 Alpha FC v Beta FC 2-1 (1-0)\n",
         encoding="utf-8",
     )
     (world / "international.txt").write_text(
-        "= International Friendly 2024\\n"
-        "# Date Mon Jan 01 2024 - Tue Dec 31 2024 (365d)\\n"
-        "# Teams 2\\n# Matches 1\\n"
-        "12.03.\\n"
-        " 18:00 Gamma FC v Delta FC 1-1 (0-1)\\n",
+        "= International Friendly 2024\n"
+        "# Date Mon Jan 01 2024 - Tue Dec 31 2024 (365d)\n"
+        "# Teams 2\n# Matches 1\n"
+        "12.03.\n"
+        " 18:00 Gamma FC v Delta FC 1-1 (0-1)\n",
         encoding="utf-8",
     )
     rows, coverage = import_tree(tmp_path)
