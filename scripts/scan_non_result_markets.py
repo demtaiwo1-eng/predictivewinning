@@ -19,8 +19,8 @@ if str(ROOT) not in sys.path:
 from predictivewinning.independent_event_model import IndependentEventModel
 from predictivewinning.sportybet import SportyBetClient, SportyBetError
 
-MIN_ODDS = 2.80
-MAX_ODDS = 3.60
+MIN_ODDS = 1.50
+MAX_ODDS = 6.00
 SELECTION_LIMIT = 12
 def _capture_time(snapshot):
     raw = snapshot.get("captured_at")
