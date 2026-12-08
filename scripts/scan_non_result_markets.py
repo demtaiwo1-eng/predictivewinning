@@ -66,11 +66,22 @@ def scan(snapshot, model):
     captured_at = _capture_time(snapshot)
     now = datetime.now(timezone.utc)
     snapshot_age_seconds = (now - captured_at).total_seconds() if captured_at else None
-    freshness_error = (
-        "Fixture/odds snapshot is missing, more than 15 minutes old, or timestamped in the future."
-        if captured_at is None or snapshot_age_seconds < -60 or snapshot_age_seconds > 900
-        else None
-    )
+    if captured_at is None:
+        raw_capture = snapshot.get("captured_at")
+        try:
+            parsed_capture = datetime.fromisoformat(raw_capture.replace("Z", "+00:00")) if isinstance(raw_capture, str) else None
+        except ValueError:
+            parsed_capture = None
+        if parsed_capture is not None and (parsed_capture.tzinfo is None or parsed_capture.utcoffset() is None):
+            freshness_error = "Fixture/odds snapshot timestamp is timezone-naive."
+        else:
+            freshness_error = "Fixture/odds snapshot timestamp is missing or invalid."
+    elif snapshot_age_seconds < -60:
+        freshness_error = "Fixture/odds snapshot timestamp is in the future."
+    elif snapshot_age_seconds > 900:
+        freshness_error = "Fixture/odds snapshot is more than 15 minutes old."
+    else:
+        freshness_error = None
     if freshness_error:
         return {
             "source": snapshot.get("source"), "captured_at": snapshot.get("captured_at"),
@@ -83,7 +94,7 @@ def scan(snapshot, model):
             "selection_strategy": "Full fixture set; chronological UTC kickoff order",
             "freshness_error": freshness_error,
             "snapshot_age_seconds": snapshot_age_seconds,
-            "booking_code": None, "booking_status": "Not requested; snapshot failed the 15-minute freshness gate.",
+            "booking_code": None, "booking_status": f"Not requested; {freshness_error}",
         }
     for fixture in snapshot.get("fixtures", []):
         kickoff_at = _kickoff_time(fixture)
@@ -198,6 +209,8 @@ def scan(snapshot, model):
         "captured_at": snapshot.get("captured_at"),
         "fixture_count": snapshot.get("fixture_count"),
         "source_error": snapshot.get("feed_error"),
+        "freshness_error": None,
+        "snapshot_age_seconds": snapshot_age_seconds,
         "minimum_odds": MIN_ODDS,
         "maximum_odds": MAX_ODDS,
         "selection_limit": SELECTION_LIMIT,
