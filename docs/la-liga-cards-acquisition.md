@@ -1,6 +1,6 @@
 # La Liga cards Over 2.5 — source acquisition and admission
 
-## Current model gap
+## Pre-quarantine candidate-model gap
 
 The latest independent-event model artifact reports for `ESP_1_la-liga`:
 
@@ -11,7 +11,11 @@ The latest independent-event model artifact reports for `ESP_1_la-liga`:
 - ECE 0.032983 (limit 0.05)
 - Latest labelled date 2026-12-07
 
-The configured quality comparisons currently pass; sample size and calibration count do not. These figures are not live-market approval.
+The configured quality comparisons on that pre-quarantine candidate model passed; sample size and calibration count did not. Those labels were not admitted to the current model because field-level source and upstream ML rights were not verified. These figures are acquisition diagnostics, not live-market approval.
+
+## Current model state after quarantine
+
+The latest refresh quarantined all 151 La Liga card candidate rows before model training. The current model therefore has **0 admitted La Liga card labels, 0 calibration matches and 0 untouched test matches** for cards. The La Liga `cards_over_2_5` gate is false with the reason `no independently labelled market history`. This is intentional fail-closed behaviour until written source permission is verified.
 
 ## Candidate data source review
 
