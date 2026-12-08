@@ -41,3 +41,30 @@ No model gate or approval threshold is changed.
 - No stake entry, wager placement, share-code creation, or cash-out
 - No stealth, proxy rotation, CAPTCHA bypass, or fingerprint evasion
 - If the page structure changes or is blocked, the collector fails closed
+
+
+## Current capture limitation
+
+The initial public-page observation was imported after a rendered public scrape
+returned ten visible code cards and their fold counts. The page also displayed
+a data-loading warning, so odds, selections, and settled outcomes were not
+reliably available. Profile handles and follower counts were discarded.
+
+The GitHub-hosted Chromium runner currently renders the Code Hub shell but
+receives zero card records from the feed. The scheduled job has therefore been
+disabled rather than creating empty or misleading training data. The workflow
+is manual-only until the public card feed can be read reliably from that
+environment.
+
+To import a saved public page text export without browser automation:
+
+```bash
+python scripts/sportybet_code_hub.py \
+  --input-text /path/to/code-hub-page.txt \
+  --source-url https://www.sportybet.com/ng/m/code-hub/codes?category=featured \
+  --output data/sportybet-code-hub.json \
+  --history data/sportybet-code-hub-history.jsonl
+```
+
+This importer preserves only visible card metadata. It does not infer missing
+odds, selections, placed-bet status, or outcomes.
