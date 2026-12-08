@@ -130,6 +130,7 @@ def _strict_frozen_holdout(rows):
 def audit(input_path: Path, today: date | None = None) -> dict:
     today = today or date.today()
     season_counts = defaultdict(Counter)
+    season_fixture_identities = defaultdict(set)
     rejected = Counter()
     accepted = {}
     accepted_sources = defaultdict(set)
@@ -171,6 +172,10 @@ def audit(input_path: Path, today: date | None = None) -> dict:
             if not home or not away or home.casefold() == away.casefold():
                 rejected["invalid_team_identity"] += 1
                 continue
+            season_fixture_identities[competition].add((
+                match_date.isoformat(), " ".join(home.casefold().split()),
+                " ".join(away.casefold().split())
+            ))
             hg, ag = (row.get("home_goals") or "").strip(), (row.get("away_goals") or "").strip()
             if not hg or not ag:
                 season_counts[competition]["unlabelled_fixtures"] += 1
@@ -256,16 +261,20 @@ def audit(input_path: Path, today: date | None = None) -> dict:
         if latest_season and _season_window(latest_season)[0] <= date.fromisoformat(r["date"]) <= _season_window(latest_season)[1]
     ]
     latest_season_label_date = max(latest_season_labels, default=None)
-    latest_in_window_fixtures = (
+    latest_in_window_fixture_rows = (
         latest_season_rows.get("fixture_rows", 0) -
         latest_season_rows.get("out_of_season_rows", 0)
     )
+    latest_fixture_identity_count = len(season_fixture_identities.get(latest_season, set()))
     latest_labelled_fixtures = latest_season_rows.get("labelled_unique_fixtures", 0)
+    schedule_reconciliation_status = "blocked_no_independent_authoritative_fixture_schedule"
     season_complete = bool(
         latest_window and latest_season_label_date and
         latest_season_label_date >= latest_window[1] and
-        latest_in_window_fixtures >= 552 and latest_labelled_fixtures >= 552
+        latest_fixture_identity_count == 552 and latest_labelled_fixtures == 552 and
+        not quarantined_conflicts and schedule_reconciliation_status == "verified"
     )
+    latest_in_window_fixtures = latest_fixture_identity_count
     # The model gates can pass on a historical split, but the competition feed
     # remains blocked if the most recent season is materially incomplete.
     overall_pass = gate_report["status"] == "approved" and season_complete
@@ -288,9 +297,12 @@ def audit(input_path: Path, today: date | None = None) -> dict:
         } if latest_window else None,
         "latest_season_latest_label_date": latest_season_label_date.isoformat() if latest_season_label_date else None,
         "latest_season_expected_fixtures": 552 if latest_season else None,
+        "latest_season_in_window_fixture_rows": latest_in_window_fixture_rows,
         "latest_season_in_window_fixtures": latest_in_window_fixtures,
+        "latest_season_fixture_identity_count": latest_fixture_identity_count,
         "latest_season_labelled_fixtures": latest_labelled_fixtures,
-        "latest_season_fixture_coverage_ratio": round(latest_in_window_fixtures / 552, 4) if latest_season else None,
+        "schedule_reconciliation_status": schedule_reconciliation_status,
+        "latest_season_fixture_coverage_ratio": round(latest_fixture_identity_count / 552, 4) if latest_season else None,
         "latest_season_label_coverage_ratio": round(latest_labelled_fixtures / 552, 4) if latest_season else None,
         "latest_season_unlabelled_in_window": latest_season_rows.get("unlabelled_fixtures", 0),
         "latest_season_date_evidence_url": "https://www.efl.com/news/2026/march/24/sky-bet-efl-end-of-season-schedule--now-confirmed/" if latest_season == "English League One 2025/26" else None,
