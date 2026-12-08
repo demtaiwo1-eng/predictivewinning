@@ -41,6 +41,9 @@ def test_recovery_rejects_paid_or_unverified_sources():
     r["sources"][0]["access_cost_usd"]=29.99
     assert permitted_sources(r)==[]
     r=registry(True)
+    r["sources"][0]["access_cost_usd"]=False
+    assert permitted_sources(r)==[]
+    r=registry(True)
     r["sources"][0]["subscription_required"]=True
     assert permitted_sources(r)==[]
     r=registry(True)
