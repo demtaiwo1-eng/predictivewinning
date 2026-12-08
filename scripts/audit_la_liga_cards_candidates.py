@@ -25,6 +25,7 @@ COMPETITION_DIR = "ESP_1_la-liga"
 CARD_FIELDS = ("home_yellow", "away_yellow", "home_red", "away_red")
 MIN_TEST = 50
 MIN_CALIBRATION = 30
+TRAINING_FIELDS = ["date", "competition", "home_team", "away_team", "home_corners", "away_corners", "home_cards", "away_cards", "half_time_home_goals", "half_time_away_goals", "first5_goal", "cards_source_id", "cards_source_url", "cards_definition"]
 
 
 def load_source_registry(path: Path) -> dict:
@@ -92,7 +93,7 @@ def _split(rows: list[dict]) -> dict:
         "calibration_negative": negative,
     }
 
-def audit_archive(archive_path: Path, as_of: date | None = None, source_commit: str | None = None, registry_path: Path | None = None) -> dict:
+def audit_archive(archive_path: Path, as_of: date | None = None, source_commit: str | None = None, registry_path: Path | None = None, training_output: Path | None = None) -> dict:
     as_of = as_of or datetime.now(timezone.utc).date()
     if source_commit is not None and not re.fullmatch(r"[0-9a-f]{40}", source_commit):
         raise ValueError("source_commit must be a full 40-character Git commit SHA.")
@@ -139,6 +140,7 @@ def audit_archive(archive_path: Path, as_of: date | None = None, source_commit: 
             by_season[season] = rows
 
     seasons = {}
+    admitted_training_rows = []
     for season, rows in sorted(by_season.items()):
         seen = set()
         unique = []
@@ -153,8 +155,40 @@ def audit_archive(archive_path: Path, as_of: date | None = None, source_commit: 
             unique.append(row)
         split = _split(unique)
         provider_counts = Counter(r["row_provider"] for r in unique)
+        season_admitted = []
+        for row in unique:
+            mapping = registry.get("row_provider_mappings", {}).get(row["row_provider"], {})
+            source_id = mapping.get("cards_source_id")
+            source = next((s for s in registry["sources"] if s.get("source_id") == source_id), None)
+            permission_verified = bool(
+                mapping.get("field_level_source_verified") is True
+                and str(mapping.get("evidence_url") or "").strip()
+                and source
+                and source.get("rights_status") == "verified_written_permission"
+                and source.get("machine_learning_training") is True
+                and source.get("derived_model_deployment") is True
+                and source.get("competition") == "ESP_1_la-liga"
+                and source.get("market") == "cards_over_2_5"
+                and source.get("card_definition") == "yellow_plus_red"
+                and str(source.get("permission_evidence_url") or "").strip()
+                and str(source.get("source_url") or "").strip()
+                and str(source.get("license") or "").strip()
+            )
+            if permission_verified:
+                season_admitted.append({
+                    "date": row["date"], "competition": "ESP_1_la-liga",
+                    "home_team": row["home"], "away_team": row["away"],
+                    "home_corners": "", "away_corners": "",
+                    "home_cards": row["home_cards"], "away_cards": row["away_cards"],
+                    "half_time_home_goals": "", "half_time_away_goals": "",
+                    "first5_goal": "", "cards_source_id": source_id,
+                    "cards_source_url": source["source_url"],
+                    "cards_definition": "yellow_plus_red",
+                })
+        admitted_training_rows.extend(season_admitted)
         seasons[season] = {
             "complete_card_candidate_matches": len(unique),
+            "admitted_training_matches": len(season_admitted),
             "duplicate_rows": duplicate_count,
             "row_provider_counts": dict(sorted(provider_counts.items())),
             **split,
@@ -166,6 +200,12 @@ def audit_archive(archive_path: Path, as_of: date | None = None, source_commit: 
             "admission_status": "blocked_unverified_field_level_source_and_upstream_rights",
         }
 
+    if training_output is not None:
+        training_output.parent.mkdir(parents=True, exist_ok=True)
+        with training_output.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=TRAINING_FIELDS)
+            writer.writeheader()
+            writer.writerows(admitted_training_rows)
     total_candidates = sum(v["complete_card_candidate_matches"] for v in seasons.values())
     total_test = sum(v["candidate_test_matches"] for v in seasons.values())
     total_cal = sum(v["candidate_calibration_matches"] for v in seasons.values())
@@ -187,8 +227,9 @@ def audit_archive(archive_path: Path, as_of: date | None = None, source_commit: 
         "complete_card_candidate_matches": total_candidates,
         "candidate_test_matches_sum_not_a_combined_holdout": total_test,
         "candidate_calibration_matches_sum_not_a_combined_calibration": total_cal,
-        "admitted_training_matches": 0,
-        "admission_status": "blocked_unverified_field_level_source_and_upstream_rights",
+        "admitted_training_matches": len(admitted_training_rows),
+        "admission_status": "admitted_from_verified_source" if admitted_training_rows else "blocked_unverified_field_level_source_and_upstream_rights",
+        "training_output": str(training_output) if training_output is not None else None,
         "blocking_reasons": [
             "The source column identifies the winning provider for the whole match row, not the exact provider of the card fields.",
             "The dataset disclaimer says underlying provider terms remain applicable.",
@@ -207,8 +248,9 @@ def main() -> None:
     parser.add_argument("--as-of-date", type=date.fromisoformat)
     parser.add_argument("--source-commit", help="Immutable 40-character upstream commit SHA")
     parser.add_argument("--registry", type=Path, default=Path("docs/la-liga-cards-source-registry.json"))
+    parser.add_argument("--training-output", type=Path, help="CSV of labels admitted only by verified source permissions")
     args = parser.parse_args()
-    report = audit_archive(args.archive, args.as_of_date, args.source_commit, args.registry)
+    report = audit_archive(args.archive, args.as_of_date, args.source_commit, args.registry, args.training_output)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
