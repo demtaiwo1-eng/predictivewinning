@@ -45,6 +45,7 @@ def test_chronological_backtest_and_market_metrics():
     assert metrics["first5_goal_yes_no"]["training_base_rate_baseline"]["count"] > 0
     assert metrics["first5_goal_yes_no"]["calibration_sample_count"] >= 30
     assert metrics["first5_goal_yes_no"]["deployment_gate"]["first5_goal"] is False
+    assert metrics["corners_over_8_5"]["deployment_gate"]["sport_id"] == "sr:sport:1"
     assert "historical data is older than 365 days" in metrics["first5_goal_yes_no"]["deployment_gate"]["reasons"]
 
 def test_artifact_round_trip():
