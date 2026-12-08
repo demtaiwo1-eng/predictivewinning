@@ -144,7 +144,10 @@ def test_global_limit_and_kickoff_order_are_applied_across_hours():
     assert [row["event_id"] for row in report["approved_selections"]] == [
         f"event-{index:02d}" for index in range(12)
     ]
-    assert report["selection_strategy"].startswith("Africa/Lagos")
+    assert report["selection_strategy"] == "Full fixture set; chronological UTC kickoff order"
+    assert "hourly_qualification_counts" not in report
+    assert "kickoff_hour_lagos" not in report["approved_selections"][0]
+    assert report["approved_selections"][0]["kickoff_utc"].endswith("+00:00")
 
 
 def test_past_fixtures_are_excluded_from_approval():
