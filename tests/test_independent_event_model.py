@@ -59,9 +59,7 @@ def test_artifact_round_trip():
 
 def test_loader_requires_competition_and_event_labels(tmp_path):
     p=tmp_path/"bad.csv"
-    p.write_text("date,home_team,away_team
-2024-01-01,A,B
-",encoding="utf-8")
+    p.write_text("date,home_team,away_team\n2024-01-01,A,B\n",encoding="utf-8")
     with pytest.raises(ValueError,match="Missing required columns"):
         load_event_matches(p)
 
@@ -209,40 +207,31 @@ def test_platt_calibrator_rejects_non_binary_labels_and_sparse_samples():
 
 def test_loader_rejects_fractional_event_counts_instead_of_silently_treating_them_as_counts(tmp_path):
     p=tmp_path/"fractional.csv"
-    header="date,competition,home_team,away_team,home_corners,away_corners,home_cards,away_cards,half_time_home_goals,half_time_away_goals,first5_goal
-"
+    header="date,competition,home_team,away_team,home_corners,away_corners,home_cards,away_cards,half_time_home_goals,half_time_away_goals,first5_goal\n"
     rows=[]
     for i in range(200):
         rows.append(f"2024-01-{(i%28)+1:02d},League A,A{i},B{i},5.5,4,1,0,0,0,0")
-    p.write_text(header+"
-".join(rows)+"
-",encoding="utf-8")
+    p.write_text(header+"\n".join(rows)+"\n",encoding="utf-8")
     with pytest.raises(ValueError,match="whole-number count"):
         load_event_matches(p)
 
 
 def test_loader_rejects_non_binary_first5_labels_without_integer_truncation(tmp_path):
     p=tmp_path/"bad-first5.csv"
-    header="date,competition,home_team,away_team,first5_goal
-"
+    header="date,competition,home_team,away_team,first5_goal\n"
     rows=[f"2024-01-{(i%28)+1:02d},League A,A{i},B{i},0" for i in range(199)]
     rows.append("2024-02-01,League A,Alpha,Beta,0.5")
-    p.write_text(header+"
-".join(rows)+"
-",encoding="utf-8")
+    p.write_text(header+"\n".join(rows)+"\n",encoding="utf-8")
     with pytest.raises(ValueError,match="exactly 0 or 1"):
         load_event_matches(p)
 
 
 def test_loader_rejects_duplicate_match_rows_even_when_team_case_differs(tmp_path):
     p=tmp_path/"duplicates.csv"
-    header="date,competition,home_team,away_team,first5_goal
-"
+    header="date,competition,home_team,away_team,first5_goal\n"
     rows=[f"2024-01-{(i%28)+1:02d},League A,A{i},B{i},0" for i in range(199)]
     rows.append("2024-01-01, league a , a0 , b0 ,0")
-    p.write_text(header+"
-".join(rows)+"
-",encoding="utf-8")
+    p.write_text(header+"\n".join(rows)+"\n",encoding="utf-8")
     with pytest.raises(ValueError,match="Duplicate match identity"):
         load_event_matches(p)
 
