@@ -106,7 +106,9 @@ jobs:
         run: node --test tests/js/scanner-contract.test.mjs
       - name: Capture public fixtures and non-result markets
         run: python scripts/sportybet_live_pipeline.py --hours 168 --pages 100 --output data/sportybet-live-snapshot.json
-      - name: Capture all discovered non-football sports as research-only fixtures\n        run: python scripts/collect_multisport_fixtures.py --snapshot data/sportybet-live-snapshot.json --hours 168 --pages 100\n      - name: Run independent non-result market scanner
+      - name: Capture all discovered non-football sports as research-only fixtures
+        run: python scripts/collect_multisport_fixtures.py --snapshot data/sportybet-live-snapshot.json --hours 168 --pages 100
+      - name: Run independent non-result market scanner
         run: python scripts/scan_non_result_markets.py --output data/non-result-market-scan.json --approved-output data/model-approved-selections.json --snapshot data/sportybet-live-snapshot.json
       - name: Independently verify scanner output in Node.js
         run: node scripts/verify_scanner_contract.mjs --scan data/non-result-market-scan.json
@@ -200,7 +202,8 @@ jobs:
           SNAPSHOT="$(find artifacts -type f -name 'sportybet-live-snapshot.json' -print -quit)"
           SCAN="$(find artifacts -type f -name 'non-result-market-scan.json' -print -quit)"
           if [ -z "$SNAPSHOT" ] || [ -z "$SCAN" ]; then
-            printf '{"status":"upstream_artifact_missing","records":[],"errors":[]}\n' > data/sportybet-team-info.json
+            printf '{"status":"upstream_artifact_missing","records":[],"errors":[]}
+' > data/sportybet-team-info.json
             echo "Required live-feed artifact files were not found."
           else
             timeout 180s python scripts/collect_sportybet_team_info.py \
@@ -209,7 +212,8 @@ jobs:
               --max-fixtures 20 \
               --pause 0.2 || {
                 if [ ! -f data/sportybet-team-info.json ]; then
-                  printf '{"status":"collector_timeout_or_failed","records":[],"errors":[]}\n' > data/sportybet-team-info.json
+                  printf '{"status":"collector_timeout_or_failed","records":[],"errors":[]}
+' > data/sportybet-team-info.json
                 fi
               }
             python scripts/build_deep_odds_research.py \
