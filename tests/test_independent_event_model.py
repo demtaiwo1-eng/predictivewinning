@@ -233,3 +233,16 @@ def test_loader_rejects_duplicate_match_rows_even_when_team_case_differs(tmp_pat
     p.write_text(header+"\n".join(rows)+"\n",encoding="utf-8")
     with pytest.raises(ValueError,match="Duplicate match identity"):
         load_event_matches(p)
+
+def test_loader_rejects_future_dated_rows_before_chronological_split(tmp_path):
+    from datetime import datetime, timedelta
+    p = tmp_path / "future.csv"
+    future = (datetime.now().date() + timedelta(days=2)).isoformat()
+    p.write_text(
+        "date,competition,home_team,away_team,home_corners,away_corners\\n"
+        f"{future},League A,Alpha,Beta,5,4\\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="Future-dated match row"):
+        load_event_matches(p)
+
