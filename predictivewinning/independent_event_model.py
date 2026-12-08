@@ -471,7 +471,7 @@ def train_event_model(rows, decay=0.94, shrinkage=5.0):
                 elif market_age_days > 365:
                     reasons.append("historical data is older than 365 days")
                 gate={
-                    "passed":not reasons,"market_key":key,"test_matches":calibrated_metrics.get("count",0),
+                    "passed":not reasons,"sport_id":"sr:sport:1","market_key":key,"test_matches":calibrated_metrics.get("count",0),
                     "calibration_matches":len(cal_ps),"brier":calibrated_metrics.get("brier"),
                     "baseline_brier":baseline.get("brier"),"log_loss":calibrated_metrics.get("log_loss"),
                     "baseline_log_loss":baseline.get("log_loss"),"ece":calibrated_metrics.get("ece_10_bins"),
