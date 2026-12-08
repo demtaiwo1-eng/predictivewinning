@@ -1,35 +1,28 @@
 # Cash-out evaluation
 
-The SportyBet public fixture adapter cannot see a user's private betslip,
-account-specific cash-out offer, or cash-out availability. The provider does
-not publish a supported third-party API for these private account actions.
-The project must not invent a cash-out endpoint or infer an offer from public
-match odds.
+The SportyBet public fixture adapter does not expose private betslips or
+account-specific cash-out offers. This evaluator therefore requires a genuine
+current offer copied/exported from the authorised SportyBet interface.
 
-The read-only evaluator accepts a fresh genuine offer exported or entered from
-the authorised SportyBet interface. It compares the offer with a theoretical
-hold value: potential return multiplied by the product of independently
-estimated probabilities for every remaining leg.
+It compares the live offer with estimated hold value:
+potential return multiplied by the independently validated joint probability
+that all unsettled selections win. A joint model is preferred for correlated
+selections. Multiplying per-leg probabilities is allowed only when the input
+explicitly asserts and validates independence.
 
-The evaluator requires a timestamp no older than 120 seconds, provider and
-ticket identification, independently validated probabilities, and a source
-reference. It reports whether the observed offer is above or below estimated
-hold value. It does not accept or execute a cash-out.
+An optional offer_history list tracks the highest cash-out amount previously
+observed for the same ticket. This is only a historical record: an old offer
+is not assumed to remain available. The current offer must be refreshed and
+must be no older than 120 seconds.
 
-Example input JSON fields:
-- provider: SportyBet
-- ticket_id: your ticket reference
-- observed_at: current ISO-8601 timestamp with timezone
-- cashout_offer: actual displayed offer
-- potential_return: displayed maximum return
-- remaining_leg_probabilities: independent probabilities, one per unsettled leg
-- probabilities_independently_validated: true only when validation exists
-- probability_source: report or model reference
+Required fields: provider, ticket_id, observed_at, cashout_offer,
+potential_return, probabilities_independently_validated, probability_source,
+and either joint_remaining_probability or remaining_leg_probabilities plus
+remaining_legs_independent=true.
 
-Run: python scripts/evaluate_cashout.py --input data/current-cashout-offer.json
+Optional offer_history entries contain observed_at, cashout_offer, and
+optionally ticket_id. Run:
+python scripts/evaluate_cashout.py --input data/current-cashout-offer.json
 
-The probability product assumes remaining legs are independent. Correlated
-legs require a validated joint probability model. The highest offer observed
-so far is not necessarily the highest offer SportyBet will ever make. Offers
-may fall or disappear while waiting. No strategy can guarantee the future
-maximum. Final acceptance remains manual in SportyBet.
+The evaluator is read-only. It never accepts a cash-out or places a wager.
+It cannot guarantee the future maximum: offers may fall or disappear.
