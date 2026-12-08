@@ -212,8 +212,7 @@ jobs:
               --max-fixtures 20 \
               --pause 0.2 || {
                 if [ ! -f data/sportybet-team-info.json ]; then
-                  printf '{"status":"collector_timeout_or_failed","records":[],"errors":[]}
-' > data/sportybet-team-info.json
+                  printf '{"status":"collector_timeout_or_failed","records":[],"errors":[]}\\n' > data/sportybet-team-info.json
                 fi
               }
             python scripts/build_deep_odds_research.py \
