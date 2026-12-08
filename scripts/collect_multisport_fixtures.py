@@ -188,8 +188,9 @@ def collect(client, snapshot: dict, hours: int = 168, page_size: int = 100,
     snapshot["fixtures"].extend(observations)
     snapshot["fixture_count"] = len(snapshot["fixtures"])
     snapshot["coverage_scope"] = (
-        "All discovered SportyBet sports queried within the 168-hour UTC window; "
-        "football uses its configured non-result market set; non-football market 18 "
+        "Discovered SportyBet sports queried within the 168-hour UTC window; if the "
+        "provider rate-limits a request, remaining sports are marked deferred. "
+        "Football uses its configured non-result market set; non-football market 18 "
         "is research-only and is not selection-ready."
     )
     snapshot["multi_sport_selection_ready_count"] = 0
