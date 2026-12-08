@@ -53,7 +53,7 @@ def test_rejects_event_market_labels_in_goal_only_pipeline(tmp_path: Path):
     (tmp_path / "registry.json").write_text(json.dumps(registry))
     (tmp_path / "provenance.json").write_text(json.dumps(provenance))
     source = tmp_path / "in.csv"
-    source.write_text("source_id,source_url,source_license,source_file,source_match_id,home_corners\nopenfootball/england,https://github.com/openfootball/england,CC0-1.0,england.txt,england.txt:1,4\n")
+    source.write_text("date,source_id,source_url,source_license,source_file,source_match_id,home_corners\n2025-08-01,openfootball/england,https://github.com/openfootball/england,CC0-1.0,england.txt,england.txt:1,4\n")
     with pytest.raises(ValueError, match="Disallowed event label"):
         stamp(source, tmp_path / "out.csv", tmp_path / "provenance.json", tmp_path / "registry.json")
 
