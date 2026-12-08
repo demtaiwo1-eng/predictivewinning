@@ -21,6 +21,8 @@ on:
       - "scripts/build_deep_odds_research.py"
       - "tests/test_deep_odds_research.py"
       - "scripts/scan_non_result_markets.py"
+      - "scripts/verify_scanner_contract.mjs"
+      - "tests/js/scanner-contract.test.mjs"
       - "scripts/validate_market_prices.py"
       - "scripts/publish_prediction_research.py"
       - "predictivewinning/espn_fixtures.py"
@@ -78,13 +80,20 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - run: pip install -r requirements.txt
-      - name: Run tests
+      - name: Run Python tests
         run: pytest -q
+      - name: Run independent Node.js contract tests
+        run: node --test tests/js/scanner-contract.test.mjs
       - name: Capture public fixtures and non-result markets
         run: python scripts/sportybet_live_pipeline.py --hours 168 --pages 100 --output data/sportybet-live-snapshot.json
       - name: Run independent non-result market scanner
         run: python scripts/scan_non_result_markets.py --output data/non-result-market-scan.json --approved-output data/model-approved-selections.json --snapshot data/sportybet-live-snapshot.json
+      - name: Independently verify scanner output in Node.js
+        run: node scripts/verify_scanner_contract.mjs --scan data/non-result-market-scan.json
       - name: Build 1.50–6.00 deep-odds discovery with market consensus and opposing model analysis
         run: python scripts/build_deep_odds_research.py --snapshot data/sportybet-live-snapshot.json --model-scan data/non-result-market-scan.json --output data/deep-odds-research.json
       - name: Reconcile exact SportyBet market IDs, outcomes and live prices
