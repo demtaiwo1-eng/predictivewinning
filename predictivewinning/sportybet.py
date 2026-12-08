@@ -80,9 +80,9 @@ class SportyBetClient:
                 raise SportyBetError("NETWORK_OR_PARSE_ERROR", str(exc)) from exc
         raise SportyBetError("NETWORK_ERROR", "SportyBet request failed.")
 
-    def get_fixtures(self, timeline_hours=720, max_pages=100, market_ids=None, page_size=100):
+    def get_fixtures(self, timeline_hours=168, max_pages=100, market_ids=None, page_size=100):
         market_ids = market_ids or NON_RESULT_MARKET_IDS
-        timeline_hours = max(12, min(int(timeline_hours), 720))
+        timeline_hours = max(12, min(int(timeline_hours), 168))
         fixtures, captured = [], datetime.now(timezone.utc).isoformat()
         page_size = max(20, min(int(page_size), 100))
         max_pages = max(1, min(int(max_pages), 100))
@@ -167,7 +167,7 @@ def validate_and_book(client, selections):
         return {"status": "validation_failed_no_booking_created",
                 "errors": ["A share slip must contain 1–12 selections."],
                 "wager_placed": False, "booking_code": None}
-    live = client.get_fixtures(timeline_hours=720, max_pages=100)
+    live = client.get_fixtures(timeline_hours=168, max_pages=100)
     now = int(time.time()*1000)
     by_id = {f["event_id"]:f for f in live["fixtures"]}
     errors, resolved, seen = [], [], set()
