@@ -129,3 +129,41 @@ def test_import_tree_preserves_world_and_england_source_attribution(tmp_path: Pa
     assert by_comp["English League One 2024/2025"]["source_url"] == "https://github.com/openfootball/england"
     assert "openfootball/england" in coverage["source_ids"]
     assert all(row["home_cards"] == "" and row["away_cards"] == "" for row in rows)
+
+
+
+def test_import_tree_preserves_england_json_source_and_url(tmp_path: Path):
+    england = tmp_path / "england" / "2025-26"
+    england.mkdir(parents=True)
+    payload = {"name": "League One 2025/26", "matches": [
+        {"date": "2025-08-02", "team1": "Alpha", "team2": "Beta",
+         "score": {"ft": [2, 1], "ht": [1, 0]}}
+    ]}
+    (england / "3-league1.json").write_text(json.dumps(payload), encoding="utf-8")
+    rows, coverage = import_tree(tmp_path)
+    assert len(rows) == 1
+    assert rows[0]["source_id"] == "openfootball/england"
+    assert rows[0]["source_url"] == "https://github.com/openfootball/england"
+    assert coverage["source_ids"] == ["openfootball/england"]
+
+
+def test_parses_current_football_txt_month_day_headers_with_explicit_season_range(tmp_path: Path):
+    from scripts.import_openfootball_cc0 import parse_football_txt
+
+    source = tmp_path / "2025-26" / "3-league1.txt"
+    source.parent.mkdir(parents=True)
+    source.write_text(
+        "= League One 2025/26\\n"
+        "# Date Fri Aug/01 2025 - Sun May/31 2026 (303d)\\n"
+        "▪ Matchday 1\\n"
+        "Fri Aug 01\\n"
+        " 19:45 Alpha FC v Beta FC 2-1 (1-0)\\n"
+        "Sat Aug 02\\n"
+        " 15:00 Gamma FC v Delta FC 0-0\\n",
+        encoding="utf-8",
+    )
+    rows = parse_football_txt(source, source_id="openfootball/england")
+    assert [r["date"] for r in rows] == ["2025-08-01", "2025-08-02"]
+    assert rows[0]["home_goals"] == 2
+    assert rows[0]["half_time_home_goals"] == 1
+    assert all(r["source_id"] == "openfootball/england" for r in rows)
