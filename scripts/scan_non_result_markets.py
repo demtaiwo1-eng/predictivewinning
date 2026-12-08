@@ -10,7 +10,7 @@ import math
 import re
 import sys
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -88,7 +88,7 @@ def scan(snapshot, model):
     for fixture in snapshot.get("fixtures", []):
         kickoff_at = _kickoff_time(fixture)
         if (not fixture.get("event_id") or kickoff_at is None or kickoff_at < captured_at
-                or kickoff_at > captured_at + __import__("datetime").timedelta(hours=168)
+                or kickoff_at > captured_at + timedelta(hours=168)
                 or fixture.get("sport_id") != "sr:sport:1"):
             continue
         for market in fixture.get("markets", []):
