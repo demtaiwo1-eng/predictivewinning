@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Audit recent La Liga card-label candidates without admitting unlicensed data.
+
+The open-matchday CSV exposes a row-level winning-provider field, not a
+field-level source for yellow/red card statistics. Its disclaimer also leaves
+upstream provider terms in force. This script therefore counts complete
+candidate labels for acquisition planning but never writes training rows or
+marks the candidates eligible.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+import math
+import re
+import zipfile
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+COMPETITION_DIR = "ESP_1_la-liga"
+CARD_FIELDS = ("home_yellow", "away_yellow", "home_red", "away_red")
+MIN_TEST = 50
+MIN_CALIBRATION = 30
+
+
+def _count(value: str) -> bool:
+    try:
+        n = float(value)
+        return math.isfinite(n) and n >= 0 and n.is_integer()
+    except (TypeError, ValueError):
+        return False
+
+
+def _split(rows: list[dict]) -> dict:
+    dates = sorted({r["date"] for r in rows})
+    if len(dates) < 30:
+        return {
+            "train_matches": 0, "calibration_matches": 0, "test_matches": 0,
+            "train_end_exclusive": None, "calibration_end_exclusive": None,
+            "test_start": None,
+        }
+    train_end = dates[int(0.60 * len(dates))]
+    test_start = dates[int(0.80 * len(dates))]
+    train = [r for r in rows if r["date"] < train_end]
+    calibration = [r for r in rows if train_end <= r["date"] < test_start]
+    test = [r for r in rows if r["date"] >= test_start]
+    return {
+        "train_matches": len(train),
+        "calibration_matches": len(calibration),
+        "test_matches": len(test),
+        "train_end_exclusive": train_end,
+        "calibration_end_exclusive": test_start,
+        "test_start": test_start,
+    }
+
+
+def audit_archive(archive_path: Path, as_of: date | None = None) -> dict:
+    as_of = as_of or date.today()
+    digest = hashlib.sha256(archive_path.read_bytes()).hexdigest()
+    by_season: dict[str, list[dict]] = {}
+    with zipfile.ZipFile(archive_path) as archive:
+        names = sorted(
+            n for n in archive.namelist()
+            if re.search(r"/data/ESP_1_la-liga/results_\\d{4}\\.csv$", n)
+        )
+        for name in names:
+            season = Path(name).stem.removeprefix("results_")
+            rows = []
+            with archive.open(name) as raw:
+                reader = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig", newline=""))
+                required = {"date", "home", "away", "source", *CARD_FIELDS}
+                missing = required - set(reader.fieldnames or [])
+                if missing:
+                    raise ValueError(f"{name} missing columns: {', '.join(sorted(missing))}")
+                for number, row in enumerate(reader, 2):
+                    match_date = str(row.get("date") or "").strip()
+                    try:
+                        parsed = date.fromisoformat(match_date)
+                    except ValueError:
+                        continue
+                    if parsed > as_of:
+                        continue
+                    if not str(row.get("home") or "").strip() or not str(row.get("away") or "").strip():
+                        continue
+                    if not all(_count(row.get(field, "")) for field in CARD_FIELDS):
+                        continue
+                    rows.append({
+                        "date": parsed.isoformat(),
+                        "home": row["home"].strip(),
+                        "away": row["away"].strip(),
+                        "row_provider": str(row.get("source") or "").strip() or "unknown",
+                        "csv_row": number,
+                    })
+            by_season[season] = rows
+
+    seasons = {}
+    for season, rows in sorted(by_season.items()):
+        seen = set()
+        unique = []
+        duplicate_count = 0
+        for row in rows:
+            key = (row["date"], " ".join(row["home"].casefold().split()),
+                   " ".join(row["away"].casefold().split()))
+            if key in seen:
+                duplicate_count += 1
+                continue
+            seen.add(key)
+            unique.append(row)
+        split = _split(unique)
+        provider_counts = Counter(r["row_provider"] for r in unique)
+        seasons[season] = {
+            "complete_card_candidate_matches": len(unique),
+            "duplicate_rows": duplicate_count,
+            "row_provider_counts": dict(sorted(provider_counts.items())),
+            **split,
+            "test_sample_gap": max(0, MIN_TEST - split["test_matches"]),
+            "calibration_sample_gap": max(0, MIN_CALIBRATION - split["calibration_matches"]),
+            "required_test_matches": MIN_TEST,
+            "required_calibration_matches": MIN_CALIBRATION,
+            "admitted_training_matches": 0,
+            "admission_status": "blocked_unverified_field_level_source_and_upstream_rights",
+        }
+
+    total_candidates = sum(v["complete_card_candidate_matches"] for v in seasons.values())
+    total_test = sum(v["test_matches"] for v in seasons.values())
+    total_cal = sum(v["calibration_matches"] for v in seasons.values())
+    return {
+        "report_version": 1,
+        "competition": "La Liga",
+        "competition_directory": COMPETITION_DIR,
+        "market": "cards_over_2_5",
+        "card_definition_candidate": "yellow_plus_red",
+        "source_repository": "https://github.com/oladeeayo/open-matchday",
+        "source_disclaimer": "https://github.com/oladeeayo/open-matchday/blob/master/DISCLAIMER.md",
+        "archive_sha256": digest,
+        "as_of_date_utc": as_of.isoformat(),
+        "seasons": seasons,
+        "complete_card_candidate_matches": total_candidates,
+        "candidate_test_matches_sum_not_a_combined_holdout": total_test,
+        "candidate_calibration_matches_sum_not_a_combined_calibration": total_cal,
+        "admitted_training_matches": 0,
+        "admission_status": "blocked_unverified_field_level_source_and_upstream_rights",
+        "blocking_reasons": [
+            "The source column identifies the winning provider for the whole match row, not the exact provider of the card fields.",
+            "The dataset disclaimer says underlying provider terms remain applicable.",
+            "No verified source-specific permission for La Liga card ML training and derived-model deployment is attached to each card label.",
+            "Yellow/red counting and second-yellow treatment must be reconciled with the target market settlement definition.",
+        ],
+        "model_gates_changed": False,
+        "note": "Candidate counts are acquisition diagnostics only. This report does not admit labels to model training and does not establish that a market is validated.",
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--archive", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--as-of-date", type=date.fromisoformat)
+    args = parser.parse_args()
+    report = audit_archive(args.archive, args.as_of_date)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()
