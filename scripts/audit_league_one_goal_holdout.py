@@ -22,7 +22,8 @@ from scripts.evaluate_goal_model_gates import evaluate as evaluate_goal_gates
 
 COMPETITION_RE = re.compile(r"^English League One (\d{4})/(\d{2})$")
 ALLOWED_SOURCES = {"openfootball/england", "openfootball/world", "openfootball/football.json"}
-SEASON_END = (5, 2)  # The regular League One season is expected to finish by May.
+SEASON_END = (5, 31)  # Broad historical window; season-specific final dates override this.
+SEASON_END_BY_START_YEAR = {2025: (5, 2)}  # EFL-confirmed 2025/26 regular-season final day.
 
 
 def _season_window(competition: str):
@@ -33,7 +34,7 @@ def _season_window(competition: str):
     end_suffix = int(match.group(2))
     if end_suffix != (start_year + 1) % 100:
         return None
-    return date(start_year, 8, 1), date(start_year + 1, *SEASON_END)
+    return date(start_year, 8, 1), date(start_year + 1, *SEASON_END_BY_START_YEAR.get(start_year, SEASON_END))
 
 
 def _identity(row):
@@ -138,7 +139,9 @@ def audit(input_path: Path, today: date | None = None) -> dict:
     latest_season_label_date = max(latest_season_labels, default=None)
     season_complete = bool(
         latest_window and latest_season_label_date and
-        latest_season_label_date >= latest_window[1] - __import__("datetime").timedelta(days=0)
+        latest_season_label_date >= latest_window[1] and
+        latest_season_rows.get("fixture_rows", 0) >= 552 and
+        latest_season_rows.get("labelled_unique_fixtures", 0) >= 552
     )
     # The model gates can pass on a historical split, but the competition feed
     # remains blocked if the most recent season is materially incomplete.
@@ -163,7 +166,7 @@ def audit(input_path: Path, today: date | None = None) -> dict:
         "latest_season_latest_label_date": latest_season_label_date.isoformat() if latest_season_label_date else None,
         "latest_season_complete": season_complete,
         "latest_season_warning": (
-            "Latest season does not contain a labelled match on or after its expected season end; "
+            "Latest season does not contain all 552 expected labelled fixtures through its expected regular-season end; "
             "the feed is incomplete or mislabelled and cannot support a current-season approval."
             if not season_complete else None
         ),
