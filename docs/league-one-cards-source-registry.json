@@ -1,5 +1,5 @@
 {
-  "registry_version": 1,
+  "registry_version": 2,
   "purpose": "Fail-closed provenance registry for England EFL League One card labels used in machine-learning training.",
   "competition_id": "ENG_3_league-one",
   "market": "cards",
@@ -23,7 +23,32 @@
       "subscription_required": null,
       "payment_card_required": null,
       "paid_upgrade_required_for_scope": null,
-      "cost_status": "not_verified"
+      "cost_status": "not_verified",
+      "admission_record": {
+        "permission_status": "not_verified",
+        "permission_basis": "none",
+        "permission_evidence_url": null,
+        "permission_scope": [
+          "ENG_3_league-one",
+          "cards",
+          "machine_learning_training",
+          "derived_model_deployment"
+        ],
+        "upstream_provenance_verified": false,
+        "upstream_providers": [
+          "Football-Data.co.uk",
+          "ESPN",
+          "FotMob",
+          "Soccerway",
+          "OpenLigaDB",
+          "fixturedownload"
+        ],
+        "zero_cost_verified": false,
+        "complete_observation_count": null,
+        "non_overlapping_observation_count": null,
+        "admission_decision": "blocked",
+        "notes": "Candidate only. Do not admit until every permission, provenance, exact-scope and zero-cost field is evidenced."
+      }
     },
     {
       "source_id": "football_data_co_uk",
@@ -43,7 +68,27 @@
       "subscription_required": null,
       "payment_card_required": null,
       "paid_upgrade_required_for_scope": null,
-      "cost_status": "not_verified"
+      "cost_status": "not_verified",
+      "admission_record": {
+        "permission_status": "not_verified",
+        "permission_basis": "none",
+        "permission_evidence_url": null,
+        "permission_scope": [
+          "ENG_3_league-one",
+          "cards",
+          "machine_learning_training",
+          "derived_model_deployment"
+        ],
+        "upstream_provenance_verified": false,
+        "upstream_providers": [
+          "Football-Data.co.uk"
+        ],
+        "zero_cost_verified": false,
+        "complete_observation_count": null,
+        "non_overlapping_observation_count": null,
+        "admission_decision": "blocked",
+        "notes": "Candidate only. Do not admit until every permission, provenance, exact-scope and zero-cost field is evidenced."
+      }
     },
     {
       "source_id": "pappalardo_wyscout_2019",
@@ -69,7 +114,27 @@
       "subscription_required": null,
       "payment_card_required": null,
       "paid_upgrade_required_for_scope": null,
-      "cost_status": "not_verified"
+      "cost_status": "not_verified",
+      "admission_record": {
+        "permission_status": "not_verified",
+        "permission_basis": "none",
+        "permission_evidence_url": null,
+        "permission_scope": [
+          "ENG_3_league-one",
+          "cards",
+          "machine_learning_training",
+          "derived_model_deployment"
+        ],
+        "upstream_provenance_verified": false,
+        "upstream_providers": [
+          "Wyscout"
+        ],
+        "zero_cost_verified": false,
+        "complete_observation_count": null,
+        "non_overlapping_observation_count": null,
+        "admission_decision": "blocked",
+        "notes": "Candidate only. Do not admit until every permission, provenance, exact-scope and zero-cost field is evidenced."
+      }
     },
     {
       "source_id": "sean_elvidge_england_results",
@@ -89,7 +154,27 @@
       "subscription_required": null,
       "payment_card_required": null,
       "paid_upgrade_required_for_scope": null,
-      "cost_status": "not_verified"
+      "cost_status": "not_verified",
+      "admission_record": {
+        "permission_status": "not_verified",
+        "permission_basis": "none",
+        "permission_evidence_url": null,
+        "permission_scope": [
+          "ENG_3_league-one",
+          "cards",
+          "machine_learning_training",
+          "derived_model_deployment"
+        ],
+        "upstream_provenance_verified": false,
+        "upstream_providers": [
+          "English Football League Results"
+        ],
+        "zero_cost_verified": false,
+        "complete_observation_count": null,
+        "non_overlapping_observation_count": null,
+        "admission_decision": "blocked",
+        "notes": "Candidate only. Do not admit until every permission, provenance, exact-scope and zero-cost field is evidenced."
+      }
     },
     {
       "source_id": "matchdaysync_public_downloads",
@@ -109,7 +194,27 @@
       "subscription_required": null,
       "payment_card_required": null,
       "paid_upgrade_required_for_scope": null,
-      "cost_status": "not_verified"
+      "cost_status": "not_verified",
+      "admission_record": {
+        "permission_status": "not_verified",
+        "permission_basis": "none",
+        "permission_evidence_url": null,
+        "permission_scope": [
+          "ENG_3_league-one",
+          "cards",
+          "machine_learning_training",
+          "derived_model_deployment"
+        ],
+        "upstream_provenance_verified": false,
+        "upstream_providers": [
+          "MatchDaySync upstream providers; unresolved"
+        ],
+        "zero_cost_verified": false,
+        "complete_observation_count": null,
+        "non_overlapping_observation_count": null,
+        "admission_decision": "blocked",
+        "notes": "Candidate only. Do not admit until every permission, provenance, exact-scope and zero-cost field is evidenced."
+      }
     },
     {
       "source_id": "footiqo_historical_database",
@@ -129,7 +234,27 @@
       "subscription_required": null,
       "payment_card_required": null,
       "paid_upgrade_required_for_scope": null,
-      "cost_status": "not_verified"
+      "cost_status": "not_verified",
+      "admission_record": {
+        "permission_status": "not_verified",
+        "permission_basis": "none",
+        "permission_evidence_url": null,
+        "permission_scope": [
+          "ENG_3_league-one",
+          "cards",
+          "machine_learning_training",
+          "derived_model_deployment"
+        ],
+        "upstream_provenance_verified": false,
+        "upstream_providers": [
+          "Footiqo upstream providers; unresolved"
+        ],
+        "zero_cost_verified": false,
+        "complete_observation_count": null,
+        "non_overlapping_observation_count": null,
+        "admission_decision": "blocked",
+        "notes": "Candidate only. Do not admit until every permission, provenance, exact-scope and zero-cost field is evidenced."
+      }
     },
     {
       "source_id": "written_provider_permission",
@@ -145,7 +270,27 @@
       "subscription_required": null,
       "payment_card_required": null,
       "paid_upgrade_required_for_scope": null,
-      "cost_status": "not_verified"
+      "cost_status": "not_verified",
+      "admission_record": {
+        "permission_status": "not_verified",
+        "permission_basis": "none",
+        "permission_evidence_url": null,
+        "permission_scope": [
+          "ENG_3_league-one",
+          "cards",
+          "machine_learning_training",
+          "derived_model_deployment"
+        ],
+        "upstream_provenance_verified": false,
+        "upstream_providers": [
+          "To be declared by provider"
+        ],
+        "zero_cost_verified": false,
+        "complete_observation_count": null,
+        "non_overlapping_observation_count": null,
+        "admission_decision": "blocked",
+        "notes": "Candidate only. Do not admit until every permission, provenance, exact-scope and zero-cost field is evidenced."
+      }
     }
   ],
   "guardrails": [
@@ -161,5 +306,27 @@
     "payment_card_required": false,
     "paid_upgrade_required_for_required_scope": false,
     "notes": "A source is ineligible unless all four zero-cost conditions are verified for the exact EFL League One aggregate-card dataset and required access period."
+  },
+  "admission_record_requirements": {
+    "permission_status": "verified",
+    "permission_basis": [
+      "written_permission",
+      "explicit_compatible_license"
+    ],
+    "permission_evidence_url": "Required; must point to the actual signed permission or licence text, not a general homepage.",
+    "permission_scope": [
+      "ENG_3_league-one",
+      "cards",
+      "machine_learning_training",
+      "derived_model_deployment"
+    ],
+    "upstream_provenance_verified": true,
+    "upstream_providers": "Non-empty list; identify every upstream source and verify rights through the chain.",
+    "zero_cost_verified": true,
+    "access_cost_usd": 0,
+    "subscription_required": false,
+    "payment_card_required": false,
+    "paid_upgrade_required_for_scope": false,
+    "observation_counting": "Complete labelled matches only; deduplicate by match date, home team and away team across all candidates before counting."
   }
 }
