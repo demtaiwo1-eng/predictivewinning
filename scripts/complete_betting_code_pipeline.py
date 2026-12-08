@@ -10,6 +10,7 @@ import argparse
 import json
 import subprocess
 import sys
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,6 +51,43 @@ def eligible_approved_selections(scan: dict, validation: dict) -> list[dict]:
     return result
 
 
+def summarize_live_model_coverage(snapshot: dict, scan: dict) -> dict:
+    """Expose whether validated market models actually overlap the current live fixtures."""
+    fixtures_by_competition = Counter(
+        str(row.get("league") or "Unknown")
+        for row in snapshot.get("fixtures", [])
+    )
+    estimates_by_competition = defaultdict(int)
+    passed_by_competition = defaultdict(int)
+    blocker_counts = Counter()
+    rows = list(scan.get("research_only", [])) + list(scan.get("approved_selections", []))
+    for row in rows:
+        competition = str(row.get("competition") or "Unknown")
+        gate = row.get("model_validation")
+        if not isinstance(gate, dict):
+            continue
+        estimates_by_competition[competition] += 1
+        if gate.get("passed") is True:
+            passed_by_competition[competition] += 1
+        else:
+            for reason in gate.get("reasons") or [row.get("blocked_reason", "model gate not passed")]:
+                blocker_counts[str(reason)] += 1
+    live_competitions = sorted(fixtures_by_competition)
+    validated_live_competitions = sorted(
+        competition for competition, count in passed_by_competition.items() if count > 0
+    )
+    return {
+        "live_competitions": live_competitions,
+        "live_fixture_counts_by_competition": dict(sorted(fixtures_by_competition.items())),
+        "model_estimates_by_competition": dict(sorted(estimates_by_competition.items())),
+        "validated_model_estimates_by_competition": dict(sorted(passed_by_competition.items())),
+        "validated_live_competitions": validated_live_competitions,
+        "validated_live_model_estimate_count": sum(passed_by_competition.values()),
+        "model_gate_blocker_counts": dict(blocker_counts.most_common()),
+        "has_validated_live_competition_overlap": bool(validated_live_competitions),
+    }
+
+
 def _write_json(path: str | Path, payload: dict) -> None:
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -70,6 +108,7 @@ def run(args) -> dict:
     exact_eligible = eligible_approved_selections(scan, validation)
     panel = review_selections(exact_eligible)
     eligible = panel["approved_selections"]
+    live_model_coverage = summarize_live_model_coverage(snapshot, scan)
 
     report = {
         "status": "research_complete_no_share_code_requested",
@@ -80,6 +119,7 @@ def run(args) -> dict:
         "independent_model_estimate_count": research.get("independent_model_estimate_count", 0),
         "unvalidated_model_estimate_count": research.get("unvalidated_model_estimate_count", 0),
         "bookmaker_consensus_only_count": research.get("market_consensus_only_count", 0),
+        "live_model_coverage": live_model_coverage,
         "scanner_approved_count": len(scan.get("approved_selections", [])),
         "exact_live_eligible_count": validation.get("eligible_selection_count", 0),
         "intersection_eligible_count": len(exact_eligible),
@@ -100,6 +140,10 @@ def run(args) -> dict:
     if not snapshot.get("fixtures"):
         report["status"] = "blocked_empty_live_fixture_snapshot"
         report["blockers"].append("No current fixtures were captured; stale data is not reused.")
+    if not live_model_coverage["has_validated_live_competition_overlap"]:
+        report["blockers"].append(
+            "No current SportyBet competition has a passing competition-specific independent model gate."
+        )
     if not exact_eligible:
         report["blockers"].append(
             "No selection passed both the independent model gate and exact live market/price reconciliation."
