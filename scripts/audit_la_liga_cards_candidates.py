@@ -65,7 +65,7 @@ def audit_archive(archive_path: Path, as_of: date | None = None) -> dict:
     with zipfile.ZipFile(archive_path) as archive:
         names = sorted(
             n for n in archive.namelist()
-            if re.search(r"/data/ESP_1_la-liga/results_\\d{4}\\.csv$", n)
+            if re.search(r"/data/ESP_1_la-liga/results_\d{4}\.csv$", n)
         )
         for name in names:
             season = Path(name).stem.removeprefix("results_")
