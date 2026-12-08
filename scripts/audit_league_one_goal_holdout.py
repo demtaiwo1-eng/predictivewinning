@@ -13,9 +13,12 @@ import csv
 import json
 import re
 import tempfile
+import sys
 from collections import Counter, defaultdict
 from datetime import date, datetime
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from predictivewinning.historical_model import load_matches, train_evaluate
 from scripts.evaluate_goal_model_gates import evaluate as evaluate_goal_gates
@@ -164,6 +167,7 @@ def audit(input_path: Path, today: date | None = None) -> dict:
             "start": latest_window[0].isoformat(), "end": latest_window[1].isoformat()
         } if latest_window else None,
         "latest_season_latest_label_date": latest_season_label_date.isoformat() if latest_season_label_date else None,
+        "latest_season_date_evidence_url": "https://www.efl.com/news/2026/march/24/sky-bet-efl-end-of-season-schedule--now-confirmed/" if latest_season == "English League One 2025/26" else None,
         "latest_season_complete": season_complete,
         "latest_season_warning": (
             "Latest season does not contain all 552 expected labelled fixtures through its expected regular-season end; "
