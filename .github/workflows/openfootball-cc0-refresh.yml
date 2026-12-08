@@ -86,6 +86,9 @@ jobs:
           Path("/tmp/openfootball/label-eligibility.json").write_text(json.dumps(counts, indent=2))
           print(json.dumps(counts, indent=2))
           PY
+      - name: Audit League One full-time goal chronological holdout
+        run: |
+          python scripts/audit_league_one_goal_holdout.py --input /tmp/openfootball/openfootball-cc0.csv --output /tmp/openfootball/league-one-goal-holdout.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -95,5 +98,6 @@ jobs:
             /tmp/openfootball/openfootball-cc0-coverage.json
             /tmp/openfootball/label-eligibility.json
             /tmp/openfootball/competition-market-coverage.json
+            /tmp/openfootball/league-one-goal-holdout.json
           if-no-files-found: ignore
           retention-days: 14
