@@ -246,8 +246,8 @@ def test_loader_quarantines_future_dated_rows_and_preserves_audit(tmp_path):
     future = (datetime.now().date() + timedelta(days=2)).isoformat()
     historical.append(f"{future},League A,FutureHome,FutureAway,5,4")
     p.write_text(
-        "date,competition,home_team,away_team,home_corners,away_corners\\n"
-        + "\\n".join(historical) + "\\n",
+        "date,competition,home_team,away_team,home_corners,away_corners\n"
+        + "\n".join(historical) + "\n",
         encoding="utf-8",
     )
     rows = load_event_matches(p, quarantine_path=quarantine)
