@@ -162,11 +162,17 @@ def capture(url: str, wait_seconds: int = 45) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default=DEFAULT_URL)
+    parser.add_argument("--input-text", type=Path,
+                        help="Parse a saved rendered Code Hub page export instead of launching Chrome.")
+    parser.add_argument("--source-url", default=DEFAULT_URL)
     parser.add_argument("--output", default="data/sportybet-code-hub.json")
     parser.add_argument("--history", default="data/sportybet-code-hub-history.jsonl")
     parser.add_argument("--wait-seconds", type=int, default=45)
     args = parser.parse_args()
-    result = capture(args.url, max(5, args.wait_seconds))
+    if args.input_text:
+        result = parse_code_hub_text(args.input_text.read_text(encoding="utf-8"), args.source_url)
+    else:
+        result = capture(args.url, max(5, args.wait_seconds))
     output = Path(args.output); output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
     appended = append_history(Path(args.history), result) if result["cards"] else False
