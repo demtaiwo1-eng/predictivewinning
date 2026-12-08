@@ -57,3 +57,39 @@ def test_application_dashboard_is_separate_from_public_landing_page():
     assert b"SPORTYBET BOOKING CODE" in dashboard.data
     assert landing.status_code == 200
     assert b"Live market research feed" not in landing.data
+
+
+
+def test_public_code_hub_endpoint_returns_empty_state_when_not_captured(monkeypatch, tmp_path):
+    monkeypatch.setenv("SPORTYBET_CODE_HUB_PATH", str(tmp_path / "missing.json"))
+    response = webapp.app.test_client().get("/api/community-code-hub")
+    payload = response.get_json()
+    assert response.status_code == 200
+    assert payload["available"] is False
+    assert payload["cards"] == []
+
+
+def test_public_code_hub_endpoint_serves_research_only_cards(monkeypatch, tmp_path):
+    import json
+    feed = tmp_path / "code-hub.json"
+    feed.write_text(json.dumps({
+        "status": "captured",
+        "source": "SportyBet public Code Hub",
+        "card_count": 1,
+        "cards": [{
+            "booking_code": "ABC123",
+            "fold_count": 3,
+            "provider_reported_correct_count": 2,
+            "provider_reported_settled_count": 3,
+            "stake_status": "unknown",
+            "placed_bet_verified": False
+        }]
+    }), encoding="utf-8")
+    monkeypatch.setenv("SPORTYBET_CODE_HUB_PATH", str(feed))
+    response = webapp.app.test_client().get("/api/community-code-hub")
+    payload = response.get_json()
+    assert response.status_code == 200
+    assert payload["available"] is True
+    assert payload["cards"][0]["booking_code"] == "ABC123"
+    assert payload["cards"][0]["stake_status"] == "unknown"
+    assert payload["cards"][0]["placed_bet_verified"] is False
