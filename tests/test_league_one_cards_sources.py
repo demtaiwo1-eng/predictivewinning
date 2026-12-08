@@ -23,6 +23,10 @@ def _source(source_id="permitted-test-source", **overrides):
         "license": "Test-only licence fixture",
         "license_evidence_url": "https://example.invalid/license",
         "machine_learning_training": True,
+        "access_cost_usd": 0,
+        "subscription_required": False,
+        "payment_card_required": False,
+        "paid_upgrade_required_for_scope": False,
         "competition_coverage": ["ENG_3_league-one"],
         "market_coverage": ["cards"],
     }
@@ -152,3 +156,21 @@ def test_unknown_sources_bad_dates_and_wrong_card_definitions_are_blocked(tmp_pa
     assert report["rejected_rows"]["source_id_not_registered"] == 1
     assert report["rejected_rows"]["card_definition_not_yellow_plus_red"] == 1
     assert report["invalid_date_rows"] == 1
+
+
+
+def test_paid_or_unverified_access_cost_is_rejected_even_with_ml_permission(tmp_path):
+    cases = [
+        ({"access_cost_usd": 29.99}, "source_cost_not_verified_zero"),
+        ({"subscription_required": True}, "source_requires_subscription_or_unverified"),
+        ({"payment_card_required": True}, "source_requires_payment_card_or_unverified"),
+        ({"paid_upgrade_required_for_scope": True}, "source_scope_requires_paid_upgrade_or_unverified"),
+        ({"access_cost_usd": None}, "source_cost_not_verified_zero"),
+    ]
+    for overrides, expected in cases:
+        registry = _registry(tmp_path / "registry.json", [_source(**overrides)])
+        row = _row("2026-11-01", "Alpha", "Beta")
+        report, eligible = audit(_write_rows(tmp_path / "candidate.csv", [row]), registry,
+                                 today=date(2026, 12, 7))
+        assert eligible == []
+        assert report["rejected_rows"][expected] == 1
