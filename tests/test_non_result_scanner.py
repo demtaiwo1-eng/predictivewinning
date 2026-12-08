@@ -1,5 +1,6 @@
 import json
 import sys
+from datetime import datetime, timedelta, timezone
 
 from scripts import scan_non_result_markets as scanner
 from scripts.scan_non_result_markets import market_feature, market_line, scan
@@ -16,6 +17,7 @@ class FakeModel:
             "market_gates": {
                 key: {
                     "passed": self.passed,
+                    "sport_id": "sr:sport:1",
                     "market_key": key,
                     "test_matches": 80,
                     "calibration_matches": 45,
@@ -31,18 +33,21 @@ class FakeModel:
 
 
 def sample_snapshot():
+    captured = datetime.now(timezone.utc)
+    kickoff = captured + timedelta(hours=1)
     return {
         "source": "test",
-        "captured_at": "2026-12-07T00:00:00+00:00",
+        "captured_at": captured.isoformat(),
         "fixture_count": 1,
         "fixtures": [{
+            "sport_id": "sr:sport:1",
             "event_id": "sr:match:123",
             "home": "Alpha",
             "away": "Beta",
             "league": "Serie A",
             "country": "Italy",
-            "kickoff_ms": 1800000000000,
-            "kickoff": "2027-01-15T15:00:00+00:00",
+            "kickoff_ms": int(kickoff.timestamp() * 1000),
+            "kickoff": kickoff.isoformat(),
             "markets": [{
                 "market_id": "166",
                 "name": "Corners - Over/Under",
