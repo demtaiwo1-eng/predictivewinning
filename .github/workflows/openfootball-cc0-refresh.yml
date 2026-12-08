@@ -10,6 +10,7 @@ on:
       - "tests/test_openfootball_import.py"
       - "tests/test_openfootball_coverage_audit.py"
       - "docs/openfootball-cc0-license-manifest.json"
+      - "docs/open-source-football-data-registry.json"
       - "README.md"
   workflow_dispatch:
   schedule:
@@ -31,20 +32,25 @@ jobs:
           python-version: "3.11"
       - name: Download public-domain JSON and Football.TXT snapshots
         run: |
-          mkdir -p /tmp/openfootball/source /tmp/openfootball/world
+          mkdir -p /tmp/openfootball/source /tmp/openfootball/world /tmp/openfootball/england
           curl --fail --location --retry 3 https://codeload.github.com/openfootball/football.json/zip/refs/heads/master --output /tmp/openfootball/source.zip
           unzip -q /tmp/openfootball/source.zip -d /tmp/openfootball/source
           curl --fail --location --retry 3 https://codeload.github.com/openfootball/world/zip/refs/heads/master --output /tmp/openfootball/world.zip
           unzip -q /tmp/openfootball/world.zip -d /tmp/openfootball/world
+          curl --fail --location --retry 3 https://codeload.github.com/openfootball/england/zip/refs/heads/master --output /tmp/openfootball/england.zip
+          unzip -q /tmp/openfootball/england.zip -d /tmp/openfootball/england
           git ls-remote https://github.com/openfootball/football.json.git HEAD | awk '{print $1}' > /tmp/openfootball/source-commit.txt
           git ls-remote https://github.com/openfootball/world.git HEAD | awk '{print $1}' > /tmp/openfootball/world-commit.txt
+          git ls-remote https://github.com/openfootball/england.git HEAD | awk '{print $1}' > /tmp/openfootball/england-commit.txt
       - name: Combine source trees and import with provenance
         run: |
           ROOT="$(find /tmp/openfootball/source -mindepth 1 -maxdepth 1 -type d | head -n 1)"
           WORLD_ROOT="$(find /tmp/openfootball/world -mindepth 1 -maxdepth 1 -type d | head -n 1)"
-          mkdir -p /tmp/openfootball/combined
-          cp -a "$ROOT"/. /tmp/openfootball/combined/
-          cp -a "$WORLD_ROOT"/. /tmp/openfootball/combined/
+          ENGLAND_ROOT="$(find /tmp/openfootball/england -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          mkdir -p /tmp/openfootball/combined/world /tmp/openfootball/combined/england /tmp/openfootball/combined/football-json
+          cp -a "$ROOT"/. /tmp/openfootball/combined/football-json/
+          cp -a "$WORLD_ROOT"/. /tmp/openfootball/combined/world/
+          cp -a "$ENGLAND_ROOT"/. /tmp/openfootball/combined/england/
           python scripts/import_openfootball_cc0.py --input-dir /tmp/openfootball/combined --output /tmp/openfootball/openfootball-cc0.csv --coverage /tmp/openfootball/openfootball-cc0-coverage.json
           python - <<'PY'
           import json
@@ -53,7 +59,8 @@ jobs:
           d=json.loads(p.read_text())
           d["football_json_source_commit"]=Path("/tmp/openfootball/source-commit.txt").read_text().strip()
           d["football_txt_world_source_commit"]=Path("/tmp/openfootball/world-commit.txt").read_text().strip()
-          d["source_urls"]=["https://github.com/openfootball/football.json","https://github.com/openfootball/world"]
+          d["football_txt_england_source_commit"]=Path("/tmp/openfootball/england-commit.txt").read_text().strip()
+          d["source_urls"]=["https://github.com/openfootball/football.json","https://github.com/openfootball/world","https://github.com/openfootball/england"]
           p.write_text(json.dumps(d,indent=2))
           PY
       - name: Run importer and unchanged independent-model tests
