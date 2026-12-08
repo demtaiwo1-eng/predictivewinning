@@ -213,7 +213,7 @@ def import_tree(root: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
         seen.add(key)
         unique.append(row)
     coverage = {
-        "source": "OpenFootball CC0 JSON, World Football.TXT and England Football.TXT",
+        "source": "OpenFootball CC0 JSON and Football.TXT across the registered 11-repository snapshot",
         "source_ids": sorted({r["source_id"] for r in unique}),
         "license": "CC0-1.0",
         "files_discovered": len(files),
