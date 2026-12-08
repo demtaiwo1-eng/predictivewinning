@@ -22,7 +22,7 @@ from scripts.evaluate_goal_model_gates import evaluate as evaluate_goal_gates
 
 COMPETITION_RE = re.compile(r"^English League One (\d{4})/(\d{2})$")
 ALLOWED_SOURCES = {"openfootball/england", "openfootball/world", "openfootball/football.json"}
-SEASON_END = (5, 31)  # The regular League One season is expected to finish by May.
+SEASON_END = (5, 2)  # The regular League One season is expected to finish by May.
 
 
 def _season_window(competition: str):
