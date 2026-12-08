@@ -18,7 +18,12 @@
       "market_coverage": [
         "cards"
       ],
-      "reason": "The upstream disclaimer says provider terms remain applicable; its Football-Data provider is explicitly not for AI data-training projects. No permission to train a cards model is established."
+      "reason": "The upstream disclaimer says provider terms remain applicable; its Football-Data provider is explicitly not for AI data-training projects. No permission to train a cards model is established.",
+      "access_cost_usd": 0,
+      "subscription_required": false,
+      "payment_card_required": false,
+      "paid_upgrade_required_for_scope": false,
+      "cost_status": "zero_cost_not_yet_independently_verified"
     },
     {
       "source_id": "football_data_co_uk",
@@ -33,7 +38,12 @@
       "market_coverage": [
         "cards"
       ],
-      "reason": "The provider explicitly excludes AI data-training projects. Do not use these records to train or validate the card model."
+      "reason": "The provider explicitly excludes AI data-training projects. Do not use these records to train or validate the card model.",
+      "access_cost_usd": 0,
+      "subscription_required": false,
+      "payment_card_required": false,
+      "paid_upgrade_required_for_scope": false,
+      "cost_status": "zero_cost_not_yet_independently_verified"
     },
     {
       "source_id": "pappalardo_wyscout_2019",
@@ -54,7 +64,12 @@
       "market_coverage": [
         "event_cards"
       ],
-      "reason": "CC BY 4.0 permits reuse with attribution, but the published competition coverage does not include EFL League One. It cannot supply League One card labels."
+      "reason": "CC BY 4.0 permits reuse with attribution, but the published competition coverage does not include EFL League One. It cannot supply League One card labels.",
+      "access_cost_usd": 0,
+      "subscription_required": false,
+      "payment_card_required": false,
+      "paid_upgrade_required_for_scope": false,
+      "cost_status": "zero_cost_not_yet_independently_verified"
     },
     {
       "source_id": "sean_elvidge_england_results",
@@ -69,7 +84,12 @@
       "market_coverage": [
         "results"
       ],
-      "reason": "The dataset documents results and team history, not match card counts. It can help cross-check fixture dates and team identity only, not create card labels."
+      "reason": "The dataset documents results and team history, not match card counts. It can help cross-check fixture dates and team identity only, not create card labels.",
+      "access_cost_usd": 0,
+      "subscription_required": false,
+      "payment_card_required": false,
+      "paid_upgrade_required_for_scope": false,
+      "cost_status": "zero_cost_not_yet_independently_verified"
     },
     {
       "source_id": "matchdaysync_public_downloads",
@@ -84,7 +104,12 @@
       "market_coverage": [
         "cards"
       ],
-      "reason": "League One card statistics are displayed and downloadable, but the developer page says public access does not grant redistribution or resale rights and source-specific rights must be resolved. No ML training permission is established."
+      "reason": "League One card statistics are displayed and downloadable, but the developer page says public access does not grant redistribution or resale rights and source-specific rights must be resolved. No ML training permission is established.",
+      "access_cost_usd": 0,
+      "subscription_required": false,
+      "payment_card_required": false,
+      "paid_upgrade_required_for_scope": false,
+      "cost_status": "zero_cost_not_yet_independently_verified"
     },
     {
       "source_id": "footiqo_historical_database",
@@ -99,7 +124,12 @@
       "market_coverage": [
         "cards"
       ],
-      "reason": "The site advertises football data for AI/ML modelling and CSV export, but the reviewed page does not establish a licence granting machine-learning training, retention of derived models, or rights to the underlying data. Hold pending explicit written permission."
+      "reason": "The site advertises football data for AI/ML modelling and CSV export, but the reviewed page does not establish a licence granting machine-learning training, retention of derived models, or rights to the underlying data. Hold pending explicit written permission.",
+      "access_cost_usd": 0,
+      "subscription_required": false,
+      "payment_card_required": false,
+      "paid_upgrade_required_for_scope": false,
+      "cost_status": "zero_cost_not_yet_independently_verified"
     },
     {
       "source_id": "written_provider_permission",
@@ -110,7 +140,12 @@
       "machine_learning_training": false,
       "competition_coverage": [],
       "market_coverage": [],
-      "reason": "Placeholder only. Replace with a real source record and verified written licence before use."
+      "reason": "Placeholder only. Replace with a real source record and verified written licence before use.",
+      "access_cost_usd": 0,
+      "subscription_required": false,
+      "payment_card_required": false,
+      "paid_upgrade_required_for_scope": false,
+      "cost_status": "zero_cost_not_yet_independently_verified"
     }
   ],
   "guardrails": [
@@ -119,5 +154,12 @@
     "Retain the original fixture date and source attribution for every accepted row.",
     "A source may be licensed for results or event cards but not League One aggregate card counts; coverage must match the exact competition and market.",
     "Approval thresholds remain at 50 out-of-sample matches, 30 calibration matches, baseline superiority on Brier and log loss, ECE <= 0.05, and data freshness <= 365 days."
-  ]
+  ],
+  "cost_policy": {
+    "maximum_access_cost_usd": 0,
+    "subscription_required": false,
+    "payment_card_required": false,
+    "paid_upgrade_required_for_required_scope": false,
+    "notes": "A source is ineligible unless all four zero-cost conditions are verified for the exact EFL League One aggregate-card dataset and required access period."
+  }
 }
