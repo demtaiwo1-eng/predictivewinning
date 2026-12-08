@@ -62,3 +62,29 @@ def test_changed_code_hub_snapshot_is_appended(tmp_path):
     assert append_history(path, one) is True
     assert append_history(path, two) is True
     assert len(path.read_text().splitlines()) == 2
+
+
+def test_parses_actual_featured_code_hub_card_layout_without_usernames():
+    text = """
+    Code Hub
+    Load a code or choose one from the feed.
+    All
+    Football
+    Basketball
+    modsmith
+    2.9KFollowers
+    Follow
+    TZGC9R
+    Folds10
+    Odds
+    Share
+    Add to Betslip
+    """
+    result = parse_code_hub_text(text)
+    assert result["status"] == "captured"
+    assert result["card_count"] == 1
+    card = result["cards"][0]
+    assert card["booking_code"] == "TZGC9R"
+    assert card["fold_count"] == 10
+    assert "modsmith" not in card["raw_card_text"]
+    assert card["stake_status"] == "unknown"
