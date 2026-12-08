@@ -12,6 +12,8 @@ on:
       - "scripts/collect_wyscout_first5.py"
       - "scripts/collect_open_matchday.py"
       - "scripts/audit_la_liga_cards_candidates.py"
+      - "scripts/quarantine_unverified_la_liga_cards.py"
+      - "tests/test_quarantine_unverified_la_liga_cards.py"
       - "tests/test_la_liga_cards_candidates.py"
       - "docs/la-liga-cards-acquisition.md"
       - "docs/la-liga-cards-source-registry.json"
@@ -57,6 +59,8 @@ jobs:
         run: python scripts/collect_open_matchday.py --output /tmp/open-matchday.csv --archive-output /tmp/open-matchday-source.zip --archive-commit-output /tmp/open-matchday-source-commit.txt
       - name: Audit La Liga card-label candidates without admitting unverified data
         run: python scripts/audit_la_liga_cards_candidates.py --archive /tmp/open-matchday-source.zip --source-commit "$(cat /tmp/open-matchday-source-commit.txt)" --output /tmp/la-liga-cards-candidate-audit.json
+      - name: Quarantine La Liga card labels until field-level ML rights are verified
+        run: python scripts/quarantine_unverified_la_liga_cards.py --input /tmp/open-matchday.csv --output /tmp/open-matchday-training.csv --report /tmp/la-liga-card-label-quarantine.json
       - name: Download CC-BY-4.0 World Football Database half-time labels
         run: python scripts/collect_wfd_half_time.py --output /tmp/wfd-half-time.csv
       - name: Download and import OpenFootball CC0 results with pinned provenance
@@ -104,12 +108,12 @@ jobs:
           PY
       - name: Test importers and independent model without relaxing gates
         run: |
-          pytest -q tests/test_openfootball_import.py tests/test_openfootball_coverage_audit.py tests/test_independent_event_model.py tests/test_data_licensing.py tests/test_merge_event_csv.py
+          pytest -q tests/test_openfootball_import.py tests/test_openfootball_coverage_audit.py tests/test_independent_event_model.py tests/test_data_licensing.py tests/test_merge_event_csv.py tests/test_la_liga_cards_candidates.py tests/test_quarantine_unverified_la_liga_cards.py
       - name: Merge independently observed historical labels with row-level provenance
         run: |
           python scripts/merge_event_csv.py \
             --input /tmp/wyscout-first5.csv \
-            --input /tmp/open-matchday.csv \
+            --input /tmp/open-matchday-training.csv \
             --input /tmp/wfd-half-time.csv \
             --input /tmp/openfootball/openfootball-cc0.csv \
             --conflict-policy exclude \
@@ -161,6 +165,7 @@ jobs:
           path: |
             /tmp/event-label-conflicts.json
             /tmp/la-liga-cards-candidate-audit.json
+            /tmp/la-liga-card-label-quarantine.json
             /tmp/open-matchday-source-commit.txt
             /tmp/event-label-provenance.json
             /tmp/market-data-gap-report.json
