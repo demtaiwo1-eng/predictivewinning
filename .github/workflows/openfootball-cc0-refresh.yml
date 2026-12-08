@@ -6,7 +6,9 @@ on:
     paths:
       - ".github/workflows/openfootball-cc0-refresh.yml"
       - "scripts/import_openfootball_cc0.py"
+      - "scripts/audit_openfootball_coverage.py"
       - "tests/test_openfootball_import.py"
+      - "tests/test_openfootball_coverage_audit.py"
       - "docs/openfootball-cc0-license-manifest.json"
       - "README.md"
   workflow_dispatch:
@@ -57,10 +59,11 @@ jobs:
       - name: Run importer and unchanged independent-model tests
         run: |
           pip install -r requirements.txt
-          pytest -q tests/test_openfootball_import.py tests/test_independent_event_model.py tests/test_data_licensing.py
+          pytest -q tests/test_openfootball_import.py tests/test_openfootball_coverage_audit.py tests/test_independent_event_model.py tests/test_data_licensing.py
       - name: Report observed market-label coverage (no inferred labels)
         run: |
           python - <<'PY'
+          python scripts/audit_openfootball_coverage.py --input /tmp/openfootball/openfootball-cc0.csv --output /tmp/openfootball/competition-market-coverage.json
           import csv,json
           from pathlib import Path
           p=Path("/tmp/openfootball/openfootball-cc0.csv")
@@ -84,5 +87,6 @@ jobs:
             /tmp/openfootball/openfootball-cc0.csv
             /tmp/openfootball/openfootball-cc0-coverage.json
             /tmp/openfootball/label-eligibility.json
+            /tmp/openfootball/competition-market-coverage.json
           if-no-files-found: ignore
           retention-days: 14
