@@ -235,15 +235,25 @@ def test_loader_rejects_duplicate_match_rows_even_when_team_case_differs(tmp_pat
     with pytest.raises(ValueError,match="Duplicate match identity"):
         load_event_matches(p)
 
-def test_loader_rejects_future_dated_rows_before_chronological_split(tmp_path):
-    from datetime import datetime, timedelta
+def test_loader_quarantines_future_dated_rows_and_preserves_audit(tmp_path):
+    from datetime import date, datetime, timedelta
     p = tmp_path / "future.csv"
+    quarantine = tmp_path / "quarantine.json"
+    historical = [
+        f"{(date(2024, 1, 1) + timedelta(days=i)).isoformat()},League A,Home{i},Away{i},5,4"
+        for i in range(200)
+    ]
     future = (datetime.now().date() + timedelta(days=2)).isoformat()
+    historical.append(f"{future},League A,FutureHome,FutureAway,5,4")
     p.write_text(
-        "date,competition,home_team,away_team,home_corners,away_corners\n"
-        f"{future},League A,Alpha,Beta,5,4\n",
+        "date,competition,home_team,away_team,home_corners,away_corners\\n"
+        + "\\n".join(historical) + "\\n",
         encoding="utf-8",
     )
-    with pytest.raises(ValueError, match="Future-dated match row"):
-        load_event_matches(p)
+    rows = load_event_matches(p, quarantine_path=quarantine)
+    audit = json.loads(quarantine.read_text(encoding="utf-8"))
+    assert len(rows) == 200
+    assert audit["quarantined_row_count"] == 1
+    assert audit["rows"][0]["date"] == future
+    assert audit["rows"][0]["reason"] == "Future-dated fixture is not an observed historical result."
 
