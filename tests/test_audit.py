@@ -79,3 +79,15 @@ def test_partial_supabase_configuration_is_rejected(monkeypatch):
         assert "Configure both" in str(exc)
     else:
         raise AssertionError("partial configuration should fail")
+
+
+def test_invalid_supabase_url_fails_with_actionable_error(monkeypatch):
+    monkeypatch.setenv("SUPABASE_URL", "example.supabase.co")
+    monkeypatch.setenv("SUPABASE_SERVICE_ROLE_KEY", "server-secret")
+
+    try:
+        audit.audit_storage_mode()
+    except audit.AuditStoreError as exc:
+        assert "HTTPS project URL" in str(exc)
+    else:
+        raise AssertionError("malformed Supabase URL should fail clearly")
