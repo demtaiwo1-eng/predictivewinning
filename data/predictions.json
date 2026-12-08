@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-08T07:43:45.009695+00:00",
+  "generated_at": "2026-12-08T07:56:01.263500+00:00",
   "source": "SportyBet Nigeria public web feed (undocumented; unsupported)",
   "source_error": null,
-  "captured_at": "2026-12-08T07:43:11.171628+00:00",
+  "captured_at": "2026-12-08T07:55:41.296102+00:00",
   "fixture_count": 313,
   "fixtures": [
     {
@@ -49243,7 +49243,7 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 3.33,
+      "odds": 3.4,
       "model_probability": 0.410233,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -49267,13 +49267,13 @@
           "ECE exceeds 0.05"
         ]
       },
-      "expected_value": 0.366077,
+      "expected_value": 0.394793,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "live_price_research_only",
       "availability_tier": "live_market_research",
       "is_bet": false,
       "market_integrity_passed": true,
-      "exact_live_price": 3.33,
+      "exact_live_price": 3.4,
       "market_blockers": [],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -49293,7 +49293,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.35,
+      "odds": 1.34,
       "model_probability": 0.589767,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -49317,7 +49317,7 @@
           "ECE exceeds 0.05"
         ]
       },
-      "expected_value": -0.203815,
+      "expected_value": -0.209713,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
