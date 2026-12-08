@@ -83,7 +83,8 @@ jobs:
                   "license": "CC0-1.0",
                   "commit_sha": (base / f"{target}-commit.txt").read_text().strip(),
                   "archive_sha256": (base / f"{target}-sha256.txt").read_text().strip(),
-                  "archive_file": f"{target}.zip"
+                  "archive_file": f"{target}.zip",
+                  "archive_path": str(base / f"{target}.zip")
               }
           (base / "source-provenance.json").write_text(json.dumps(manifest, indent=2))
           PY
