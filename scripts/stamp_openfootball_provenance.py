@@ -6,13 +6,14 @@ import csv
 import hashlib
 import json
 import re
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 EXCLUDED_LABELS = ("home_corners", "away_corners", "home_cards", "away_cards", "first5_goal")
 
-def stamp(input_csv: Path, output_csv: Path, provenance_path: Path, registry_path: Path) -> dict:
+def stamp(input_csv: Path, output_csv: Path, provenance_path: Path, registry_path: Path, as_of_date: date | None = None) -> dict:
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
     provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
     allowed = registry.get("sources", {})
@@ -38,8 +39,11 @@ def stamp(input_csv: Path, output_csv: Path, provenance_path: Path, registry_pat
         actual_digest = hashlib.sha256(archive_path.read_bytes()).hexdigest()
         if actual_digest != digest:
             raise ValueError(f"Archive checksum mismatch for {source_id}")
+    as_of_date = as_of_date or datetime.now(timezone.utc).date()
     fields = None
     rows = []
+    future_rows_quarantined = 0
+    future_row_examples = []
     with input_csv.open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
         fields = list(reader.fieldnames or [])
@@ -47,6 +51,23 @@ def stamp(input_csv: Path, output_csv: Path, provenance_path: Path, registry_pat
             source_id = row.get("source_id", "")
             if source_id not in allowed:
                 raise ValueError(f"Unregistered source row: {source_id!r}")
+            try:
+                match_date = date.fromisoformat(str(row.get("date", "")))
+            except ValueError as exc:
+                raise ValueError(f"Invalid or missing ISO match date for {source_id}") from exc
+            if match_date > as_of_date:
+                future_rows_quarantined += 1
+                if len(future_row_examples) < 20:
+                    future_row_examples.append({
+                        "date": row.get("date", ""),
+                        "competition": row.get("competition", ""),
+                        "home_team": row.get("home_team", ""),
+                        "away_team": row.get("away_team", ""),
+                        "source_id": source_id,
+                        "source_file": row.get("source_file", ""),
+                        "source_match_id": row.get("source_match_id", ""),
+                    })
+                continue
             item = provenance[source_id]
             source = allowed[source_id]
             if row.get("source_license") != source["license"]:
@@ -72,6 +93,9 @@ def stamp(input_csv: Path, output_csv: Path, provenance_path: Path, registry_pat
     report = {
         "status": "passed",
         "rows": len(rows),
+        "as_of_date_utc": as_of_date.isoformat(),
+        "future_rows_quarantined": future_rows_quarantined,
+        "future_row_examples": future_row_examples,
         "source_snapshots": provenance,
         "row_provenance_fields": ["source_id", "source_url", "source_license", "source_file", "source_match_id", "source_commit_sha", "source_archive_sha256"],
         "event_markets_excluded": list(EXCLUDED_LABELS),
@@ -84,8 +108,13 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--provenance", type=Path, required=True)
     parser.add_argument("--registry", type=Path, default=Path("docs/goal-results-cc0-source-registry.json"))
+    parser.add_argument("--as-of-date", type=date.fromisoformat, help="UTC date cutoff; later fixture rows are quarantined")
+    parser.add_argument("--report", type=Path, help="Optional JSON report path")
     args = parser.parse_args()
-    report = stamp(args.input, args.output, args.provenance, args.registry)
+    report = stamp(args.input, args.output, args.provenance, args.registry, args.as_of_date)
+    if args.report:
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
     return 0
 
