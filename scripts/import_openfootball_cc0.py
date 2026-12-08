@@ -86,8 +86,8 @@ def parse_football_txt(path: Path, source_id: str = "openfootball/world") -> lis
     """
     text = path.read_text(encoding="utf-8-sig")
     header = re.search(
-        r"^#\s*Date\s+.+?\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/\d{1,2}\s+(\d{4})"
-        r".+?\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/\d{1,2}\s+(\d{4})",
+        r"^#\s*Date\s+.+?\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/?\s*\d{1,2}\s+(\d{4})"
+        r".+?\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/?\s*\d{1,2}\s+(\d{4})",
         text, re.IGNORECASE | re.MULTILINE,
     )
     if not header:
