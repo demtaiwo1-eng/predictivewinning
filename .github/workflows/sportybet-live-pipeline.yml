@@ -21,6 +21,8 @@ on:
       - "scripts/build_deep_odds_research.py"
       - "tests/test_deep_odds_research.py"
       - "scripts/scan_non_result_markets.py"
+      - "docs/la-liga-cards-source-registry.json"
+      - "tests/test_la_liga_cards_live_rights_gate.py"
       - "scripts/verify_scanner_contract.mjs"
       - "predictivewinning/cashout.py"
       - "scripts/evaluate_cashout.py"
