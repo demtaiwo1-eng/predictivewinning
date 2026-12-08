@@ -56,6 +56,8 @@ def test_league_one_audit_excludes_next_season_dates_and_blocks_incomplete_lates
     assert report["latest_season"] == "English League One 2025/26"
     assert report["latest_season_complete"] is False
     assert report["schedule_reconciliation_status"] == "blocked_no_independent_authoritative_fixture_schedule"
+    assert report["latest_season_source_fixture_pair_counts"]["openfootball/england"] == 2
+    assert report["latest_season_cross_source_fixture_identity_count"] == 60
     assert report["final_test_is_frozen"] is True
     assert "no final-test outcomes used" in report["validation_method"]
     assert report["status"] == "blocked"
