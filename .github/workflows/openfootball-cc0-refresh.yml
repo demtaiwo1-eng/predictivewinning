@@ -98,6 +98,41 @@ jobs:
           d["per_fixture_provenance_fields"]=["source_id","source_url","source_license","source_file","source_match_id","source_commit_sha","source_archive_sha256"]
           p.write_text(json.dumps(d,indent=2))
           PY
+      - name: Import permission-attested 2025/26 League One full-time results
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_REPO="https://github.com/seanelvidge/England-football-results.git"
+          SOURCE_COMMIT="$(git ls-remote "$SOURCE_REPO" HEAD | awk 'NR==1 {print $1}')"
+          test "${#SOURCE_COMMIT}" -eq 40
+          curl --fail --location --retry 3 "https://raw.githubusercontent.com/seanelvidge/England-football-results/$SOURCE_COMMIT/League_Results.csv" --output /tmp/openfootball/League_Results.csv
+          SOURCE_SHA256="$(sha256sum /tmp/openfootball/League_Results.csv | awk '{print $1}')"
+          python scripts/import_england_football_results.py \
+            --input /tmp/openfootball/League_Results.csv \
+            --output /tmp/openfootball/league-one-permission-attested.csv \
+            --commit "$SOURCE_COMMIT" \
+            --sha256 "$SOURCE_SHA256" \
+            --permission-reference "owner-attested-written-grant-2026-12-08"
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+          base = Path("/tmp/openfootball")
+          original = base / "openfootball-cc0.csv"
+          additional = base / "league-one-permission-attested.csv"
+          combined = base / "combined-goal-results.csv"
+          with original.open(newline="", encoding="utf-8") as a, additional.open(newline="", encoding="utf-8") as b:
+              ra, rb = csv.DictReader(a), csv.DictReader(b)
+              rows_a, rows_b = list(ra), list(rb)
+              fields = list(dict.fromkeys((ra.fieldnames or []) + (rb.fieldnames or [])))
+          with combined.open("w", newline="", encoding="utf-8") as out:
+              writer = csv.DictWriter(out, fieldnames=fields)
+              writer.writeheader()
+              writer.writerows(rows_a)
+              writer.writerows(rows_b)
+          combined.replace(original)
+          print({"cc0_rows": len(rows_a), "permission_attested_rows": len(rows_b),
+                 "combined_rows": len(rows_a) + len(rows_b)})
+          PY
       - name: Run importer, provenance, licensing and independent-model tests
         run: |
           pip install -r requirements.txt
