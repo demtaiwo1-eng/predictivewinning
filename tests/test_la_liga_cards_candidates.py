@@ -38,9 +38,12 @@ def test_la_liga_candidate_audit_counts_complete_labels_but_never_admits_unverif
     season = report["seasons"]["2526"]
     assert season["complete_card_candidate_matches"] == 80
     assert season["train_matches"] == 48
-    assert season["calibration_matches"] == 16
-    assert season["test_matches"] == 16
-    assert season["test_sample_gap"] == 34
+    assert season["candidate_calibration_matches"] == 16
+    assert season["candidate_test_matches"] == 16
+    assert season["effective_calibration_matches"] == 0
+    assert season["effective_test_matches"] == 0
+    assert season["test_sample_gap"] == 50
+    assert season["calibration_sample_gap"] == 30
     assert report["admitted_training_matches"] == 0
     assert report["admission_status"] == "blocked_unverified_field_level_source_and_upstream_rights"
     assert report["model_gates_changed"] is False
