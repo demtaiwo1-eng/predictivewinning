@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-08T04:57:05.751528+00:00",
+  "generated_at": "2026-12-08T05:04:04.107208+00:00",
   "source": "SportyBet Nigeria public web feed (undocumented; unsupported)",
   "source_error": null,
-  "captured_at": "2026-12-08T04:56:23.000331+00:00",
+  "captured_at": "2026-12-08T05:03:29.347136+00:00",
   "fixture_count": 313,
   "fixtures": [
     {
@@ -18314,7 +18314,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.71,
+      "odds": 1.7,
       "model_probability": 0.450849,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -18336,7 +18336,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.229048,
+      "expected_value": -0.233556,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
