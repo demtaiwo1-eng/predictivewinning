@@ -160,7 +160,7 @@ def test_variable_odds_coverage_is_reported_per_fixture_without_padding():
     assert coverage["total_markets_observed"] == 3
     assert coverage["total_active_outcomes_observed"] == 5
     assert coverage["total_priced_active_outcomes"] == 4
-    assert coverage["total_outcomes_in_research_odds_band"] == 3
+    assert coverage["total_outcomes_in_research_odds_band"] == 4
     per_fixture = {row["event_id"]: row for row in coverage["per_fixture"]}
     assert per_fixture["many"]["market_count"] == 2
     assert per_fixture["many"]["active_outcome_count"] == 4
@@ -170,5 +170,24 @@ def test_variable_odds_coverage_is_reported_per_fixture_without_padding():
     assert per_fixture["few"]["odds_in_research_band_count"] == 1
     assert per_fixture["none"]["market_count"] == 0
     assert per_fixture["none"]["coverage_status"] == "no_markets"
-    assert len(report["candidates"]) == 3
+    assert len(report["candidates"]) == 4
     assert coverage["policy"].startswith("variable_market_and_outcome_counts_are_expected")
+
+
+
+def test_research_odds_band_includes_1_50_through_6_00_inclusively():
+    snapshot = {"fixtures": [{
+        "event_id": "range-check", "home": "A", "away": "B",
+        "markets": [{
+            "market_id": str(index), "name": "Market",
+            "outcomes": [{
+                "outcome_id": str(index), "name": f"Outcome {odds}",
+                "odds": odds, "active": True,
+            }],
+        } for index, odds in enumerate((1.49, 1.50, 6.00, 6.01))],
+    }]}
+    report = build_candidates(snapshot)
+    assert report["odds_filter"] == {
+        "minimum_decimal": 1.50, "maximum_decimal": 6.00
+    }
+    assert [row["decimal_odds"] for row in report["candidates"]] == [6.00, 1.50]
