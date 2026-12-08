@@ -4,7 +4,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 DEFAULT_PATH = Path("data/predictions.jsonl")
@@ -18,6 +18,10 @@ class AuditStoreError(RuntimeError):
 def _supabase_config():
     base_url = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
     service_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    if base_url:
+        parsed = urlsplit(base_url)
+        if parsed.scheme != "https" or not parsed.netloc or parsed.path or parsed.query or parsed.fragment:
+            raise AuditStoreError("SUPABASE_URL must be the HTTPS project URL, e.g. https://your-project.supabase.co.")
     if bool(base_url) != bool(service_key):
         raise AuditStoreError(
             "Configure both SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY for durable audit storage."
@@ -50,7 +54,7 @@ def _request(method: str, path: str, body: dict | None = None):
     try:
         with urlopen(request, timeout=8) as response:
             raw = response.read()
-    except (HTTPError, URLError, TimeoutError, OSError) as exc:
+    except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
         status = getattr(exc, "code", None)
         raise AuditStoreError(
             f"Supabase audit storage request failed{f' (HTTP {status})' if status else ''}."
