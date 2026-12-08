@@ -117,6 +117,8 @@ def audit_archive(archive_path: Path, as_of: date | None = None) -> dict:
                         "date": parsed.isoformat(),
                         "home": row["home"].strip(),
                         "away": row["away"].strip(),
+                        "home_cards": int(row["home_yellow"]) + int(row["home_red"]),
+                        "away_cards": int(row["away_yellow"]) + int(row["away_red"]),
                         "row_provider": str(row.get("source") or "").strip() or "unknown",
                         "csv_row": number,
                     })
