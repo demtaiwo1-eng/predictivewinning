@@ -25,7 +25,7 @@ from scripts.evaluate_goal_model_gates import evaluate as evaluate_goal_gates
 
 COMPETITION_RE = re.compile(r"^English League One (\d{4})/(\d{2})$")
 ALLOWED_SOURCES = {"openfootball/england", "openfootball/world", "openfootball/football.json", "seanelvidge/England-football-results"}
-ALLOWED_LICENSES = {"CC0-1.0", "CC-BY-4.0+written-permission"}
+ALLOWED_LICENSES = {"CC0-1.0", "CC-BY-4.0+maintainer-written-permission"}
 SEASON_END = (5, 31)  # Broad historical window; season-specific final dates override this.
 SEASON_END_BY_START_YEAR = {2025: (5, 2)}  # EFL-confirmed 2025/26 regular-season final day.
 
@@ -276,7 +276,7 @@ def audit(input_path: Path, today: date | None = None) -> dict:
             if not season_complete else None
         ),
         "rejections": dict(sorted(rejected.items())),
-        "source_provenance": "OpenFootball CC0 sources; labels are observed final scores, not inferred statistics.",
+        "source_provenance": "OpenFootball CC0 sources and owner-attested, permission-backed England-football-results rows; labels are observed full-time scores, not inferred statistics.",
         "validation_method": model_report["method"],
         "final_test_is_frozen": True,
         "approval_policy": "Existing minimum 50 test matches, minimum 30 calibration matches, age <=365 days, Brier/log-loss better than training-rate baseline, and ECE <=0.05 remain unchanged. Latest-season completeness is an additional fail-closed data-integrity check.",
