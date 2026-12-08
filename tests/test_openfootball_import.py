@@ -196,7 +196,7 @@ def test_import_tree_maps_additional_openfootball_repositories_without_losing_pr
         root = tmp_path / source / "2026-27"
         root.mkdir(parents=True)
         (root / "matches.txt").write_text(
-            f"= {competition} 2026/2027\\n"
+            f"= {competition} 2026/2027\n"
             "# Date Sat Aug 01 2026 - Thu Dec 31 2026 (152d)\\n"
             "# Teams 2\\n# Matches 1\\n"
             "Sat Aug 01\\n"
