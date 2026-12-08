@@ -6,6 +6,8 @@ const base = {
   selection_strategy: "Full fixture set; chronological UTC kickoff order",
   minimum_odds: 1.5,
   maximum_odds: 6.0,
+  approval_minimum_odds: 2.8,
+  approval_maximum_odds: 3.6,
   selection_limit: 12,
   approved_selection_count: 0,
   approved_selections: [],
@@ -42,7 +44,8 @@ test("rejects a selection without a passed independent market gate", () => {
 test("rejects missing exact SportyBet identifiers", () => {
   assert.equal(validateScan(withPicks(pick({ outcome_id: "" }))).ok, false);
 });
-test("rejects timezone-naive or mismatched kickoff timestamps", () => {
+test("accepts explicit UTC offsets as well as Z and rejects naive or mismatched timestamps", () => {
+  assert.equal(validateScan(withPicks(pick({ kickoff_utc: "2026-12-12T15:00:00+00:00" }))).ok, true);
   assert.equal(validateScan(withPicks(pick({ kickoff_utc: "2026-12-12T15:00:00" }))).ok, false);
 });
 test("rejects non-chronological selections", () => {
@@ -56,4 +59,8 @@ test("rejects more than twelve selections", () => {
     kickoff_utc: new Date(1797087600000 + i * 1000).toISOString(),
   }));
   assert.equal(validateScan(withPicks(...rows)).ok, false);
+});
+
+test("rejects altered approval odds metadata", () => {
+  assert.equal(validateScan({ ...base, approval_minimum_odds: 1.5 }).ok, false);
 });
