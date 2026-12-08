@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 import urllib.parse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -28,7 +29,7 @@ def _as_int(value):
 
 
 def collect(client, snapshot: dict, hours: int = 168, page_size: int = 100,
-            max_pages: int = 100) -> dict:
+            max_pages: int = 100, pause_seconds: float = 2.5) -> dict:
     """Append non-football fixture observations without making them selection-ready."""
     if not isinstance(snapshot, dict) or not isinstance(snapshot.get("fixtures"), list):
         raise ValueError("Snapshot must contain a fixtures array.")
@@ -50,10 +51,20 @@ def collect(client, snapshot: dict, hours: int = 168, page_size: int = 100,
     }
     observations = []
     coverage = []
+    rate_limited = False
     for sport in sports:
         sport_id = str(sport.get("sport_id") or "").strip()
         sport_name = str(sport.get("name") or "").strip()
         if not sport_id or sport_id == "sr:sport:1":
+            continue
+        if rate_limited:
+            coverage.append({
+                "sport_id": sport_id, "sport_name": sport_name,
+                "status": "deferred_rate_limit", "fixture_count": 0,
+                "pages_fetched": 0, "market_scope": ["18"],
+                "selection_ready": False, "pagination_may_be_truncated": False,
+                "errors": ["Capture stopped after SportyBet rate-limited an earlier request."],
+            })
             continue
         sport_rows = []
         errors = []
@@ -71,9 +82,17 @@ def collect(client, snapshot: dict, hours: int = 168, page_size: int = 100,
                 "timeline": hours,
             })
             try:
+                if pause_seconds > 0:
+                    time.sleep(pause_seconds)
                 payload = client._request("/factsCenter/pcUpcomingEvents?" + query)
             except Exception as exc:
-                errors.append(f"{type(exc).__name__}: {str(exc)[:180]}")
+                message = str(exc)
+                errors.append(f"{type(exc).__name__}: {message[:180]}")
+                if (
+                    str(getattr(exc, "upstream_code", "")) == "19411"
+                    or "rate limit exceeded" in message.casefold()
+                ):
+                    rate_limited = True
                 break
             if payload.get("bizCode") not in (None, 10000, "10000"):
                 errors.append(f"Provider rejected request: bizCode={payload.get('bizCode')}")
@@ -152,7 +171,7 @@ def collect(client, snapshot: dict, hours: int = 168, page_size: int = 100,
         coverage.append({
             "sport_id": sport_id,
             "sport_name": sport_name,
-            "status": "truncated" if truncated else ("captured" if sport_rows else ("error" if errors else "no_upcoming_fixtures")),
+            "status": "rate_limited" if rate_limited and errors else ("truncated" if truncated else ("captured" if sport_rows else ("error" if errors else "no_upcoming_fixtures"))),
             "fixture_count": len(sport_rows),
             "pages_fetched": pages,
             "market_scope": ["18"],
@@ -174,6 +193,7 @@ def collect(client, snapshot: dict, hours: int = 168, page_size: int = 100,
         "is research-only and is not selection-ready."
     )
     snapshot["multi_sport_selection_ready_count"] = 0
+    snapshot["multi_sport_rate_limited"] = rate_limited
     snapshot["wager_placed"] = False
     return snapshot
 
@@ -196,6 +216,7 @@ def main():
         "sports_queried": len(result["multi_sport_coverage"]),
         "sports_with_fixtures": sum(x["fixture_count"] > 0 for x in result["multi_sport_coverage"]),
         "selection_ready_count": 0,
+        "rate_limited": result["multi_sport_rate_limited"],
         "wager_placed": False,
     }, indent=2))
 
