@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-08T00:11:16.965870+00:00",
+  "generated_at": "2026-12-08T04:48:24.734822+00:00",
   "source": "SportyBet Nigeria public web feed (undocumented; unsupported)",
   "source_error": null,
-  "captured_at": "2026-12-08T00:10:49.099722+00:00",
+  "captured_at": "2026-12-08T04:47:58.010650+00:00",
   "fixture_count": 313,
   "fixtures": [
     {
@@ -39320,7 +39320,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.51,
+      "odds": 1.5,
       "model_probability": 0.392244,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -39342,7 +39342,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.407712,
+      "expected_value": -0.411635,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -40658,7 +40658,7 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 1.75,
+      "odds": 1.74,
       "model_probability": 0.367387,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -40682,7 +40682,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.357073,
+      "expected_value": -0.360747,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -53022,7 +53022,7 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 2.3,
+      "odds": 2.35,
       "model_probability": 0.423564,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -53046,7 +53046,7 @@
           "ECE exceeds 0.05"
         ]
       },
-      "expected_value": -0.025803,
+      "expected_value": -0.004625,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
