@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Import only the 2025/26 EFL League One full-time score fields.
+
+The caller must provide an immutable source commit and the SHA-256 of the
+downloaded CSV. Permission is recorded as an owner-attested written grant;
+the letter itself is retained by the application owner, not fabricated here.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import re
+from datetime import date
+from pathlib import Path
+
+SOURCE_ID = "seanelvidge/England-football-results"
+SOURCE_FILE = "League_Results.csv"
+SOURCE_URL = "https://github.com/seanelvidge/England-football-results"
+LICENSE = "CC-BY-4.0+written-permission"
+SEASON = "2025/2026"
+DIVISION_PATTERN = re.compile(r"league\s*one", re.I)
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def import_rows(source: Path, *, commit: str, expected_sha256: str,
+                permission_reference: str, today: date | None = None):
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise ValueError("A full immutable 40-character source commit SHA is required.")
+    if not re.fullmatch(r"[0-9a-f]{64}", expected_sha256):
+        raise ValueError("A 64-character SHA-256 checksum is required.")
+    if sha256_file(source) != expected_sha256:
+        raise ValueError("Source CSV checksum does not match the pinned manifest.")
+    if not permission_reference.strip():
+        raise ValueError("Record the owner's reference for the written permission.")
+    today = today or date.today()
+    rows, seen, rejected = [], set(), {
+        "wrong_season_or_division": 0, "future_or_invalid_date": 0,
+        "missing_or_invalid_score": 0, "duplicate": 0, "expunged": 0,
+    }
+    with source.open(newline="", encoding="utf-8-sig") as stream:
+        reader = csv.DictReader(stream)
+        required = {"Date", "Season", "HomeTeam", "AwayTeam", "hGoal", "aGoal", "Division", "Tier"}
+        if not required.issubset(set(reader.fieldnames or [])):
+            raise ValueError(f"Missing required columns: {sorted(required - set(reader.fieldnames or []))}")
+        for row in reader:
+            if row.get("Season", "").strip() != SEASON or not (
+                DIVISION_PATTERN.search(row.get("Division", "")) or row.get("Tier", "").strip() == "3"
+            ):
+                rejected["wrong_season_or_division"] += 1
+                continue
+            try:
+                match_date = date.fromisoformat(row["Date"].strip())
+                hg, ag = int(row["hGoal"]), int(row["aGoal"])
+                if match_date > today or hg < 0 or ag < 0:
+                    raise ValueError
+            except (ValueError, TypeError, KeyError):
+                rejected["future_or_invalid_date"] += 1
+                continue
+            home, away = row.get("HomeTeam", "").strip(), row.get("AwayTeam", "").strip()
+            if not home or not away or home.casefold() == away.casefold():
+                rejected["missing_or_invalid_score"] += 1
+                continue
+            key = (match_date.isoformat(), " ".join(home.casefold().split()),
+                   " ".join(away.casefold().split()))
+            if key in seen:
+                rejected["duplicate"] += 1
+                continue
+            seen.add(key)
+            rows.append({
+                "date": match_date.isoformat(),
+                "competition": "English League One 2025/26",
+                "home_team": home, "away_team": away,
+                "home_goals": hg, "away_goals": ag,
+                "source_id": SOURCE_ID, "source_url": SOURCE_URL,
+                "source_license": LICENSE, "source_file": SOURCE_FILE,
+                "source_match_id": "|".join(key),
+                "source_commit_sha": commit,
+                "source_archive_sha256": expected_sha256,
+                "permission_reference": permission_reference,
+            })
+    rows.sort(key=lambda item: (item["date"], item["home_team"], item["away_team"]))
+    return rows, rejected
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--commit", required=True)
+    parser.add_argument("--sha256", required=True)
+    parser.add_argument("--permission-reference", required=True,
+                        help="Owner's reference to the received written permission; do not paste private letter text.")
+    args = parser.parse_args()
+    rows, rejected = import_rows(args.input, commit=args.commit,
+        expected_sha256=args.sha256, permission_reference=args.permission_reference)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with args.output.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]) if rows else [
+            "date", "competition", "home_team", "away_team", "home_goals", "away_goals",
+            "source_id", "source_url", "source_license", "source_file", "source_match_id",
+            "source_commit_sha", "source_archive_sha256", "permission_reference"])
+        writer.writeheader()
+        writer.writerows(rows)
+    print(json.dumps({"rows": len(rows), "rejected": rejected,
+        "source_commit": args.commit, "source_sha256": args.sha256,
+        "permission_reference": args.permission_reference}, indent=2))
+
+
+if __name__ == "__main__":
+    main()
