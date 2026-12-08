@@ -67,16 +67,6 @@
       "reason": "Attributed event-level La Liga card events can support historical research, but the 2017/18 labels are too old to satisfy the current freshness gate and do not supply recent holdout matches."
     }
   ],
-  "current_sample": {
-    "complete_candidate_rows": 151,
-    "effective_calibration_matches": 19,
-    "required_calibration_matches": 30,
-    "calibration_gap": 11,
-    "untouched_test_matches": 32,
-    "required_untouched_test_matches": 50,
-    "test_gap": 18,
-    "eligible_rows_admitted": 0
-  },
   "guardrails": [
     "Candidate row counts are not admitted training labels.",
     "Do not infer card field provenance from the row-level winning provider.",
@@ -92,5 +82,23 @@
       "evidence_url": null,
       "notes": "Candidate mapping only. The row-level fixturedl marker does not prove card-field provenance."
     }
+  },
+  "pre_quarantine_candidate_sample": {
+    "complete_candidate_rows": 151,
+    "effective_calibration_matches": 19,
+    "required_calibration_matches": 30,
+    "calibration_gap": 11,
+    "untouched_test_matches": 32,
+    "required_untouched_test_matches": 50,
+    "test_gap": 18,
+    "eligible_rows_admitted": 0
+  },
+  "post_quarantine_model_sample": {
+    "labelled_matches": 0,
+    "calibration_matches": 0,
+    "untouched_test_matches": 0,
+    "admitted_training_matches": 0,
+    "market_gate_passed": false,
+    "blocker": "No La Liga card labels are admitted to model training until field-level source and upstream ML rights are verified."
   }
 }
