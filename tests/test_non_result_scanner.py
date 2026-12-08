@@ -161,3 +161,31 @@ def test_timezone_naive_capture_timestamp_fails_closed():
     assert report["approved_selection_count"] == 0
     assert report["selection_limit"] == 12
     assert "timezone-naive" in report["booking_status"]
+
+
+
+def test_non_finite_live_odds_are_never_approved():
+    snapshot = sample_snapshot()
+    snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["odds"] = float("nan")
+    report = scan(snapshot, FakeModel(True))
+    assert report["approved_selection_count"] == 0
+    assert any(
+        "non-finite" in row["blocked_reason"]
+        for row in report["blocked_value_or_price"]
+    )
+
+
+def test_non_finite_model_probabilities_are_research_only():
+    class NonFiniteModel(FakeModel):
+        def predict(self, competition, home, away, country=None):
+            result = super().predict(competition, home, away, country)
+            result["corners_over_8_5"] = float("nan")
+            return result
+
+    report = scan(sample_snapshot(), NonFiniteModel(True))
+    assert report["approved_selection_count"] == 0
+    assert report["research_only_count"] == 2
+    assert all(
+        "non-finite" in row["blocked_reason"]
+        for row in report["research_only"]
+    )
