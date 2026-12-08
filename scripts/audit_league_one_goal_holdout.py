@@ -133,6 +133,8 @@ def audit(input_path: Path, today: date | None = None) -> dict:
     rejected = Counter()
     accepted = {}
     accepted_sources = defaultdict(set)
+    accepted_competitions = {}
+    quarantined_conflicts = {}
     with input_path.open(newline="", encoding="utf-8-sig") as stream:
         for number, row in enumerate(csv.DictReader(stream), 2):
             competition = (row.get("competition") or "").strip()
@@ -186,15 +188,37 @@ def audit(input_path: Path, today: date | None = None) -> dict:
                 "home_goals": hgi, "away_goals": agi,
             }
             key = _identity(candidate)
+            if key in quarantined_conflicts:
+                quarantined_conflicts[key]["source_ids"].append(source_id)
+                rejected["conflicting_fixture_quarantined"] += 1
+                continue
             if key in accepted:
                 previous = accepted[key]
                 if (previous["home_goals"], previous["away_goals"]) != (hgi, agi):
-                    raise ValueError(f"Conflicting full-time labels for fixture {key}")
+                    prior_sources = sorted(accepted_sources[key])
+                    quarantined_conflicts[key] = {
+                        "date": key[0], "home_team": home, "away_team": away,
+                        "labels": [
+                            {"home_goals": previous["home_goals"], "away_goals": previous["away_goals"], "source_ids": prior_sources},
+                            {"home_goals": hgi, "away_goals": agi, "source_ids": [source_id]},
+                        ],
+                        "source_ids": prior_sources + [source_id],
+                        "resolution": "quarantined; neither score used for training until independently reconciled",
+                    }
+                    del accepted[key]
+                    for prior_source in accepted_sources[key]:
+                        season_counts[accepted_competitions[key]]["source:" + prior_source] -= 1
+                    season_counts[accepted_competitions[key]]["labelled_unique_fixtures"] -= 1
+                    accepted_sources.pop(key, None)
+                    accepted_competitions.pop(key, None)
+                    rejected["conflicting_fixture_quarantined"] += 1
+                    continue
                 accepted_sources[key].add(source_id)
                 rejected["duplicate_fixture_row"] += 1
                 continue
             accepted[key] = candidate
             accepted_sources[key].add(source_id)
+            accepted_competitions[key] = competition
             season_counts[competition]["labelled_unique_fixtures"] += 1
             season_counts[competition]["source:" + source_id] += 1
 
@@ -204,6 +228,7 @@ def audit(input_path: Path, today: date | None = None) -> dict:
             "status": "blocked", "reason": "fewer than 200 valid completed League One matches",
             "valid_labelled_matches": len(rows), "seasons": {k: dict(v) for k, v in sorted(season_counts.items())},
             "rejections": dict(sorted(rejected.items())),
+            "quarantined_conflicts": list(quarantined_conflicts.values()),
         }
 
     # Run the exact production historical model and its unchanged gate thresholds.
@@ -276,6 +301,7 @@ def audit(input_path: Path, today: date | None = None) -> dict:
             if not season_complete else None
         ),
         "rejections": dict(sorted(rejected.items())),
+        "quarantined_conflicts": list(quarantined_conflicts.values()),
         "source_provenance": "OpenFootball CC0 sources and owner-attested, permission-backed England-football-results rows; labels are observed full-time scores, not inferred statistics.",
         "validation_method": model_report["method"],
         "final_test_is_frozen": True,
