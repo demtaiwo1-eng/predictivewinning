@@ -71,5 +71,9 @@ def test_league_one_audit_rejects_conflicting_duplicate_scores(tmp_path):
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    with pytest.raises(ValueError, match="Conflicting full-time labels"):
-        audit(source, today=date(2026, 12, 8))
+    report = audit(source, today=date(2026, 12, 8))
+    assert report["rejections"]["conflicting_fixture_quarantined"] == 1
+    conflict = report["quarantined_conflicts"][0]
+    assert conflict["date"] == "2024-08-01"
+    assert conflict["resolution"].startswith("quarantined;")
+    assert report["status"] == "blocked"
