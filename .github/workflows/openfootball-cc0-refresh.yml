@@ -19,7 +19,7 @@ permissions:
 jobs:
   import-and-audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,73 +27,62 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Download OpenFootball football.json source snapshot
+      - name: Download public-domain JSON and Football.TXT snapshots
         run: |
-          mkdir -p /tmp/openfootball
-          curl --fail --location --retry 3 \
-            https://codeload.github.com/openfootball/football.json/zip/refs/heads/master \
-            --output /tmp/openfootball/source.zip
+          mkdir -p /tmp/openfootball/source /tmp/openfootball/world
+          curl --fail --location --retry 3 https://codeload.github.com/openfootball/football.json/zip/refs/heads/master --output /tmp/openfootball/source.zip
           unzip -q /tmp/openfootball/source.zip -d /tmp/openfootball/source
-          git ls-remote https://github.com/openfootball/football.json.git HEAD \
-            | awk '{print $1}' > /tmp/openfootball/source-commit.txt
-      - name: Import CC0 fixtures and observed results with provenance
+          curl --fail --location --retry 3 https://codeload.github.com/openfootball/world/zip/refs/heads/master --output /tmp/openfootball/world.zip
+          unzip -q /tmp/openfootball/world.zip -d /tmp/openfootball/world
+          git ls-remote https://github.com/openfootball/football.json.git HEAD | awk '{print $1}' > /tmp/openfootball/source-commit.txt
+          git ls-remote https://github.com/openfootball/world.git HEAD | awk '{print $1}' > /tmp/openfootball/world-commit.txt
+      - name: Combine source trees and import with provenance
         run: |
           ROOT="$(find /tmp/openfootball/source -mindepth 1 -maxdepth 1 -type d | head -n 1)"
-          python scripts/import_openfootball_cc0.py \
-            --input-dir "$ROOT" \
-            --output /tmp/openfootball/openfootball-cc0.csv \
-            --coverage /tmp/openfootball/openfootball-cc0-coverage.json
+          WORLD_ROOT="$(find /tmp/openfootball/world -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          mkdir -p /tmp/openfootball/combined
+          cp -a "$ROOT"/. /tmp/openfootball/combined/
+          cp -a "$WORLD_ROOT"/. /tmp/openfootball/combined/
+          python scripts/import_openfootball_cc0.py --input-dir /tmp/openfootball/combined --output /tmp/openfootball/openfootball-cc0.csv --coverage /tmp/openfootball/openfootball-cc0-coverage.json
           python - <<'PY'
           import json
           from pathlib import Path
           p=Path("/tmp/openfootball/openfootball-cc0-coverage.json")
           d=json.loads(p.read_text())
-          d["source_commit"]=Path("/tmp/openfootball/source-commit.txt").read_text().strip()
-          d["source_snapshot_url"]="https://github.com/openfootball/football.json"
-          p.write_text(json.dumps(d, indent=2))
+          d["football_json_source_commit"]=Path("/tmp/openfootball/source-commit.txt").read_text().strip()
+          d["football_txt_world_source_commit"]=Path("/tmp/openfootball/world-commit.txt").read_text().strip()
+          d["source_urls"]=["https://github.com/openfootball/football.json","https://github.com/openfootball/world"]
+          p.write_text(json.dumps(d,indent=2))
           PY
-      - name: Run independent event-model tests without changing thresholds
+      - name: Run importer and unchanged independent-model tests
         run: |
           pip install -r requirements.txt
           pytest -q tests/test_openfootball_import.py tests/test_independent_event_model.py tests/test_data_licensing.py
-      - name: Train only observed labels under the CC0 manifest
-        run: |
-          python scripts/train_independent_event_model.py \
-            --input /tmp/openfootball/openfootball-cc0.csv \
-            --license-manifest docs/openfootball-cc0-license-manifest.json \
-            --model /tmp/openfootball/independent-event-model.json \
-            --report /tmp/openfootball/independent-event-report.json
-        continue-on-error: true
-      - name: Summarise competition and market coverage
-        if: always()
+      - name: Report observed market-label coverage (no inferred labels)
         run: |
           python - <<'PY'
-          import csv, json
-          from collections import defaultdict
+          import csv,json
           from pathlib import Path
           p=Path("/tmp/openfootball/openfootball-cc0.csv")
-          result={"source":"OpenFootball football.json","license":"CC0-1.0","competitions":{}}
-          if p.exists():
-              with p.open(newline="",encoding="utf-8") as f:
-                  for row in csv.DictReader(f):
-                      c=row["competition"]
-                      x=result["competitions"].setdefault(c,{"fixtures":0,"full_time_labels":0,"half_time_labels":0,"corner_labels":0,"card_labels":0,"first5_labels":0})
-                      x["fixtures"]+=1
-                      x["full_time_labels"]+=bool(row["home_goals"]!="" and row["away_goals"]!="")
-                      x["half_time_labels"]+=bool(row["half_time_home_goals"]!="" and row["half_time_away_goals"]!="")
-                      x["corner_labels"]+=bool(row["home_corners"]!="" and row["away_corners"]!="")
-                      x["card_labels"]+=bool(row["home_cards"]!="" and row["away_cards"]!="")
-                      x["first5_labels"]+=row["first5_goal"] in ("0","1")
-          Path("/tmp/openfootball/coverage-by-market.json").write_text(json.dumps(result,indent=2))
+          counts={"rows":0,"full_time":0,"half_time":0,"corners":0,"cards":0,"first5":0}
+          with p.open(newline="",encoding="utf-8") as f:
+              for r in csv.DictReader(f):
+                  counts["rows"]+=1
+                  counts["full_time"]+=bool(r["home_goals"]!="" and r["away_goals"]!="")
+                  counts["half_time"]+=bool(r["half_time_home_goals"]!="" and r["half_time_away_goals"]!="")
+                  counts["corners"]+=bool(r["home_corners"]!="" and r["away_corners"]!="")
+                  counts["cards"]+=bool(r["home_cards"]!="" and r["away_cards"]!="")
+                  counts["first5"]+=r["first5_goal"] in ("0","1")
+          Path("/tmp/openfootball/label-eligibility.json").write_text(json.dumps(counts,indent=2))
+          print(json.dumps(counts,indent=2))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: openfootball-cc0-research-snapshot
           path: |
+            /tmp/openfootball/openfootball-cc0.csv
             /tmp/openfootball/openfootball-cc0-coverage.json
-            /tmp/openfootball/coverage-by-market.json
-            /tmp/openfootball/independent-event-model.json
-            /tmp/openfootball/independent-event-report.json
+            /tmp/openfootball/label-eligibility.json
           if-no-files-found: ignore
           retention-days: 14
