@@ -39,19 +39,19 @@ def _request(method: str, path: str, body: dict | None = None):
         raise AuditStoreError("Supabase audit storage is not configured.")
     base_url, service_key = config
     data = None if body is None else json.dumps(body, ensure_ascii=False).encode("utf-8")
-    request = Request(
-        f"{base_url}/rest/v1/{TABLE}{path}",
-        data=data,
-        method=method,
-        headers={
-            "apikey": service_key,
-            "Authorization": f"Bearer {service_key}",
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-            "Prefer": "return=minimal" if method == "POST" else "return=representation",
-        },
-    )
     try:
+        request = Request(
+            f"{base_url}/rest/v1/{TABLE}{path}",
+            data=data,
+            method=method,
+            headers={
+                "apikey": service_key,
+                "Authorization": f"Bearer {service_key}",
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "Prefer": "return=minimal" if method == "POST" else "return=representation",
+            },
+        )
         with urlopen(request, timeout=8) as response:
             raw = response.read()
     except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
