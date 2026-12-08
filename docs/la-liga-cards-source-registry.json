@@ -1,0 +1,88 @@
+{
+  "registry_version": 1,
+  "purpose": "Source rights and provenance ledger for La Liga match-level cards Over 2.5 labels.",
+  "competition": "ESP_1_la-liga",
+  "market": "cards_over_2_5",
+  "card_definition_candidate": "yellow_plus_red",
+  "reviewed_on": "2026-12-08",
+  "admission_policy": "No candidate row is eligible until the exact provider of the card fields, the complete upstream rights chain, the target card definition, and permission for private non-commercial ML training and derived-model deployment are evidenced.",
+  "sources": [
+    {
+      "source_id": "open_matchday_compilation",
+      "source_url": "https://github.com/oladeeayo/open-matchday",
+      "license": "Informational non-commercial compilation terms; upstream provider terms apply",
+      "rights_status": "blocked_field_level_provenance_unverified",
+      "observed_candidate_count": 151,
+      "observed_row_provider": "fixturedl",
+      "card_field_provider": "not_identified",
+      "machine_learning_training": false,
+      "derived_model_deployment": false,
+      "reason": "The dataset exposes a winning provider for the whole row, not the exact provider of yellow/red card fields. Its own documentation says cards are available only where upstream providers cover them; the disclaimer preserves upstream terms."
+    },
+    {
+      "source_id": "football_data_co_uk",
+      "source_url": "https://www.football-data.co.uk/",
+      "license": "Provider-specific personal/non-commercial conditions; project registry blocks AI/ML training",
+      "rights_status": "blocked_for_ml_training",
+      "machine_learning_training": false,
+      "derived_model_deployment": false,
+      "reason": "The project source-rights registry explicitly blocks this provider for AI/ML training. The open-matchday documentation identifies it as an upstream source for card statistics, but does not provide field-level attribution proving which La Liga rows use it."
+    },
+    {
+      "source_id": "fixturedownload",
+      "source_url": "https://fixturedownload.com/terms",
+      "license": "Website terms reserve copyright and restrict redistribution and commercial exploitation without express written permission",
+      "rights_status": "not_a_verified_card_stat_provider",
+      "machine_learning_training": false,
+      "derived_model_deployment": false,
+      "reason": "All 151 candidate rows show fixturedl as the row winner, but the provider publishes fixture/result feeds and the source marker does not prove that it supplied card fields."
+    },
+    {
+      "source_id": "espn",
+      "source_url": "https://www.espn.com/",
+      "license": "Personal/non-commercial data terms; no explicit ML training permission established",
+      "rights_status": "blocked_pending_written_permission",
+      "machine_learning_training": false,
+      "derived_model_deployment": false,
+      "reason": "The open-matchday disclaimer lists ESPN as an upstream provider, but no La Liga card-field attribution or permission for ML training and derived-model deployment is established."
+    },
+    {
+      "source_id": "fotmob",
+      "source_url": "https://www.fotmob.com/",
+      "license": "No project-specific ML training permission verified",
+      "rights_status": "blocked_pending_written_permission",
+      "machine_learning_training": false,
+      "derived_model_deployment": false,
+      "reason": "The open-matchday build documentation identifies FotMob for corner statistics, not as a proven La Liga card-label source. No card-field rights are established."
+    },
+    {
+      "source_id": "pappalardo_wyscout_2017_18",
+      "source_url": "https://doi.org/10.6084/m9.figshare.c.4415000.v5",
+      "license": "CC BY 4.0",
+      "rights_status": "eligible_historical_research_only_stale",
+      "machine_learning_training": true,
+      "derived_model_deployment": true,
+      "latest_label_date": "2018-05-20",
+      "freshness_gate_days": 365,
+      "reason": "Attributed event-level La Liga card events can support historical research, but the 2017/18 labels are too old to satisfy the current freshness gate and do not supply recent holdout matches."
+    }
+  ],
+  "current_sample": {
+    "complete_candidate_rows": 151,
+    "effective_calibration_matches": 19,
+    "required_calibration_matches": 30,
+    "calibration_gap": 11,
+    "untouched_test_matches": 32,
+    "required_untouched_test_matches": 50,
+    "test_gap": 18,
+    "eligible_rows_admitted": 0
+  },
+  "guardrails": [
+    "Candidate row counts are not admitted training labels.",
+    "Do not infer card field provenance from the row-level winning provider.",
+    "Do not train on Football-Data.co.uk card labels while its AI-training restriction remains in force.",
+    "Do not infer missing cards as zero or derive cards from goals, fouls, corners, or odds.",
+    "Keep all other card lines, corners and first-five-minute markets disabled.",
+    "Do not change any model approval threshold."
+  ]
+}
