@@ -33,7 +33,7 @@ def test_stamps_each_fixture_with_immutable_source_provenance(tmp_path: Path):
         row = next(csv.DictReader(f))
     assert report["status"] == "passed"
     assert row["source_commit_sha"] == "a" * 40
-    assert row["source_archive_sha256"] == "b" * 64
+    assert row["source_archive_sha256"] == hashlib.sha256(archive.read_bytes()).hexdigest()
 
 def test_rejects_missing_or_invalid_snapshot_pin(tmp_path: Path):
     registry = {"sources": {"openfootball/england": {"repository":"https://github.com/openfootball/england","license":"CC0-1.0"}}}
