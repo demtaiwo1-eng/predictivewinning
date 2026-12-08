@@ -234,13 +234,13 @@ Research selection limits (including the maximum of 12 eventual share-code legs)
 
 ## Open-source dataset ingestion and rights registry
 
-The initial CC0 importer is scripts/import_openfootball_cc0.py. It normalizes OpenFootball football.json files into a provenance-bearing CSV and records competition/market coverage. The scheduled/manual workflow is .github/workflows/openfootball-cc0-refresh.yml; it keeps raw data and model outputs in a short-retention Actions artifact, not in Git. It runs importer and independent-model tests without changing any approval constants.
+The CC0 importer is scripts/import_openfootball_cc0.py. It normalizes OpenFootball football.json plus World and England Football.TXT snapshots into a provenance-bearing CSV, preserving a source ID and URL per row. The scheduled/manual workflow .github/workflows/openfootball-cc0-refresh.yml downloads all three repositories, records each pinned source commit, audits competition/market coverage, and keeps raw data and reports in a short-retention Actions artifact, not in Git. It runs importer and independent-model tests without changing any approval constants.
 
 ```bash
 python scripts/import_openfootball_cc0.py --input-dir /path/to/football.json --output /tmp/openfootball.csv --coverage /tmp/openfootball-coverage.json
 ```
 
-See docs/open-source-football-data-registry.json for the multi-sport discovery ledger and docs/openfootball-cc0-license-manifest.json for the CC0 use declaration. The first adapter imports only observed full-time results and explicitly present half-time scores. Missing corners, cards and first-five event labels stay blank; no labels are inferred. The OpenFootball World, Europe, England, Italy, Germany, Spain, Austria, South America and international-results Football.TXT repositories are catalogued for the next parser adapter. Nigeria's Premier Football League is listed in OpenFootball World coverage.
+See docs/open-source-football-data-registry.json for the multi-sport discovery ledger and docs/openfootball-cc0-license-manifest.json for the CC0 use declaration. The importer accepts only observed full-time results and explicitly present half-time scores. Missing corners, cards and first-five event labels stay blank; no labels are inferred. World and England Football.TXT repositories are now included in the automated source snapshot; Europe, Italy, Germany, Spain, Austria, South America and international-results repositories remain catalogued for later source-specific ingestion. Nigeria's Premier Football League is listed in OpenFootball World coverage.
 
 Other sport sources are catalogued separately: Cricsheet (cricket, CC BY-SA), nflverse (American football, attribution review), OpenPowerlifting (CC0), and tennis/baseball research sources with their own restrictions. They must use separate sport-specific schemas, models and validation. Non-commercial or unclear sources are quarantined from commercial/public training. Public access alone is never treated as a licence.
 
