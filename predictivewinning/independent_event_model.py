@@ -38,8 +38,9 @@ def _date(value):
             except ValueError: pass
     raise ValueError(f"Unsupported date: {value}")
 
-def load_event_matches(path):
+def load_event_matches(path, quarantine_path=None):
     rows = []
+    quarantined_future_rows = []
     required = {"date", "competition", "home_team", "away_team"}
     with open(path, newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
@@ -53,10 +54,15 @@ def load_event_matches(path):
             # Future-dated rows can otherwise shift chronological split boundaries
             # into the future and contaminate current deployment-readiness reports.
             if row["date"].date() > datetime.now().date():
-                raise ValueError(
-                    f"Future-dated match row {number} is not eligible for historical model training: "
-                    f"{row['date'].date().isoformat()}"
-                )
+                quarantined_future_rows.append({
+                    "csv_row": number,
+                    "date": row["date"].date().isoformat(),
+                    "competition": row["competition"],
+                    "home_team": row["home_team"],
+                    "away_team": row["away_team"],
+                    "reason": "Future-dated fixture is not an observed historical result.",
+                })
+                continue
             if not all(row[k] for k in ("competition", "home_team", "away_team")):
                 raise ValueError(f"Empty competition/team at CSV row {number}")
             identity = (row["date"].date(), " ".join(row["competition"].casefold().split()),
@@ -88,6 +94,19 @@ def load_event_matches(path):
             rows.append(row)
     rows.sort(key=lambda r: (r["date"], r["competition"].casefold(),
                              r["home_team"].casefold(), r["away_team"].casefold()))
+    if quarantined_future_rows and quarantine_path is None:
+        raise ValueError(
+            f"{len(quarantined_future_rows)} future-dated rows were quarantined; "
+            "a quarantine_path is required to preserve the audit record."
+        )
+    if quarantine_path is not None:
+        quarantine_file = Path(quarantine_path)
+        quarantine_file.parent.mkdir(parents=True, exist_ok=True)
+        quarantine_file.write_text(json.dumps({
+            "generated_at_utc": datetime.now().astimezone().isoformat(),
+            "quarantined_row_count": len(quarantined_future_rows),
+            "rows": quarantined_future_rows,
+        }, indent=2), encoding="utf-8")
     if len(rows) < 200: raise ValueError("At least 200 match rows are required.")
     return rows
 
