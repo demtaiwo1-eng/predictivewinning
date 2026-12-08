@@ -34,7 +34,8 @@ def test_la_liga_candidate_audit_counts_complete_labels_but_never_admits_unverif
         writer.writerows(rows)
         archive.writestr("open-matchday-master/data/ESP_1_la-liga/results_2526.csv", stream.getvalue())
 
-    report = audit_archive(archive_path, as_of=date(2025, 3, 1))
+    report = audit_archive(archive_path, as_of=date(2025, 3, 1), source_commit="a" * 40)
+    assert report["source_commit_sha"] == "a" * 40
     season = report["seasons"]["2526"]
     assert season["complete_card_candidate_matches"] == 80
     assert season["train_matches"] == 48
@@ -64,3 +65,14 @@ def test_la_liga_candidate_audit_keeps_provider_distribution_visible(tmp_path):
     report = audit_archive(archive_path, as_of=date(2025, 3, 1))
     assert report["seasons"]["2526"]["row_provider_counts"] == {"espn": 1, "fixturedl": 1}
     assert report["seasons"]["2526"]["admitted_training_matches"] == 0
+
+
+
+def test_la_liga_candidate_audit_rejects_unpinned_source_commit(tmp_path):
+    import pytest
+
+    archive_path = tmp_path / "empty.zip"
+    with zipfile.ZipFile(archive_path, "w"):
+        pass
+    with pytest.raises(ValueError, match="full 40-character Git commit SHA"):
+        audit_archive(archive_path, as_of=date(2025, 3, 1), source_commit="master")
