@@ -14,6 +14,8 @@ on:
       - "scripts/collect_wyscout_first5.py"
       - "scripts/collect_open_matchday.py"
       - "scripts/audit_la_liga_cards_candidates.py"
+      - "scripts/quarantine_unverified_la_liga_cards.py"
+      - "tests/test_quarantine_unverified_la_liga_cards.py"
       - "tests/test_la_liga_cards_candidates.py"
       - "docs/la-liga-cards-acquisition.md"
       - "docs/la-liga-cards-source-registry.json"
