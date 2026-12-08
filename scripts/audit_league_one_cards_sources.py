@@ -65,6 +65,15 @@ def source_is_eligible(source_id: str, row: dict, registry: dict[str, dict]) -> 
     source = registry.get(source_id)
     if source is None:
         return False, "source_id_not_registered"
+    # Project-wide zero-cost policy: free access must cover the required scope.
+    if source.get("access_cost_usd") != 0:
+        return False, "source_cost_not_verified_zero"
+    if source.get("subscription_required") is not False:
+        return False, "source_requires_subscription_or_unverified"
+    if source.get("payment_card_required") is not False:
+        return False, "source_requires_payment_card_or_unverified"
+    if source.get("paid_upgrade_required_for_scope") is not False:
+        return False, "source_scope_requires_paid_upgrade_or_unverified"
     if source.get("machine_learning_training") is not True:
         return False, "source_does_not_permit_ml_training"
     if COMPETITION not in source.get("competition_coverage", []):
@@ -189,6 +198,7 @@ def audit(input_path: Path, registry_path: Path, today: date | None = None) -> t
         "source_registry": str(registry_path),
         "guardrails": [
             "Only source-specific ML permission for this exact competition and market admits a row.",
+            "Every admitted source must have verified zero access cost, no required subscription, no payment card, and no paid upgrade for the required scope.",
             "The chronological sample count is an acquisition audit, not a deployment approval.",
             "Brier, log loss, ECE and live market checks remain mandatory and unchanged.",
             "No missing or invalid card label is imputed.",
