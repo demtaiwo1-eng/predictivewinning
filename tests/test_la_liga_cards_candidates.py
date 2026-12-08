@@ -36,6 +36,8 @@ def test_la_liga_candidate_audit_counts_complete_labels_but_never_admits_unverif
 
     report = audit_archive(archive_path, as_of=date(2025, 3, 1), source_commit="a" * 40)
     assert report["source_commit_sha"] == "a" * 40
+    assert report["open_matchday_rights_status"] == "blocked_field_level_provenance_unverified"
+    assert len(report["source_registry_sha256"]) == 64
     season = report["seasons"]["2526"]
     assert season["complete_card_candidate_matches"] == 80
     assert season["train_matches"] == 48
