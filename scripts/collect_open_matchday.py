@@ -5,10 +5,11 @@ Use only for personal/non-commercial research with attribution; inspect DISCLAIM
 and upstream provider conditions before redistributing or deploying elsewhere.
 """
 from __future__ import annotations
-import argparse, csv, io, re, urllib.request, zipfile
+import argparse, csv, io, json, re, urllib.request, zipfile
 from pathlib import Path
 
-URL = "https://github.com/oladeeayo/open-matchday/archive/refs/heads/master.zip"
+API_URL = "https://api.github.com/repos/oladeeayo/open-matchday/commits/master"
+ARCHIVE_URL = "https://codeload.github.com/oladeeayo/open-matchday/zip/{}"
 FIELDS = ["date","competition","home_team","away_team","home_corners","away_corners",
           "home_cards","away_cards","half_time_home_goals","half_time_away_goals","first5_goal"]
 
@@ -51,15 +52,29 @@ def main():
     p.add_argument("--archive",help="Existing open-matchday ZIP; omit to download current public snapshot")
     p.add_argument("--output",default="data/open-matchday-noncommercial.csv")
     p.add_argument("--archive-output", help="Optional copy of the exact downloaded ZIP for independent source audit")
+    p.add_argument("--archive-commit-output", help="Optional file to record the immutable upstream commit SHA")
+    p.add_argument("--source-commit", help="Upstream commit SHA when --archive is supplied")
     a=p.parse_args()
+    source_commit = a.source_commit
     if a.archive:
         archive=Path(a.archive).read_bytes()
     else:
-        req=urllib.request.Request(URL,headers={"User-Agent":"PredictiveWinning-noncommercial-research/1.0"})
+        headers={"User-Agent":"PredictiveWinning-noncommercial-research/1.0"}
+        meta_req=urllib.request.Request(API_URL,headers=headers)
+        with urllib.request.urlopen(meta_req,timeout=30) as response:
+            source_commit=json.load(response).get("sha")
+        if not isinstance(source_commit,str) or not re.fullmatch(r"[0-9a-f]{40}",source_commit):
+            raise RuntimeError("Could not resolve an immutable open-matchday commit SHA.")
+        req=urllib.request.Request(ARCHIVE_URL.format(source_commit),headers=headers)
         with urllib.request.urlopen(req,timeout=90) as response: archive=response.read()
+    if source_commit and not re.fullmatch(r"[0-9a-f]{40}",source_commit):
+        raise ValueError("--source-commit must be a full 40-character Git commit SHA.")
     if a.archive_output:
         archive_path=Path(a.archive_output); archive_path.parent.mkdir(parents=True,exist_ok=True)
         archive_path.write_bytes(archive)
+    if a.archive_commit_output:
+        commit_path=Path(a.archive_commit_output); commit_path.parent.mkdir(parents=True,exist_ok=True)
+        commit_path.write_text(source_commit or "",encoding="utf-8")
     with zipfile.ZipFile(io.BytesIO(archive)) as z:
         names=[n for n in z.namelist() if re.search(r"/data/[^/]+/results_\d+\.csv$",n)]
         rows=[]
