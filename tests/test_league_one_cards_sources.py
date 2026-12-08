@@ -166,6 +166,8 @@ def test_paid_or_unverified_access_cost_is_rejected_even_with_ml_permission(tmp_
         ({"payment_card_required": True}, "source_requires_payment_card_or_unverified"),
         ({"paid_upgrade_required_for_scope": True}, "source_scope_requires_paid_upgrade_or_unverified"),
         ({"access_cost_usd": None}, "source_cost_not_verified_zero"),
+        ({"access_cost_usd": False}, "source_cost_not_verified_zero"),
+        ({"access_cost_usd": "0"}, "source_cost_not_verified_zero"),
     ]
     for overrides, expected in cases:
         registry = _registry(tmp_path / "registry.json", [_source(**overrides)])
