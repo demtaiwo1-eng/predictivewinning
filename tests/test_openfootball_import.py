@@ -98,3 +98,34 @@ def test_football_txt_without_explicit_date_range_is_rejected(tmp_path: Path):
     import pytest
     with pytest.raises(ValueError, match="Date range header"):
         parse_football_txt(source)
+
+
+def test_import_tree_preserves_world_and_england_source_attribution(tmp_path: Path):
+    england = tmp_path / "england"
+    world = tmp_path / "world"
+    england.mkdir()
+    world.mkdir()
+    (england / "league-one.txt").write_text(
+        "= English League One 2024/2025\\n"
+        "# Date Mon Aug 01 2024 - Sat May 31 2025 (303d)\\n"
+        "# Teams 2\\n# Matches 1\\n"
+        "» Matchday 1\\n"
+        "10.08.\\n"
+        " 15:00 Alpha FC v Beta FC 2-1 (1-0)\\n",
+        encoding="utf-8",
+    )
+    (world / "international.txt").write_text(
+        "= International Friendly 2024\\n"
+        "# Date Mon Jan 01 2024 - Tue Dec 31 2024 (365d)\\n"
+        "# Teams 2\\n# Matches 1\\n"
+        "12.03.\\n"
+        " 18:00 Gamma FC v Delta FC 1-1 (0-1)\\n",
+        encoding="utf-8",
+    )
+    rows, coverage = import_tree(tmp_path)
+    by_comp = {row["competition"]: row for row in rows}
+    assert by_comp["English League One 2024/2025"]["source_id"] == "openfootball/england"
+    assert by_comp["International Friendly 2024"]["source_id"] == "openfootball/world"
+    assert by_comp["English League One 2024/2025"]["source_url"] == "https://github.com/openfootball/england"
+    assert "openfootball/england" in coverage["source_ids"]
+    assert all(row["home_cards"] == "" and row["away_cards"] == "" for row in rows)
