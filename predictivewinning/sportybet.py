@@ -10,6 +10,7 @@ That POST is single-attempt and is never retried.
 from __future__ import annotations
 import json, math, os, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 
 BASE_URL = os.getenv("SPORTYBET_API_BASE_URL", "https://www.sportybet.com").rstrip("/")
 REGION = os.getenv("SPORTYBET_REGION", "ng").lower()
@@ -36,9 +37,31 @@ class SportyBetClient:
         self.api = f"{base_url.rstrip('/')}/api/{region.lower()}"
         self.region = region.upper()
         self.last_request = 0.0
+        self.cooldown_until = 0.0
+
+    @staticmethod
+    def _retry_after_seconds(value):
+        if not value:
+            return None
+        try:
+            return max(0.0, float(value))
+        except (TypeError, ValueError):
+            try:
+                parsed = parsedate_to_datetime(str(value))
+                if parsed.tzinfo is None:
+                    parsed = parsed.replace(tzinfo=timezone.utc)
+                return max(0.0, (parsed - datetime.now(timezone.utc)).total_seconds())
+            except (TypeError, ValueError, OverflowError):
+                return None
 
     def _request(self, path, method="GET", payload=None, retries=2):
-        delay = MIN_INTERVAL - (time.monotonic() - self.last_request)
+        now = time.monotonic()
+        if now < self.cooldown_until:
+            remaining = int(self.cooldown_until - now + 0.999)
+            raise SportyBetError("RATE_LIMITED",
+                f"SportyBet cooldown active; refusing another request for {remaining}s.",
+                status=429, request_path=path.split("?", 1)[0])
+        delay = MIN_INTERVAL - (now - self.last_request)
         if delay > 0: time.sleep(delay)
         data = None if payload is None else json.dumps(payload).encode()
         req = urllib.request.Request(self.api + path, data=data, method=method, headers={
@@ -65,14 +88,30 @@ class SportyBetClient:
                     detail = f"SportyBet rejected {path} (bizCode={biz})"
                     if upstream_message:
                         detail += f": {upstream_message[:240]}"
+                    if str(biz) == "19411":
+                        # SportyBet's explicit rate-limit business code. Stop this
+                        # client instance from immediately re-requesting the feed.
+                        self.cooldown_until = time.monotonic() + 900
+                        raise SportyBetError("UPSTREAM_REJECTED", detail,
+                            upstream_code=biz, upstream_message=upstream_message,
+                            request_path=path.split("?", 1)[0])
                     raise SportyBetError("UPSTREAM_REJECTED", detail,
                         upstream_code=biz, upstream_message=upstream_message,
                         request_path=path.split("?", 1)[0])
                 return result
             except urllib.error.HTTPError as exc:
-                if method == "GET" and attempt + 1 < attempts and (exc.code == 429 or exc.code >= 500):
+                if exc.code == 429:
+                    retry_after = self._retry_after_seconds(exc.headers.get("Retry-After") if exc.headers else None)
+                    # Never retry a 429 in the same run. Honor Retry-After as a
+                    # cooldown for later calls made by this client instance.
+                    self.cooldown_until = time.monotonic() + (retry_after if retry_after is not None else 900)
+                    wait = int(self.cooldown_until - time.monotonic() + 0.999)
+                    raise SportyBetError("RATE_LIMITED",
+                        f"SportyBet returned HTTP 429; automatic retries stopped. Cooldown: {wait}s.",
+                        exc.code, request_path=path.split("?", 1)[0]) from exc
+                if method == "GET" and attempt + 1 < attempts and exc.code >= 500:
                     time.sleep(min(2 ** attempt, 4)); continue
-                code = "RATE_LIMITED" if exc.code == 429 else "FORBIDDEN" if exc.code == 403 else "HTTP_ERROR"
+                code = "FORBIDDEN" if exc.code == 403 else "HTTP_ERROR"
                 raise SportyBetError(code, f"SportyBet returned HTTP {exc.code}.", exc.code) from exc
             except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
                 if method == "GET" and attempt + 1 < attempts:
