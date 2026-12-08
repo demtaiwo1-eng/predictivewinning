@@ -153,15 +153,15 @@ def test_parses_current_football_txt_month_day_headers_with_explicit_season_rang
     source = tmp_path / "2025-26" / "3-league1.txt"
     source.parent.mkdir(parents=True)
     source.write_text(
-        "= English League One 2025/26\\n"
-        "# Date Fri Aug 1 2025 - Tue Dec 29 2026 (515d)\\n"
-        "▪ 1. Round\\n"
-        "  Fri Aug 1 2025\\n"
-        "    19:00 Alpha FC v Beta FC 2-1 (1-0)\\n"
-        "  Sat Aug 2\\n"
-        "    14:00 Gamma FC v Delta FC 0-0\\n"
-        "  Tue Jan 6 2026\\n"
-        "    19:00 Epsilon FC v Zeta FC 1-0\\n",
+        "= English League One 2025/26\n"
+        "# Date Fri Aug 1 2025 - Tue Dec 29 2026 (515d)\n"
+        "▪ 1. Round\n"
+        "  Fri Aug 1 2025\n"
+        "    19:00 Alpha FC v Beta FC 2-1 (1-0)\n"
+        "  Sat Aug 2\n"
+        "    14:00 Gamma FC v Delta FC 0-0\n"
+        "  Tue Jan 6 2026\n"
+        "    19:00 Epsilon FC v Zeta FC 1-0\n",
         encoding="utf-8",
     )
     rows = parse_football_txt(source, source_id="openfootball/england")
@@ -176,14 +176,14 @@ def test_football_txt_repeated_month_day_uses_chronological_candidate(tmp_path: 
 
     source = tmp_path / "long-range.txt"
     source.write_text(
-        "= Long Range League\\n"
-        "# Date Fri Aug 1 2025 - Tue Dec 29 2026 (515d)\\n"
-        "  Fri Aug 1 2025\\n"
-        "    12:00 Alpha v Beta 1-0\\n"
-        "  Sat Aug 2\\n"
-        "    12:00 Gamma v Delta 0-0\\n"
-        "  Sun Aug 1 2026\\n"
-        "    12:00 Epsilon v Zeta 2-0\\n",
+        "= Long Range League\n"
+        "# Date Fri Aug 1 2025 - Tue Dec 29 2026 (515d)\n"
+        "  Fri Aug 1 2025\n"
+        "    12:00 Alpha v Beta 1-0\n"
+        "  Sat Aug 2\n"
+        "    12:00 Gamma v Delta 0-0\n"
+        "  Sun Aug 1 2026\n"
+        "    12:00 Epsilon v Zeta 2-0\n",
         encoding="utf-8",
     )
     rows = parse_football_txt(source)
