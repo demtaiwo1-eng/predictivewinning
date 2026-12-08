@@ -81,7 +81,7 @@ def parse_dataset(path: Path, source_id: str = "openfootball/football.json", sou
 def parse_football_txt(path: Path, source_id: str = "openfootball/world") -> list[dict[str, Any]]:
     """Parse OpenFootball Football.TXT match lines conservatively.
 
-    Expected observed form: DD.MM. then HH:MM Home v Away 2-1 (1-0).
+    Supports observed weekday/month/day lines, optional explicit years, and DD.MM. lines.
     Season year is resolved from the file's explicit Date header. Ambiguous
     dates, malformed scores and fixtures without a date are not guessed.
     """
@@ -124,36 +124,33 @@ def parse_football_txt(path: Path, source_id: str = "openfootball/world") -> lis
         tm = text_date_re.match(line)
         rtm = reverse_text_date_re.match(line)
         if dm or tm or rtm:
+            explicit_year = None
             if dm:
                 day, month = int(dm.group(1)), int(dm.group(2))
             elif tm:
                 from datetime import datetime
                 month = datetime.strptime(tm.group(1)[:3].title(), "%b").month
                 day = int(tm.group(2))
+                explicit_year = int(tm.group(3)) if tm.group(3) else None
             else:
                 from datetime import datetime
                 day = int(rtm.group(1))
                 month = datetime.strptime(rtm.group(2)[:3].title(), "%b").month
+                explicit_year = int(rtm.group(3)) if rtm.group(3) else None
             candidates = []
-            for year in range(lower, upper + 1):
+            years = [explicit_year] if explicit_year is not None else range(lower, upper + 1)
+            for year in years:
                 try:
                     candidate = date(year, month, day)
                 except ValueError:
                     continue
-                # The explicit source date range is authoritative. A season
-                # spanning two calendar years must not leave both years
-                # eligible for a month/day that occurs in only one year.
                 if start_date <= candidate <= end_date:
                     candidates.append(candidate)
-            if len(candidates) == 1:
-                current_date = candidates[0].isoformat()
-            elif len(candidates) > 1:
-                # If the source range genuinely spans repeated occurrences,
-                # retain only a unique chronological candidate.
-                later = [d for d in candidates if current_date is not None and d.isoformat() >= current_date]
-                current_date = later[0].isoformat() if later else None
-            else:
-                current_date = None
+            # A year written on the source line is authoritative. Otherwise,
+            # resolve against the explicit file range and chronological order.
+            anchor = date.fromisoformat(current_date) if current_date else start_date
+            later = [d for d in candidates if d >= anchor]
+            current_date = later[0].isoformat() if later else None
             continue
         if not current_date or " v " not in line:
             continue
