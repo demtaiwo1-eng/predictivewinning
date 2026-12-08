@@ -16,6 +16,7 @@ on:
       - "scripts/audit_la_liga_cards_candidates.py"
       - "tests/test_la_liga_cards_candidates.py"
       - "docs/la-liga-cards-acquisition.md"
+      - "docs/la-liga-cards-source-registry.json"
       - "scripts/merge_event_csv.py"
       - "tests/test_merge_event_csv.py"
       - "tests/test_first5_collector.py"
