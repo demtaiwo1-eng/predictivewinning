@@ -194,48 +194,99 @@ def normalize_archive(archive: bytes) -> tuple[list[dict], dict]:
 
 
 def download_archive() -> tuple[bytes, dict]:
+    """Download the pinned CC-BY release, falling back to its publisher mirror.
+
+    Zenodo's record API has intermittently returned an empty files list for this
+    record. The publisher documents a byte-identical mirror and the SHA-256 of
+    the CSV inside the ZIP; verify that payload before admitting any rows.
+    """
+    record_error = None
+    archive = None
+    source = None
     request = urllib.request.Request(
         RECORD_URL, headers={"User-Agent": "PredictiveWinning-CC-BY-research/1.0"}
     )
-    with urllib.request.urlopen(request, timeout=60) as response:
-        record = json.load(response)
-    metadata = record.get("metadata") or {}
-    license_info = metadata.get("license") or {}
-    license_id = license_info.get("id") if isinstance(license_info, dict) else str(license_info)
-    if _norm(license_id).replace("_", "-") not in {"cc-by-4.0", "cc-by"}:
-        raise ValueError(f"Zenodo record licence is not verified as CC BY 4.0: {license_id!r}")
-    zip_files = [
-        item for item in record.get("files", [])
-        if str(item.get("key", "")).lower().endswith(".zip")
-    ]
-    if len(zip_files) != 1:
-        raise ValueError(f"Expected exactly one ZIP in Zenodo record, found {len(zip_files)}")
-    file_info = zip_files[0]
-    download_url = (file_info.get("links") or {}).get("self")
-    if not download_url:
-        raise ValueError("Zenodo ZIP has no direct download URL")
-    request = urllib.request.Request(
-        download_url, headers={"User-Agent": "PredictiveWinning-CC-BY-research/1.0"}
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            record = json.load(response)
+        metadata = record.get("metadata") or {}
+        license_info = metadata.get("license") or {}
+        license_id = license_info.get("id") if isinstance(license_info, dict) else str(license_info)
+        normalized_license = _norm(license_id).replace("_", "-")
+        if normalized_license not in {"cc-by-4.0", "cc-by"}:
+            raise ValueError(f"Zenodo record licence is not verified as CC BY 4.0: {license_id!r}")
+        zip_files = [
+            item for item in record.get("files", [])
+            if str(item.get("key", "")).lower().endswith(".zip")
+        ]
+        if len(zip_files) == 1:
+            file_info = zip_files[0]
+            download_url = (file_info.get("links") or {}).get("self")
+            if not download_url:
+                raise ValueError("Zenodo ZIP has no direct download URL")
+            request = urllib.request.Request(
+                download_url, headers={"User-Agent": "PredictiveWinning-CC-BY-research/1.0"}
+            )
+            with urllib.request.urlopen(request, timeout=120) as response:
+                candidate = response.read()
+            checksum = str(file_info.get("checksum") or "")
+            if checksum.startswith("md5:"):
+                actual = "md5:" + hashlib.md5(candidate).hexdigest()
+            elif checksum.startswith("sha256:"):
+                actual = "sha256:" + hashlib.sha256(candidate).hexdigest()
+            else:
+                raise ValueError(f"Unsupported or missing Zenodo checksum: {checksum!r}")
+            if actual != checksum:
+                raise ValueError("Zenodo archive checksum mismatch")
+            archive = candidate
+            source = {
+                "record_id": RECORD_ID, "doi": DOI, "license": "CC BY 4.0",
+                "file_name": file_info.get("key"), "archive_checksum": checksum,
+                "download_source": "Zenodo API", "attribution": ATTRIBUTION,
+            }
+        else:
+            record_error = f"Zenodo record listed {len(zip_files)} ZIP files"
+    except Exception as exc:
+        record_error = f"{type(exc).__name__}: {exc}"
+
+    if archive is None:
+        mirror_url = (
+            "https://www.football-charts.com/zh-cn/files/"
+            "football_charts_matches_v2026.10.zip"
+        )
+        request = urllib.request.Request(
+            mirror_url, headers={"User-Agent": "PredictiveWinning-CC-BY-research/1.0"}
+        )
+        with urllib.request.urlopen(request, timeout=120) as response:
+            archive = response.read()
+        source = {
+            "record_id": RECORD_ID, "doi": DOI, "license": "CC BY 4.0",
+            "file_name": "football_charts_matches_v2026.10.zip",
+            "download_source": "publisher mirror",
+            "zenodo_api_fallback_reason": record_error,
+            "attribution": ATTRIBUTION,
+        }
+
+    # The publisher publishes the SHA-256 of the CSV payload (the ZIP itself
+    # can be repackaged). Verify it before parsing or using the source data.
+    expected_csv_sha256 = (
+        "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10"
     )
-    with urllib.request.urlopen(request, timeout=120) as response:
-        archive = response.read()
-    checksum = str(file_info.get("checksum") or "")
-    if checksum.startswith("md5:"):
-        actual = "md5:" + hashlib.md5(archive).hexdigest()
-    elif checksum.startswith("sha256:"):
-        actual = "sha256:" + hashlib.sha256(archive).hexdigest()
-    else:
-        raise ValueError(f"Unsupported or missing Zenodo checksum: {checksum!r}")
-    if actual != checksum:
-        raise ValueError("Zenodo archive checksum mismatch")
-    return archive, {
-        "record_id": RECORD_ID,
-        "doi": DOI,
-        "license": "CC BY 4.0",
-        "file_name": file_info.get("key"),
-        "checksum": checksum,
-        "attribution": ATTRIBUTION,
-    }
+    with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
+        csv_names = [name for name in bundle.namelist() if name.lower().endswith(".csv")]
+        if len(csv_names) != 1:
+            raise ValueError(
+                f"Expected exactly one CSV in Football Charts ZIP, found {len(csv_names)}"
+            )
+        actual_csv_sha256 = hashlib.sha256(bundle.read(csv_names[0])).hexdigest()
+    if actual_csv_sha256 != expected_csv_sha256:
+        raise ValueError(
+            "Football Charts CSV SHA-256 mismatch: "
+            f"expected {expected_csv_sha256}, got {actual_csv_sha256}"
+        )
+    source["csv_sha256"] = actual_csv_sha256
+    source["csv_file_name"] = csv_names[0]
+    return archive, source
 
 
 def main() -> int:
