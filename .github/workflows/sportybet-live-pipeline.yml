@@ -2,72 +2,6 @@
 name: SportyBet live market feed
 
 on:
-  push:
-    branches: [feat/prediction-research-engine]
-    paths:
-      - "app.py"
-      - "templates/index.html"
-      - "templates/dashboard.html"
-      - "predictivewinning/audit.py"
-      - "predictivewinning/independent_event_model.py"
-      - "data/independent-event-model.json"
-      - "predictivewinning/sportybet.py"
-      - "predictivewinning/sportybet_team_info.py"
-      - "scripts/collect_sportybet_team_info.py"
-      - "tests/test_sportybet_team_info.py"
-      - "predictivewinning/open_matchday_fixtures.py"
-      - "scripts/audit_event_market_eligibility.py"
-      - "scripts/sportybet_live_pipeline.py"
-      - "scripts/collect_multisport_fixtures.py"
-      - "tests/test_collect_multisport_fixtures.py"
-      - "tests/test_multisport_scanner_guard.py"
-      - "scripts/build_deep_odds_research.py"
-      - "tests/test_deep_odds_research.py"
-      - "scripts/scan_non_result_markets.py"
-      - "docs/la-liga-cards-source-registry.json"
-      - "tests/test_la_liga_cards_live_rights_gate.py"
-      - "scripts/verify_scanner_contract.mjs"
-      - "predictivewinning/cashout.py"
-      - "scripts/evaluate_cashout.py"
-      - "tests/test_cashout.py"
-      - "docs/cashout-evaluation.md"
-      - "tests/js/scanner-contract.test.mjs"
-      - "scripts/validate_market_prices.py"
-      - "scripts/publish_prediction_research.py"
-      - "predictivewinning/espn_fixtures.py"
-      - "scripts/refresh_fixture_predictions.py"
-      - "scripts/import_openfootball_cc0.py"
-      - "scripts/stamp_openfootball_provenance.py"
-      - "scripts/audit_openfootball_coverage.py"
-      - "docs/goal-results-cc0-source-registry.json"
-      - "docs/openfootball-cc0-license-manifest.json"
-      - "tests/test_openfootball_import.py"
-      - "tests/test_openfootball_provenance.py"
-      - ".github/workflows/openfootball-cc0-refresh.yml"
-      - "tests/test_publish_prediction_research.py"
-      - "scripts/diagnose_service.py"
-      - "scripts/request_share_code.py"
-      - "scripts/selection_readiness_audit.py"
-      - "scripts/complete_betting_code_pipeline.py"
-      - "tests/test_complete_betting_code_pipeline.py"
-      - "tests/test_sportybet_share_validation.py"
-      - "tests/test_audit.py"
-      - "tests/test_app.py"
-      - "tests/test_sportybet_live_pipeline.py"
-      - "tests/test_sportybet_live_pipeline_script.py"
-      - "tests/test_sportybet_catalog_pagination.py"
-      - "tests/test_sportybet_upstream_diagnostics.py"
-      - "tests/test_open_matchday_fixtures.py"
-      - "scripts/import_manual_odds.py"
-      - "scripts/run_keyless_research.py"
-      - "scripts/audit_market_snapshot.py"
-      - "tests/test_import_manual_odds.py"
-      - "tests/test_event_market_eligibility_audit.py"
-      - "tests/test_non_result_scanner.py"
-      - "tests/test_market_price_validation.py"
-      - "tests/test_espn_fixtures.py"
-      - "tests/test_selection_readiness_audit.py"
-      - ".github/workflows/sportybet-live-pipeline.yml"
   workflow_dispatch:
     inputs:
       request_share_code:
@@ -179,7 +113,7 @@ jobs:
             data/fixture-predictions.json
             data/selection-readiness-audit.json
           if-no-files-found: ignore
-          retention-days: 3
+          retention-days: 90
 
 
   team-info-context:
