@@ -116,7 +116,7 @@ jobs:
         if: success()
         run: python scripts/complete_betting_code_pipeline.py
       - name: Request a genuine non-staking share code when every gate passes
-        if: success() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.request_share_code == true))
+        if: success() && (github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.request_share_code == true))
         run: python scripts/complete_betting_code_pipeline.py --request-share-code
       - uses: actions/upload-artifact@v4
         if: always()
