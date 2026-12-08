@@ -12,6 +12,7 @@
 <section class="panel"><h2>Upcoming fixtures and model predictions</h2><p class="muted">Fixtures are collected independently from ESPN. Market probabilities are research estimates unless their competition-specific validation gate has passed. No odds are inferred.</p>
 <button id="refresh" class="btn">Refresh predictions</button><div id="summary" class="muted" aria-live="polite" style="margin-top:10px">Loading current fixture feed…</div><div class="filters" aria-label="Filter prediction availability"><button class="filter" data-filter="all" aria-pressed="true">All estimates</button><button class="filter" data-filter="live" aria-pressed="false">Exact live prices</button><button class="filter" data-filter="fixture" aria-pressed="false">Fixture-only</button><button class="filter" data-filter="approved" aria-pressed="false">Model validated</button></div><div id="feed" class="feed"></div>
 <div class="warning">No bet is placed by this dashboard. A fixture estimate without a live bookmaker market, exact selection identifiers and passed validation is not eligible for a booking code.</div></section>
+<section class="panel"><h2>Public SportyBet Code Hub</h2><p class="muted">Publicly shared community slips, captured for comparison and research. These are not verified placed bets or model-approved selections.</p><div id="communitySummary" class="muted" aria-live="polite">Loading public Code Hub observations…</div><div id="communityFeed" class="feed"></div><div class="warning">“Correct x of y” is a bookmaker-displayed aggregate only. It does not identify each leg's result or prove that the slip was staked. Community slips are a benchmark, not independent training labels.</div></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -61,5 +62,28 @@ document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListen
  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
  renderItems();
 }));
-$('refresh').addEventListener('click',load);load();
+async function loadCommunity(){
+ const summary=$('communitySummary'),feed=$('communityFeed');
+ summary.textContent='Refreshing public Code Hub observations…';feed.replaceChildren();
+ try{
+  const r=await fetch('/api/community-code-hub',{cache:'no-store'}),d=await r.json();
+  if(!r.ok)throw Error(d.error||'Public Code Hub unavailable');
+  if(!d.available||!Array.isArray(d.cards)||!d.cards.length){
+   summary.textContent=d.message||'No public Code Hub cards have been captured yet.';return;
+  }
+  summary.textContent=d.card_count+' public shared slips · captured '+(d.captured_at||'at unknown time');
+  for(const item of d.cards.slice(0,40)){
+   const card=document.createElement('article');card.className='card';
+   addText(card,'b','Shared code '+(item.booking_code||'unavailable'));
+   const meta=[item.fold_count!=null?item.fold_count+' folds':null,
+    item.displayed_combined_odds!=null?'Displayed odds '+item.displayed_combined_odds:null,
+    item.provider_reported_correct_count!=null?'Provider reports '+item.provider_reported_correct_count+' of '+item.provider_reported_settled_count+' correct':null
+   ].filter(Boolean).join(' · ');
+   addText(card,'div',meta||'No performance summary displayed','meta');
+   addText(card,'span','Public slip · stake status unknown','status');
+   feed.append(card);
+  }
+ }catch(e){summary.textContent=e.message}
+}
+$('refresh').addEventListener('click',load);load();loadCommunity();
 </script></body></html>
