@@ -43,3 +43,13 @@ def test_import_requires_permission_reference(tmp_path):
     source,digest=_source(tmp_path)
     with pytest.raises(ValueError,match="permission"):
         import_rows(source,commit="a"*40,expected_sha256=digest,permission_reference=" ")
+
+def test_import_accepts_common_season_and_division_aliases(tmp_path):
+    source, digest = _source(tmp_path)
+    content = source.read_text(encoding="utf-8")
+    content = content.replace("2025/2026", "2025/26").replace("League One", "EFL League One")
+    source.write_text(content, encoding="utf-8")
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    rows, _ = import_rows(source, commit="b" * 40, expected_sha256=digest,
+        permission_reference="owner-held-written-grant-2026-12-08", today=date(2026, 12, 8))
+    assert len(rows) == 2
