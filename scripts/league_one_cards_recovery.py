@@ -26,7 +26,15 @@ def permitted_sources(registry):
         s.get("machine_learning_training") is True and
         COMP in s.get("competition_coverage",[]) and "cards" in s.get("market_coverage",[]) and
         str(s.get("license","")).strip() and str(s.get("license_evidence_url","")).strip() and
-        str(s.get("source_url","")).strip() and str(s.get("source_id","")).strip()})
+        str(s.get("source_url","")).strip() and str(s.get("source_id","")).strip() and
+        isinstance(s.get("admission_record"),dict) and
+        s["admission_record"].get("permission_status")=="verified" and
+        s["admission_record"].get("permission_basis") in {"written_permission","explicit_compatible_license"} and
+        str(s["admission_record"].get("permission_evidence_url") or "").strip() and
+        {"ENG_3_league-one","cards","machine_learning_training","derived_model_deployment"}.issubset(set(s["admission_record"].get("permission_scope",[]))) and
+        s["admission_record"].get("upstream_provenance_verified") is True and
+        bool(s["admission_record"].get("upstream_providers")) and
+        s["admission_record"].get("zero_cost_verified") is True})
 
 def build_plan(readiness, registry, source_audit=None, generated_at=None):
     validation=readiness.get("model_validation",{})
@@ -75,6 +83,7 @@ def build_plan(readiness, registry, source_audit=None, generated_at=None):
         "permission_required_before_ingestion":not bool(sources)},
       "actions":actions,"guardrails":["No synthetic, inferred, duplicated or odds-derived labels.",
         "Every row must retain its actual source ID, URL, date and exact card definition.",
+        "Each candidate must have verified permission evidence, complete upstream provenance and independent zero-cost verification before ingestion.",
         "Written permission must cover this competition, market, ML training and intended derived-model use.",
         "No source may require payment, a subscription, a payment card, or a paid upgrade for the required scope.",
         "Do not change the 50-test, 30-calibration, Brier, log-loss, ECE or 365-day gates.",
