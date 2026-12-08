@@ -28,8 +28,13 @@ test("accepts an empty fail-closed scan without inventing picks", () => {
 test("accepts a correctly gated UTC-ordered selection", () => {
   assert.equal(validateScan(withPicks(pick())).ok, true);
 });
-test("rejects odds outside the widened inclusive discovery range", () => {
-  assert.equal(validateScan(withPicks(pick({ odds: 6.01 }))).ok, false);
+test("rejects selections outside the unchanged inclusive approval odds range", () => {
+  assert.equal(validateScan(withPicks(pick({ odds: 2.79 }))).ok, false);
+  assert.equal(validateScan(withPicks(pick({ odds: 3.61 }))).ok, false);
+});
+test("accepts widened discovery metadata without lowering approval odds", () => {
+  assert.equal(validateScan(base).ok, true);
+  assert.equal(validateScan(withPicks(pick({ odds: 1.50 }))).ok, false);
 });
 test("rejects a selection without a passed independent market gate", () => {
   assert.equal(validateScan(withPicks(pick({ model_validation: { passed: false } }))).ok, false);
