@@ -26,6 +26,16 @@ Set these environment variables on the web-service host (never in browser JavaSc
 
 When both are present, `POST /api/analyse` writes to Supabase and `GET /api/history` reads the latest 500 records. If Supabase is configured but unavailable, the API fails visibly instead of silently pretending the record was saved. Without these variables, local development uses the JSONL file fallback; that fallback is not durable on ephemeral hosts. `GET /api/status` reports the active audit-storage mode.
 
+## Historical SportyBet odds-to-result research ledger
+
+The scheduled live-feed job can append a complete timestamped SportyBet market snapshot to the existing private `pw_prediction_audit` Supabase table. The archive stores the raw fixture/market/outcome payload, capture timestamp, exact provider IDs, all active prices (not only the 1.50–6.00 discovery band), a SHA-256 snapshot fingerprint and coverage counts. Records are append-only and marked `training_eligible: false` until an independently sourced, correctly defined settlement label is joined and audited.
+
+Configure the GitHub Actions repository secrets `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to enable scheduled archival. The live scan still runs if these secrets are absent, but its output explicitly reports `odds_ledger.status=not_persisted`; do not treat the 3-day Actions artifact as a durable history. The dashboard's Historical odds archive panel reports only the latest 100 archived snapshots.
+
+`GET /api/odds-history` exposes snapshot metadata, not raw private odds payloads. Historical outcomes are not yet settled by this change: result labels must come from a rights-cleared independent source, match exact event/market/specifier/outcome identity, and be checked against market settlement rules before model training. No bookmaker-implied probability is treated as independent evidence. No odds snapshot alone can approve a selection or create a share code.
+
+The dashboard tracks at most 12 actual candidate rows and shows their current model/live-price gate state. It never fills missing slots. The existing 2.80–3.60 selection odds, positive-EV, independent validation, freshness, exact-market and maximum-12 approval requirements are unchanged.
+
 ## Expert selection-readiness audit
 
 Before retraining or changing any selection settings, run the read-only readiness audit:
