@@ -197,10 +197,10 @@ def test_import_tree_maps_additional_openfootball_repositories_without_losing_pr
         root.mkdir(parents=True)
         (root / "matches.txt").write_text(
             f"= {competition} 2026/2027\n"
-            "# Date Sat Aug 01 2026 - Thu Dec 31 2026 (152d)\\n"
-            "# Teams 2\\n# Matches 1\\n"
-            "Sat Aug 01\\n"
-            "  16:00 Alpha FC v Beta FC 2-1 (1-0)\\n",
+            "# Date Sat Aug 01 2026 - Thu Dec 31 2026 (152d)\n"
+            "# Teams 2\n# Matches 1\n"
+            "Sat Aug 01\n"
+            "  16:00 Alpha FC v Beta FC 2-1 (1-0)\n",
             encoding="utf-8",
         )
     rows, coverage = import_tree(tmp_path)
