@@ -1,7 +1,7 @@
 # SportyBet public Code Hub observations
 
 The collector opens SportyBet's public Code Hub at
-https://www.sportybet.com/ng/m/code-hub/load-code using ordinary headless
+https://www.sportybet.com/ng/m/?c=ng using ordinary headless
 Chrome and reads the visible "Recommended Football Codes" cards.
 
 ## What is captured
