@@ -1,4 +1,6 @@
 from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
 
 from scripts.scan_non_result_markets import (
     la_liga_cards_source_rights_verified,
@@ -103,3 +105,9 @@ def test_other_competition_cards_are_not_blocked_by_la_liga_source_gate():
     report = scan(_snapshot(), FakeModel("ENG_1_premier-league"), source_registry={})
     assert report["rights_blocked_count"] == 0
     assert report["approved_selection_count"] == 1
+
+
+
+def test_checked_in_source_registry_keeps_la_liga_cards_disabled():
+    registry = json.loads(Path("docs/la-liga-cards-source-registry.json").read_text(encoding="utf-8"))
+    assert la_liga_cards_source_rights_verified(registry) is False
