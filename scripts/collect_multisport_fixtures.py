@@ -29,7 +29,8 @@ def _as_int(value):
 
 
 def collect(client, snapshot: dict, hours: int = 168, page_size: int = 100,
-            max_pages: int = 100, pause_seconds: float = 2.5) -> dict:
+            max_pages: int = 100, pause_seconds: float = 5.0,
+            max_sports: int | None = None, sport_offset: int = 0) -> dict:
     """Append non-football fixture observations without making them selection-ready."""
     if not isinstance(snapshot, dict) or not isinstance(snapshot.get("fixtures"), list):
         raise ValueError("Snapshot must contain a fixtures array.")
@@ -49,6 +50,18 @@ def collect(client, snapshot: dict, hours: int = 168, page_size: int = 100,
         for row in snapshot["fixtures"]
         if row.get("event_id")
     }
+    nonfootball = [
+        sport for sport in sports
+        if str(sport.get("sport_id") or "").strip()
+        and str(sport.get("sport_id") or "").strip() != "sr:sport:1"
+    ]
+    if nonfootball:
+        offset = int(sport_offset) % len(nonfootball)
+        rotated = nonfootball[offset:] + nonfootball[:offset]
+        selected = rotated if max_sports is None else rotated[:max(1, int(max_sports))]
+    else:
+        selected = []
+    selected_ids = {str(sport.get("sport_id")) for sport in selected}
     observations = []
     coverage = []
     rate_limited = False
@@ -56,6 +69,15 @@ def collect(client, snapshot: dict, hours: int = 168, page_size: int = 100,
         sport_id = str(sport.get("sport_id") or "").strip()
         sport_name = str(sport.get("name") or "").strip()
         if not sport_id or sport_id == "sr:sport:1":
+            continue
+        if sport_id not in selected_ids:
+            coverage.append({
+                "sport_id": sport_id, "sport_name": sport_name,
+                "status": "deferred_rotation", "fixture_count": 0,
+                "pages_fetched": 0, "market_scope": ["18"],
+                "selection_ready": False, "pagination_may_be_truncated": False,
+                "errors": ["Deferred to a later serialized capture run."],
+            })
             continue
         if rate_limited:
             coverage.append({
@@ -188,10 +210,11 @@ def collect(client, snapshot: dict, hours: int = 168, page_size: int = 100,
     snapshot["fixtures"].extend(observations)
     snapshot["fixture_count"] = len(snapshot["fixtures"])
     snapshot["coverage_scope"] = (
-        "Discovered SportyBet sports queried within the 168-hour UTC window; if the "
-        "provider rate-limits a request, remaining sports are marked deferred. "
-        "Football uses its configured non-result market set; non-football market 18 "
-        "is research-only and is not selection-ready."
+        "Discovered SportyBet sports are rotated across serialized capture runs "
+        "within the 168-hour UTC window; rate-limited requests are stopped and "
+        "unqueried sports are explicitly deferred. Football uses its configured "
+        "non-result market set; non-football market 18 is research-only and is "
+        "not selection-ready."
     )
     snapshot["multi_sport_selection_ready_count"] = 0
     snapshot["multi_sport_rate_limited"] = rate_limited
@@ -204,10 +227,17 @@ def main():
     parser.add_argument("--snapshot", default="data/sportybet-live-snapshot.json")
     parser.add_argument("--hours", type=int, default=168)
     parser.add_argument("--pages", type=int, default=100)
+    parser.add_argument("--max-sports", type=int, default=1)
+    parser.add_argument("--sport-offset", type=int, default=0)
+    parser.add_argument("--pause-seconds", type=float, default=5.0)
     args = parser.parse_args()
     path = Path(args.snapshot)
     snapshot = json.loads(path.read_text(encoding="utf-8"))
-    result = collect(SportyBetClient(), snapshot, args.hours, max_pages=args.pages)
+    result = collect(
+        SportyBetClient(), snapshot, args.hours, max_pages=args.pages,
+        pause_seconds=args.pause_seconds, max_sports=args.max_sports,
+        sport_offset=args.sport_offset,
+    )
     path.write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(json.dumps({
         "status": "multisport_research_capture_complete",
