@@ -124,10 +124,12 @@ jobs:
         run: |
           python scripts/optimise_market_model.py \
             --input /tmp/combined-event-history.csv \
+            --decays 0.90,0.94 \
+            --shrinkages 3,5 \
             --license-manifest docs/combined-noncommercial-license-manifest.json \
             --report data/independent-event-report.json \
             --model data/independent-event-model.json \
-            --experiment-report /tmp/market-model-experiment.json
+            --experiment-report /tmp/market-model-experiment.json \
             --future-quarantine-report /tmp/future-dated-event-rows-quarantine.json
       - name: Verify promoted model matches the selected research candidate
         run: |
