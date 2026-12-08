@@ -97,7 +97,7 @@ def parse_football_txt(path: Path, source_id: str = "openfootball/world") -> lis
     lower, upper = min(years), max(years)
     title = re.search(r"^=\s*(.+?)\s*$", text, re.MULTILINE)
     competition = title.group(1).strip() if title else path.parent.name
-    source_url = "https://github.com/openfootball/world"
+    source_url = "https://github.com/openfootball/england" if source_id == "openfootball/england" else "https://github.com/openfootball/world"
     rows = []
     current_date = None
     date_re = re.compile(r"^\s*(\d{1,2})\.(\d{1,2})\.\s*$")
@@ -158,7 +158,13 @@ def import_tree(root: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     rejected = []
     for path in files:
         try:
-            rows.extend(parse_dataset(path) if path.suffix.lower() == ".json" else parse_football_txt(path, source_id="openfootball/world"))
+            relative = path.relative_to(root)
+            source_group = relative.parts[0].lower() if len(relative.parts) > 1 else ""
+            source_id = "openfootball/england" if source_group == "england" else "openfootball/world"
+            if path.suffix.lower() == ".json":
+                rows.extend(parse_dataset(path, source_id="openfootball/football.json"))
+            else:
+                rows.extend(parse_football_txt(path, source_id=source_id))
         except (ValueError, json.JSONDecodeError) as exc:
             rejected.append({"file": path.as_posix(), "reason": str(exc)})
     # Deduplicate by exact source match identity; do not merge ambiguous fixtures.
@@ -174,7 +180,8 @@ def import_tree(root: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
         seen.add(key)
         unique.append(row)
     coverage = {
-        "source": "OpenFootball CC0 JSON and Football.TXT",
+        "source": "OpenFootball CC0 JSON, World Football.TXT and England Football.TXT",
+        "source_ids": sorted({r["source_id"] for r in unique}),
         "license": "CC0-1.0",
         "files_discovered": len(files),
         "json_files_discovered": len(json_files),
