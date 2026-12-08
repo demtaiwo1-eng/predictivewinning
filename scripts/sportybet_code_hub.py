@@ -12,10 +12,11 @@ from pathlib import Path
 from typing import Any
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
-DEFAULT_URL = "https://www.sportybet.com/ng/m/code-hub/load-code"
+DEFAULT_URL = "https://www.sportybet.com/ng/m/?c=ng"
 CODE_LINE = re.compile(r"^([A-Z0-9]{6,8})(?:\s+(\d+))?$", re.I)
 FOLDS_RE = re.compile(r"\bFolds?\s*:\s*(\d+)", re.I)
 CORRECT_RE = re.compile(r"\bCorrect\s*:\s*(\d+)\s+of\s+(\d+)", re.I)
@@ -117,17 +118,23 @@ def append_history(history_path: Path, snapshot: dict[str, Any]) -> bool:
 
 def capture(url: str, wait_seconds: int = 45) -> dict[str, Any]:
     options = Options()
+    options.page_load_strategy = "eager"
     options.add_argument("--headless=new")
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
     options.add_argument("--window-size=1440,1200")
     driver = webdriver.Chrome(options=options)
     try:
-        driver.get(url)
+        driver.set_page_load_timeout(min(wait_seconds, 35))
+        try:
+            driver.get(url)
+        except TimeoutException:
+            # Continue with the rendered page when third-party resources keep loading.
+            pass
         WebDriverWait(driver, wait_seconds).until(
             lambda d: d.execute_script("return document.readyState") in ("interactive", "complete"))
         WebDriverWait(driver, wait_seconds).until(
-            lambda d: "recommended football codes" in d.find_element(By.TAG_NAME, "body").text.casefold())
+            lambda d: len(d.find_element(By.TAG_NAME, "body").text.strip()) > 50)
         return parse_code_hub_text(driver.find_element(By.TAG_NAME, "body").text, driver.current_url)
     finally:
         driver.quit()
