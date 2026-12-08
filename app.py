@@ -5,7 +5,7 @@ from predictivewinning.model import (
     market_probabilities, accumulator_odds, independent_accumulator_probability,
 )
 from predictivewinning.markets import market_catalog
-from predictivewinning.audit import record_prediction, read_predictions, audit_storage_mode, AuditStoreError
+from predictivewinning.audit import record_prediction, read_predictions, read_odds_snapshots, audit_storage_mode, AuditStoreError
 from scripts.build_kickoff_slips import build_report
 import json
 import os
@@ -169,6 +169,36 @@ def history():
         app.logger.warning("Prediction history read failed: %s", exc)
         return jsonify(error="Prediction history is temporarily unavailable.",
                        diagnostic="Check Render application logs for the Supabase HTTP status; credentials are never returned here."), 503
+
+
+
+@app.get("/api/odds-history")
+def odds_history():
+    """Return metadata for the most recent durable bookmaker odds snapshots."""
+    try:
+        snapshots = read_odds_snapshots(100)
+        return jsonify(
+            available=True,
+            snapshot_count=len(snapshots),
+            window="latest_100_archived_snapshots",
+            snapshots=[{
+                "captured_at": row.get("captured_at"),
+                "recorded_at": row.get("recorded_at"),
+                "snapshot_sha256": row.get("snapshot_sha256"),
+                "fixture_count": row.get("fixture_count", 0),
+                "market_count": row.get("market_count", 0),
+                "active_outcome_count": row.get("active_outcome_count", 0),
+                "priced_active_outcome_count": row.get("priced_active_outcome_count", 0),
+                "settlement_status": row.get("settlement_status", "unsettled"),
+            } for row in snapshots],
+            settlement_labels_linked=False,
+            message="Odds snapshots are archived; verified result settlement and historical model eligibility remain separate gates.",
+        )
+    except AuditStoreError:
+        return jsonify(
+            available=False, snapshot_count=0, snapshots=[],
+            error="Durable odds history is unavailable. Check server-side Supabase configuration.",
+        ), 503
 
 
 @app.post("/api/historical-model/predict")
