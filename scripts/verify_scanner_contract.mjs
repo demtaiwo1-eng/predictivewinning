@@ -15,6 +15,8 @@ export function validateScan(scan) {
       "selection strategy must declare full-fixture chronological UTC order");
   add(scan?.minimum_odds === 1.5 && scan?.maximum_odds === 6.0,
       "candidate discovery odds bounds must remain exactly 1.50–6.00");
+  add(scan?.approval_minimum_odds === 2.8 && scan?.approval_maximum_odds === 3.6,
+      "share-code approval odds bounds must remain exactly 2.80–3.60");
   add(scan?.selection_limit === 12, "selection limit must remain exactly 12");
   add(selections.length <= 12, "approved selection count exceeds 12");
   add(scan?.approved_selection_count === selections.length,
@@ -32,9 +34,9 @@ export function validateScan(scan) {
     add(Number.isFinite(kickoffMs) && kickoffMs > 0, `${label}: invalid kickoff_ms`);
     add(Number.isFinite(kickoffUtc) && Math.abs(kickoffUtc - kickoffMs) < 1000,
         `${label}: kickoff_utc does not match kickoff_ms`);
-    add(typeof row?.kickoff_utc === "string" && /(?:Z|[+-]\\d{2}:?\\d{2})$/i.test(row.kickoff_utc),
+    add(typeof row?.kickoff_utc === "string" && /(?:Z|[+-]\d{2}:?\d{2})$/i.test(row.kickoff_utc),
         `${label}: kickoff_utc must include an explicit timezone`);
-    add(Number.isFinite(odds) && odds >= 2.8 && odds <= 3.6,
+    add(Number.isFinite(odds) && odds >= scan.approval_minimum_odds && odds <= scan.approval_maximum_odds,
         `${label}: odds outside unchanged inclusive 2.80–3.60 approval range`);
     add(Number.isFinite(probability) && probability > 0 && probability < 1,
         `${label}: model probability must be finite and inside (0, 1)`);
