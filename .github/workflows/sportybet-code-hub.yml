@@ -37,7 +37,7 @@ jobs:
       - name: Capture public shared-code cards (read-only)
         run: |
           python scripts/sportybet_code_hub.py \
-            --url https://www.sportybet.com/ng/m/code-hub/load-code \
+            --url https://www.sportybet.com/ng/m/?c=ng \
             --output data/sportybet-code-hub.json \
             --history data/sportybet-code-hub-history.jsonl \
             --wait-seconds 45
