@@ -227863,8 +227863,8 @@
       "first5_goal": false,
       "latest_data_date": "2018-05-13",
       "latest_first5_label_date": "2018-05-13",
-      "first5_data_age_days": 3130,
-      "data_age_days": 3130,
+      "first5_data_age_days": 3131,
+      "data_age_days": 3131,
       "test_matches": 66,
       "reasons": [
         "Brier score does not beat training-rate baseline",
@@ -228096,8 +228096,8 @@
       "first5_goal": false,
       "latest_data_date": "2018-05-19",
       "latest_first5_label_date": "2018-05-19",
-      "first5_data_age_days": 3124,
-      "data_age_days": 3124,
+      "first5_data_age_days": 3125,
+      "data_age_days": 3125,
       "test_matches": 83,
       "reasons": [
         "historical data is older than 365 days"
@@ -228327,8 +228327,8 @@
       "first5_goal": false,
       "latest_data_date": "2018-05-12",
       "latest_first5_label_date": "2018-05-12",
-      "first5_data_age_days": 3131,
-      "data_age_days": 3131,
+      "first5_data_age_days": 3132,
+      "data_age_days": 3132,
       "test_matches": 71,
       "reasons": [
         "Brier score does not beat training-rate baseline",
@@ -228560,8 +228560,8 @@
       "first5_goal": false,
       "latest_data_date": "2018-05-20",
       "latest_first5_label_date": "2018-05-20",
-      "first5_data_age_days": 3123,
-      "data_age_days": 3123,
+      "first5_data_age_days": 3124,
+      "data_age_days": 3124,
       "test_matches": 87,
       "reasons": [
         "historical data is older than 365 days"
@@ -228791,8 +228791,8 @@
       "first5_goal": false,
       "latest_data_date": "2018-05-20",
       "latest_first5_label_date": "2018-05-20",
-      "first5_data_age_days": 3123,
-      "data_age_days": 3123,
+      "first5_data_age_days": 3124,
+      "data_age_days": 3124,
       "test_matches": 81,
       "reasons": [
         "calibration worsens out-of-sample log loss versus raw model",
@@ -229024,7 +229024,7 @@
       "latest_data_date": "2026-12-06",
       "latest_first5_label_date": null,
       "first5_data_age_days": null,
-      "data_age_days": 1,
+      "data_age_days": 2,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -229219,7 +229219,7 @@
         "log_loss": 0.5338575420024201,
         "baseline_log_loss": 0.5365101472241197,
         "ece": 0.019145958478085312,
-        "data_age_days": 331,
+        "data_age_days": 332,
         "latest_label_date": "2026-01-10",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": []
@@ -229234,7 +229234,7 @@
         "log_loss": 0.6531847789640053,
         "baseline_log_loss": 0.6564306913398507,
         "ece": 0.023424588845844918,
-        "data_age_days": 331,
+        "data_age_days": 332,
         "latest_label_date": "2026-01-10",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": []
@@ -229245,7 +229245,7 @@
       "latest_data_date": "2026-12-06",
       "latest_first5_label_date": null,
       "first5_data_age_days": null,
-      "data_age_days": 1,
+      "data_age_days": 2,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -229440,7 +229440,7 @@
         "log_loss": 0.5493399664835577,
         "baseline_log_loss": 0.5522102519882175,
         "ece": 0.0020846766027671267,
-        "data_age_days": 304,
+        "data_age_days": 305,
         "latest_label_date": "2026-02-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": []
@@ -229455,7 +229455,7 @@
         "log_loss": 0.6568802473462736,
         "baseline_log_loss": 0.6534763133564135,
         "ece": 0.0429675322164485,
-        "data_age_days": 304,
+        "data_age_days": 305,
         "latest_label_date": "2026-02-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -229468,8 +229468,8 @@
       "first5_goal": false,
       "latest_data_date": "2026-11-25",
       "latest_first5_label_date": "2026-11-25",
-      "first5_data_age_days": 12,
-      "data_age_days": 12,
+      "first5_data_age_days": 13,
+      "data_age_days": 13,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -229663,7 +229663,7 @@
         "log_loss": 0.5116699938785911,
         "baseline_log_loss": 0.5101452041574381,
         "ece": 0.03766239074812308,
-        "data_age_days": 321,
+        "data_age_days": 322,
         "latest_label_date": "2026-01-20",
         "latest_competition_fixture_date": "2026-11-25",
         "reasons": [
@@ -229681,7 +229681,7 @@
         "log_loss": 0.6884845104476505,
         "baseline_log_loss": 0.6865376951709358,
         "ece": 0.019918680637938144,
-        "data_age_days": 321,
+        "data_age_days": 322,
         "latest_label_date": "2026-01-20",
         "latest_competition_fixture_date": "2026-11-25",
         "reasons": [
@@ -229695,7 +229695,7 @@
       "latest_data_date": "2026-12-05",
       "latest_first5_label_date": null,
       "first5_data_age_days": null,
-      "data_age_days": 2,
+      "data_age_days": 3,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -229714,7 +229714,7 @@
         "log_loss": 0.55783802277204,
         "baseline_log_loss": null,
         "ece": 0.07159953349989051,
-        "data_age_days": 9,
+        "data_age_days": 10,
         "latest_label_date": "2026-11-28",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -229734,7 +229734,7 @@
         "log_loss": 0.6766791364623632,
         "baseline_log_loss": null,
         "ece": 0.08850988713781534,
-        "data_age_days": 9,
+        "data_age_days": 10,
         "latest_label_date": "2026-11-28",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -229754,7 +229754,7 @@
         "log_loss": 0.7302427945841106,
         "baseline_log_loss": null,
         "ece": 0.11976923500141383,
-        "data_age_days": 9,
+        "data_age_days": 10,
         "latest_label_date": "2026-11-28",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -229774,7 +229774,7 @@
         "log_loss": 0.6996312622908852,
         "baseline_log_loss": null,
         "ece": 0.09658764082334124,
-        "data_age_days": 9,
+        "data_age_days": 10,
         "latest_label_date": "2026-11-28",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -229794,7 +229794,7 @@
         "log_loss": 0.5883615680284863,
         "baseline_log_loss": null,
         "ece": 0.07664123734670081,
-        "data_age_days": 9,
+        "data_age_days": 10,
         "latest_label_date": "2026-11-28",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -229814,7 +229814,7 @@
         "log_loss": 0.714313066171095,
         "baseline_log_loss": null,
         "ece": 0.09177884743493796,
-        "data_age_days": 9,
+        "data_age_days": 10,
         "latest_label_date": "2026-11-28",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -229834,7 +229834,7 @@
         "log_loss": 0.7134980008850765,
         "baseline_log_loss": null,
         "ece": 0.0937061704645357,
-        "data_age_days": 9,
+        "data_age_days": 10,
         "latest_label_date": "2026-11-28",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -229854,7 +229854,7 @@
         "log_loss": 0.6115566877872867,
         "baseline_log_loss": null,
         "ece": 0.07284556936229516,
-        "data_age_days": 9,
+        "data_age_days": 10,
         "latest_label_date": "2026-11-28",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -229874,7 +229874,7 @@
         "log_loss": 0.5660432954547173,
         "baseline_log_loss": 0.5655609149445752,
         "ece": 0.02305374601173993,
-        "data_age_days": 9,
+        "data_age_days": 10,
         "latest_label_date": "2026-11-28",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -229892,7 +229892,7 @@
         "log_loss": 0.6426048556243548,
         "baseline_log_loss": 0.6476793566619671,
         "ece": 0.01220784729204091,
-        "data_age_days": 9,
+        "data_age_days": 10,
         "latest_label_date": "2026-11-28",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": []
@@ -229902,8 +229902,8 @@
       "first5_goal": false,
       "latest_data_date": "2026-11-26",
       "latest_first5_label_date": "2026-11-26",
-      "first5_data_age_days": 11,
-      "data_age_days": 11,
+      "first5_data_age_days": 12,
+      "data_age_days": 12,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -230097,7 +230097,7 @@
         "log_loss": 0.5473330336235956,
         "baseline_log_loss": 0.548024081711157,
         "ece": 0.018237106011902093,
-        "data_age_days": 685,
+        "data_age_days": 686,
         "latest_label_date": "2025-01-21",
         "latest_competition_fixture_date": "2026-11-26",
         "reasons": [
@@ -230114,7 +230114,7 @@
         "log_loss": 0.6609500616517521,
         "baseline_log_loss": 0.6584226376961676,
         "ece": 0.04010724382746289,
-        "data_age_days": 685,
+        "data_age_days": 686,
         "latest_label_date": "2025-01-21",
         "latest_competition_fixture_date": "2026-11-26",
         "reasons": [
@@ -230129,7 +230129,7 @@
       "latest_data_date": "2026-12-06",
       "latest_first5_label_date": null,
       "first5_data_age_days": null,
-      "data_age_days": 1,
+      "data_age_days": 2,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -230148,7 +230148,7 @@
         "log_loss": 0.5568645376730971,
         "baseline_log_loss": null,
         "ece": 0.23515920026118353,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -230169,7 +230169,7 @@
         "log_loss": 0.6362115473254071,
         "baseline_log_loss": null,
         "ece": 0.22500365394537908,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -230190,7 +230190,7 @@
         "log_loss": 0.5145820531659223,
         "baseline_log_loss": null,
         "ece": 0.3883002772879341,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -230211,7 +230211,7 @@
         "log_loss": 0.5767519093972409,
         "baseline_log_loss": null,
         "ece": 0.2654357446417162,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -230232,7 +230232,7 @@
         "log_loss": 0.7524672448575198,
         "baseline_log_loss": null,
         "ece": 0.35049571200831586,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -230253,7 +230253,7 @@
         "log_loss": 0.8153441082807158,
         "baseline_log_loss": null,
         "ece": 0.39175257674883435,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -230274,7 +230274,7 @@
         "log_loss": 0.5108649299239219,
         "baseline_log_loss": null,
         "ece": 0.16111969817006153,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -230295,7 +230295,7 @@
         "log_loss": 0.44150344430407934,
         "baseline_log_loss": null,
         "ece": 0.13153189491675632,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -230316,7 +230316,7 @@
         "log_loss": 0.5985333090983224,
         "baseline_log_loss": 0.593360962562811,
         "ece": 0.039497016913943805,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -230334,7 +230334,7 @@
         "log_loss": 0.6446058728252492,
         "baseline_log_loss": 0.6451324337503089,
         "ece": 0.04084812226145634,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": []
@@ -230344,8 +230344,8 @@
       "first5_goal": false,
       "latest_data_date": "2026-11-26",
       "latest_first5_label_date": "2026-11-26",
-      "first5_data_age_days": 11,
-      "data_age_days": 11,
+      "first5_data_age_days": 12,
+      "data_age_days": 12,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -230539,7 +230539,7 @@
         "log_loss": 0.5816117911444124,
         "baseline_log_loss": 0.5850443646400795,
         "ece": 0.06102772163527116,
-        "data_age_days": 662,
+        "data_age_days": 663,
         "latest_label_date": "2025-02-13",
         "latest_competition_fixture_date": "2026-11-26",
         "reasons": [
@@ -230559,7 +230559,7 @@
         "log_loss": 0.6132755114230067,
         "baseline_log_loss": 0.6323859570616092,
         "ece": 0.061541720442201256,
-        "data_age_days": 662,
+        "data_age_days": 663,
         "latest_label_date": "2025-02-13",
         "latest_competition_fixture_date": "2026-11-26",
         "reasons": [
@@ -230573,7 +230573,7 @@
       "latest_data_date": "2026-12-06",
       "latest_first5_label_date": null,
       "first5_data_age_days": null,
-      "data_age_days": 1,
+      "data_age_days": 2,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -230592,7 +230592,7 @@
         "log_loss": 0.6710203134345613,
         "baseline_log_loss": null,
         "ece": 0.15076065701722896,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -230613,7 +230613,7 @@
         "log_loss": 0.7394057973633181,
         "baseline_log_loss": null,
         "ece": 0.19967236147845618,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -230634,7 +230634,7 @@
         "log_loss": 0.7075627793682053,
         "baseline_log_loss": null,
         "ece": 0.16057518269352072,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -230655,7 +230655,7 @@
         "log_loss": 0.6932426506883946,
         "baseline_log_loss": null,
         "ece": 0.20658983355973287,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -230676,7 +230676,7 @@
         "log_loss": 0.5901541814723104,
         "baseline_log_loss": null,
         "ece": 0.15028206304756697,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -230697,7 +230697,7 @@
         "log_loss": 0.6655528697660184,
         "baseline_log_loss": null,
         "ece": 0.2562202935633173,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -230718,7 +230718,7 @@
         "log_loss": 0.7322815788181742,
         "baseline_log_loss": null,
         "ece": 0.2065087941217556,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -230739,7 +230739,7 @@
         "log_loss": 0.5903637268142542,
         "baseline_log_loss": null,
         "ece": 0.15999850585383965,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -230760,7 +230760,7 @@
         "log_loss": 0.4745625625889907,
         "baseline_log_loss": 0.4737891555206432,
         "ece": 0.03300875073818791,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -230778,7 +230778,7 @@
         "log_loss": 0.690905621959556,
         "baseline_log_loss": 0.6929336047960831,
         "ece": 0.0496373383843414,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": []
@@ -230789,7 +230789,7 @@
       "latest_data_date": "2026-12-05",
       "latest_first5_label_date": null,
       "first5_data_age_days": null,
-      "data_age_days": 2,
+      "data_age_days": 3,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -230808,7 +230808,7 @@
         "log_loss": null,
         "baseline_log_loss": null,
         "ece": null,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -230829,7 +230829,7 @@
         "log_loss": null,
         "baseline_log_loss": null,
         "ece": null,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -230850,7 +230850,7 @@
         "log_loss": null,
         "baseline_log_loss": null,
         "ece": null,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -230871,7 +230871,7 @@
         "log_loss": null,
         "baseline_log_loss": null,
         "ece": null,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -230892,7 +230892,7 @@
         "log_loss": null,
         "baseline_log_loss": null,
         "ece": null,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -230913,7 +230913,7 @@
         "log_loss": null,
         "baseline_log_loss": null,
         "ece": null,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -230934,7 +230934,7 @@
         "log_loss": null,
         "baseline_log_loss": null,
         "ece": null,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -230955,7 +230955,7 @@
         "log_loss": null,
         "baseline_log_loss": null,
         "ece": null,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -230976,7 +230976,7 @@
         "log_loss": 0.45826687060550125,
         "baseline_log_loss": 0.4794217980007945,
         "ece": 0.0503479300944465,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -230993,7 +230993,7 @@
         "log_loss": 0.6966369624770222,
         "baseline_log_loss": 0.6896372941996854,
         "ece": 0.060138681387978746,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -231008,7 +231008,7 @@
       "latest_data_date": "2026-12-06",
       "latest_first5_label_date": null,
       "first5_data_age_days": null,
-      "data_age_days": 1,
+      "data_age_days": 2,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -231027,7 +231027,7 @@
         "log_loss": 0.5865182256058353,
         "baseline_log_loss": null,
         "ece": 0.100102860897929,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231047,7 +231047,7 @@
         "log_loss": 0.6713110164397923,
         "baseline_log_loss": null,
         "ece": 0.09840956776248316,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231067,7 +231067,7 @@
         "log_loss": 0.6994524993903194,
         "baseline_log_loss": null,
         "ece": 0.08726350115697123,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231087,7 +231087,7 @@
         "log_loss": 0.7383131591931686,
         "baseline_log_loss": null,
         "ece": 0.13184839049246277,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231107,7 +231107,7 @@
         "log_loss": 0.5739772200707908,
         "baseline_log_loss": null,
         "ece": 0.06367869295768946,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231127,7 +231127,7 @@
         "log_loss": 0.7131892439765137,
         "baseline_log_loss": null,
         "ece": 0.11428722822139716,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231147,7 +231147,7 @@
         "log_loss": 0.7002472292383527,
         "baseline_log_loss": null,
         "ece": 0.104833036487376,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231167,7 +231167,7 @@
         "log_loss": 0.5632797265816153,
         "baseline_log_loss": null,
         "ece": 0.054796897705624736,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231187,7 +231187,7 @@
         "log_loss": 0.5466091026565358,
         "baseline_log_loss": 0.5510747885463044,
         "ece": 0.021237687868602615,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": []
@@ -231202,7 +231202,7 @@
         "log_loss": 0.657790442464237,
         "baseline_log_loss": 0.6565471440069812,
         "ece": 0.034096404165570186,
-        "data_age_days": 8,
+        "data_age_days": 9,
         "latest_label_date": "2026-11-29",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231216,7 +231216,7 @@
       "latest_data_date": "2026-12-06",
       "latest_first5_label_date": null,
       "first5_data_age_days": null,
-      "data_age_days": 1,
+      "data_age_days": 2,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -231411,7 +231411,7 @@
         "log_loss": 0.5752474769330771,
         "baseline_log_loss": 0.5734255593866212,
         "ece": 0.022774765932909714,
-        "data_age_days": 399,
+        "data_age_days": 400,
         "latest_label_date": "2025-11-03",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231431,7 +231431,7 @@
         "log_loss": 0.654861649571651,
         "baseline_log_loss": 0.6552960638909809,
         "ece": 0.09237120451865857,
-        "data_age_days": 399,
+        "data_age_days": 400,
         "latest_label_date": "2025-11-03",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231445,8 +231445,8 @@
       "first5_goal": false,
       "latest_data_date": "2026-12-06",
       "latest_first5_label_date": "2026-12-06",
-      "first5_data_age_days": 1,
-      "data_age_days": 1,
+      "first5_data_age_days": 2,
+      "data_age_days": 2,
       "test_matches": 21,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -231464,7 +231464,7 @@
         "log_loss": 0.663732213097315,
         "baseline_log_loss": null,
         "ece": 0.2189459879367157,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-03",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231485,7 +231485,7 @@
         "log_loss": 0.7271964593209164,
         "baseline_log_loss": null,
         "ece": 0.20392797114198324,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-03",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231506,7 +231506,7 @@
         "log_loss": 0.8020006842380593,
         "baseline_log_loss": null,
         "ece": 0.25115156212627976,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-03",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231527,7 +231527,7 @@
         "log_loss": 0.6975547012588611,
         "baseline_log_loss": null,
         "ece": 0.14784202518265988,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-03",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231548,7 +231548,7 @@
         "log_loss": 0.4838771509735192,
         "baseline_log_loss": null,
         "ece": 0.0645821097967387,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-03",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231569,7 +231569,7 @@
         "log_loss": 0.6167879767869037,
         "baseline_log_loss": null,
         "ece": 0.1559957557633173,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-03",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231590,7 +231590,7 @@
         "log_loss": 0.6671045084808965,
         "baseline_log_loss": null,
         "ece": 0.2335583926723637,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-03",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231611,7 +231611,7 @@
         "log_loss": 0.5751848453096635,
         "baseline_log_loss": null,
         "ece": 0.10629283736026438,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-03",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231632,7 +231632,7 @@
         "log_loss": 0.6948952678670876,
         "baseline_log_loss": 0.6338716996420217,
         "ece": 0.14787899410329808,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-03",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231653,7 +231653,7 @@
         "log_loss": 0.6680753523061471,
         "baseline_log_loss": 0.6430838035713224,
         "ece": 0.09644480096694398,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-03",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231669,8 +231669,8 @@
       "first5_goal": false,
       "latest_data_date": "2026-12-06",
       "latest_first5_label_date": "2026-12-06",
-      "first5_data_age_days": 1,
-      "data_age_days": 1,
+      "first5_data_age_days": 2,
+      "data_age_days": 2,
       "test_matches": 25,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -231864,7 +231864,7 @@
         "log_loss": 0.697544005888207,
         "baseline_log_loss": 0.6184775253771139,
         "ece": 0.13279229763903042,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231885,7 +231885,7 @@
         "log_loss": 0.7478574172848057,
         "baseline_log_loss": 0.6654372721614945,
         "ece": 0.23116529462519925,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231902,7 +231902,7 @@
       "latest_data_date": "2026-12-05",
       "latest_first5_label_date": null,
       "first5_data_age_days": null,
-      "data_age_days": 2,
+      "data_age_days": 3,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -231921,7 +231921,7 @@
         "log_loss": 1.0190858276962116,
         "baseline_log_loss": 0.6731548590068336,
         "ece": 0.2636435038820872,
-        "data_age_days": 6,
+        "data_age_days": 7,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -231943,7 +231943,7 @@
         "log_loss": 1.3001210635640221,
         "baseline_log_loss": 0.6970717044828282,
         "ece": 0.338366941607492,
-        "data_age_days": 6,
+        "data_age_days": 7,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -231965,7 +231965,7 @@
         "log_loss": 1.014321311305879,
         "baseline_log_loss": 0.6958697907821696,
         "ece": 0.3370549232000577,
-        "data_age_days": 6,
+        "data_age_days": 7,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -231987,7 +231987,7 @@
         "log_loss": 0.7979687407607026,
         "baseline_log_loss": 0.6799857278565662,
         "ece": 0.2735397008723698,
-        "data_age_days": 6,
+        "data_age_days": 7,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -232009,7 +232009,7 @@
         "log_loss": 0.6503304800716639,
         "baseline_log_loss": 0.6790364989156299,
         "ece": 0.07769090464431509,
-        "data_age_days": 6,
+        "data_age_days": 7,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -232027,7 +232027,7 @@
         "log_loss": 0.7287541728876782,
         "baseline_log_loss": 0.6936513399170039,
         "ece": 0.174679070345102,
-        "data_age_days": 6,
+        "data_age_days": 7,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -232048,7 +232048,7 @@
         "log_loss": 0.6635466314717507,
         "baseline_log_loss": 0.6738515880052038,
         "ece": 0.041154989060914415,
-        "data_age_days": 6,
+        "data_age_days": 7,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -232065,7 +232065,7 @@
         "log_loss": 0.6142415158116562,
         "baseline_log_loss": 0.5802281192558698,
         "ece": 0.14620220371196874,
-        "data_age_days": 6,
+        "data_age_days": 7,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -232085,7 +232085,7 @@
         "log_loss": 0.7199540658667323,
         "baseline_log_loss": 0.6480666213041449,
         "ece": 0.1608131758589343,
-        "data_age_days": 6,
+        "data_age_days": 7,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -232107,7 +232107,7 @@
         "log_loss": 0.6961782255841459,
         "baseline_log_loss": 0.648808366886265,
         "ece": 0.13374666857773304,
-        "data_age_days": 6,
+        "data_age_days": 7,
         "latest_label_date": "2026-12-01",
         "latest_competition_fixture_date": "2026-12-05",
         "reasons": [
@@ -232124,8 +232124,8 @@
       "first5_goal": false,
       "latest_data_date": "2026-12-06",
       "latest_first5_label_date": "2026-12-06",
-      "first5_data_age_days": 1,
-      "data_age_days": 1,
+      "first5_data_age_days": 2,
+      "data_age_days": 2,
       "test_matches": 20,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -232143,7 +232143,7 @@
         "log_loss": 0.5005901680951691,
         "baseline_log_loss": 0.6085998518835197,
         "ece": 0.14350439324326303,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232162,7 +232162,7 @@
         "log_loss": 0.5154521008681157,
         "baseline_log_loss": 0.6703925998897782,
         "ece": 0.14519418914537624,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232181,7 +232181,7 @@
         "log_loss": 0.616605917840347,
         "baseline_log_loss": 0.6844259223177122,
         "ece": 0.1733794030182769,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232200,7 +232200,7 @@
         "log_loss": 0.7356144377261953,
         "baseline_log_loss": 0.7300535171828962,
         "ece": 0.2263480817053982,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232221,7 +232221,7 @@
         "log_loss": 0.19996000479701015,
         "baseline_log_loss": 0.2141479884056317,
         "ece": 0.17745690789011992,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232241,7 +232241,7 @@
         "log_loss": 0.48286825884954354,
         "baseline_log_loss": 0.4920789295639836,
         "ece": 0.19188334912473934,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232260,7 +232260,7 @@
         "log_loss": 0.7300048407299954,
         "baseline_log_loss": 0.6927311161469291,
         "ece": 0.14982097626339147,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232281,7 +232281,7 @@
         "log_loss": 0.6420007644475545,
         "baseline_log_loss": 0.6145438285807359,
         "ece": 0.13075142322225689,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232302,7 +232302,7 @@
         "log_loss": 0.7191354802606192,
         "baseline_log_loss": 0.6831369457640201,
         "ece": 0.16349126041117917,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232323,7 +232323,7 @@
         "log_loss": 0.712228082730349,
         "baseline_log_loss": 0.674798981005513,
         "ece": 0.23046562217156497,
-        "data_age_days": 5,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-02",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232339,8 +232339,8 @@
       "first5_goal": false,
       "latest_data_date": "2026-12-06",
       "latest_first5_label_date": "2026-12-06",
-      "first5_data_age_days": 1,
-      "data_age_days": 1,
+      "first5_data_age_days": 2,
+      "data_age_days": 2,
       "test_matches": 18,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -232356,7 +232356,7 @@
         "log_loss": 0.5758532016540492,
         "baseline_log_loss": 0.5392200898181658,
         "ece": 0.10519597634432518,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232377,7 +232377,7 @@
         "log_loss": 0.636698604041662,
         "baseline_log_loss": 0.6480046746211582,
         "ece": 0.20135076669858845,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232396,7 +232396,7 @@
         "log_loss": 0.7265940710749349,
         "baseline_log_loss": 0.7498678049021936,
         "ece": 0.1806386475496884,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232415,7 +232415,7 @@
         "log_loss": 0.7659363871302004,
         "baseline_log_loss": 0.8164077496504355,
         "ece": 0.24948862037050223,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232434,7 +232434,7 @@
         "log_loss": 0.7161504467194973,
         "baseline_log_loss": 0.6140712353860979,
         "ece": 0.23783828803723955,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232455,7 +232455,7 @@
         "log_loss": 0.6999168056872389,
         "baseline_log_loss": 0.6379711398480505,
         "ece": 0.27037455651582465,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232476,7 +232476,7 @@
         "log_loss": 0.44687753687073,
         "baseline_log_loss": 0.4297310720298717,
         "ece": 0.1511199413520547,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232497,7 +232497,7 @@
         "log_loss": 0.2759154694983973,
         "baseline_log_loss": 0.23973069166656674,
         "ece": 0.1329732321095058,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232518,7 +232518,7 @@
         "log_loss": 0.5012457712996791,
         "baseline_log_loss": 0.5757644652453051,
         "ece": 0.0988265976202632,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232537,7 +232537,7 @@
         "log_loss": 0.5161150047276879,
         "baseline_log_loss": 0.6477864329078036,
         "ece": 0.18554309193487273,
-        "data_age_days": 7,
+        "data_age_days": 8,
         "latest_label_date": "2026-11-30",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
