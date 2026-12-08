@@ -9,6 +9,8 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -74,13 +76,89 @@ def parse_dataset(path: Path, source_id: str = "openfootball/football.json") -> 
     return rows
 
 
+
+def parse_football_txt(path: Path, source_id: str = "openfootball/world") -> list[dict[str, Any]]:
+    """Parse OpenFootball Football.TXT match lines conservatively.
+
+    Expected observed form: DD.MM. then HH:MM Home v Away 2-1 (1-0).
+    Season year is resolved from the file's explicit Date header. Ambiguous
+    dates, malformed scores and fixtures without a date are not guessed.
+    """
+    text = path.read_text(encoding="utf-8-sig")
+    header = re.search(
+        r"^#\s*Date\s+.+?\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/(\d{2,4})"
+        r".+?\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/(\d{2,4})",
+        text, re.IGNORECASE | re.MULTILINE,
+    )
+    if not header:
+        raise ValueError(f"{path}: no explicit Football.TXT Date range header")
+    years = [int(header.group(1)), int(header.group(2))]
+    years = [y + 2000 if y < 100 else y for y in years]
+    lower, upper = min(years), max(years)
+    title = re.search(r"^=\s*(.+?)\s*$", text, re.MULTILINE)
+    competition = title.group(1).strip() if title else path.parent.name
+    source_url = "https://github.com/openfootball/world"
+    rows = []
+    current_date = None
+    date_re = re.compile(r"^\s*(\d{1,2})\.(\d{1,2})\.\s*$")
+    match_re = re.compile(
+        r"^\s*(?:\d{1,2}:\d{2}\s+)?(.+?)\s+v\s+(.+?)"
+        r"(?:\s+(\d+)\s*-\s*(\d+)(?:\s+\((\d+)\s*-\s*(\d+)\))?)?\s*$"
+    )
+    for line_no, line in enumerate(text.splitlines(), 1):
+        dm = date_re.match(line)
+        if dm:
+            day, month = int(dm.group(1)), int(dm.group(2))
+            candidates = []
+            for year in range(lower, upper + 1):
+                try:
+                    candidates.append(date(year, month, day))
+                except ValueError:
+                    pass
+            if len(candidates) == 1:
+                current_date = candidates[0].isoformat()
+            elif len(candidates) > 1:
+                # Select only if the season header bounds make exactly one
+                # candidate plausible based on chronological file sequence.
+                later = [d for d in candidates if current_date is None or d.isoformat() >= current_date]
+                current_date = later[0].isoformat() if len(later) == 1 else None
+            else:
+                current_date = None
+            continue
+        if not current_date or " v " not in line:
+            continue
+        mm = match_re.match(line)
+        if not mm:
+            continue
+        home, away = mm.group(1).strip(), mm.group(2).strip()
+        if not home or not away:
+            continue
+        row = {field: "" for field in FIELDS}
+        row.update({
+            "date": current_date, "competition": competition,
+            "home_team": home, "away_team": away,
+            "home_goals": int(mm.group(3)) if mm.group(3) is not None else "",
+            "away_goals": int(mm.group(4)) if mm.group(4) is not None else "",
+            "half_time_home_goals": int(mm.group(5)) if mm.group(5) is not None else "",
+            "half_time_away_goals": int(mm.group(6)) if mm.group(6) is not None else "",
+            "source_id": source_id, "source_url": source_url,
+            "source_license": "CC0-1.0", "source_file": path.as_posix(),
+            "source_match_id": f"{path.as_posix()}:{line_no}",
+        })
+        rows.append(row)
+    if not rows:
+        raise ValueError(f"{path}: no safely parsed dated fixture rows")
+    return rows
+
+
 def import_tree(root: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    files = sorted(root.rglob("*.json"))
+    files = sorted(list(root.rglob("*.json")) + list(root.rglob("*.txt")))
+    json_files = [p for p in files if p.suffix.lower() == ".json"]
     rows: list[dict[str, Any]] = []
     rejected = []
     for path in files:
         try:
-            rows.extend(parse_dataset(path))
+            rows.extend(parse_dataset(path) if path.suffix.lower() == ".json" else parse_football_txt(path, source_id="openfootball/world"))
         except (ValueError, json.JSONDecodeError) as exc:
             rejected.append({"file": path.as_posix(), "reason": str(exc)})
     # Deduplicate by exact source match identity; do not merge ambiguous fixtures.
@@ -96,9 +174,11 @@ def import_tree(root: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
         seen.add(key)
         unique.append(row)
     coverage = {
-        "source": "OpenFootball football.json",
+        "source": "OpenFootball CC0 JSON and Football.TXT",
         "license": "CC0-1.0",
         "files_discovered": len(files),
+        "json_files_discovered": len(json_files),
+        "football_txt_files_discovered": len(files) - len(json_files),
         "files_rejected": rejected,
         "rows_imported": len(unique),
         "duplicate_rows_skipped": duplicates,
