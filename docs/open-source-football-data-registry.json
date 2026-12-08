@@ -2,7 +2,7 @@
   "registry_version": 1,
   "generated_for": "PredictiveWinning",
   "reviewed_on": "2026-12-08",
-  "policy": "Only sources with evidence-backed rights for the declared use scope may enter training. Public availability is not permission. Source-specific terms and upstream rights take precedence.",
+  "policy": "Only sources with evidence-backed rights for the declared use scope may enter training. Public availability is not permission. Source-specific terms and upstream rights take precedence. Registry is a discovery and gate ledger, not a claim that every source is already ingested. Dataset-level and upstream licences must be verified; cross-sport data never trains or approves another sport's model.",
   "approved_for_automatic_import": [
     {
       "id": "openfootball-football-json",
@@ -104,6 +104,79 @@
       "rights_status": "approved_cc0",
       "importer": "football.txt adapter pending",
       "coverage": "UEFA Champions League and related European competitions."
+    },
+    {
+      "id": "footballcsv",
+      "name": "footballcsv public-domain league results",
+      "url": "https://github.com/footballcsv",
+      "license": "CC0-1.0 (verify each repository)",
+      "license_evidence": "Repository-level LICENSE files",
+      "rights_status": "approved_after_repo_license_check",
+      "importer": "adapter pending",
+      "coverage": "Historical league results across several countries; import only repositories with their own CC0 evidence.",
+      "notes": "Each individual repository must be checked; organization membership alone is not licence evidence."
+    },
+    {
+      "id": "international-results",
+      "name": "Mart Jürisoo international football results",
+      "url": "https://github.com/openfootball/internationals",
+      "license": "CC0-1.0",
+      "license_evidence": "https://github.com/openfootball/internationals",
+      "rights_status": "approved_cc0",
+      "importer": "Football.TXT adapter pending",
+      "coverage": "International match results; not event-level corner/card statistics."
+    },
+    {
+      "id": "openfootball-south-america",
+      "name": "OpenFootball South America",
+      "url": "https://github.com/openfootball/south-america",
+      "license": "CC0-1.0",
+      "license_evidence": "https://github.com/openfootball/south-america",
+      "rights_status": "approved_cc0",
+      "importer": "Football.TXT adapter pending",
+      "coverage": "Brazil, Argentina, Colombia and other South American competitions."
+    },
+    {
+      "id": "openfootball-worldcup-json",
+      "name": "OpenFootball World Cup JSON",
+      "url": "https://github.com/openfootball/worldcup.json",
+      "license": "CC0-1.0",
+      "license_evidence": "https://github.com/openfootball/worldcup.json",
+      "rights_status": "approved_cc0",
+      "importer": "football.json parser compatible; needs source-id configuration",
+      "coverage": "Men's and club World Cup schedules/results."
+    },
+    {
+      "id": "cricsheet",
+      "name": "Cricsheet cricket ball-by-ball data",
+      "url": "https://cricsheet.org/",
+      "license": "CC BY-SA 4.0",
+      "license_evidence": "https://cricsheet.org/terms-and-conditions/",
+      "rights_status": "attribution_sharealike_review_required",
+      "importer": "cricket-specific adapter pending",
+      "coverage": "Ball-by-ball international and domestic cricket; can support cricket-specific innings/over models.",
+      "notes": "Not imported into football model. Must preserve attribution and ShareAlike obligations; build separate cricket taxonomy and validation."
+    },
+    {
+      "id": "nflverse",
+      "name": "nflverse play-by-play and schedules",
+      "url": "https://github.com/nflverse/nflverse-data",
+      "license": "CC BY 4.0 (data-specific verification required)",
+      "license_evidence": "https://nflverse.nflverse.com/",
+      "rights_status": "attribution_review_required",
+      "importer": "American-football adapter pending",
+      "coverage": "NFL play-by-play, schedules and team/player statistics.",
+      "notes": "Keep NFL model separate from football/soccer; verify individual data asset licence and attribution before training."
+    },
+    {
+      "id": "openpowerlifting",
+      "name": "OpenPowerlifting results",
+      "url": "https://openpowerlifting.org/data",
+      "license": "CC0-1.0",
+      "license_evidence": "https://openpowerlifting.org/data",
+      "rights_status": "approved_cc0_for_powerlifting_analytics",
+      "importer": "powerlifting adapter pending",
+      "coverage": "Powerlifting competition attempts and totals; not a team match market."
     }
   ],
   "conditional_or_quarantined": [
@@ -141,6 +214,48 @@
       "license": "CC-BY-NC-4.0 candidate",
       "rights_status": "blocked_for_commercial_training",
       "reason": "Non-commercial licence does not satisfy commercial/public use."
+    },
+    {
+      "id": "jeff-sackmann-tennis-atp",
+      "url": "https://github.com/JeffSackmann/tennis_atp",
+      "license": "CC BY-NC-SA 4.0",
+      "rights_status": "blocked_for_commercial_training",
+      "reason": "Non-commercial and ShareAlike conditions; not eligible for commercial/public training without separate permission. Requires a tennis-specific model."
+    },
+    {
+      "id": "jeff-sackmann-tennis-wta",
+      "url": "https://github.com/JeffSackmann/tennis_wta",
+      "license": "CC BY-NC-SA 4.0",
+      "rights_status": "blocked_for_commercial_training",
+      "reason": "Non-commercial and ShareAlike conditions; not eligible for commercial/public training without separate permission. Requires a tennis-specific model."
+    },
+    {
+      "id": "11footy",
+      "url": "https://github.com/fm-devlab/11footy-dataset",
+      "license": "CC BY-NC 4.0",
+      "rights_status": "blocked_for_commercial_training",
+      "reason": "Non-commercial use only; rich match/event/statistics dataset but not cleared for commercial/public training."
+    },
+    {
+      "id": "statsbomb-open-data",
+      "url": "https://github.com/statsbomb/open-data",
+      "license": "StatsBomb Open Data License; non-commercial/research conditions",
+      "rights_status": "blocked_for_commercial_training",
+      "reason": "Keep research-only unless exact terms grant the intended training and derived-model deployment rights."
+    },
+    {
+      "id": "lahman-baseball",
+      "url": "https://github.com/vincentarelbundock/Rdatasets",
+      "license": "CC BY-SA 4.0 candidate (dataset-specific)",
+      "rights_status": "manual_review_required",
+      "reason": "Baseball season statistics are not necessarily game-level prediction labels; verify exact source and attribution/share-alike terms."
+    },
+    {
+      "id": "retrosheet-baseball",
+      "url": "https://www.retrosheet.org/",
+      "license": "Retrosheet terms and required notice",
+      "rights_status": "manual_review_required",
+      "reason": "Not treated as unrestricted CC0; verify exact data terms and required notice before use."
     }
   ],
   "future_discovery": [
@@ -148,7 +263,12 @@
     "Open source tennis datasets",
     "Open source volleyball/handball datasets",
     "Publicly licensed event-level football data",
-    "Official federation open data"
+    "Official federation open data",
+    "Cricsheet cricket ball-by-ball data (separate cricket model; CC BY-SA obligations)",
+    "nflverse NFL play-by-play (separate American-football model; attribution review)",
+    "OpenPowerlifting (separate strength-sport analytics; CC0)",
+    "Lahman/Retrosheet baseball data (terms review and separate baseball model)",
+    "Jeff Sackmann ATP/WTA tennis (non-commercial only; not eligible for commercial/public training)"
   ],
   "no_fabrication_rules": [
     "Never fill missing event labels with zero.",
