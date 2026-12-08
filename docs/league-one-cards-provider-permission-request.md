@@ -7,7 +7,9 @@ Please confirm in writing that you own or are authorised to license the underlyi
 3. We may download, retain and process these records for machine-learning training and chronological validation.
 4. We may retain and use derived model parameters and statistical outputs for the intended private, public or commercial deployment scope.
 5. Attribution, retention, redistribution, audit and deletion requirements are specified.
-6. The applicable licence or signed permission document, effective date and authorised licensor are identified.
+6. Access to the exact required competition and market scope costs **US$0**.
+7. No subscription, payment card, paid trial, or paid upgrade is required for that scope or its ongoing refresh.
+8. The applicable licence or signed permission document, effective date and authorised licensor are identified.
 
 ## Required CSV contract
 
@@ -19,4 +21,4 @@ After permission is verified, register the source in `docs/league-one-cards-sour
 
 The unchanged model gates are at least 50 untouched chronological test matches, at least 30 calibration matches, Brier and log loss both better than the training-rate baseline, ECE no greater than 0.05, and newest eligible label no older than 365 days.
 
-**No permission is assumed.** Do not mark any registry permission true until actual provider terms or signed authorisation have been reviewed and cover the required use.
+**No permission is assumed.** Do not mark any registry permission true until actual provider terms or signed authorisation have been reviewed and cover the required use. A paid plan is not acceptable for this project, even if a free trial or partial free tier exists.
