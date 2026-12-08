@@ -11,7 +11,7 @@ on:
       - "tests/test_openfootball_import.py"
       - "tests/test_openfootball_provenance.py"
       - "tests/test_openfootball_coverage_audit.py"
-      - "scripts/audit_league_one_goal_holdout.py"
+      - "scripts/audit_league_one_goal_holdout.py"\n      - "scripts/import_england_football_results.py"\n      - "tests/test_import_england_football_results.py"
       - "tests/test_league_one_goal_holdout.py"
       - "tests/test_independent_event_model.py"
       - "tests/test_data_licensing.py"
@@ -101,7 +101,7 @@ jobs:
       - name: Run importer, provenance, licensing and independent-model tests
         run: |
           pip install -r requirements.txt
-          pytest -q tests/test_openfootball_import.py tests/test_openfootball_provenance.py tests/test_openfootball_coverage_audit.py tests/test_independent_event_model.py tests/test_data_licensing.py tests/test_league_one_goal_holdout.py
+          pytest -q tests/test_openfootball_import.py tests/test_openfootball_provenance.py tests/test_openfootball_coverage_audit.py tests/test_independent_event_model.py tests/test_data_licensing.py tests/test_league_one_goal_holdout.py tests/test_import_england_football_results.py
       - name: Report observed market-label coverage (no inferred labels)
         run: |
           python scripts/audit_openfootball_coverage.py --input /tmp/openfootball/openfootball-cc0.csv --output /tmp/openfootball/competition-market-coverage.json
