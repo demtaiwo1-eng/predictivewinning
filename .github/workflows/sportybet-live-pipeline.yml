@@ -202,8 +202,7 @@ jobs:
           SNAPSHOT="$(find artifacts -type f -name 'sportybet-live-snapshot.json' -print -quit)"
           SCAN="$(find artifacts -type f -name 'non-result-market-scan.json' -print -quit)"
           if [ -z "$SNAPSHOT" ] || [ -z "$SCAN" ]; then
-            printf '{"status":"upstream_artifact_missing","records":[],"errors":[]}
-' > data/sportybet-team-info.json
+            printf '{"status":"upstream_artifact_missing","records":[],"errors":[]}\n' > data/sportybet-team-info.json
             echo "Required live-feed artifact files were not found."
           else
             timeout 180s python scripts/collect_sportybet_team_info.py \
@@ -212,7 +211,7 @@ jobs:
               --max-fixtures 20 \
               --pause 0.2 || {
                 if [ ! -f data/sportybet-team-info.json ]; then
-                  printf '{"status":"collector_timeout_or_failed","records":[],"errors":[]}\\n' > data/sportybet-team-info.json
+                  printf '{"status":"collector_timeout_or_failed","records":[],"errors":[]}\n' > data/sportybet-team-info.json
                 fi
               }
             python scripts/build_deep_odds_research.py \
