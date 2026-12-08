@@ -45,6 +45,7 @@ class FakeClient:
 
 def selection():
     return {
+        "sport_id": "sr:sport:1",
         "event_id": "event-1",
         "market_id": "18",
         "specifier": "total=4.5",
