@@ -34,7 +34,8 @@ def test_la_liga_candidate_audit_counts_complete_labels_but_never_admits_unverif
         writer.writerows(rows)
         archive.writestr("open-matchday-master/data/ESP_1_la-liga/results_2526.csv", stream.getvalue())
 
-    report = audit_archive(archive_path, as_of=date(2025, 3, 1), source_commit="a" * 40)
+    training_output = tmp_path / "admitted-cards.csv"
+    report = audit_archive(archive_path, as_of=date(2025, 3, 1), source_commit="a" * 40, training_output=training_output)
     assert report["source_commit_sha"] == "a" * 40
     assert report["open_matchday_rights_status"] == "blocked_field_level_provenance_unverified"
     assert len(report["source_registry_sha256"]) == 64
@@ -48,6 +49,8 @@ def test_la_liga_candidate_audit_counts_complete_labels_but_never_admits_unverif
     assert season["test_sample_gap"] == 50
     assert season["calibration_sample_gap"] == 30
     assert report["admitted_training_matches"] == 0
+    with training_output.open(newline="", encoding="utf-8") as stream:
+        assert list(csv.DictReader(stream)) == []
     assert report["admission_status"] == "blocked_unverified_field_level_source_and_upstream_rights"
     assert report["model_gates_changed"] is False
 
@@ -78,3 +81,56 @@ def test_la_liga_candidate_audit_rejects_unpinned_source_commit(tmp_path):
         pass
     with pytest.raises(ValueError, match="full 40-character Git commit SHA"):
         audit_archive(archive_path, as_of=date(2025, 3, 1), source_commit="master")
+
+
+
+def test_la_liga_cards_export_requires_verified_field_mapping_and_permission(tmp_path):
+    archive_path = tmp_path / "open-matchday.zip"
+    fields = ["date", "home", "away", "source", "home_yellow", "away_yellow", "home_red", "away_red"]
+    with zipfile.ZipFile(archive_path, "w") as archive:
+        import io
+        stream = io.StringIO()
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerow(_row(date(2025, 1, 1), "Home", "Away", "fixturedl"))
+        archive.writestr("repo/data/ESP_1_la-liga/results_2526.csv", stream.getvalue())
+
+    permission_url = "https://provider.example/permission/la-liga-cards"
+    registry = {
+        "registry_version": 1,
+        "competition": "ESP_1_la-liga",
+        "market": "cards_over_2_5",
+        "row_provider_mappings": {
+            "fixturedl": {
+                "cards_source_id": "verified_cards_provider",
+                "field_level_source_verified": True,
+                "evidence_url": permission_url,
+            }
+        },
+        "sources": [{
+            "source_id": "verified_cards_provider",
+            "source_url": "https://provider.example/cards",
+            "license": "Written permission for private non-commercial ML training",
+            "rights_status": "verified_written_permission",
+            "machine_learning_training": True,
+            "derived_model_deployment": True,
+            "competition": "ESP_1_la-liga",
+            "market": "cards_over_2_5",
+            "card_definition": "yellow_plus_red",
+            "permission_evidence_url": permission_url,
+        }],
+    }
+    registry_path = tmp_path / "registry.json"
+    registry_path.write_text(json.dumps(registry), encoding="utf-8")
+    training_output = tmp_path / "admitted-cards.csv"
+    report = audit_archive(
+        archive_path, as_of=date(2025, 3, 1), registry_path=registry_path,
+        training_output=training_output,
+    )
+    with training_output.open(newline="", encoding="utf-8") as stream:
+        admitted = list(csv.DictReader(stream))
+    assert report["admitted_training_matches"] == 1
+    assert report["admission_status"] == "admitted_from_verified_source"
+    assert admitted[0]["cards_source_id"] == "verified_cards_provider"
+    assert admitted[0]["home_cards"] == "2"
+    assert admitted[0]["away_cards"] == "1"
