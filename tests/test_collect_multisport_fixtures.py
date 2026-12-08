@@ -141,3 +141,29 @@ def test_rate_limit_stops_further_requests_and_marks_remaining_sports_deferred()
     assert [x["status"] for x in result["multi_sport_coverage"]] == [
         "no_upcoming_fixtures", "rate_limited", "deferred_rate_limit"
     ]
+
+def test_rotates_a_bounded_sport_subset_and_marks_other_sports_deferred():
+    class RecordingClient:
+        def __init__(self):
+            self.calls = []
+
+        def _request(self, path):
+            self.calls.append(path)
+            return {"bizCode": 10000, "data": {"tournaments": []}}
+
+    snapshot = {
+        "captured_at": "2026-12-08T15:45:41+00:00",
+        "fixtures": [],
+        "sport_catalogue": {"sports": [
+            {"sport_id": "sr:sport:2", "name": "Basketball"},
+            {"sport_id": "sr:sport:5", "name": "Tennis"},
+            {"sport_id": "sr:sport:3", "name": "Baseball"},
+        ]},
+    }
+    client = RecordingClient()
+    result = collect(client, snapshot, pause_seconds=0, max_sports=1, sport_offset=1)
+    assert len(client.calls) == 1
+    assert "sr%3Asport%3A5" in client.calls[0]
+    assert [x["status"] for x in result["multi_sport_coverage"]] == [
+        "deferred_rotation", "no_upcoming_fixtures", "deferred_rotation"
+    ]
