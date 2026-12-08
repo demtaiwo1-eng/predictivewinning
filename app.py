@@ -143,6 +143,24 @@ def live_prediction_feed():
                        error="The latest prediction feed is temporarily unavailable."), 503
 
 
+@app.get("/api/community-code-hub")
+def community_code_hub():
+    """Serve the latest public Code Hub observation as research-only context."""
+    feed_path = Path(os.getenv("SPORTYBET_CODE_HUB_PATH", "data/sportybet-code-hub.json"))
+    if not feed_path.is_file():
+        return jsonify(available=False, card_count=0, cards=[],
+                       message="No public Code Hub observation has been captured yet.")
+    try:
+        payload = json.loads(feed_path.read_text(encoding="utf-8"))
+        if not isinstance(payload, dict) or not isinstance(payload.get("cards"), list):
+            raise ValueError("Code Hub observation has an invalid structure.")
+        return jsonify(available=True, **payload)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        app.logger.warning("Public Code Hub feed unavailable: %s", exc)
+        return jsonify(available=False, card_count=0, cards=[],
+                       error="The public Code Hub observation is temporarily unavailable."), 503
+
+
 @app.get("/api/history")
 def history():
     try:
