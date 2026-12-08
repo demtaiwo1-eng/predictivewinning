@@ -11,7 +11,7 @@ def registry(allowed=False):
       "machine_learning_training":allowed,"access_cost_usd":0,"subscription_required":False,
       "payment_card_required":False,"paid_upgrade_required_for_scope":False,"competition_coverage":["ENG_3_league-one"],"market_coverage":["cards"],
       "license":"Written licence","license_evidence_url":"https://provider.example/permission",
-      "source_url":"https://provider.example/data"}]}
+      "source_url":"https://provider.example/data","admission_record":{"permission_status":"verified","permission_basis":"written_permission","permission_evidence_url":"https://provider.example/permission.pdf","permission_scope":["ENG_3_league-one","cards","machine_learning_training","derived_model_deployment"],"upstream_provenance_verified":True,"upstream_providers":["provider_x"],"zero_cost_verified":True}}]}
 
 def test_current_registry_blocks_even_when_metrics_near_pass():
     p=build_plan(audit(),registry(False))
