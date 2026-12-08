@@ -14,6 +14,7 @@ on:
       - "scripts/audit_la_liga_cards_candidates.py"
       - "tests/test_la_liga_cards_candidates.py"
       - "docs/la-liga-cards-acquisition.md"
+      - "docs/la-liga-cards-source-registry.json"
       - "scripts/collect_wfd_half_time.py"
       - "scripts/import_openfootball_cc0.py"
       - "tests/test_collect_wfd_half_time.py"
