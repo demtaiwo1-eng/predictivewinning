@@ -2,14 +2,6 @@ name: SportyBet public Code Hub observations
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17 */6 * * *"
-  push:
-    branches: [feat/prediction-research-engine]
-    paths:
-      - "scripts/sportybet_code_hub.py"
-      - "tests/test_sportybet_code_hub.py"
-      - ".github/workflows/sportybet-code-hub.yml"
 
 permissions:
   contents: write
