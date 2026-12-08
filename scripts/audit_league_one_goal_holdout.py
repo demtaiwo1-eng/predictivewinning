@@ -24,7 +24,8 @@ from predictivewinning.historical_model import HistoricalTeamModel, MARKETS, _me
 from scripts.evaluate_goal_model_gates import evaluate as evaluate_goal_gates
 
 COMPETITION_RE = re.compile(r"^English League One (\d{4})/(\d{2})$")
-ALLOWED_SOURCES = {"openfootball/england", "openfootball/world", "openfootball/football.json"}
+ALLOWED_SOURCES = {"openfootball/england", "openfootball/world", "openfootball/football.json", "seanelvidge/England-football-results"}
+ALLOWED_LICENSES = {"CC0-1.0", "CC-BY-4.0+written-permission"}
 SEASON_END = (5, 31)  # Broad historical window; season-specific final dates override this.
 SEASON_END_BY_START_YEAR = {2025: (5, 2)}  # EFL-confirmed 2025/26 regular-season final day.
 
@@ -153,7 +154,15 @@ def audit(input_path: Path, today: date | None = None) -> dict:
                 rejected["future_fixture"] += 1
                 continue
             source_id = (row.get("source_id") or "").strip()
-            if source_id not in ALLOWED_SOURCES or row.get("source_license") != "CC0-1.0":
+            if source_id not in ALLOWED_SOURCES or row.get("source_license") not in ALLOWED_LICENSES:
+                rejected["unverified_source_or_license"] += 1
+                continue
+            if source_id == "seanelvidge/England-football-results" and not all(
+                row.get(field, "").strip() for field in (
+                    "source_file", "source_match_id", "source_commit_sha",
+                    "source_archive_sha256", "permission_reference"
+                )
+            ):
                 rejected["unverified_source_or_license"] += 1
                 continue
             home, away = (row.get("home_team") or "").strip(), (row.get("away_team") or "").strip()
