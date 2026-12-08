@@ -1,0 +1,154 @@
+import csv
+import json
+from datetime import date
+
+from scripts.audit_league_one_cards_sources import audit
+
+
+def _registry(path, sources):
+    path.write_text(json.dumps({
+        "registry_version": 1,
+        "competition_id": "ENG_3_league-one",
+        "market": "cards",
+        "sources": sources,
+    }), encoding="utf-8")
+    return path
+
+
+def _source(source_id="permitted-test-source", **overrides):
+    item = {
+        "source_id": source_id,
+        "source_name": "Test source",
+        "source_url": "https://example.invalid/dataset",
+        "license": "Test-only licence fixture",
+        "license_evidence_url": "https://example.invalid/license",
+        "machine_learning_training": True,
+        "competition_coverage": ["ENG_3_league-one"],
+        "market_coverage": ["cards"],
+    }
+    item.update(overrides)
+    return item
+
+
+def _row(day, home, away, source_id="permitted-test-source", **overrides):
+    row = {
+        "date": day,
+        "competition": "ENG_3_league-one",
+        "home_team": home,
+        "away_team": away,
+        "home_cards": "2",
+        "away_cards": "3",
+        "cards_source_id": source_id,
+        "cards_source_url": "https://example.invalid/dataset",
+        "cards_definition": "yellow_plus_red",
+    }
+    row.update(overrides)
+    return row
+
+
+def _write_rows(path, rows):
+    fields = [
+        "date", "competition", "home_team", "away_team", "home_cards",
+        "away_cards", "cards_source_id", "cards_source_url", "cards_definition",
+    ]
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+    return path
+
+
+def test_open_matchday_and_football_data_rows_are_rejected_for_ml_training(tmp_path):
+    registry = _registry(tmp_path / "registry.json", [
+        _source(
+            "open_matchday",
+            source_url="https://github.com/oladeeayo/open-matchday",
+            machine_learning_training=False,
+        ),
+        _source(
+            "football_data_co_uk",
+            source_url="https://football-data.co.uk/data",
+            machine_learning_training=False,
+        ),
+    ])
+    rows = [
+        _row("2026-11-01", "Alpha", "Beta", "open_matchday",
+             cards_source_url="https://github.com/oladeeayo/open-matchday"),
+        _row("2026-11-02", "Gamma", "Delta", "football_data_co_uk",
+             cards_source_url="https://football-data.co.uk/data"),
+    ]
+    source = _write_rows(tmp_path / "candidate.csv", rows)
+    report, eligible = audit(source, registry, today=date(2026, 12, 7))
+    assert eligible == []
+    assert report["eligible_matches"] == 0
+    assert report["rejected_rows"]["source_does_not_permit_ml_training"] == 2
+    assert report["approval_status"] == "research_only"
+
+
+def test_cc_by_source_without_league_one_cards_coverage_is_rejected(tmp_path):
+    registry = _registry(tmp_path / "registry.json", [
+        _source(
+            "wyscout",
+            source_url="https://figshare.com/collections/Soccer_match_event_dataset/4415000",
+            license="CC BY 4.0",
+            license_evidence_url="https://www.nature.com/articles/s41597-019-0247-7",
+            competition_coverage=["ENG_1_premier-league"],
+            market_coverage=["event_cards"],
+        )
+    ])
+    row = _row("2026-11-01", "Alpha", "Beta", "wyscout",
+               cards_source_url="https://figshare.com/collections/Soccer_match_event_dataset/4415000")
+    report, eligible = audit(_write_rows(tmp_path / "candidate.csv", [row]), registry,
+                             today=date(2026, 12, 7))
+    assert eligible == []
+    assert report["rejected_rows"]["source_does_not_cover_league_one"] == 1
+
+
+def test_results_only_cc_by_source_cannot_supply_card_labels(tmp_path):
+    registry = _registry(tmp_path / "registry.json", [
+        _source(
+            "english_results",
+            source_url="https://github.com/seanelvidge/England-football-results",
+            license="CC BY 4.0",
+            license_evidence_url="https://github.com/seanelvidge/England-football-results",
+            market_coverage=["results"],
+        )
+    ])
+    row = _row("2026-11-01", "Alpha", "Beta", "english_results",
+               cards_source_url="https://github.com/seanelvidge/England-football-results")
+    report, eligible = audit(_write_rows(tmp_path / "candidate.csv", [row]), registry,
+                             today=date(2026, 12, 7))
+    assert eligible == []
+    assert report["rejected_rows"]["source_does_not_cover_aggregate_cards"] == 1
+
+
+def test_only_verified_scope_rows_enter_eligible_output_and_dates_are_chronological(tmp_path):
+    registry = _registry(tmp_path / "registry.json", [_source()])
+    rows = []
+    for index in range(100):
+        day = date(2025, 1, 1).fromordinal(date(2025, 1, 1).toordinal() + index)
+        rows.append(_row(day.isoformat(), f"Home {index}", f"Away {index}"))
+    report, eligible = audit(_write_rows(tmp_path / "candidate.csv", rows), registry,
+                             today=date(2025, 5, 1))
+    assert len(eligible) == 100
+    assert report["train_matches"] == 60
+    assert report["calibration_matches"] == 20
+    assert report["test_matches"] == 20
+    assert report["test_sample_gap"] == 30
+    assert report["sample_floor_met"] is False
+    assert report["fresh_within_365_days"] is True
+
+
+def test_unknown_sources_bad_dates_and_wrong_card_definitions_are_blocked(tmp_path):
+    registry = _registry(tmp_path / "registry.json", [_source()])
+    rows = [
+        _row("2026-11-01", "Alpha", "Beta", "not-registered"),
+        _row("not-a-date", "Gamma", "Delta"),
+        _row("2026-11-03", "Epsilon", "Zeta", cards_definition="fouls"),
+    ]
+    report, eligible = audit(_write_rows(tmp_path / "candidate.csv", rows), registry,
+                             today=date(2026, 12, 7))
+    assert eligible == []
+    assert report["rejected_rows"]["source_id_not_registered"] == 1
+    assert report["rejected_rows"]["card_definition_not_yellow_plus_red"] == 1
+    assert report["invalid_date_rows"] == 1

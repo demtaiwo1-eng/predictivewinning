@@ -1,0 +1,192 @@
+# Final release gate: only a manually requested, fully revalidated non-staking share code may be created.
+name: SportyBet live market feed
+
+on:
+  push:
+    branches: [feat/prediction-research-engine]
+    paths:
+      - "app.py"
+      - "templates/index.html"
+      - "templates/dashboard.html"
+      - "predictivewinning/audit.py"
+      - "predictivewinning/independent_event_model.py"
+      - "data/independent-event-model.json"
+      - "predictivewinning/sportybet.py"
+      - "predictivewinning/sportybet_team_info.py"
+      - "scripts/collect_sportybet_team_info.py"
+      - "tests/test_sportybet_team_info.py"
+      - "predictivewinning/open_matchday_fixtures.py"
+      - "scripts/audit_event_market_eligibility.py"
+      - "scripts/sportybet_live_pipeline.py"
+      - "scripts/build_deep_odds_research.py"
+      - "tests/test_deep_odds_research.py"
+      - "scripts/scan_non_result_markets.py"
+      - "scripts/validate_market_prices.py"
+      - "scripts/publish_prediction_research.py"
+      - "predictivewinning/espn_fixtures.py"
+      - "scripts/refresh_fixture_predictions.py"
+      - "tests/test_publish_prediction_research.py"
+      - "scripts/diagnose_service.py"
+      - "scripts/request_share_code.py"
+      - "scripts/selection_readiness_audit.py"
+      - "scripts/complete_betting_code_pipeline.py"
+      - "tests/test_complete_betting_code_pipeline.py"
+      - "tests/test_sportybet_share_validation.py"
+      - "tests/test_audit.py"
+      - "tests/test_app.py"
+      - "tests/test_sportybet_live_pipeline.py"
+      - "tests/test_sportybet_live_pipeline_script.py"
+      - "tests/test_sportybet_catalog_pagination.py"
+      - "tests/test_sportybet_upstream_diagnostics.py"
+      - "tests/test_open_matchday_fixtures.py"
+      - "scripts/import_manual_odds.py"
+      - "scripts/run_keyless_research.py"
+      - "scripts/audit_market_snapshot.py"
+      - "tests/test_import_manual_odds.py"
+      - "tests/test_event_market_eligibility_audit.py"
+      - "tests/test_non_result_scanner.py"
+      - "tests/test_market_price_validation.py"
+      - "tests/test_espn_fixtures.py"
+      - "tests/test_selection_readiness_audit.py"
+      - ".github/workflows/sportybet-live-pipeline.yml"
+  workflow_dispatch:
+    inputs:
+      request_share_code:
+        description: "Request a non-staking SportyBet share code only if every gate passes"
+        required: false
+        type: boolean
+        default: false
+  schedule:
+    - cron: "*/30 * * * *"
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  # A unique group prevents newer pending refreshes from replacing an older live run.
+  group: sportybet-live-feed-${{ github.ref }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  test-and-capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run tests
+        run: pytest -q
+      - name: Capture public fixtures and non-result markets
+        run: python scripts/sportybet_live_pipeline.py --hours 720 --pages 100 --output data/sportybet-live-snapshot.json
+      - name: Run independent non-result market scanner
+        run: python scripts/scan_non_result_markets.py --output data/non-result-market-scan.json --approved-output data/model-approved-selections.json --snapshot data/sportybet-live-snapshot.json
+      - name: Build 1.50–6.00 deep-odds discovery with market consensus and opposing model analysis
+        run: python scripts/build_deep_odds_research.py --snapshot data/sportybet-live-snapshot.json --model-scan data/non-result-market-scan.json --output data/deep-odds-research.json
+      - name: Reconcile exact SportyBet market IDs, outcomes and live prices
+        run: python scripts/validate_market_prices.py --snapshot data/sportybet-live-snapshot.json --scan data/non-result-market-scan.json --output data/market-price-validation.json
+      - name: Refresh supplementary ESPN fixtures and independent model estimates (best effort)
+        timeout-minutes: 3
+        continue-on-error: true
+        run: python scripts/refresh_fixture_predictions.py --output data/fixture-predictions.json
+      - name: Publish bookmaker and fixture-driven predictions with explicit validation labels
+        run: python scripts/publish_prediction_research.py --scan data/non-result-market-scan.json --fixture-predictions data/fixture-predictions.json --market-validation data/market-price-validation.json --output data/predictions.json
+      - name: Persist latest display-safe prediction feed on this branch (non-blocking)
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/predictions.json
+          if git diff --cached --quiet; then
+            echo "Prediction feed unchanged"
+          else
+            git commit -m "Refresh prediction research feed [skip ci]"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - name: Audit selection readiness and blockers
+        if: always()
+        run: python scripts/selection_readiness_audit.py --live-scan data/non-result-market-scan.json --license-manifest docs/combined-noncommercial-license-manifest.json --output data/selection-readiness-audit.json
+      - name: Final fail-closed betting-code readiness reconciliation
+        if: success()
+        run: python scripts/complete_betting_code_pipeline.py
+      - name: Request a genuine non-staking share code only after an explicit manual request
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.request_share_code == true
+        run: python scripts/complete_betting_code_pipeline.py --request-share-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sportybet-live-market-snapshot
+          path: |
+            data/sportybet-live-snapshot.json
+            data/deep-odds-research.json
+            data/non-result-market-scan.json
+            data/market-price-validation.json
+            data/model-approved-selections.json
+            data/live-eligible-selections.json
+            data/betting-code-readiness.json
+            data/predictions.json
+            data/fixture-predictions.json
+            data/selection-readiness-audit.json
+          if-no-files-found: ignore
+          retention-days: 3
+
+
+  team-info-context:
+    needs: test-and-capture
+    if: needs.test-and-capture.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/prediction-research-engine
+      - uses: actions/download-artifact@v4
+        with:
+          name: sportybet-live-market-snapshot
+          path: artifacts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Scan up to 20 public match pages for team-information panels
+        timeout-minutes: 3
+        run: |
+          mkdir -p data
+          SNAPSHOT="$(find artifacts -type f -name 'sportybet-live-snapshot.json' -print -quit)"
+          SCAN="$(find artifacts -type f -name 'non-result-market-scan.json' -print -quit)"
+          if [ -z "$SNAPSHOT" ] || [ -z "$SCAN" ]; then
+            printf '{"status":"upstream_artifact_missing","records":[],"errors":[]}\n' > data/sportybet-team-info.json
+            echo "Required live-feed artifact files were not found."
+          else
+            timeout 180s python scripts/collect_sportybet_team_info.py \
+              --snapshot "$SNAPSHOT" \
+              --output data/sportybet-team-info.json \
+              --max-fixtures 20 \
+              --pause 0.2 || {
+                if [ ! -f data/sportybet-team-info.json ]; then
+                  printf '{"status":"collector_timeout_or_failed","records":[],"errors":[]}\n' > data/sportybet-team-info.json
+                fi
+              }
+            python scripts/build_deep_odds_research.py \
+              --snapshot "$SNAPSHOT" \
+              --model-scan "$SCAN" \
+              --team-info data/sportybet-team-info.json \
+              --output data/deep-odds-research-with-team-info.json
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sportybet-team-info-context
+          path: |
+            data/sportybet-team-info.json
+            data/deep-odds-research-with-team-info.json
+          if-no-files-found: ignore
+          retention-days: 3

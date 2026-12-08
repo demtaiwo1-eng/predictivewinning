@@ -1,0 +1,17 @@
+{
+  "source_name": "Pappalardo and Massucco Soccer Match Event Dataset",
+  "source_url": "https://figshare.com/collections/Soccer_match_event_dataset/4415000",
+  "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "license_evidence_url": "https://www.nature.com/articles/s41597-019-0247-7",
+  "permission_verified_by": "Project owner: private non-commercial research use",
+  "accessed_on": "2026-12-07",
+  "use_scope": "private_noncommercial",
+  "commercial_use": false,
+  "noncommercial_use": true,
+  "machine_learning_training": true,
+  "derived_model_deployment": true,
+  "redistribute_raw_data": false,
+  "attribution_text": "Pappalardo, L. & Massucco, E. (2019), Soccer match event dataset, Figshare collection 4415000, CC BY 4.0, https://doi.org/10.6084/m9.figshare.c.4415000",
+  "competitions": ["England", "France", "Germany", "Italy", "Spain", "European_Championship", "World_Cup"],
+  "notes": "Private non-commercial model research. Raw event data is downloaded at workflow runtime and is not committed. Preserve CC BY attribution. Confirm source terms before any public/commercial distribution."
+}

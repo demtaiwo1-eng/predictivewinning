@@ -1,0 +1,41 @@
+name: SportyBet headless booking-code observer
+
+on:
+  workflow_dispatch:
+    inputs:
+      wait_seconds:
+        description: "How long to watch the public SportyBet page for an already-generated sharing code"
+        required: true
+        default: "180"
+  schedule:
+    - cron: "*/30 * * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: browser-actions/setup-chrome@v1
+      - run: pip install -r requirements.txt
+      - name: Observe public SportyBet page
+        env:
+          WAIT_SECONDS: ${{ github.event.inputs.wait_seconds || '120' }}
+        run: |
+          python scripts/sportybet_headless_worker.py \
+            --wait-seconds "$WAIT_SECONDS" \
+            --output data/headless-sportybet-capture.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sportybet-headless-observation
+          path: data/headless-sportybet-capture.json
+          if-no-files-found: ignore
+          retention-days: 3

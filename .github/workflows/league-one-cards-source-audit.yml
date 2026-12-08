@@ -1,0 +1,73 @@
+name: League One cards source and holdout audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 5 * * 1"
+  push:
+    branches: [feat/prediction-research-engine]
+    paths:
+      - "scripts/collect_league_one_cards_candidates.py"
+      - "scripts/audit_league_one_cards_sources.py"
+      - "scripts/league_one_cards_recovery.py"
+      - "scripts/selection_readiness_audit.py"
+      - "data/independent-event-report.json"
+      - "docs/league-one-cards-source-registry.json"
+      - "tests/test_league_one_cards_collector.py"
+      - "tests/test_league_one_cards_sources.py"
+      - "tests/test_league_one_cards_recovery.py"
+      - "docs/league-one-cards-provider-permission-request.md"
+      - ".github/workflows/league-one-cards-source-audit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: league-one-cards-source-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Fetch pinned current-season League One card candidates
+        run: |
+          python scripts/collect_league_one_cards_candidates.py \
+            --output /tmp/league-one-cards-candidate.csv \
+            --metadata /tmp/league-one-cards-candidate-metadata.json
+      - name: Enforce source-specific ML permission and chronological sample audit
+        run: |
+          python scripts/audit_league_one_cards_sources.py \
+            --input /tmp/league-one-cards-candidate.csv \
+            --registry docs/league-one-cards-source-registry.json \
+            --report /tmp/league-one-cards-source-audit.json \
+            --eligible-output /tmp/league-one-cards-eligible.csv
+      - name: Generate current model readiness report
+        run: |
+          python scripts/selection_readiness_audit.py \
+            --model-report data/independent-event-report.json \
+            --live-scan /tmp/no-live-scan.json \
+            --output /tmp/selection-readiness-audit.json
+      - name: Build evidence-based recovery plan (no threshold changes or booking request)
+        run: |
+          python scripts/league_one_cards_recovery.py \
+            --readiness /tmp/selection-readiness-audit.json \
+            --registry docs/league-one-cards-source-registry.json \
+            --source-audit /tmp/league-one-cards-source-audit.json \
+            --output /tmp/league-one-cards-recovery-plan.json
+      - name: Publish non-raw audit metadata only
+        uses: actions/upload-artifact@v4
+        with:
+          name: league-one-cards-source-audit
+          path: |
+            /tmp/league-one-cards-candidate-metadata.json
+            /tmp/league-one-cards-source-audit.json
+            /tmp/selection-readiness-audit.json
+            /tmp/league-one-cards-recovery-plan.json
+          if-no-files-found: error
+          retention-days: 14

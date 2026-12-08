@@ -1,0 +1,99 @@
+# Independent corners, cards and first-half model
+
+This model is separate from the full-time goal model. It estimates home/away event rates from each competition's own prior match records, with home/away team attack and concession histories and recency weighting. It never converts full-time xG into corners or cards.
+
+## Input schema
+
+CSV fields: `date,competition,home_team,away_team` and independently observed pairs:
+- `home_corners,away_corners`
+- `home_cards,away_cards`
+- `half_time_home_goals,half_time_away_goals`
+
+A row may have missing labels for a particular feature; those labels are omitted from that feature's history and evaluation. A competition must have enough prior labelled observations before it can produce that feature's rates. The loader requires 200 match rows and 30 distinct dates overall; this is only a technical minimum, not evidence that a particular market is sufficiently reliable.
+
+## Training and evaluation
+
+Run:
+```bash
+python scripts/train_independent_event_model.py --input data/licensed-event-results.csv --license-manifest data/data-license-manifest.json
+```
+
+The script writes `data/independent-event-model.json` and `data/independent-event-report.json`. It uses chronological 60/20/20 partitions, predicts all matches on the same date before updating with any same-day outcomes, fits sigmoid calibrators on the middle partition, and evaluates raw and calibrated Brier score, log loss and 10-bin ECE on the final untouched partition. Metrics are reported by competition and market line. Calibration is omitted when the middle partition lacks both outcome classes or 30 observations.
+
+## Live-market integration
+
+The model artifact can be loaded by the service's `/api/independent-event-model/predict` endpoint. Its output contains independently estimated rates and calibrated probabilities for corners, cards and first-half goal totals. `predictivewinning.markets` consumes these inputs; missing rates or unsupported markets fail closed. The live fixture's competition and team names must match the training artifact exactly (or be mapped through a reviewed alias table) before the rates are usable.
+
+## Licensing and coverage gate
+
+Do not train/deploy on a dataset merely because it is downloadable. Verify rights for model training, commercial deployment, redistribution of derived model parameters, and attribution. Current public candidates are not yet cleared for this product:
+- open-matchday states a non-commercial use limitation and has an `other` licence/disclaimer; unsuitable for commercial deployment without written permission. See [repository](https://github.com/oladeeayo/open-matchday).
+- Gamblistics' published Hugging Face dataset card declares CC-BY-NC-4.0, which is non-commercial; unsuitable for commercial deployment without separate permission.
+- StatsBomb Open Data is provided for research/genuine football analytics interest with attribution requirements; do not assume commercial deployment rights from its public availability.
+
+The available evidence does not establish one sufficiently large, commercially licensed historical source covering all SportyBet competitions and all three target families. The training pipeline is ready for a licensed source, but no real-world model is claimed trained or validated until such data is supplied or permission is documented. A narrow historical sample can be useful for research, not universal league transfer.
+
+
+The trainer refuses to run without a completed licence manifest confirming the declared use scope, ML training and derived-model deployment. Use `docs/data-license-manifest.example.json` as a template. Do not mark a permission `true` unless the provider terms or written permission explicitly support it.
+
+
+Choose `use_scope` as `private_noncommercial` or `commercial_public` in the licence manifest. A private non-commercial workflow requires explicit non-commercial, ML-training and derived-model deployment permission; a commercial/public workflow additionally requires explicit commercial permission. This prevents assuming the project's intended use.
+
+
+## Reviewed dataset candidates (not imported)
+
+- **Pappalardo & Massucco / Wyscout event dataset (CC BY 4.0):** 1,941 matches across seven competitions: the 2017/18 top five European domestic leagues, World Cup 2018 and Euro 2016. Its event schema includes corner sub-events, card tags and half-period markers, so it is a promising attribution-compliant pilot source. It is nevertheless one historical season and does not cover most SportyBet competitions or current team form; it is not sufficient as the sole production training corpus. See the [Nature data descriptor](https://www.nature.com/articles/s41597-019-0247-7) and [Figshare collection](https://doi.org/10.6084/m9.figshare.c.4415000.v5).
+- **Sports Data Vault football archive:** its public catalogue reports 76,801 matches across 1,404 competitions since August 2025, with 23,437 matches having statistics. Its terms license purchased files for the purchaser's own research/internal analysis and prohibit re-hosting; the provider also says it is not affiliated with or licensed by the underlying public data sources. This may be a candidate for private internal research after due diligence, but it is not a verified licence for a publicly deployed/commercial service. See its [dataset catalogue](https://sportsdatavault.com/en/data/) and [terms](https://www.sportsdatavault.com/en/terms).
+- **open-matchday (75 competitions)** and **Gamblistics Sport Statistics** have non-commercial restrictions, so they are not cleared for commercial/public deployment. They may only be considered for a genuinely non-commercial use if the complete licence and source conditions are satisfied.
+
+The project still needs a rights-cleared, multi-season source with adequate labelled match statistics for each competition/market. Do not combine competitions under a single league prior or claim that a sparse competition has a validated model.
+
+
+The event model withholds a competition-feature prediction until it has at least 100 labelled matches for that feature in that competition. This is a minimum availability gate, not a guarantee of calibration quality; the holdout report must still support each market line.
+
+
+## First five minutes: Goal / No Goal
+
+This is a separate binary target from first-half Over/Under. A match is labelled **Goal** if at least one goal or own goal occurs during the first 300 seconds of the first half; otherwise it is **No Goal**. Wyscout events use `matchPeriod == "1H"`, `eventSec <= 300`, and goal tags 101/102. The collector does not treat second-half goals or goals after 5:00 as first-five goals.
+
+Collect the CC BY 4.0 Pappalardo & Massucco event data and build a labelled match CSV:
+
+```bash
+python scripts/collect_wyscout_first5.py --download --data-dir data/wyscout --output data/wyscout-first5.csv
+python scripts/train_independent_event_model.py --input data/wyscout-first5.csv --license-manifest docs/wyscout-noncommercial-license-manifest.json
+```
+
+The source contains approximately 1,941 matches across England, France, Germany, Italy, Spain, Euro 2016 and World Cup 2018. It is a useful non-commercial research pilot, not coverage of every SportyBet competition or current-season team form. The model requires 100 first-five-labelled matches in a competition and at least five relevant home/away matches for the named teams before returning a first-five probability. Common competition names are mapped to the Wyscout competition labels; team names must still match the source spelling.
+
+The model returns `first5_goal_yes` and `first5_goal_no`, and the market engine supports `first_5_minutes_goal` with Yes/No selections. The chronological 60/20/20 report includes raw and calibrated Brier score, log loss and ECE for this binary market. If the historical split does not provide enough labelled calibration or test cases, the report exposes the sample count and does not pretend calibration is reliable.
+
+**Attribution:** Pappalardo, L. & Massucco, E. (2019), *Soccer match event dataset*, Figshare collection 4415000, CC BY 4.0, https://doi.org/10.6084/m9.figshare.c.4415000. Raw files are downloaded at workflow runtime and are not committed. This workflow is configured for private non-commercial research; do not use it for a paid/public commercial service without reviewing the applicable rights.
+
+
+## Combined non-commercial data refresh
+
+The automated research workflow now collects two sources at runtime:
+
+1. **Wyscout/Pappalardo CC BY 4.0 event archive** — supplies event-level first-five-minute goal/no-goal labels for the 2016–2018 competition sample.
+2. **open-matchday** — supplies current-season match statistics, including corners, cards, half-time scores and first-half goal-minute labels where available, across its published competitions. Its terms are informational/non-commercial and underlying provider terms still apply.
+
+The collector merges labels by match key and rejects conflicting values. Missing statistics remain blank; they are never changed to zero. Raw datasets stay in the runner's temporary directory and are not committed. The combined training manifest is `docs/combined-noncommercial-license-manifest.json`.
+
+Evaluation splits are now chronological **within each competition**, not globally across the entire multi-source file. This prevents the 2026/27 open-matchday dates from pushing the older Wyscout league test matches into the training window or erasing their holdout. Competitions with fewer than 30 distinct match dates do not receive a backtest split; market predictions remain subject to each feature's 100-labelled-match history gate.
+
+
+## First-five live-market safety gate
+
+A first-five probability is not automatically eligible for live selection just because it can be calculated. The trainer records a per-competition deployment gate and only exposes `first5_goal_yes/no` to the market engine when the untouched test set has at least 50 matches, calibrated Brier score and log loss both beat the training-rate baseline, ECE is at most 0.05, a sufficiently sampled calibrator exists, and the newest labelled data is no more than 365 days old. Otherwise the API returns a research-only estimate with `first5_market_eligible=false`; the betting-market engine receives no probability and fails closed. This prevents old Wyscout history or weak current-season samples from being treated as live-ready predictions.
+
+
+## Latest collected dataset and holdout result
+
+The combined non-commercial refresh completed successfully with **15,906 match rows**. The merged file contained 2,996 first-five-minute labels, 2,466 matches with both teams' corner totals, 2,466 with both teams' card totals, and 2,636 with half-time goal scores. The raw datasets were kept in the GitHub runner's temporary storage; only the trained model and report were published to the feature branch.
+
+The first-five-minute holdout is not yet live-eligible:
+- Wyscout's 2017/18 league matches produced 66–87 out-of-sample matches per competition. France and Spain modestly beat the training-rate baseline on Brier score and log loss, but the latest observations are from May 2018 and fail the 365-day freshness gate. England, Germany and Italy also fail at least one baseline comparison.
+- The current open-matchday first-five test sets for top leagues contained only 17–23 matches, below the 50-match minimum; several also failed baseline/ECE checks.
+- Therefore **zero competitions currently pass the first-five deployment gate**. The API can return research-only estimates, but it withholds the Yes/No probabilities from the live market engine. This is intentional; no weak or stale estimate should enter a booking slip.
+
+The current event-statistics corpus is useful for building and evaluating the models, but corners/cards/first-half predictions also need larger per-competition holdouts and stronger calibration before being treated as production-ready.

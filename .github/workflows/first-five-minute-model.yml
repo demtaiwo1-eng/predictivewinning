@@ -1,0 +1,98 @@
+name: Non-commercial first-five-minute model refresh
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Upstream open-matchday publishes its daily refresh around 00:00 UTC.
+    - cron: "30 3 * * *"
+  push:
+    branches: [feat/prediction-research-engine]
+    paths:
+      - "predictivewinning/independent_event_model.py"
+      - "scripts/collect_wyscout_first5.py"
+      - "scripts/collect_open_matchday.py"
+      - "scripts/collect_wfd_half_time.py"
+      - "tests/test_collect_wfd_half_time.py"
+      - "scripts/merge_event_csv.py"
+      - "scripts/train_independent_event_model.py"
+      - "scripts/market_data_gap_report.py"
+      - "scripts/optimise_market_model.py"
+      - "docs/combined-noncommercial-license-manifest.json"
+      - "docs/wyscout-noncommercial-license-manifest.json"
+      - ".github/workflows/first-five-minute-model.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: first-five-minute-refresh-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  collect-train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Download Wyscout first-five-minute event labels
+        run: python scripts/collect_wyscout_first5.py --download --data-dir /tmp/wyscout --output /tmp/wyscout-first5.csv
+      - name: Download current open-matchday match statistics
+        run: python scripts/collect_open_matchday.py --output /tmp/open-matchday.csv
+      - name: Download CC-BY-4.0 World Football Database half-time labels
+        run: python scripts/collect_wfd_half_time.py --output /tmp/wfd-half-time.csv
+      - name: Merge independent historical labels
+        run: python scripts/merge_event_csv.py --input /tmp/wyscout-first5.csv --input /tmp/open-matchday.csv --input /tmp/wfd-half-time.csv --conflict-policy exclude --conflict-report /tmp/event-label-conflicts.json --output /tmp/combined-event-history.csv
+      - name: Train competition-specific models and inspect chronological holdouts
+        run: |
+          python scripts/train_independent_event_model.py \
+            --input /tmp/combined-event-history.csv \
+            --license-manifest docs/combined-noncommercial-license-manifest.json \
+            --model data/independent-event-model.json \
+            --report data/independent-event-report.json
+      - name: Audit market-specific historical label coverage
+        run: |
+          python scripts/market_data_gap_report.py \
+            --input /tmp/combined-event-history.csv \
+            --license-manifest docs/combined-noncommercial-license-manifest.json \
+            --output /tmp/market-data-gap-report.json
+      - name: Tune model parameters without touching the final chronological holdout
+        run: |
+          python scripts/optimise_market_model.py \
+            --input /tmp/combined-event-history.csv \
+            --license-manifest docs/combined-noncommercial-license-manifest.json \
+            --report /tmp/independent-event-report-tuned.json \
+            --model /tmp/independent-event-model-tuned.json \
+            --experiment-report /tmp/market-model-experiment.json
+      - name: Upload research outputs (never raw source data)
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-market-experiment
+          path: |
+            /tmp/event-label-conflicts.json
+            /tmp/market-data-gap-report.json
+            /tmp/market-model-experiment.json
+            /tmp/independent-event-report-tuned.json
+            /tmp/independent-event-model-tuned.json
+            data/independent-event-report.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Publish baseline model artifact to this feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/independent-event-model.json data/independent-event-report.json
+          if git diff --cached --quiet; then
+            echo "Baseline model artifact unchanged"
+          else
+            git commit -m "Refresh non-commercial first-five-minute model"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase -X theirs "origin/${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

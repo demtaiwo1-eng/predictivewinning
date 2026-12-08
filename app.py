@@ -1,0 +1,198 @@
+from datetime import datetime
+from flask import Flask, jsonify, render_template, request
+
+from predictivewinning.model import (
+    market_probabilities, accumulator_odds, independent_accumulator_probability,
+)
+from predictivewinning.markets import market_catalog
+from predictivewinning.audit import record_prediction, read_predictions, audit_storage_mode, AuditStoreError
+from scripts.build_kickoff_slips import build_report
+import json
+import os
+from pathlib import Path
+from predictivewinning.historical_model import HistoricalTeamModel, predict_upcoming
+from predictivewinning.independent_event_model import IndependentEventModel
+
+app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
+
+
+@app.get("/")
+def index():
+    return render_template("index.html")
+
+
+@app.get("/dashboard")
+def dashboard():
+    return render_template("dashboard.html")
+
+
+@app.get("/health")
+def health():
+    return jsonify(ok=True, service="PredictiveWinning")
+
+
+def _audit_storage_misconfigured():
+    try:
+        audit_storage_mode()
+        return False
+    except AuditStoreError:
+        return True
+
+
+@app.get("/api/status")
+def status():
+    historical_path = Path(os.getenv("HISTORICAL_MODEL_PATH", "data/historical-team-model.json"))
+    event_path = Path(os.getenv("INDEPENDENT_EVENT_MODEL_PATH", "data/independent-event-model.json"))
+    eligible = []
+    event_model_available = event_path.is_file()
+    if event_model_available:
+        try:
+            model = IndependentEventModel.from_dict(json.loads(event_path.read_text(encoding="utf-8")))
+            eligible = sorted(name for name, gates in model.market_gates.items()
+                              if gates.get("first5_goal") is True)
+        except (OSError, ValueError, TypeError, json.JSONDecodeError):
+            event_model_available = False
+    return jsonify(
+        service="PredictiveWinning",
+        historical_model_available=historical_path.is_file(),
+        independent_event_model_available=event_model_available,
+        first5_live_eligible_competitions=eligible,
+        first5_live_market_enabled=bool(eligible),
+        audit_storage=("misconfigured" if _audit_storage_misconfigured() else audit_storage_mode()),
+        booking_mode="manual SportyBet share-code only; no wager placement",
+    )
+
+
+@app.post("/api/analyse")
+def analyse():
+    body = request.get_json(silent=True) or {}
+    try:
+        home = str(body["home_team"]).strip()
+        away = str(body["away_team"]).strip()
+        hxg, axg = float(body["home_xg"]), float(body["away_xg"])
+        if not home or not away or home == away:
+            raise ValueError("Enter two different team names")
+        markets = market_probabilities(hxg, axg)
+        result = {"home_team": home, "away_team": away, "home_xg": hxg, "away_xg": axg, "markets": markets}
+        record_prediction(result)
+        return jsonify(result)
+    except (KeyError, TypeError, ValueError) as exc:
+        return jsonify(error=str(exc)), 400
+    except AuditStoreError:
+        return jsonify(error="Prediction was not saved because durable audit storage is unavailable."), 503
+
+
+@app.post("/api/market-catalog")
+def non_result_market_catalog():
+    body = request.get_json(silent=True) or {}
+    try:
+        rates = body["model_inputs"]
+        return jsonify(markets=market_catalog(rates))
+    except (KeyError, TypeError, ValueError) as exc:
+        return jsonify(error=str(exc)), 400
+
+
+@app.post("/api/odds")
+def odds():
+    body = request.get_json(silent=True) or {}
+    try:
+        legs = body["legs"]
+        prices = [float(x["odds"]) for x in legs]
+        probs = [float(x["probability"]) for x in legs]
+        combined = accumulator_odds(prices)
+        baseline = independent_accumulator_probability(probs)
+        return jsonify(
+            combined_odds=combined,
+            independent_probability_baseline=baseline,
+            warning="This probability assumes independent selections and may be wrong when legs are correlated.",
+        )
+    except (KeyError, TypeError, ValueError) as exc:
+        return jsonify(error=str(exc)), 400
+
+
+@app.post("/api/kickoff-shortlists")
+def kickoff_shortlists():
+    body = request.get_json(silent=True) or {}
+    try:
+        snapshot = body["snapshot"]
+        now_value = body.get("now")
+        now = datetime.fromisoformat(now_value) if now_value else datetime.now().astimezone()
+        if now.tzinfo is None:
+            raise ValueError("now must include a timezone offset")
+        return jsonify(build_report(snapshot, now))
+    except (KeyError, TypeError, ValueError) as exc:
+        return jsonify(error=str(exc)), 400
+
+
+@app.get("/api/predictions")
+def live_prediction_feed():
+    """Read the latest CI-generated research feed; never triggers betting actions."""
+    feed_path = Path(os.getenv("PREDICTION_FEED_PATH", "data/predictions.json"))
+    if not feed_path.is_file():
+        return jsonify(available=False, prediction_count=0, predictions=[],
+                       message="No live prediction feed has been generated yet.")
+    try:
+        payload = json.loads(feed_path.read_text(encoding="utf-8"))
+        if not isinstance(payload, dict) or not isinstance(payload.get("predictions"), list):
+            raise ValueError("Prediction feed has an invalid structure.")
+        return jsonify(available=True, **payload)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        app.logger.warning("Live prediction feed unavailable: %s", exc)
+        return jsonify(available=False, prediction_count=0, predictions=[],
+                       error="The latest prediction feed is temporarily unavailable."), 503
+
+
+@app.get("/api/history")
+def history():
+    try:
+        return jsonify(predictions=read_predictions())
+    except AuditStoreError as exc:
+        app.logger.warning("Prediction history read failed: %s", exc)
+        return jsonify(error="Prediction history is temporarily unavailable.",
+                       diagnostic="Check Render application logs for the Supabase HTTP status; credentials are never returned here."), 503
+
+
+@app.post("/api/historical-model/predict")
+def historical_model_predict():
+    body = request.get_json(silent=True) or {}
+    try:
+        home, away = str(body["home_team"]).strip(), str(body["away_team"]).strip()
+        if not home or not away or home.casefold() == away.casefold():
+            raise ValueError("Enter two different team names")
+        artifact = Path(os.getenv("HISTORICAL_MODEL_PATH", "data/historical-team-model.json"))
+        if not artifact.is_file():
+            return jsonify(error="Historical model is not trained. Import licensed historical results and train it first."), 503
+        model = HistoricalTeamModel.from_dict(json.loads(artifact.read_text(encoding="utf-8")))
+        return jsonify(predict_upcoming(model, home, away))
+    except (KeyError, TypeError, ValueError, OSError, json.JSONDecodeError) as exc:
+        return jsonify(error=str(exc)), 400
+
+
+@app.post("/api/independent-event-model/predict")
+def independent_event_model_predict():
+    body = request.get_json(silent=True) or {}
+    try:
+        competition = str(body["competition"]).strip()
+        home, away = str(body["home_team"]).strip(), str(body["away_team"]).strip()
+        if not competition or not home or not away or home.casefold() == away.casefold():
+            raise ValueError("Enter a competition and two different team names")
+        artifact = Path(os.getenv("INDEPENDENT_EVENT_MODEL_PATH", "data/independent-event-model.json"))
+        if not artifact.is_file():
+            return jsonify(error="Independent event model is not trained from licensed historical statistics."), 503
+        model = IndependentEventModel.from_dict(json.loads(artifact.read_text(encoding="utf-8")))
+        prediction = model.predict(competition, home, away)
+        return jsonify(competition=competition, home_team=home, away_team=away,
+                       model_inputs=prediction, calibration_status="market-specific calibration where available")
+    except (KeyError, TypeError, ValueError, OSError, json.JSONDecodeError) as exc:
+        return jsonify(error=str(exc)), 400
+
+
+@app.errorhandler(413)
+def request_too_large(_error):
+    return jsonify(error="Request body exceeds the 5 MB limit."), 413
+
+
+if __name__ == "__main__":
+    app.run(host=os.getenv("HOST", "0.0.0.0"),
+            port=int(os.getenv("PORT", "5000")), debug=False)

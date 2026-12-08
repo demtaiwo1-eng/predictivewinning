@@ -1,0 +1,67 @@
+name: Independent event model checks
+
+on:
+  push:
+    branches: [feat/prediction-research-engine]
+    paths:
+      - "predictivewinning/independent_event_model.py"
+      - "predictivewinning/sportybet_team_info.py"
+      - "predictivewinning/data_licensing.py"
+      - "predictivewinning/markets.py"
+      - "scripts/train_independent_event_model.py"
+      - "scripts/market_data_gap_report.py"
+      - "scripts/optimise_market_model.py"
+      - "scripts/collect_wyscout_first5.py"
+      - "scripts/collect_open_matchday.py"
+      - "scripts/merge_event_csv.py"
+      - "tests/test_merge_event_csv.py"
+      - "tests/test_first5_collector.py"
+      - ".github/workflows/first-five-minute-model.yml"
+      - "scripts/build_kickoff_slips.py"
+      - "app.py"
+      - "tests/test_independent_event_model.py"
+      - "tests/test_sportybet_team_info.py"
+      - "tests/test_deep_odds_research.py"
+      - "tests/test_market_model_experiments.py"
+      - "scripts/audit_league_one_cards_sources.py"
+      - "tests/test_league_one_cards_sources.py"
+      - "scripts/collect_league_one_cards_candidates.py"
+      - "tests/test_league_one_cards_collector.py"
+      - "scripts/audit_event_market_eligibility.py"
+      - "tests/test_event_market_eligibility_audit.py"
+      - "tests/test_sportybet_upstream_diagnostics.py"
+      - ".github/workflows/league-one-cards-source-audit.yml"
+      - "docs/league-one-cards-source-registry.json"
+      - "tests/test_data_licensing.py"
+      - "tests/test_markets.py"
+      - "tests/test_kickoff_slips.py"
+      - "scripts/import_manual_odds.py"
+      - "scripts/run_keyless_research.py"
+      - "scripts/audit_market_snapshot.py"
+      - "tests/test_import_manual_odds.py"
+      - "scripts/import_manual_odds.py"
+      - "scripts/run_keyless_research.py"
+      - "scripts/audit_market_snapshot.py"
+      - "tests/test_import_manual_odds.py"
+      - ".github/workflows/keyless-manual-odds-research.yml"
+      - ".github/workflows/independent-event-model-checks.yml"
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - run: python -m compileall -q predictivewinning scripts
+      - name: Audit per-competition event-market gates
+        run: python scripts/audit_event_market_eligibility.py --input data/independent-event-model.json --output data/event-market-eligibility-audit.json

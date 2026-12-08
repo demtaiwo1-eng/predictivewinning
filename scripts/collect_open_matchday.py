@@ -1,0 +1,81 @@
+"""Collect the public non-commercial open-matchday CSV snapshot and normalize training rows.
+
+Source: https://github.com/oladeeayo/open-matchday
+Use only for personal/non-commercial research with attribution; inspect DISCLAIMER.md
+and upstream provider conditions before redistributing or deploying elsewhere.
+"""
+from __future__ import annotations
+import argparse, csv, io, re, urllib.request, zipfile
+from pathlib import Path
+
+URL = "https://github.com/oladeeayo/open-matchday/archive/refs/heads/master.zip"
+FIELDS = ["date","competition","home_team","away_team","home_corners","away_corners",
+          "home_cards","away_cards","half_time_home_goals","half_time_away_goals","first5_goal"]
+
+def minute_values(value):
+    found=[]
+    for token in str(value or "").split(","):
+        token=token.strip()
+        if not token: continue
+        m=re.match(r"^(\d+)(?:\+\d+)?$",token)
+        if m: found.append(int(m.group(1)))
+    return found
+
+def optional_sum(row, *keys):
+    vals=[row.get(k,"") for k in keys]
+    if any(v in ("",None) for v in vals): return ""
+    return sum(int(v) for v in vals)
+
+def normalize(root):
+    output=[]
+    for path in sorted(Path(root).glob("*/results_*.csv")):
+        competition=path.parent.name
+        with path.open(newline="",encoding="utf-8-sig") as stream:
+            for r in csv.DictReader(stream):
+                goal_minutes=r.get("goal_minutes","")
+                first5="" if not str(goal_minutes).strip() else int(any(1 <= m <= 5 for m in minute_values(goal_minutes)))
+                output.append({
+                    "date":r.get("date",""),"competition":competition,
+                    "home_team":r.get("home",""),"away_team":r.get("away",""),
+                    "home_corners":r.get("home_corners",""),"away_corners":r.get("away_corners",""),
+                    "home_cards":optional_sum(r,"home_yellow","home_red"),
+                    "away_cards":optional_sum(r,"away_yellow","away_red"),
+                    "half_time_home_goals":r.get("ht_home",""),
+                    "half_time_away_goals":r.get("ht_away",""),
+                    "first5_goal":first5,
+                })
+    return output
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--archive",help="Existing open-matchday ZIP; omit to download current public snapshot")
+    p.add_argument("--output",default="data/open-matchday-noncommercial.csv")
+    a=p.parse_args()
+    if a.archive:
+        archive=Path(a.archive).read_bytes()
+    else:
+        req=urllib.request.Request(URL,headers={"User-Agent":"PredictiveWinning-noncommercial-research/1.0"})
+        with urllib.request.urlopen(req,timeout=90) as response: archive=response.read()
+    with zipfile.ZipFile(io.BytesIO(archive)) as z:
+        names=[n for n in z.namelist() if re.search(r"/data/[^/]+/results_\d+\.csv$",n)]
+        rows=[]
+        for name in names:
+            folder=Path(name).parent.name
+            with z.open(name) as raw:
+                text=io.TextIOWrapper(raw,encoding="utf-8-sig",newline="")
+                for r in csv.DictReader(text):
+                    gm=r.get("goal_minutes","")
+                    first5="" if not str(gm).strip() else int(any(1 <= m <= 5 for m in minute_values(gm)))
+                    rows.append({"date":r.get("date",""),"competition":folder,
+                      "home_team":r.get("home",""),"away_team":r.get("away",""),
+                      "home_corners":r.get("home_corners",""),"away_corners":r.get("away_corners",""),
+                      "home_cards":optional_sum(r,"home_yellow","home_red"),
+                      "away_cards":optional_sum(r,"away_yellow","away_red"),
+                      "half_time_home_goals":r.get("ht_home",""),"half_time_away_goals":r.get("ht_away",""),
+                      "first5_goal":first5})
+    out=Path(a.output); out.parent.mkdir(parents=True,exist_ok=True)
+    with out.open("w",newline="",encoding="utf-8") as stream:
+        writer=csv.DictWriter(stream,fieldnames=FIELDS); writer.writeheader(); writer.writerows(rows)
+    print({"matches":len(rows),"first5_labelled":sum(r["first5_goal"]!="" for r in rows),
+           "competitions":len(set(r["competition"] for r in rows)),"output":str(out)})
+if __name__=="__main__": main()

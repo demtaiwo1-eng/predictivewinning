@@ -1,0 +1,19 @@
+{
+  "source_name": "OpenFootball football.json and associated OpenFootball CC0 football datasets",
+  "source_url": "https://github.com/openfootball/football.json ; https://github.com/openfootball/world ; https://github.com/openfootball/europe",
+  "license": "CC0-1.0",
+  "license_evidence_url": "https://github.com/openfootball/football.json ; https://github.com/openfootball/world ; https://github.com/openfootball/europe",
+  "permission_verified_by": "Repository LICENSE/README evidence reviewed 2026-12-08; automated workflow records pinned source commit SHA for each downloaded snapshot.",
+  "accessed_on": "2026-12-08",
+  "use_scope": "commercial_public",
+  "commercial_use": true,
+  "noncommercial_use": true,
+  "machine_learning_training": true,
+  "derived_model_deployment": true,
+  "redistribute_raw_data": true,
+  "attribution_text": "OpenFootball, public-domain football fixtures and results, CC0-1.0, https://github.com/openfootball. Attribution retained for provenance although CC0 does not require it.",
+  "competitions": [
+    "Competition names are taken from source dataset names and must be reconciled against the reviewed competition alias map."
+  ],
+  "notes": "This manifest applies only to repositories/files whose own current licence evidence is CC0-1.0. It does not extend to other providers, scraped feeds, or upstream data with separate restrictions. The initial importer handles football.json JSON; Football.TXT repositories are inventoried pending a tested parser. Only observed full-time and explicit half-time score pairs are imported. No corner/card/first-five labels are synthesized."
+}

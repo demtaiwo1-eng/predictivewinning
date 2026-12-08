@@ -1,0 +1,49 @@
+name: Keyless manual odds research
+
+on:
+  push:
+    branches: [feat/prediction-research-engine]
+    paths:
+      - "data/manual-odds.csv"
+      - "scripts/import_manual_odds.py"
+      - "scripts/run_keyless_research.py"
+      - "scripts/audit_market_snapshot.py"
+      - "scripts/build_kickoff_slips.py"
+      - "tests/test_import_manual_odds.py"
+      - ".github/workflows/keyless-manual-odds-research.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keyless-research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run keyless importer and model tests
+        run: pytest -q tests/test_import_manual_odds.py tests/test_kickoff_slips.py tests/test_independent_event_model.py
+      - name: Import manually supplied odds if present
+        if: hashFiles('data/manual-odds.csv') != ''
+        run: python scripts/import_manual_odds.py --csv data/manual-odds.csv --output data/manual-odds-snapshot.json
+      - name: Run independent model gates and opposing-outcome analysis
+        if: hashFiles('data/manual-odds.csv') != ''
+        run: python scripts/run_keyless_research.py --input data/manual-odds-snapshot.json --output data/keyless-qualified-research.json
+      - name: Explain no prices supplied
+        if: hashFiles('data/manual-odds.csv') == ''
+        run: echo "No manual odds CSV supplied. Keyless fixture/model research can continue, but no live odds or booking code can be produced."
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('data/manual-odds-snapshot.json') != ''
+        with:
+          name: keyless-odds-research
+          path: |
+            data/manual-odds-snapshot.json
+            data/keyless-qualified-research.json
+          if-no-files-found: ignore
+          retention-days: 7
