@@ -40,6 +40,6 @@ Do not infer a zero from a missing field. Do not infer cards from goals, fouls, 
 
 ## Acquisition workflow
 
-The refresh workflow preserves the exact open-matchday archive, computes its SHA-256, and runs `scripts/audit_la_liga_cards_candidates.py`. The report includes complete candidate rows, season-specific chronological split counts, provider-marker counts, and the remaining 50-test / 30-calibration gaps. It is an acquisition report only; the live market stays disabled until source admission and every independent model gate pass.
+The refresh workflow resolves and pins the exact open-matchday Git commit, preserves the ZIP archive, computes its SHA-256, and runs `scripts/audit_la_liga_cards_candidates.py`. The report includes complete candidate rows, season-specific chronological split counts, provider-marker counts, and the remaining 50-test / 30-calibration gaps. Before model training, `scripts/quarantine_unverified_la_liga_cards.py` removes the unverified La Liga card fields from the training copy while preserving goals, corners and other independently observed fields. The original candidate archive remains available only to the rights/coverage audit. The live market stays disabled until source admission and every independent model gate pass.
 
 The approval thresholds are unchanged. The target is at least 50 untouched chronological test matches and 30 calibration matches, Brier and log loss better than the training-rate baseline, ECE no greater than 0.05, and a latest eligible label no older than 365 days.
