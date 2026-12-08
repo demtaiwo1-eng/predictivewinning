@@ -49,6 +49,14 @@ def load_event_matches(path):
         for number, raw in enumerate(reader, 2):
             row = {"date": _date(raw["date"]), "competition": raw["competition"].strip(),
                    "home_team": raw["home_team"].strip(), "away_team": raw["away_team"].strip()}
+            # Training and holdout labels must be observed historical results.
+            # Future-dated rows can otherwise shift chronological split boundaries
+            # into the future and contaminate current deployment-readiness reports.
+            if row["date"].date() > datetime.now().date():
+                raise ValueError(
+                    f"Future-dated match row {number} is not eligible for historical model training: "
+                    f"{row['date'].date().isoformat()}"
+                )
             if not all(row[k] for k in ("competition", "home_team", "away_team")):
                 raise ValueError(f"Empty competition/team at CSV row {number}")
             identity = (row["date"].date(), " ".join(row["competition"].casefold().split()),
