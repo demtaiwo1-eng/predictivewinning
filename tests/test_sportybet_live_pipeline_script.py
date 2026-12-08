@@ -33,10 +33,10 @@ def test_fixture_window_and_page_limit_are_passed_to_public_feed(monkeypatch, tm
     output = tmp_path / "snapshot.json"
     monkeypatch.setattr(pipeline, "SportyBetClient", CapturingClient)
     monkeypatch.setattr(sys, "argv", [
-        "sportybet_live_pipeline.py", "--output", str(output), "--hours", "720", "--pages", "100"
+        "sportybet_live_pipeline.py", "--output", str(output), "--hours", "168", "--pages", "100"
     ])
     pipeline.main()
-    assert calls == {"timeline_hours": 720, "max_pages": 100}
+    assert calls == {"timeline_hours": 168, "max_pages": 100}
     assert json.loads(output.read_text(encoding="utf-8"))["fixture_count"] == 0
 
 
