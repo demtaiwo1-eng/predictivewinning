@@ -18,7 +18,8 @@ def permitted_sources(registry):
     if registry.get("competition_id")!=COMP or registry.get("market")!="cards":
         raise ValueError("Registry must be scoped to ENG_3_league-one aggregate cards.")
     return sorted({str(s["source_id"]) for s in registry.get("sources",[]) if
-        s.get("access_cost_usd") == 0 and
+        isinstance(s.get("access_cost_usd"), (int, float)) and
+        not isinstance(s.get("access_cost_usd"), bool) and s.get("access_cost_usd") == 0 and
         s.get("subscription_required") is False and
         s.get("payment_card_required") is False and
         s.get("paid_upgrade_required_for_scope") is False and
