@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from predictivewinning.historical_model import load_matches, train_evaluate
+from predictivewinning.historical_model import HistoricalTeamModel, MARKETS, _metrics, load_matches
 from scripts.evaluate_goal_model_gates import evaluate as evaluate_goal_gates
 
 COMPETITION_RE = re.compile(r"^English League One (\d{4})/(\d{2})$")
@@ -43,6 +43,87 @@ def _season_window(competition: str):
 def _identity(row):
     norm = lambda value: " ".join((value or "").casefold().split())
     return row["date"], norm(row["home_team"]), norm(row["away_team"])
+
+
+def _outcome(row, market):
+    total = row["home_goals"] + row["away_goals"]
+    if market == "over_1_5":
+        return int(total >= 2)
+    if market == "over_2_5":
+        return int(total >= 3)
+    if market == "over_3_5":
+        return int(total >= 4)
+    return int(row["home_goals"] > 0 and row["away_goals"] > 0)
+
+
+def _strict_frozen_holdout(rows):
+    """Fit only on train/calibration; never update or recalibrate on final test."""
+    rows = sorted(rows, key=lambda row: row["date"])
+    days = sorted({row["date"].date() for row in rows})
+    if len(days) < 30:
+        raise ValueError("At least 30 distinct match dates are required for a chronological holdout.")
+    train_end = days[int(len(days) * 0.60)]
+    test_start = days[int(len(days) * 0.80)]
+    train_rows = [row for row in rows if row["date"].date() < train_end]
+    calibration_rows = [row for row in rows if train_end <= row["date"].date() < test_start]
+    test_rows = [row for row in rows if row["date"].date() >= test_start]
+    if len(calibration_rows) < 30 or len(test_rows) < 50:
+        raise ValueError("Need at least 30 calibration and 50 untouched test matches.")
+
+    model = HistoricalTeamModel()
+    for row in train_rows:
+        model.update(row)
+
+    # Calibration predictions are generated before revealing any result from
+    # the same date. Calibration results may update the model before final test.
+    calibration_predictions = []
+    by_day = defaultdict(list)
+    for row in calibration_rows:
+        by_day[row["date"].date()].append(row)
+    for match_day in sorted(by_day):
+        day_rows = by_day[match_day]
+        calibration_predictions.extend(
+            model.predict(row["home_team"], row["away_team"])["raw_probabilities"]
+            for row in day_rows
+        )
+        for row in day_rows:
+            model.update(row)
+    model.fit_calibration(calibration_predictions, calibration_rows)
+
+    # Frozen final test: all test predictions use the same post-calibration
+    # model state. No test result is ever fed back into the model.
+    test_predictions = [
+        model.predict(row["home_team"], row["away_team"])["raw_probabilities"]
+        for row in test_rows
+    ]
+    metrics = {}
+    for market in MARKETS:
+        calibration_ps = [prediction[market] for prediction in calibration_predictions]
+        calibration_ys = [_outcome(row, market) for row in calibration_rows]
+        test_raw = [prediction[market] for prediction in test_predictions]
+        test_calibrated = [model.calibrators[market].predict(p) for p in test_raw]
+        test_ys = [_outcome(row, market) for row in test_rows]
+        training_rate = sum(_outcome(row, market) for row in train_rows) / len(train_rows)
+        metrics[market] = {
+            "raw": _metrics(test_raw, test_ys),
+            "calibrated": _metrics(test_calibrated, test_ys),
+            "training_rate_baseline": _metrics([training_rate] * len(test_ys), test_ys),
+            "calibration_matches": len(calibration_ps),
+            "calibration_positive_count": sum(calibration_ys),
+            "training_rate": training_rate,
+        }
+    return {
+        "sample": {
+            "total": len(rows), "train": len(train_rows),
+            "calibration": len(calibration_rows), "test": len(test_rows),
+            "train_end_date_exclusive": train_end.isoformat(),
+            "calibration_end_date_exclusive": test_start.isoformat(),
+            "first_date": rows[0]["date"].isoformat(),
+            "last_date": rows[-1]["date"].isoformat(),
+        },
+        "metrics": metrics,
+        "method": "strict chronological 60/20/20; pre-match same-day batching; calibration fitted only on middle split; model frozen before final test; no final-test outcomes used for updates or calibration",
+    }
 
 
 def audit(input_path: Path, today: date | None = None) -> dict:
@@ -122,7 +203,8 @@ def audit(input_path: Path, today: date | None = None) -> dict:
         writer.writeheader()
         writer.writerows(rows)
         temp.flush()
-        model_report = train_evaluate(load_matches(temp.name))
+        model_rows = load_matches(temp.name)
+    model_report = _strict_frozen_holdout(model_rows)
 
     latest_label_date = max(date.fromisoformat(r["date"]) for r in rows)
     age_days = (today - latest_label_date).days
@@ -177,6 +259,7 @@ def audit(input_path: Path, today: date | None = None) -> dict:
         "rejections": dict(sorted(rejected.items())),
         "source_provenance": "OpenFootball CC0 sources; labels are observed final scores, not inferred statistics.",
         "validation_method": model_report["method"],
+        "final_test_is_frozen": True,
         "approval_policy": "Existing minimum 50 test matches, minimum 30 calibration matches, age <=365 days, Brier/log-loss better than training-rate baseline, and ECE <=0.05 remain unchanged. Latest-season completeness is an additional fail-closed data-integrity check.",
         "booking_code_requested": False,
         "wager_placed": False,
