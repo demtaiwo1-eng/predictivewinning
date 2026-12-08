@@ -55,9 +55,11 @@ def test_league_one_audit_excludes_next_season_dates_and_blocks_incomplete_lates
     assert report["chronological_sample"]["test"] >= 50
     assert report["latest_season"] == "English League One 2025/26"
     assert report["latest_season_complete"] is False
+    assert report["schedule_reconciliation_status"] == "blocked_no_independent_authoritative_fixture_schedule"
     assert report["final_test_is_frozen"] is True
     assert "no final-test outcomes used" in report["validation_method"]
     assert report["status"] == "blocked"
+    assert report["schedule_reconciliation_status"] == "blocked_no_independent_authoritative_fixture_schedule"
 
 
 def test_league_one_audit_rejects_conflicting_duplicate_scores(tmp_path):
