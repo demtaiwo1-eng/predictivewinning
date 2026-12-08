@@ -240,8 +240,8 @@ def test_loader_rejects_future_dated_rows_before_chronological_split(tmp_path):
     p = tmp_path / "future.csv"
     future = (datetime.now().date() + timedelta(days=2)).isoformat()
     p.write_text(
-        "date,competition,home_team,away_team,home_corners,away_corners\\n"
-        f"{future},League A,Alpha,Beta,5,4\\n",
+        "date,competition,home_team,away_team,home_corners,away_corners\n"
+        f"{future},League A,Alpha,Beta,5,4\n",
         encoding="utf-8",
     )
     with pytest.raises(ValueError, match="Future-dated match row"):
