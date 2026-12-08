@@ -30,9 +30,10 @@ def collect(client, snapshot: dict, hours: int = 168, page_size: int = 100,
     hours = max(12, min(int(hours), 168))
     page_size = max(20, min(int(page_size), 100))
     max_pages = max(1, min(int(max_pages), 100))
-    captured = datetime.fromisoformat(
-        str(snapshot["captured_at"]).replace("Z", "+00:00")
-    ).astimezone(timezone.utc)
+    captured = datetime.fromisoformat(str(snapshot["captured_at"]).replace("Z", "+00:00"))
+    if captured.tzinfo is None or captured.utcoffset() is None:
+        raise ValueError("Snapshot captured_at must include an explicit timezone.")
+    captured = captured.astimezone(timezone.utc)
     cutoff = captured + timedelta(hours=hours)
 
     catalogue = snapshot.get("sport_catalogue") or discover_sports(client)
@@ -52,6 +53,7 @@ def collect(client, snapshot: dict, hours: int = 168, page_size: int = 100,
         sport_rows = []
         errors = []
         pages = 0
+        raw_page_event_count = 0
         for page in range(1, max_pages + 1):
             query = urllib.parse.urlencode({
                 "sportId": sport_id,
@@ -68,10 +70,18 @@ def collect(client, snapshot: dict, hours: int = 168, page_size: int = 100,
             except Exception as exc:
                 errors.append(f"{type(exc).__name__}: {str(exc)[:180]}")
                 break
+            if payload.get("bizCode") not in (None, 10000, "10000"):
+                errors.append(f"Provider rejected request: bizCode={payload.get('bizCode')}")
+                break
             tournaments = (payload.get("data") or {}).get("tournaments") or []
             page_events = []
+            raw_page_event_count = sum(len(tournament.get("events") or []) for tournament in tournaments)
             for tournament in tournaments:
                 for event in tournament.get("events") or []:
+                    event_sport = event.get("sport") or {}
+                    returned_sport_id = str(event_sport.get("id") or "").strip()
+                    if returned_sport_id and returned_sport_id != sport_id:
+                        continue
                     start_ms = _as_int(event.get("estimateStartTime"))
                     if start_ms is None:
                         continue
@@ -130,17 +140,19 @@ def collect(client, snapshot: dict, hours: int = 168, page_size: int = 100,
                 if row["event_id"] not in existing:
                     existing.add(row["event_id"])
                     sport_rows.append(row)
-            if len(page_events) < page_size:
+            if raw_page_event_count < page_size:
                 break
+        truncated = pages >= max_pages and raw_page_event_count >= page_size
         observations.extend(sport_rows)
         coverage.append({
             "sport_id": sport_id,
             "sport_name": sport_name,
-            "status": "captured" if sport_rows else ("error" if errors else "no_upcoming_fixtures"),
+            "status": "truncated" if truncated else ("captured" if sport_rows else ("error" if errors else "no_upcoming_fixtures")),
             "fixture_count": len(sport_rows),
             "pages_fetched": pages,
             "market_scope": ["18"],
             "selection_ready": False,
+            "pagination_may_be_truncated": truncated,
             "errors": errors,
         })
 
