@@ -34,8 +34,8 @@ export function validateScan(scan) {
         `${label}: kickoff_utc does not match kickoff_ms`);
     add(typeof row?.kickoff_utc === "string" && /(?:Z|[+-]\\d{2}:?\\d{2})$/i.test(row.kickoff_utc),
         `${label}: kickoff_utc must include an explicit timezone`);
-    add(Number.isFinite(odds) && odds >= 1.5 && odds <= 6.0,
-        `${label}: odds outside inclusive 1.50–6.00 discovery range`);
+    add(Number.isFinite(odds) && odds >= 2.8 && odds <= 3.6,
+        `${label}: odds outside unchanged inclusive 2.80–3.60 approval range`);
     add(Number.isFinite(probability) && probability > 0 && probability < 1,
         `${label}: model probability must be finite and inside (0, 1)`);
     add(Number.isFinite(expectedValue) && expectedValue > 0,
