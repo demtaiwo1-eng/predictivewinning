@@ -84,5 +84,13 @@
     "Do not infer missing cards as zero or derive cards from goals, fouls, corners, or odds.",
     "Keep all other card lines, corners and first-five-minute markets disabled.",
     "Do not change any model approval threshold."
-  ]
+  ],
+  "row_provider_mappings": {
+    "fixturedl": {
+      "cards_source_id": "football_data_co_uk",
+      "field_level_source_verified": false,
+      "evidence_url": null,
+      "notes": "Candidate mapping only. The row-level fixturedl marker does not prove card-field provenance."
+    }
+  }
 }
