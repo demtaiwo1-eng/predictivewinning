@@ -68,7 +68,7 @@ def test_parses_openfootball_world_football_txt_with_explicit_year_and_ht(tmp_pa
     source = tmp_path / "2024-25_ng1.txt"
     source.write_text(
         "= Nigeria Professional League 2024/2025\n"
-        "# Date Mon Jan/08 2024 - Tue Dec/31 2024 (358d)\n"
+        "# Date Mon Jan 08 2024 - Tue Dec 31 2024 (358d)\n"
         "# Teams 2\n"
         "# Matches 2\n"
         "» Matchday 1\n"
