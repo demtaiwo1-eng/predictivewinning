@@ -9,6 +9,8 @@ on:
       - "scripts/audit_openfootball_coverage.py"
       - "tests/test_openfootball_import.py"
       - "tests/test_openfootball_coverage_audit.py"
+      - "scripts/audit_league_one_goal_holdout.py"
+      - "tests/test_league_one_goal_holdout.py"
       - "docs/openfootball-cc0-license-manifest.json"
       - "docs/open-source-football-data-registry.json"
       - "README.md"
