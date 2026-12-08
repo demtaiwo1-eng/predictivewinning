@@ -18,7 +18,7 @@ import math
 import re
 import zipfile
 from collections import Counter
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 COMPETITION_DIR = "ESP_1_la-liga"
@@ -83,8 +83,10 @@ def _split(rows: list[dict]) -> dict:
         "calibration_negative": negative,
     }
 
-def audit_archive(archive_path: Path, as_of: date | None = None) -> dict:
-    as_of = as_of or date.today()
+def audit_archive(archive_path: Path, as_of: date | None = None, source_commit: str | None = None) -> dict:
+    as_of = as_of or datetime.now(timezone.utc).date()
+    if source_commit is not None and not re.fullmatch(r"[0-9a-f]{40}", source_commit):
+        raise ValueError("source_commit must be a full 40-character Git commit SHA.")
     digest = hashlib.sha256(archive_path.read_bytes()).hexdigest()
     by_season: dict[str, list[dict]] = {}
     with zipfile.ZipFile(archive_path) as archive:
@@ -164,6 +166,7 @@ def audit_archive(archive_path: Path, as_of: date | None = None) -> dict:
         "source_repository": "https://github.com/oladeeayo/open-matchday",
         "source_disclaimer": "https://github.com/oladeeayo/open-matchday/blob/master/DISCLAIMER.md",
         "archive_sha256": digest,
+        "source_commit_sha": source_commit,
         "as_of_date_utc": as_of.isoformat(),
         "seasons": seasons,
         "complete_card_candidate_matches": total_candidates,
@@ -187,8 +190,9 @@ def main() -> None:
     parser.add_argument("--archive", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--as-of-date", type=date.fromisoformat)
+    parser.add_argument("--source-commit", help="Immutable 40-character upstream commit SHA")
     args = parser.parse_args()
-    report = audit_archive(args.archive, args.as_of_date)
+    report = audit_archive(args.archive, args.as_of_date, args.source_commit)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
