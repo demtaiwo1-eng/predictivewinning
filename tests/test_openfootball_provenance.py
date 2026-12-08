@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import json
 from pathlib import Path
 import pytest
@@ -10,11 +11,14 @@ def test_stamps_each_fixture_with_immutable_source_provenance(tmp_path: Path):
         "repository": "https://github.com/openfootball/england",
         "license": "CC0-1.0"
     }}}
+    archive = tmp_path / "snapshot.zip"
+    archive.write_bytes(b"immutable snapshot")
     provenance = {"openfootball/england": {
         "repository": "https://github.com/openfootball/england",
         "license": "CC0-1.0",
         "commit_sha": "a" * 40,
-        "archive_sha256": "b" * 64
+        "archive_sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+        "archive_path": str(archive)
     }}
     (tmp_path / "registry.json").write_text(json.dumps(registry))
     (tmp_path / "provenance.json").write_text(json.dumps(provenance))
@@ -43,7 +47,9 @@ def test_rejects_missing_or_invalid_snapshot_pin(tmp_path: Path):
 
 def test_rejects_event_market_labels_in_goal_only_pipeline(tmp_path: Path):
     registry = {"sources": {"openfootball/england": {"repository":"https://github.com/openfootball/england","license":"CC0-1.0"}}}
-    provenance = {"openfootball/england": {"repository":"https://github.com/openfootball/england","license":"CC0-1.0","commit_sha":"a"*40,"archive_sha256":"b"*64}}
+    archive = tmp_path / "snapshot.zip"
+    archive.write_bytes(b"immutable snapshot")
+    provenance = {"openfootball/england": {"repository":"https://github.com/openfootball/england","license":"CC0-1.0","commit_sha":"a"*40,"archive_sha256":hashlib.sha256(archive.read_bytes()).hexdigest(),"archive_path":str(archive)}}
     (tmp_path / "registry.json").write_text(json.dumps(registry))
     (tmp_path / "provenance.json").write_text(json.dumps(provenance))
     source = tmp_path / "in.csv"
