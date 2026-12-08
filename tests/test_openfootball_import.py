@@ -60,3 +60,41 @@ def test_non_json_and_invalid_json_files_are_reported_not_silently_ingested(tmp_
     rows, coverage = import_tree(tmp_path)
     assert rows == []
     assert len(coverage["files_rejected"]) == 1
+
+
+def test_parses_openfootball_world_football_txt_with_explicit_year_and_ht(tmp_path: Path):
+    from scripts.import_openfootball_cc0 import parse_football_txt
+
+    source = tmp_path / "2024-25_ng1.txt"
+    source.write_text(
+        "= Nigeria Professional League 2024/2025\n"
+        "# Date Mon Jan/08 2024 - Tue Dec/31 2024 (358d)\n"
+        "# Teams 2\n"
+        "# Matches 2\n"
+        "» Matchday 1\n"
+        "08.09.\n"
+        " 16:00 Abia Warriors FC v Remo Stars FC 0-2 (0-0)\n"
+        "09.09.\n"
+        " 16:00 Lobi Stars FC v Akwa United FC\n",
+        encoding="utf-8",
+    )
+    rows = parse_football_txt(source)
+    assert len(rows) == 2
+    assert rows[0]["date"] == "2024-09-08"
+    assert rows[0]["competition"] == "Nigeria Professional League 2024/2025"
+    assert rows[0]["home_goals"] == 0
+    assert rows[0]["away_goals"] == 2
+    assert rows[0]["half_time_home_goals"] == 0
+    assert rows[0]["half_time_away_goals"] == 0
+    assert rows[1]["home_goals"] == ""
+    assert rows[1]["home_corners"] == ""
+    assert rows[0]["source_license"] == "CC0-1.0"
+
+
+def test_football_txt_without_explicit_date_range_is_rejected(tmp_path: Path):
+    from scripts.import_openfootball_cc0 import parse_football_txt
+    source = tmp_path / "ambiguous.txt"
+    source.write_text("= Unknown League\n08.09.\nA v B 1-0\n", encoding="utf-8")
+    import pytest
+    with pytest.raises(ValueError, match="Date range header"):
+        parse_football_txt(source)
