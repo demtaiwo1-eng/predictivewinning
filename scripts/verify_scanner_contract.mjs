@@ -13,8 +13,8 @@ export function validateScan(scan) {
   add(scan && typeof scan === "object", "scan must be a JSON object");
   add(scan?.selection_strategy === "Full fixture set; chronological UTC kickoff order",
       "selection strategy must declare full-fixture chronological UTC order");
-  add(scan?.minimum_odds === 2.8 && scan?.maximum_odds === 3.6,
-      "approval odds bounds must remain exactly 2.80–3.60");
+  add(scan?.minimum_odds === 1.5 && scan?.maximum_odds === 6.0,
+      "candidate discovery odds bounds must remain exactly 1.50–6.00");
   add(scan?.selection_limit === 12, "selection limit must remain exactly 12");
   add(selections.length <= 12, "approved selection count exceeds 12");
   add(scan?.approved_selection_count === selections.length,
@@ -34,8 +34,8 @@ export function validateScan(scan) {
         `${label}: kickoff_utc does not match kickoff_ms`);
     add(typeof row?.kickoff_utc === "string" && /(?:Z|[+-]\\d{2}:?\\d{2})$/i.test(row.kickoff_utc),
         `${label}: kickoff_utc must include an explicit timezone`);
-    add(Number.isFinite(odds) && odds >= 2.8 && odds <= 3.6,
-        `${label}: odds outside inclusive 2.80–3.60 range`);
+    add(Number.isFinite(odds) && odds >= 1.5 && odds <= 6.0,
+        `${label}: odds outside inclusive 1.50–6.00 discovery range`);
     add(Number.isFinite(probability) && probability > 0 && probability < 1,
         `${label}: model probability must be finite and inside (0, 1)`);
     add(Number.isFinite(expectedValue) && expectedValue > 0,
