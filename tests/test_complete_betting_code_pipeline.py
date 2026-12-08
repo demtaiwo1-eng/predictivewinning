@@ -1,4 +1,7 @@
-from scripts.complete_betting_code_pipeline import eligible_approved_selections
+from scripts.complete_betting_code_pipeline import (
+    eligible_approved_selections,
+    summarize_live_model_coverage,
+)
 
 
 def test_only_exact_live_validated_scanner_approvals_survive():
@@ -87,3 +90,54 @@ def test_missing_event_market_or_outcome_id_is_never_eligible():
     assert eligible_approved_selections(
         {"approved_selections": incomplete}, valid_validation,
     ) == []
+
+
+def test_live_model_coverage_reports_only_validated_competition_overlap():
+    snapshot = {
+        "fixtures": [
+            {"league": "Premier League"},
+            {"league": "Premier League"},
+            {"league": "Serie B"},
+        ]
+    }
+    scan = {
+        "research_only": [
+            {
+                "competition": "Premier League",
+                "model_validation": {
+                    "passed": False,
+                    "reasons": ["holdout sample too small"],
+                },
+            },
+            {
+                "competition": "Serie B",
+                "model_validation": {"passed": True, "reasons": []},
+            },
+        ],
+        "approved_selections": [],
+    }
+    result = summarize_live_model_coverage(snapshot, scan)
+    assert result["live_fixture_counts_by_competition"] == {
+        "Premier League": 2, "Serie B": 1,
+    }
+    assert result["validated_live_competitions"] == ["Serie B"]
+    assert result["validated_live_model_estimate_count"] == 1
+    assert result["has_validated_live_competition_overlap"] is True
+
+
+def test_no_passing_model_for_live_competitions_is_explicit():
+    snapshot = {"fixtures": [{"league": "Premier League"}]}
+    scan = {
+        "research_only": [{
+            "competition": "Premier League",
+            "model_validation": {
+                "passed": False,
+                "reasons": ["calibration failed"],
+            },
+        }],
+        "approved_selections": [],
+    }
+    result = summarize_live_model_coverage(snapshot, scan)
+    assert result["has_validated_live_competition_overlap"] is False
+    assert result["validated_live_model_estimate_count"] == 0
+    assert result["model_gate_blocker_counts"] == {"calibration failed": 1}
