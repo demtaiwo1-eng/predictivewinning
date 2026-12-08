@@ -16,7 +16,7 @@ from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
-DEFAULT_URL = "https://www.sportybet.com/ng/m/?c=ng"
+DEFAULT_URL = "https://www.sportybet.com/ng/m/code-hub/codes?category=featured"
 CODE_LINE = re.compile(r"^([A-Z0-9]{6,8})(?:\s+(\d+))?$", re.I)
 FOLDS_RE = re.compile(r"\bFolds?\s*:\s*(\d+)", re.I)
 CORRECT_RE = re.compile(r"\bCorrect\s*:\s*(\d+)\s+of\s+(\d+)", re.I)
@@ -40,7 +40,7 @@ def parse_code_hub_text(text: str, source_url: str = DEFAULT_URL,
                         captured_at: str | None = None) -> dict[str, Any]:
     lines = [line.strip() for line in (text or "").splitlines() if line.strip()]
     heading_index = next((i for i, line in enumerate(lines)
-                          if "recommended football codes" in line.casefold()), None)
+                          if ("recommended football codes" in line.casefold() or line.casefold() == "code hub")), None)
     base = {"source": "SportyBet public Code Hub", "source_url": source_url,
             "captured_at": captured_at or datetime.now(timezone.utc).isoformat()}
     if heading_index is None:
