@@ -64,7 +64,14 @@ def market_line(specifier):
 def scan(snapshot, model):
     approved, research, blocked = [], [], []
     captured_at = _capture_time(snapshot)
-    if captured_at is None:
+    now = datetime.now(timezone.utc)
+    snapshot_age_seconds = (now - captured_at).total_seconds() if captured_at else None
+    freshness_error = (
+        "Fixture/odds snapshot is missing, more than 15 minutes old, or timestamped in the future."
+        if captured_at is None or snapshot_age_seconds < -60 or snapshot_age_seconds > 900
+        else None
+    )
+    if freshness_error:
         return {
             "source": snapshot.get("source"), "captured_at": snapshot.get("captured_at"),
             "fixture_count": snapshot.get("fixture_count"), "source_error": snapshot.get("feed_error"),
@@ -74,11 +81,15 @@ def scan(snapshot, model):
             "research_only_count": 0, "research_only": [],
             "blocked_value_or_price_count": 0, "blocked_value_or_price": [],
             "selection_strategy": "Full fixture set; chronological UTC kickoff order",
-            "booking_code": None, "booking_status": "Not requested; invalid or timezone-naive capture timestamp.",
+            "freshness_error": freshness_error,
+            "snapshot_age_seconds": snapshot_age_seconds,
+            "booking_code": None, "booking_status": "Not requested; snapshot failed the 15-minute freshness gate.",
         }
     for fixture in snapshot.get("fixtures", []):
         kickoff_at = _kickoff_time(fixture)
-        if not fixture.get("event_id") or kickoff_at is None or kickoff_at < captured_at:
+        if (not fixture.get("event_id") or kickoff_at is None or kickoff_at < captured_at
+                or kickoff_at > captured_at + __import__("datetime").timedelta(hours=168)
+                or fixture.get("sport_id") != "sr:sport:1"):
             continue
         for market in fixture.get("markets", []):
             feature = market_feature(market.get("name", ""))
@@ -128,6 +139,7 @@ def scan(snapshot, model):
                 except (TypeError, ValueError, OverflowError):
                     odds = float("nan")
                 row = {
+                    "sport_id": fixture.get("sport_id"),
                     "event_id": fixture["event_id"],
                     "home_team": fixture.get("home"),
                     "away_team": fixture.get("away"),
