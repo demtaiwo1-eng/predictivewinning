@@ -16,11 +16,11 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
 DEFAULT_URL = "https://www.sportybet.com/ng/m/code-hub/load-code"
-CODE_LINE = re.compile(r"^([A-Z0-9]{6,8})(?:\\s+(\\d+))?$", re.I)
-FOLDS_RE = re.compile(r"\\bFolds?\\s*:\\s*(\\d+)", re.I)
-CORRECT_RE = re.compile(r"\\bCorrect\\s*:\\s*(\\d+)\\s+of\\s+(\\d+)", re.I)
-ODDS_RE = re.compile(r"\\bOdds?\\s*:\\s*([0-9][0-9,.]*(?:\\.\\d+)?[KkMm]?)", re.I)
-PRICE_RE = re.compile(r"@\\s*([0-9]+(?:\\.[0-9]+)?)")
+CODE_LINE = re.compile(r"^([A-Z0-9]{6,8})(?:\s+(\d+))?$", re.I)
+FOLDS_RE = re.compile(r"\bFolds?\s*:\s*(\d+)", re.I)
+CORRECT_RE = re.compile(r"\bCorrect\s*:\s*(\d+)\s+of\s+(\d+)", re.I)
+ODDS_RE = re.compile(r"\bOdds?\s*:\s*([0-9][0-9,.]*(?:\.\d+)?[KkMm]?)", re.I)
+PRICE_RE = re.compile(r"@\s*([0-9]+(?:\.[0-9]+)?)")
 
 def _number(value: str) -> float | None:
     text = value.replace(",", "").strip()
@@ -56,7 +56,7 @@ def parse_code_hub_text(text: str, source_url: str = DEFAULT_URL,
     for pos, (start, code, trailing_count) in enumerate(starts):
         end = starts[pos + 1][0] if pos + 1 < len(starts) else len(section)
         block = section[start:end]
-        raw_text = "\\n".join(block)
+        raw_text = "\n".join(block)
         folds_match, correct_match, odds_match = (
             FOLDS_RE.search(raw_text), CORRECT_RE.search(raw_text), ODDS_RE.search(raw_text))
         if not any((folds_match, correct_match, odds_match)):
@@ -112,7 +112,7 @@ def append_history(history_path: Path, snapshot: dict[str, Any]) -> bool:
                 return False
             break
     with history_path.open("a", encoding="utf-8") as stream:
-        stream.write(json.dumps(snapshot, ensure_ascii=False) + "\\n")
+        stream.write(json.dumps(snapshot, ensure_ascii=False) + "\n")
     return True
 
 def capture(url: str, wait_seconds: int = 45) -> dict[str, Any]:
