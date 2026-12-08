@@ -113,7 +113,7 @@ jobs:
         run: |
           python scripts/merge_event_csv.py \
             --input /tmp/wyscout-first5.csv \
-            --input /tmp/open-matchday-training.csv \\
+            --input /tmp/open-matchday-training.csv \
             --input /tmp/la-liga-cards-training.csv \
             --input /tmp/wfd-half-time.csv \
             --input /tmp/openfootball/openfootball-cc0.csv \
