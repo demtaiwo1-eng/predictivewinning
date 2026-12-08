@@ -229,7 +229,7 @@ def audit_archive(archive_path: Path, as_of: date | None = None, source_commit: 
         "admitted_training_matches": len(admitted_training_rows),
         "admission_status": "admitted_from_verified_source" if admitted_training_rows else "blocked_unverified_field_level_source_and_upstream_rights",
         "training_output": str(training_output) if training_output is not None else None,
-        "blocking_reasons": [
+        "blocking_reasons": [] if admitted_training_rows else [
             "The source column identifies the winning provider for the whole match row, not the exact provider of the card fields.",
             "The dataset disclaimer says underlying provider terms remain applicable.",
             "No verified source-specific permission for La Liga card ML training and derived-model deployment is attached to each card label.",
