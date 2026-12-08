@@ -6,11 +6,16 @@ on:
     paths:
       - ".github/workflows/openfootball-cc0-refresh.yml"
       - "scripts/import_openfootball_cc0.py"
+      - "scripts/stamp_openfootball_provenance.py"
       - "scripts/audit_openfootball_coverage.py"
       - "tests/test_openfootball_import.py"
+      - "tests/test_openfootball_provenance.py"
       - "tests/test_openfootball_coverage_audit.py"
       - "scripts/audit_league_one_goal_holdout.py"
       - "tests/test_league_one_goal_holdout.py"
+      - "tests/test_independent_event_model.py"
+      - "tests/test_data_licensing.py"
+      - "docs/goal-results-cc0-source-registry.json"
       - "docs/openfootball-cc0-license-manifest.json"
       - "docs/open-source-football-data-registry.json"
       - "README.md"
@@ -24,7 +29,7 @@ permissions:
 jobs:
   import-and-audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,20 +37,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Download public-domain JSON and Football.TXT snapshots
+      - name: Download immutable CC0 source snapshots and calculate checksums
+        shell: bash
         run: |
+          set -euo pipefail
           mkdir -p /tmp/openfootball/source /tmp/openfootball/world /tmp/openfootball/england
-          curl --fail --location --retry 3 https://codeload.github.com/openfootball/football.json/zip/refs/heads/master --output /tmp/openfootball/source.zip
-          unzip -q /tmp/openfootball/source.zip -d /tmp/openfootball/source
-          curl --fail --location --retry 3 https://codeload.github.com/openfootball/world/zip/refs/heads/master --output /tmp/openfootball/world.zip
-          unzip -q /tmp/openfootball/world.zip -d /tmp/openfootball/world
-          curl --fail --location --retry 3 https://codeload.github.com/openfootball/england/zip/refs/heads/master --output /tmp/openfootball/england.zip
-          unzip -q /tmp/openfootball/england.zip -d /tmp/openfootball/england
-          git ls-remote https://github.com/openfootball/football.json.git HEAD | awk '{print $1}' > /tmp/openfootball/source-commit.txt
-          git ls-remote https://github.com/openfootball/world.git HEAD | awk '{print $1}' > /tmp/openfootball/world-commit.txt
-          git ls-remote https://github.com/openfootball/england.git HEAD | awk '{print $1}' > /tmp/openfootball/england-commit.txt
-      - name: Combine source trees and import with provenance
+          download_snapshot() {
+            local repo="$1" target="$2"
+            local url="https://github.com/openfootball/${repo}.git"
+            local sha
+            sha="$(git ls-remote "$url" HEAD | awk 'NR==1 {print $1}')"
+            test "${#sha}" -eq 40
+            printf '%s\n' "$sha" > "/tmp/openfootball/${target}-commit.txt"
+            curl --fail --location --retry 3 "https://codeload.github.com/openfootball/${repo}/zip/${sha}" --output "/tmp/openfootball/${target}.zip"
+            sha256sum "/tmp/openfootball/${target}.zip" | awk '{print $1}' > "/tmp/openfootball/${target}-sha256.txt"
+            unzip -q "/tmp/openfootball/${target}.zip" -d "/tmp/openfootball/${target}"
+          }
+          download_snapshot football.json source
+          download_snapshot world world
+          download_snapshot england england
+      - name: Combine source trees and import observed goal labels
         run: |
+          set -euo pipefail
           ROOT="$(find /tmp/openfootball/source -mindepth 1 -maxdepth 1 -type d | head -n 1)"
           WORLD_ROOT="$(find /tmp/openfootball/world -mindepth 1 -maxdepth 1 -type d | head -n 1)"
           ENGLAND_ROOT="$(find /tmp/openfootball/england -mindepth 1 -maxdepth 1 -type d | head -n 1)"
@@ -53,22 +66,41 @@ jobs:
           cp -a "$ROOT"/. /tmp/openfootball/combined/football-json/
           cp -a "$WORLD_ROOT"/. /tmp/openfootball/combined/world/
           cp -a "$ENGLAND_ROOT"/. /tmp/openfootball/combined/england/
-          python scripts/import_openfootball_cc0.py --input-dir /tmp/openfootball/combined --output /tmp/openfootball/openfootball-cc0.csv --coverage /tmp/openfootball/openfootball-cc0-coverage.json
+          python scripts/import_openfootball_cc0.py --input-dir /tmp/openfootball/combined --output /tmp/openfootball/unverified-openfootball.csv --coverage /tmp/openfootball/openfootball-cc0-coverage.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          base = Path("/tmp/openfootball")
+          specs = {
+              "openfootball/football.json": ("source", "football.json"),
+              "openfootball/world": ("world", "world"),
+              "openfootball/england": ("england", "england"),
+          }
+          manifest = {}
+          for source_id, (target, repo) in specs.items():
+              manifest[source_id] = {
+                  "repository": f"https://github.com/openfootball/{repo}",
+                  "license": "CC0-1.0",
+                  "commit_sha": (base / f"{target}-commit.txt").read_text().strip(),
+                  "archive_sha256": (base / f"{target}-sha256.txt").read_text().strip(),
+                  "archive_file": f"{target}.zip"
+              }
+          (base / "source-provenance.json").write_text(json.dumps(manifest, indent=2))
+          PY
+          python scripts/stamp_openfootball_provenance.py --input /tmp/openfootball/unverified-openfootball.csv --output /tmp/openfootball/openfootball-cc0.csv --provenance /tmp/openfootball/source-provenance.json --registry docs/goal-results-cc0-source-registry.json
           python - <<'PY'
           import json
           from pathlib import Path
           p=Path("/tmp/openfootball/openfootball-cc0-coverage.json")
           d=json.loads(p.read_text())
-          d["football_json_source_commit"]=Path("/tmp/openfootball/source-commit.txt").read_text().strip()
-          d["football_txt_world_source_commit"]=Path("/tmp/openfootball/world-commit.txt").read_text().strip()
-          d["football_txt_england_source_commit"]=Path("/tmp/openfootball/england-commit.txt").read_text().strip()
-          d["source_urls"]=["https://github.com/openfootball/football.json","https://github.com/openfootball/world","https://github.com/openfootball/england"]
+          d["immutable_source_snapshots"]=json.loads(Path("/tmp/openfootball/source-provenance.json").read_text())
+          d["per_fixture_provenance_fields"]=["source_id","source_url","source_license","source_file","source_match_id","source_commit_sha","source_archive_sha256"]
           p.write_text(json.dumps(d,indent=2))
           PY
-      - name: Run importer and unchanged independent-model tests
+      - name: Run importer, provenance, licensing and independent-model tests
         run: |
           pip install -r requirements.txt
-          pytest -q tests/test_openfootball_import.py tests/test_openfootball_coverage_audit.py tests/test_independent_event_model.py tests/test_data_licensing.py
+          pytest -q tests/test_openfootball_import.py tests/test_openfootball_provenance.py tests/test_openfootball_coverage_audit.py tests/test_independent_event_model.py tests/test_data_licensing.py tests/test_league_one_goal_holdout.py
       - name: Report observed market-label coverage (no inferred labels)
         run: |
           python scripts/audit_openfootball_coverage.py --input /tmp/openfootball/openfootball-cc0.csv --output /tmp/openfootball/competition-market-coverage.json
@@ -98,6 +130,7 @@ jobs:
           path: |
             /tmp/openfootball/openfootball-cc0.csv
             /tmp/openfootball/openfootball-cc0-coverage.json
+            /tmp/openfootball/source-provenance.json
             /tmp/openfootball/label-eligibility.json
             /tmp/openfootball/competition-market-coverage.json
             /tmp/openfootball/league-one-goal-holdout.json
