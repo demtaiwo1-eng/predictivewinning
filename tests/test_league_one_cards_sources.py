@@ -27,6 +27,15 @@ def _source(source_id="permitted-test-source", **overrides):
         "subscription_required": False,
         "payment_card_required": False,
         "paid_upgrade_required_for_scope": False,
+        "admission_record": {
+            "permission_status": "verified",
+            "permission_basis": "explicit_compatible_license",
+            "permission_evidence_url": "https://example.invalid/license",
+            "permission_scope": ["ENG_3_league-one", "cards", "machine_learning_training", "derived_model_deployment"],
+            "upstream_provenance_verified": True,
+            "upstream_providers": ["Test source"],
+            "zero_cost_verified": True,
+        },
         "competition_coverage": ["ENG_3_league-one"],
         "market_coverage": ["cards"],
     }
@@ -141,6 +150,9 @@ def test_only_verified_scope_rows_enter_eligible_output_and_dates_are_chronologi
     assert report["test_sample_gap"] == 30
     assert report["sample_floor_met"] is False
     assert report["fresh_within_365_days"] is True
+    assert report["candidate_observations_by_source"]["permitted-test-source"] == 100
+    assert report["non_overlapping_candidate_observations_by_source"]["permitted-test-source"] == 100
+    assert report["admitted_observations_by_source"]["permitted-test-source"] == 100
 
 
 def test_unknown_sources_bad_dates_and_wrong_card_definitions_are_blocked(tmp_path):
@@ -176,3 +188,39 @@ def test_paid_or_unverified_access_cost_is_rejected_even_with_ml_permission(tmp_
                                  today=date(2026, 12, 7))
         assert eligible == []
         assert report["rejected_rows"][expected] == 1
+
+
+def test_permission_basis_scope_provenance_and_zero_cost_verification_are_mandatory(tmp_path):
+    cases = [
+        ({"permission_status": "not_verified"}, "permission_not_verified"),
+        ({"permission_basis": "publicly_available"}, "permission_basis_not_accepted"),
+        ({"permission_evidence_url": None}, "permission_evidence_missing"),
+        ({"permission_scope": ["ENG_3_league-one", "cards"]}, "permission_scope_incomplete"),
+        ({"upstream_provenance_verified": False}, "upstream_provenance_unverified"),
+        ({"upstream_providers": []}, "upstream_provenance_unverified"),
+        ({"zero_cost_verified": False}, "zero_cost_not_independently_verified"),
+    ]
+    for changes, expected in cases:
+        source = _source()
+        source["admission_record"].update(changes)
+        registry = _registry(tmp_path / "registry.json", [source])
+        row = _row("2026-11-01", "Alpha", "Beta")
+        report, eligible = audit(_write_rows(tmp_path / "candidate.csv", [row]), registry,
+                                 today=date(2026, 12, 7))
+        assert eligible == []
+        assert report["rejected_rows"][expected] == 1
+
+
+def test_duplicate_observations_across_sources_count_once(tmp_path):
+    first = _source("source-a")
+    second = _source("source-b")
+    registry = _registry(tmp_path / "registry.json", [first, second])
+    rows = [
+        _row("2026-11-01", "Alpha", "Beta", "source-a"),
+        _row("2026-11-01", "Alpha", "Beta", "source-b"),
+    ]
+    report, eligible = audit(_write_rows(tmp_path / "candidate.csv", rows), registry,
+                             today=date(2026, 12, 7))
+    assert len(eligible) == 1
+    assert report["candidate_observations_by_source"] == {"source-a": 1, "source-b": 1}
+    assert sum(report["non_overlapping_candidate_observations_by_source"].values()) == 1
