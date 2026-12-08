@@ -95,12 +95,17 @@ jobs:
               }
           (base / "source-provenance.json").write_text(json.dumps(manifest, indent=2))
           PY
-          python scripts/stamp_openfootball_provenance.py --input /tmp/openfootball/unverified-openfootball.csv --output /tmp/openfootball/openfootball-cc0.csv --provenance /tmp/openfootball/source-provenance.json --registry docs/goal-results-cc0-source-registry.json
+          python scripts/stamp_openfootball_provenance.py --input /tmp/openfootball/unverified-openfootball.csv --output /tmp/openfootball/openfootball-cc0.csv --provenance /tmp/openfootball/source-provenance.json --registry docs/goal-results-cc0-source-registry.json --as-of-date "$(date -u +%F)" --report /tmp/openfootball/provenance-stamp-report.json
           python - <<'PY'
           import json
           from pathlib import Path
           p=Path("/tmp/openfootball/openfootball-cc0-coverage.json")
           d=json.loads(p.read_text())
+          stamp=json.loads(Path("/tmp/openfootball/provenance-stamp-report.json").read_text())
+          d["rows_imported"]=stamp["rows"]
+          d["as_of_date_utc"]=stamp["as_of_date_utc"]
+          d["future_rows_quarantined"]=stamp["future_rows_quarantined"]
+          d["future_row_examples"]=stamp["future_row_examples"]
           d["immutable_source_snapshots"]=json.loads(Path("/tmp/openfootball/source-provenance.json").read_text())
           d["per_fixture_provenance_fields"]=["source_id","source_url","source_license","source_file","source_match_id","source_commit_sha","source_archive_sha256"]
           p.write_text(json.dumps(d,indent=2))
@@ -174,6 +179,7 @@ jobs:
             /tmp/openfootball/openfootball-cc0.csv
             /tmp/openfootball/openfootball-cc0-coverage.json
             /tmp/openfootball/source-provenance.json
+            /tmp/openfootball/provenance-stamp-report.json
             /tmp/openfootball/label-eligibility.json
             /tmp/openfootball/competition-market-coverage.json
             /tmp/openfootball/league-one-goal-holdout.json
