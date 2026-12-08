@@ -86,15 +86,18 @@ def parse_football_txt(path: Path, source_id: str = "openfootball/world") -> lis
     """
     text = path.read_text(encoding="utf-8-sig")
     header = re.search(
-        r"^#\s*Date\s+.+?\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/?\s*\d{1,2}\s+(\d{4})"
-        r".+?\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/?\s*\d{1,2}\s+(\d{4})",
+        r"^#\s*Date\s+.+?\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/?\s*(\d{1,2})\s+(\d{4})"
+        r".+?\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/?\s*(\d{1,2})\s+(\d{4})",
         text, re.IGNORECASE | re.MULTILINE,
     )
     if not header:
         raise ValueError(f"{path}: no explicit Football.TXT Date range header")
-    years = [int(header.group(1)), int(header.group(2))]
-    years = [y + 2000 if y < 100 else y for y in years]
-    lower, upper = min(years), max(years)
+    from datetime import datetime
+    start_date = datetime.strptime(" ".join(header.group(i) for i in (1, 2, 3)), "%b %d %Y").date()
+    end_date = datetime.strptime(" ".join(header.group(i) for i in (4, 5, 6)), "%b %d %Y").date()
+    if end_date < start_date:
+        raise ValueError(f"{path}: invalid Football.TXT Date range")
+    lower, upper = start_date.year, end_date.year
     title = re.search(r"^=\s*(.+?)\s*$", text, re.MULTILINE)
     competition = title.group(1).strip() if title else path.parent.name
     source_url = "https://github.com/openfootball/england" if source_id == "openfootball/england" else "https://github.com/openfootball/world"
