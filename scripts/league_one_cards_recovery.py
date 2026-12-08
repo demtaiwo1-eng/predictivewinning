@@ -18,6 +18,10 @@ def permitted_sources(registry):
     if registry.get("competition_id")!=COMP or registry.get("market")!="cards":
         raise ValueError("Registry must be scoped to ENG_3_league-one aggregate cards.")
     return sorted({str(s["source_id"]) for s in registry.get("sources",[]) if
+        s.get("access_cost_usd") == 0 and
+        s.get("subscription_required") is False and
+        s.get("payment_card_required") is False and
+        s.get("paid_upgrade_required_for_scope") is False and
         s.get("machine_learning_training") is True and
         COMP in s.get("competition_coverage",[]) and "cards" in s.get("market_coverage",[]) and
         str(s.get("license","")).strip() and str(s.get("license_evidence_url","")).strip() and
@@ -46,7 +50,7 @@ def build_plan(readiness, registry, source_audit=None, generated_at=None):
     elif not baseline_ok or not calibration_ok: status="retrain_and_revalidate_required"
     else: status="fresh_retraining_and_full_gate_confirmation_required"
     actions=[]
-    if not sources: actions.append({"priority":"critical","action":"Obtain written ML-training permission for EFL League One aggregate cards before ingesting candidate rows.","detail":"Public availability is not permission; current source registry has no eligible source."})
+    if not sources: actions.append({"priority":"critical","action":"Find a genuinely zero-cost source with verified ML-training permission for EFL League One aggregate cards before ingesting candidate rows.","detail":"Public availability is not permission. The source must also require no subscription, payment card, or paid upgrade for the required scope."})
     if tests<MIN_TEST: actions.append({"priority":"high","action":f"Raise the untouched chronological test set from {tests} to at least {MIN_TEST} using licensed, independently labelled matches.","detail":f"Current holdout gap: {MIN_TEST-tests}. Raw-row requirement may be larger due to chronological splits."})
     if calibration<MIN_CAL: actions.append({"priority":"high","action":f"Raise calibration matches from {calibration} to at least {MIN_CAL}.","detail":f"Current calibration gap: {MIN_CAL-calibration}."})
     if not baseline_ok: actions.append({"priority":"high","action":"Improve or reject the model unless both Brier and log loss beat the training-rate baseline on the untouched test set.","detail":"Never tune against the final test partition."})
@@ -71,6 +75,7 @@ def build_plan(readiness, registry, source_audit=None, generated_at=None):
       "actions":actions,"guardrails":["No synthetic, inferred, duplicated or odds-derived labels.",
         "Every row must retain its actual source ID, URL, date and exact card definition.",
         "Written permission must cover this competition, market, ML training and intended derived-model use.",
+        "No source may require payment, a subscription, a payment card, or a paid upgrade for the required scope.",
         "Do not change the 50-test, 30-calibration, Brier, log-loss, ECE or 365-day gates.",
         "Do not tune against the final holdout.","No automatic deployment, share-code request, stake or wager placement."],
       "approval_thresholds_changed":False,"share_code_requested":False,"wager_placed":False}
