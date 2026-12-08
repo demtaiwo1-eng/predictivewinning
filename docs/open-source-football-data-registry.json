@@ -1,0 +1,160 @@
+{
+  "registry_version": 1,
+  "generated_for": "PredictiveWinning",
+  "reviewed_on": "2026-12-08",
+  "policy": "Only sources with evidence-backed rights for the declared use scope may enter training. Public availability is not permission. Source-specific terms and upstream rights take precedence.",
+  "approved_for_automatic_import": [
+    {
+      "id": "openfootball-football-json",
+      "name": "OpenFootball football.json",
+      "url": "https://github.com/openfootball/football.json",
+      "license": "CC0-1.0",
+      "license_evidence": "https://github.com/openfootball/football.json",
+      "rights_status": "approved_cc0",
+      "importer": "scripts/import_openfootball_cc0.py",
+      "coverage": "Fixtures and full-time results; half-time scores only where explicitly present.",
+      "not_provided": [
+        "corners",
+        "cards",
+        "first-five goal timestamps",
+        "live odds"
+      ],
+      "notes": "No API key. Keep attribution/provenance metadata even though CC0 does not require attribution."
+    },
+    {
+      "id": "openfootball-world",
+      "name": "OpenFootball World",
+      "url": "https://github.com/openfootball/world",
+      "license": "CC0-1.0",
+      "license_evidence": "https://github.com/openfootball/world",
+      "rights_status": "approved_cc0",
+      "importer": "football.txt adapter pending",
+      "coverage": "Football.TXT fixtures/results; includes Nigeria, Egypt, Morocco and Algeria.",
+      "not_provided": [
+        "guaranteed detailed event statistics",
+        "live odds"
+      ]
+    },
+    {
+      "id": "openfootball-europe",
+      "name": "OpenFootball Europe",
+      "url": "https://github.com/openfootball/europe",
+      "license": "CC0-1.0",
+      "license_evidence": "https://github.com/openfootball/europe",
+      "rights_status": "approved_cc0",
+      "importer": "football.txt adapter pending",
+      "coverage": "Netherlands, Portugal, France, Scotland, Ireland and other European competitions."
+    },
+    {
+      "id": "openfootball-england",
+      "name": "OpenFootball England",
+      "url": "https://github.com/openfootball/england",
+      "license": "CC0-1.0",
+      "license_evidence": "https://github.com/openfootball/england",
+      "rights_status": "approved_cc0",
+      "importer": "football.txt adapter pending",
+      "coverage": "Premier League and English divisions including Championship, League One and League Two."
+    },
+    {
+      "id": "openfootball-italy",
+      "name": "OpenFootball Italy",
+      "url": "https://github.com/openfootball/italy",
+      "license": "CC0-1.0",
+      "license_evidence": "https://github.com/openfootball/italy",
+      "rights_status": "approved_cc0",
+      "importer": "football.txt adapter pending",
+      "coverage": "Serie A, Serie B and Coppa Italia."
+    },
+    {
+      "id": "openfootball-germany",
+      "name": "OpenFootball Germany",
+      "url": "https://github.com/openfootball/deutschland",
+      "license": "CC0-1.0",
+      "license_evidence": "https://github.com/openfootball/deutschland",
+      "rights_status": "approved_cc0",
+      "importer": "football.txt adapter pending",
+      "coverage": "Bundesliga, 2. Bundesliga, 3. Liga and DFB Pokal."
+    },
+    {
+      "id": "openfootball-spain",
+      "name": "OpenFootball Spain",
+      "url": "https://github.com/openfootball/espana",
+      "license": "CC0-1.0",
+      "license_evidence": "https://github.com/openfootball/espana",
+      "rights_status": "approved_cc0",
+      "importer": "football.txt adapter pending",
+      "coverage": "Primera and Segunda divisions."
+    },
+    {
+      "id": "openfootball-austria",
+      "name": "OpenFootball Austria",
+      "url": "https://github.com/openfootball/austria",
+      "license": "CC0-1.0",
+      "license_evidence": "https://github.com/openfootball/austria",
+      "rights_status": "approved_cc0",
+      "importer": "football.txt adapter pending",
+      "coverage": "Austrian Bundesliga, Zweite Liga and regional competitions."
+    },
+    {
+      "id": "openfootball-champions-league",
+      "name": "OpenFootball Champions League",
+      "url": "https://github.com/openfootball/champions-league",
+      "license": "CC0-1.0",
+      "license_evidence": "https://github.com/openfootball/champions-league",
+      "rights_status": "approved_cc0",
+      "importer": "football.txt adapter pending",
+      "coverage": "UEFA Champions League and related European competitions."
+    }
+  ],
+  "conditional_or_quarantined": [
+    {
+      "id": "open-matchday",
+      "url": "https://github.com/oladeeayo/open-matchday",
+      "license": "Non-commercial/informational terms; upstream provider terms apply",
+      "rights_status": "quarantined_noncommercial",
+      "reason": "Not cleared for commercial/public training; card/corner provider rights are not established by the compilation."
+    },
+    {
+      "id": "wyscout-pappalardo-massucco",
+      "url": "https://doi.org/10.6084/m9.figshare.c.4415000.v5",
+      "license": "CC BY 4.0",
+      "rights_status": "attribution_review_required",
+      "reason": "Attribution required; event archive is limited historical sample and source terms/derived use must be recorded. Existing workflow handles this under a separate non-commercial manifest."
+    },
+    {
+      "id": "statsbomb-open-data",
+      "url": "https://github.com/statsbomb/open-data",
+      "license": "Research access terms; verify exact current terms",
+      "rights_status": "manual_review_required",
+      "reason": "Public research dataset is not automatically commercial training permission."
+    },
+    {
+      "id": "football-data-co-uk",
+      "url": "https://www.football-data.co.uk/",
+      "license": "Provider terms restrict AI data-training projects",
+      "rights_status": "blocked_for_ml_training",
+      "reason": "Do not train or validate ML models with these records."
+    },
+    {
+      "id": "gamblistics-football-statistics",
+      "url": "https://huggingface.co/datasets",
+      "license": "CC-BY-NC-4.0 candidate",
+      "rights_status": "blocked_for_commercial_training",
+      "reason": "Non-commercial licence does not satisfy commercial/public use."
+    }
+  ],
+  "future_discovery": [
+    "Open source basketball datasets",
+    "Open source tennis datasets",
+    "Open source volleyball/handball datasets",
+    "Publicly licensed event-level football data",
+    "Official federation open data"
+  ],
+  "no_fabrication_rules": [
+    "Never fill missing event labels with zero.",
+    "Never derive cards or corners from goals/results.",
+    "Never transfer validation between sports or competitions without explicit validated mapping.",
+    "Never use bookmaker odds as independent model labels.",
+    "Do not alter the existing model approval thresholds."
+  ]
+}
