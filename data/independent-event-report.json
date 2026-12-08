@@ -2,1456 +2,116 @@
   "sample": {
     "total": 141771,
     "competition_splits": {
-      "\u00d6FB Cup 2020/21": null,
-      "SCO_2_championship": {
-        "train_end_exclusive": "2026-10-17",
-        "calibration_end_exclusive": "2026-11-07",
-        "test_start": "2026-11-07"
+      "English League Two 2024/25": {
+        "train_end_exclusive": "2025-01-28",
+        "calibration_end_exclusive": "2025-03-15",
+        "test_start": "2025-03-15"
       },
-      "Primera Divisi\u00f3n de Espa\u00f1a 2013/14": {
-        "train_end_exclusive": "2014-02-14",
-        "calibration_end_exclusive": "2014-03-31",
-        "test_start": "2014-03-31"
-      },
-      "ITA_1_serie-a": {
-        "train_end_exclusive": "2026-10-27",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "English League One 2015/16": {
-        "train_end_exclusive": "2016-02-06",
-        "calibration_end_exclusive": "2016-03-25",
-        "test_start": "2016-03-25"
-      },
-      "SCO_CUP_scottish-cup": null,
-      "DEN_1_superliga": {
-        "train_end_exclusive": "2026-10-11",
-        "calibration_end_exclusive": "2026-11-06",
-        "test_start": "2026-11-06"
-      },
-      "Australia | A-League 2018/19": {
-        "train_end_exclusive": "2019-02-09",
-        "calibration_end_exclusive": "2019-04-05",
-        "test_start": "2019-04-05"
-      },
-      "Austria | Bundesliga 2025/26": {
-        "train_end_exclusive": "2026-03-13",
-        "calibration_end_exclusive": "2026-04-21",
-        "test_start": "2026-04-21"
-      },
-      "Nigeria | Premier Football League 2012/2013": {
-        "train_end_exclusive": "2012-07-07",
-        "calibration_end_exclusive": "2012-08-31",
-        "test_start": "2012-08-31"
-      },
-      "Nigeria | Premier Football League 2010/2011": {
-        "train_end_exclusive": "2010-07-09",
-        "calibration_end_exclusive": "2010-11-02",
-        "test_start": "2010-11-02"
-      },
-      "Portuguese Primeira Liga 2025/26": {
-        "train_end_exclusive": "2026-01-31",
-        "calibration_end_exclusive": "2026-03-21",
-        "test_start": "2026-03-21"
-      },
-      "English Premier League 2021/22": {
-        "train_end_exclusive": "2022-02-15",
-        "calibration_end_exclusive": "2022-04-08",
-        "test_start": "2022-04-08"
-      },
-      "English Premier League 2025/26": {
-        "train_end_exclusive": "2026-02-07",
-        "calibration_end_exclusive": "2026-04-12",
-        "test_start": "2026-04-12"
-      },
-      "Deutsche 2. Bundesliga 2020/21": {
-        "train_end_exclusive": "2021-02-20",
-        "calibration_end_exclusive": "2021-04-09",
-        "test_start": "2021-04-09"
-      },
-      "English Championship 2011/12": {
-        "train_end_exclusive": "2012-01-28",
-        "calibration_end_exclusive": "2012-03-13",
-        "test_start": "2012-03-13"
-      },
-      "Nigeria Professional League 2021/2022": {
-        "train_end_exclusive": "2021-04-24",
-        "calibration_end_exclusive": "2021-06-08",
-        "test_start": "2021-06-08"
-      },
-      "English Premier League 2012/13": {
-        "train_end_exclusive": "2013-02-02",
-        "calibration_end_exclusive": "2013-04-07",
-        "test_start": "2013-04-07"
-      },
-      "\u00d6sterr. Bundesliga 2016/17": {
-        "train_end_exclusive": "2017-02-18",
-        "calibration_end_exclusive": "2017-04-15",
-        "test_start": "2017-04-15"
-      },
-      "Portuguese Primeira Liga 2021/22": {
-        "train_end_exclusive": "2022-02-05",
-        "calibration_end_exclusive": "2022-04-01",
-        "test_start": "2022-04-01"
-      },
-      "Liga MX 2018/19": {
-        "train_end_exclusive": "2019-02-03",
-        "calibration_end_exclusive": "2019-04-05",
-        "test_start": "2019-04-05"
-      },
-      "GER_1_bundesliga": {
-        "train_end_exclusive": "2026-10-30",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "Deutsche Bundesliga 2021/22": {
-        "train_end_exclusive": "2022-02-04",
-        "calibration_end_exclusive": "2022-03-20",
-        "test_start": "2022-03-20"
-      },
-      "Algeria | Ligue 1 2024/25": {
-        "train_end_exclusive": "2025-01-30",
-        "calibration_end_exclusive": "2025-02-28",
-        "test_start": "2025-02-28"
-      },
-      "English Premier League 2019/20": {
-        "train_end_exclusive": "2019-12-22",
-        "calibration_end_exclusive": "2020-02-17",
-        "test_start": "2020-02-17"
-      },
-      "UEFA Champions League 2014/15": null,
-      "WAL_2_cymru-north": null,
-      "Italian Serie B 2024/25": {
-        "train_end_exclusive": "2025-02-01",
-        "calibration_end_exclusive": "2025-03-29",
-        "test_start": "2025-03-29"
-      },
-      "\u00d6sterr. Bundesliga 2017/18": {
-        "train_end_exclusive": "2018-02-10",
-        "calibration_end_exclusive": "2018-04-07",
-        "test_start": "2018-04-07"
-      },
-      "\u00d6sterr. Bundesliga 2012/13": {
-        "train_end_exclusive": "2013-02-20",
-        "calibration_end_exclusive": "2013-04-07",
-        "test_start": "2013-04-07"
-      },
-      "Deutsche Bundesliga 2018/19": {
-        "train_end_exclusive": "2019-02-09",
-        "calibration_end_exclusive": "2019-03-29",
-        "test_start": "2019-03-29"
-      },
-      "USA_2_usl-championship": {
-        "train_end_exclusive": "2026-08-20",
-        "calibration_end_exclusive": "2026-09-27",
-        "test_start": "2026-09-27"
-      },
-      "Segunda Divisi\u00f3n de Espa\u00f1a 2014/15": {
-        "train_end_exclusive": "2015-02-14",
-        "calibration_end_exclusive": "2015-04-12",
-        "test_start": "2015-04-12"
-      },
-      "Deutsche 2. Bundesliga 2012/13": {
-        "train_end_exclusive": "2013-02-08",
-        "calibration_end_exclusive": "2013-03-30",
-        "test_start": "2013-03-30"
-      },
-      "English Premier League 2023/24": {
-        "train_end_exclusive": "2024-02-10",
-        "calibration_end_exclusive": "2024-04-04",
-        "test_start": "2024-04-04"
-      },
-      "\u00d6sterr. Bundesliga 2023/24": {
-        "train_end_exclusive": "2024-03-10",
-        "calibration_end_exclusive": "2024-04-21",
-        "test_start": "2024-04-21"
-      },
-      "English Championship 2013/14": {
-        "train_end_exclusive": "2014-01-30",
-        "calibration_end_exclusive": "2014-03-22",
-        "test_start": "2014-03-22"
-      },
-      "Deutsche 3. Liga 2020/21": {
-        "train_end_exclusive": "2021-02-19",
-        "calibration_end_exclusive": "2021-04-04",
-        "test_start": "2021-04-04"
-      },
-      "ESP_CUP_copa-del-rey": null,
-      "English League One 2011/12": {
-        "train_end_exclusive": "2012-02-07",
-        "calibration_end_exclusive": "2012-03-17",
-        "test_start": "2012-03-17"
-      },
-      "Segunda Divisi\u00f3n de Espa\u00f1a 2013/14": {
-        "train_end_exclusive": "2014-02-08",
-        "calibration_end_exclusive": "2014-04-06",
-        "test_start": "2014-04-06"
-      },
-      "French Ligue 2 2025/26": {
-        "train_end_exclusive": "2025-11-24",
-        "calibration_end_exclusive": "2026-02-13",
-        "test_start": "2026-02-13"
-      },
-      "French Ligue 1 2015/16": {
-        "train_end_exclusive": "2016-01-29",
-        "calibration_end_exclusive": "2016-03-13",
-        "test_start": "2016-03-13"
-      },
-      "Spain": {
-        "train_end_exclusive": "2018-02-10",
-        "calibration_end_exclusive": "2018-04-02",
-        "test_start": "2018-04-02"
-      },
-      "English League One 2012/13": {
-        "train_end_exclusive": "2013-02-02",
-        "calibration_end_exclusive": "2013-03-12",
-        "test_start": "2013-03-12"
-      },
-      "UEFA Champions League 2015/16": null,
-      "\u00d6sterr. 2. Liga 2019/20": {
-        "train_end_exclusive": "2019-11-03",
-        "calibration_end_exclusive": "2020-03-08",
-        "test_start": "2020-03-08"
-      },
-      "EGY_1_premier-league": {
-        "train_end_exclusive": "2026-10-12",
-        "calibration_end_exclusive": "2026-10-29",
-        "test_start": "2026-10-29"
-      },
-      "CYP_1_first-division": {
-        "train_end_exclusive": "2026-10-30",
-        "calibration_end_exclusive": "2026-11-27",
-        "test_start": "2026-11-27"
-      },
-      "Liga MX 2019/20": {
-        "train_end_exclusive": "2020-01-24",
-        "calibration_end_exclusive": "2020-03-14",
-        "test_start": "2020-03-14"
-      },
-      "CHI_1_primera-division": {
-        "train_end_exclusive": "2026-08-14",
-        "calibration_end_exclusive": "2026-10-02",
-        "test_start": "2026-10-02"
-      },
-      "Deutsche 3. Liga 2015/16": {
-        "train_end_exclusive": "2016-01-23",
-        "calibration_end_exclusive": "2016-03-11",
-        "test_start": "2016-03-11"
-      },
-      "Scottish Premiership 2018/19": {
-        "train_end_exclusive": "2018-12-29",
-        "calibration_end_exclusive": "2019-02-27",
-        "test_start": "2019-02-27"
-      },
-      "Segunda Divisi\u00f3n de Espa\u00f1a 2016/17": {
-        "train_end_exclusive": "2017-02-24",
-        "calibration_end_exclusive": "2017-04-21",
-        "test_start": "2017-04-21"
+      "Italian Serie A 2019/20": {
+        "train_end_exclusive": "2020-02-09",
+        "calibration_end_exclusive": "2020-07-05",
+        "test_start": "2020-07-05"
       },
       "Belgium First Division A 2020/21": {
         "train_end_exclusive": "2021-01-23",
         "calibration_end_exclusive": "2021-03-15",
         "test_start": "2021-03-15"
       },
-      "English League Two 2014/15": {
-        "train_end_exclusive": "2015-02-07",
-        "calibration_end_exclusive": "2015-03-18",
-        "test_start": "2015-03-18"
-      },
-      "SAU_1_pro-league": {
-        "train_end_exclusive": "2026-10-17",
-        "calibration_end_exclusive": "2026-10-30",
-        "test_start": "2026-10-30"
-      },
-      "BOL_1_division-profesional": {
-        "train_end_exclusive": "2026-08-28",
-        "calibration_end_exclusive": "2026-10-26",
-        "test_start": "2026-10-26"
-      },
-      "Deutsche Bundesliga 2015/16": {
-        "train_end_exclusive": "2016-02-06",
-        "calibration_end_exclusive": "2016-03-19",
-        "test_start": "2016-03-19"
-      },
-      "RSA_1_premiership": {
-        "train_end_exclusive": "2026-09-19",
-        "calibration_end_exclusive": "2026-11-24",
-        "test_start": "2026-11-24"
-      },
-      "Japan | J1 League 2019": {
-        "train_end_exclusive": "2019-08-04",
-        "calibration_end_exclusive": "2019-10-04",
-        "test_start": "2019-10-04"
-      },
-      "Deutsche 2. Bundesliga 2016/17": {
-        "train_end_exclusive": "2017-02-06",
-        "calibration_end_exclusive": "2017-03-31",
-        "test_start": "2017-03-31"
-      },
-      "CRO_1_hnl": {
-        "train_end_exclusive": "2026-10-18",
-        "calibration_end_exclusive": "2026-11-07",
-        "test_start": "2026-11-07"
-      },
-      "Italian Serie A 2018/19": {
-        "train_end_exclusive": "2019-02-16",
-        "calibration_end_exclusive": "2019-04-07",
-        "test_start": "2019-04-07"
-      },
-      "Belgium First Division A 2025/26": {
-        "train_end_exclusive": "2025-11-08",
-        "calibration_end_exclusive": "2025-12-19",
-        "test_start": "2025-12-19"
-      },
-      "Swiss Challenge League 2020/21": {
-        "train_end_exclusive": "2021-02-13",
-        "calibration_end_exclusive": "2021-04-09",
-        "test_start": "2021-04-09"
-      },
-      "ESP_1_la-liga": {
-        "train_end_exclusive": "2026-10-18",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "English League Two 2011/12": {
-        "train_end_exclusive": "2012-02-11",
-        "calibration_end_exclusive": "2012-03-20",
-        "test_start": "2012-03-20"
-      },
-      "Netherlands Eredivisie 2025/26": {
-        "train_end_exclusive": "2026-01-31",
-        "calibration_end_exclusive": "2026-03-13",
-        "test_start": "2026-03-13"
-      },
-      "Belgium First Division A 2018/19": {
-        "train_end_exclusive": "2019-01-25",
-        "calibration_end_exclusive": "2019-03-31",
-        "test_start": "2019-03-31"
-      },
-      "Scottish Premiership 2025/26": {
-        "train_end_exclusive": "2025-12-13",
-        "calibration_end_exclusive": "2026-01-25",
-        "test_start": "2026-01-25"
-      },
-      "ENG_1_premier-league": {
-        "train_end_exclusive": "2025-12-27",
-        "calibration_end_exclusive": "2026-05-04",
-        "test_start": "2026-05-04"
-      },
-      "Nigeria | Premier Football League 2017/2018": {
-        "train_end_exclusive": "2017-04-11",
-        "calibration_end_exclusive": "2017-05-13",
-        "test_start": "2017-05-13"
-      },
-      "Nigeria | Premier Football League 2014/2015": {
-        "train_end_exclusive": "2014-08-15",
-        "calibration_end_exclusive": "2014-09-27",
-        "test_start": "2014-09-27"
-      },
-      "French Ligue 2 2014/15": {
-        "train_end_exclusive": "2015-02-06",
-        "calibration_end_exclusive": "2015-04-03",
-        "test_start": "2015-04-03"
-      },
-      "Nigeria Professional League 2023/2024": {
-        "train_end_exclusive": "2023-06-16",
-        "calibration_end_exclusive": "2023-11-12",
-        "test_start": "2023-11-12"
-      },
-      "Portuguese Primeira Liga 2018/19": {
-        "train_end_exclusive": "2019-02-11",
-        "calibration_end_exclusive": "2019-04-05",
-        "test_start": "2019-04-05"
-      },
-      "GER_2_2-bundesliga": {
-        "train_end_exclusive": "2026-10-24",
-        "calibration_end_exclusive": "2026-11-20",
-        "test_start": "2026-11-20"
-      },
-      "ENG_5_national-league": {
-        "train_end_exclusive": "2021-10-12",
-        "calibration_end_exclusive": "2023-10-24",
-        "test_start": "2023-10-24"
-      },
-      "Nigeria | Premier Football League 2013/2014": {
-        "train_end_exclusive": "2013-06-08",
-        "calibration_end_exclusive": "2013-09-28",
-        "test_start": "2013-09-28"
-      },
-      "Scottish Premiership 2020/21": {
-        "train_end_exclusive": "2021-01-02",
-        "calibration_end_exclusive": "2021-02-07",
-        "test_start": "2021-02-07"
-      },
-      "English Championship 2022/23": {
-        "train_end_exclusive": "2023-02-03",
-        "calibration_end_exclusive": "2023-03-31",
-        "test_start": "2023-03-31"
-      },
-      "Deutsche Bundesliga 2017/18": {
-        "train_end_exclusive": "2018-02-04",
-        "calibration_end_exclusive": "2018-03-17",
-        "test_start": "2018-03-17"
-      },
-      "Germany": {
-        "train_end_exclusive": "2018-02-04",
-        "calibration_end_exclusive": "2018-03-17",
-        "test_start": "2018-03-17"
-      },
-      "ESP_2_segunda-division": {
-        "train_end_exclusive": "2025-03-05",
-        "calibration_end_exclusive": "2025-10-04",
-        "test_start": "2025-10-04"
-      },
-      "Spain Segunda Divisi\u00f3n 2024/25": {
-        "train_end_exclusive": "2025-02-08",
-        "calibration_end_exclusive": "2025-04-05",
-        "test_start": "2025-04-05"
-      },
-      "FRA_2_ligue-2": {
-        "train_end_exclusive": "2026-10-19",
-        "calibration_end_exclusive": "2026-11-06",
-        "test_start": "2026-11-06"
-      },
-      "Italian Serie A 2022/23": {
-        "train_end_exclusive": "2023-02-25",
-        "calibration_end_exclusive": "2023-04-22",
-        "test_start": "2023-04-22"
-      },
-      "Primera Divisi\u00f3n de Espa\u00f1a 2016/17": {
-        "train_end_exclusive": "2017-02-22",
-        "calibration_end_exclusive": "2017-04-08",
-        "test_start": "2017-04-08"
-      },
-      "French Ligue 1 2017/18": {
-        "train_end_exclusive": "2018-02-02",
-        "calibration_end_exclusive": "2018-03-18",
-        "test_start": "2018-03-18"
-      },
-      "Italian Serie B 2013/14": {
-        "train_end_exclusive": "2014-02-15",
-        "calibration_end_exclusive": "2014-04-12",
-        "test_start": "2014-04-12"
-      },
-      "POR_1_primeira-liga": {
-        "train_end_exclusive": "2023-08-26",
-        "calibration_end_exclusive": "2025-03-01",
-        "test_start": "2025-03-01"
-      },
-      "WAL_3_cymru-south": null,
-      "Nigeria | Premier Football League 2020/2021": {
-        "train_end_exclusive": "2020-05-24",
-        "calibration_end_exclusive": "2020-07-01",
-        "test_start": "2020-07-01"
-      },
-      "World_Cup": null,
-      "\u00d6sterr. Erste Liga 2016/17": {
-        "train_end_exclusive": "2017-03-13",
-        "calibration_end_exclusive": "2017-04-21",
-        "test_start": "2017-04-21"
-      },
-      "Italian Serie A 2015/16": {
-        "train_end_exclusive": "2016-02-12",
-        "calibration_end_exclusive": "2016-04-03",
-        "test_start": "2016-04-03"
-      },
-      "Primera Divisi\u00f3n de Espa\u00f1a 2017/18": {
-        "train_end_exclusive": "2018-02-10",
-        "calibration_end_exclusive": "2018-04-02",
-        "test_start": "2018-04-02"
-      },
-      "Italian Serie A 2020/21": {
-        "train_end_exclusive": "2021-02-20",
-        "calibration_end_exclusive": "2021-04-12",
-        "test_start": "2021-04-12"
-      },
-      "English Premier League 2022/23": {
-        "train_end_exclusive": "2023-02-25",
-        "calibration_end_exclusive": "2023-04-22",
-        "test_start": "2023-04-22"
-      },
-      "BRA_1_serie-a": {
-        "train_end_exclusive": "2026-09-06",
-        "calibration_end_exclusive": "2026-10-25",
-        "test_start": "2026-10-25"
-      },
-      "French Ligue 2 2019/20": {
-        "train_end_exclusive": "2020-01-18",
-        "calibration_end_exclusive": "2020-02-29",
-        "test_start": "2020-02-29"
-      },
-      "English Championship 2010/11": {
-        "train_end_exclusive": "2011-02-04",
-        "calibration_end_exclusive": "2011-03-15",
-        "test_start": "2011-03-15"
-      },
-      "\u00d6sterr. Bundesliga 2022/23": {
-        "train_end_exclusive": "2023-03-31",
-        "calibration_end_exclusive": "2023-05-05",
-        "test_start": "2023-05-05"
-      },
-      "Spain Segunda Divisi\u00f3n 2025/26": {
-        "train_end_exclusive": "2025-11-17",
-        "calibration_end_exclusive": "2026-02-01",
-        "test_start": "2026-02-01"
-      },
-      "French Ligue 1 2014/15": {
-        "train_end_exclusive": "2015-01-31",
-        "calibration_end_exclusive": "2015-03-22",
-        "test_start": "2015-03-22"
-      },
-      "SWE_1_allsvenskan": {
-        "train_end_exclusive": "2026-10-24",
-        "calibration_end_exclusive": "2026-11-07",
-        "test_start": "2026-11-07"
-      },
-      "Netherlands Eredivisie 2021/22": {
-        "train_end_exclusive": "2022-01-23",
-        "calibration_end_exclusive": "2022-03-20",
-        "test_start": "2022-03-20"
-      },
-      "IDN_1_liga-1": {
-        "train_end_exclusive": "2026-10-30",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "ITA_2_serie-b": {
-        "train_end_exclusive": "2018-09-17",
-        "calibration_end_exclusive": "2024-03-02",
-        "test_start": "2024-03-02"
-      },
-      "Scottish Premiership 2024/25": {
-        "train_end_exclusive": "2025-01-14",
-        "calibration_end_exclusive": "2025-03-15",
-        "test_start": "2025-03-15"
-      },
-      "Greek Super League 2020/21": {
-        "train_end_exclusive": "2021-01-31",
-        "calibration_end_exclusive": "2021-03-20",
-        "test_start": "2021-03-20"
-      },
-      "Portuguese Primeira Liga 2023/24": {
-        "train_end_exclusive": "2024-02-10",
-        "calibration_end_exclusive": "2024-04-01",
-        "test_start": "2024-04-01"
-      },
-      "Argentina Primera Division 2018/19": {
-        "train_end_exclusive": "2019-01-23",
-        "calibration_end_exclusive": "2019-02-23",
-        "test_start": "2019-02-23"
-      },
-      "KAZ_1_premier-league": {
-        "train_end_exclusive": "2026-09-12",
-        "calibration_end_exclusive": "2026-10-14",
-        "test_start": "2026-10-14"
-      },
-      "China | Super League 2019": {
-        "train_end_exclusive": "2019-07-13",
-        "calibration_end_exclusive": "2019-09-15",
-        "test_start": "2019-09-15"
-      },
-      "Deutsche 2. Bundesliga 2022/23": {
-        "train_end_exclusive": "2023-02-12",
-        "calibration_end_exclusive": "2023-04-09",
-        "test_start": "2023-04-09"
-      },
-      "Deutsche Bundesliga 2011/12": {
-        "train_end_exclusive": "2012-02-03",
-        "calibration_end_exclusive": "2012-03-18",
-        "test_start": "2012-03-18"
-      },
-      "Turkish S\u00fcper Lig 2024/25": {
-        "train_end_exclusive": "2025-02-08",
-        "calibration_end_exclusive": "2025-04-11",
-        "test_start": "2025-04-11"
-      },
-      "SVK_1_nike-liga": {
-        "train_end_exclusive": "2026-10-18",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "Japan | J1 League 2020": {
-        "train_end_exclusive": "2020-10-14",
-        "calibration_end_exclusive": "2020-11-18",
-        "test_start": "2020-11-18"
-      },
-      "Egypt | Premiership 2024/25": {
-        "train_end_exclusive": "2025-02-28",
-        "calibration_end_exclusive": "2025-05-05",
-        "test_start": "2025-05-05"
-      },
-      "CZE_1_chance-liga": {
-        "train_end_exclusive": "2026-10-31",
-        "calibration_end_exclusive": "2026-11-27",
-        "test_start": "2026-11-27"
-      },
-      "SVN_1_prva-liga": {
-        "train_end_exclusive": "2026-10-17",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "Segunda Divisi\u00f3n de Espa\u00f1a 2012/13": {
-        "train_end_exclusive": "2013-02-09",
-        "calibration_end_exclusive": "2013-04-20",
-        "test_start": "2013-04-20"
-      },
-      "\u00d6FB Cup 2019/20": null,
-      "French Ligue 1 2016/17": {
-        "train_end_exclusive": "2017-02-08",
-        "calibration_end_exclusive": "2017-04-01",
-        "test_start": "2017-04-01"
-      },
-      "Deutsche Bundesliga 2010/11": {
-        "train_end_exclusive": "2011-01-30",
-        "calibration_end_exclusive": "2011-03-18",
-        "test_start": "2011-03-18"
-      },
-      "English League One 2019/20": {
-        "train_end_exclusive": "2020-01-29",
+      "English League Two 2019/20": {
+        "train_end_exclusive": "2020-01-28",
         "calibration_end_exclusive": "2020-03-10",
         "test_start": "2020-03-10"
       },
-      "Nigeria Professional League 2024/2025": {
-        "train_end_exclusive": "2024-10-02",
-        "calibration_end_exclusive": "2024-11-23",
-        "test_start": "2024-11-23"
-      },
-      "Italian Serie B 2016/17": {
-        "train_end_exclusive": "2017-02-11",
-        "calibration_end_exclusive": "2017-04-04",
-        "test_start": "2017-04-04"
-      },
-      "Deutsche 2. Bundesliga 2024/25": {
-        "train_end_exclusive": "2025-02-02",
-        "calibration_end_exclusive": "2025-03-29",
-        "test_start": "2025-03-29"
-      },
-      "UEFA Champions League 2018/19": null,
-      "Australia | A-League 2024/25": {
-        "train_end_exclusive": "2025-02-15",
-        "calibration_end_exclusive": "2025-04-06",
-        "test_start": "2025-04-06"
-      },
-      "English Premier League 2026/27": {
-        "train_end_exclusive": "2026-12-29",
-        "calibration_end_exclusive": "2027-02-20",
-        "test_start": "2027-02-20"
-      },
-      "Colombia Primera A 2025": {
-        "train_end_exclusive": "2025-03-31",
-        "calibration_end_exclusive": "2025-04-26",
-        "test_start": "2025-04-26"
-      },
-      "\u00d6sterr. Erste Liga 2013/14": {
-        "train_end_exclusive": "2014-03-14",
-        "calibration_end_exclusive": "2014-04-21",
-        "test_start": "2014-04-21"
-      },
-      "Deutsche 3. Liga 2014/15": {
-        "train_end_exclusive": "2015-02-03",
-        "calibration_end_exclusive": "2015-03-21",
-        "test_start": "2015-03-21"
-      },
-      "French Ligue 2 2020/21": {
-        "train_end_exclusive": "2021-02-05",
-        "calibration_end_exclusive": "2021-04-10",
-        "test_start": "2021-04-10"
-      },
-      "ENG_CUP_efl-cup": null,
-      "English Premier League 2014/15": {
-        "train_end_exclusive": "2015-02-08",
-        "calibration_end_exclusive": "2015-04-11",
-        "test_start": "2015-04-11"
-      },
-      "Brasileiro S\u00e9rie A 2020": {
-        "train_end_exclusive": "2020-12-07",
-        "calibration_end_exclusive": "2021-01-24",
-        "test_start": "2021-01-24"
-      },
-      "English League Two 2013/14": {
-        "train_end_exclusive": "2014-02-11",
-        "calibration_end_exclusive": "2014-03-19",
-        "test_start": "2014-03-19"
-      },
-      "Deutsche Bundesliga 2023/24": {
-        "train_end_exclusive": "2024-02-07",
-        "calibration_end_exclusive": "2024-03-31",
-        "test_start": "2024-03-31"
-      },
-      "BRA_2_serie-b": {
-        "train_end_exclusive": "2026-08-24",
-        "calibration_end_exclusive": "2026-10-03",
-        "test_start": "2026-10-03"
-      },
-      "English League One 2020/21": {
-        "train_end_exclusive": "2021-02-13",
-        "calibration_end_exclusive": "2021-03-26",
-        "test_start": "2021-03-26"
-      },
-      "English Premier League 2015/16": {
-        "train_end_exclusive": "2016-02-02",
-        "calibration_end_exclusive": "2016-04-10",
-        "test_start": "2016-04-10"
-      },
-      "China | Super League 2025": {
-        "train_end_exclusive": "2025-08-08",
-        "calibration_end_exclusive": "2025-09-20",
-        "test_start": "2025-09-20"
-      },
-      "BEL_2_challenger-pro-league": {
-        "train_end_exclusive": "2026-10-30",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "English League Two 2018/19": {
-        "train_end_exclusive": "2019-02-05",
-        "calibration_end_exclusive": "2019-03-16",
-        "test_start": "2019-03-16"
-      },
-      "ENG_U21_professional-development-league": {
-        "train_end_exclusive": "2026-10-18",
-        "calibration_end_exclusive": "2026-11-10",
-        "test_start": "2026-11-10"
-      },
-      "UEFA Champions League 2024/25": {
-        "train_end_exclusive": "2025-02-19",
-        "calibration_end_exclusive": "2025-04-15",
-        "test_start": "2025-04-15"
-      },
-      "Liga MX 2020/21": {
-        "train_end_exclusive": "2021-02-04",
-        "calibration_end_exclusive": "2021-03-21",
-        "test_start": "2021-03-21"
-      },
-      "Primera Divisi\u00f3n de Espa\u00f1a 2022/23": {
-        "train_end_exclusive": "2023-02-18",
-        "calibration_end_exclusive": "2023-04-16",
-        "test_start": "2023-04-16"
-      },
-      "Italian Serie B 2019/20": {
-        "train_end_exclusive": "2020-02-02",
-        "calibration_end_exclusive": "2020-06-17",
-        "test_start": "2020-06-17"
-      },
-      "English Championship 2014/15": {
-        "train_end_exclusive": "2015-02-10",
-        "calibration_end_exclusive": "2015-03-18",
-        "test_start": "2015-03-18"
-      },
-      "Greek Super League 2025/26": {
-        "train_end_exclusive": "2025-12-06",
-        "calibration_end_exclusive": "2026-01-17",
-        "test_start": "2026-01-17"
-      },
-      "Italian Serie B 2018/19": {
-        "train_end_exclusive": "2019-02-16",
-        "calibration_end_exclusive": "2019-04-06",
-        "test_start": "2019-04-06"
-      },
-      "English League Two 2024/25": {
-        "train_end_exclusive": "2025-01-28",
-        "calibration_end_exclusive": "2025-03-15",
-        "test_start": "2025-03-15"
-      },
-      "AUT_CUP_ofb-cup": null,
-      "Deutsche Bundesliga 2012/13": {
-        "train_end_exclusive": "2013-02-02",
-        "calibration_end_exclusive": "2013-03-30",
-        "test_start": "2013-03-30"
-      },
-      "ENG_CUP_fa-cup": null,
-      "Segunda Divisi\u00f3n de Espa\u00f1a 2015/16": {
-        "train_end_exclusive": "2016-02-14",
-        "calibration_end_exclusive": "2016-04-10",
-        "test_start": "2016-04-10"
-      },
-      "Italian Serie B 2014/15": {
-        "train_end_exclusive": "2015-02-16",
-        "calibration_end_exclusive": "2015-04-14",
-        "test_start": "2015-04-14"
-      },
-      "DFB Pokal 2018/19": null,
-      "French Ligue 2 2024/25": {
-        "train_end_exclusive": "2025-01-31",
-        "calibration_end_exclusive": "2025-03-15",
-        "test_start": "2025-03-15"
-      },
-      "SCO_CUP_league-cup": null,
-      "SUI_CUP_swiss-cup": null,
-      "Deutsche Bundesliga 2020/21": {
-        "train_end_exclusive": "2021-02-14",
-        "calibration_end_exclusive": "2021-04-09",
-        "test_start": "2021-04-09"
-      },
-      "Netherlands Eredivisie 2020/21": {
-        "train_end_exclusive": "2021-02-06",
-        "calibration_end_exclusive": "2021-03-20",
-        "test_start": "2021-03-20"
-      },
-      "UEFA Champions League 2019/20": null,
-      "IRE_1_premier-division": {
-        "train_end_exclusive": "2026-09-04",
-        "calibration_end_exclusive": "2026-10-09",
-        "test_start": "2026-10-09"
+      "French Ligue 1 2021/22": {
+        "train_end_exclusive": "2022-02-01",
+        "calibration_end_exclusive": "2022-03-20",
+        "test_start": "2022-03-20"
       },
       "French Ligue 2 2015/16": {
         "train_end_exclusive": "2016-01-29",
         "calibration_end_exclusive": "2016-03-14",
         "test_start": "2016-03-14"
       },
-      "French Ligue 2 2016/17": {
-        "train_end_exclusive": "2017-02-04",
-        "calibration_end_exclusive": "2017-03-20",
-        "test_start": "2017-03-20"
-      },
-      "Portuguese Primeira Liga 2022/23": {
-        "train_end_exclusive": "2023-02-13",
-        "calibration_end_exclusive": "2023-04-08",
-        "test_start": "2023-04-08"
-      },
-      "NED_1_eredivisie": {
-        "train_end_exclusive": "2023-10-08",
-        "calibration_end_exclusive": "2025-04-04",
-        "test_start": "2025-04-04"
-      },
-      "HKG_1_premier-league": null,
-      "Netherlands Eredivisie 2022/23": {
-        "train_end_exclusive": "2023-02-05",
-        "calibration_end_exclusive": "2023-04-07",
-        "test_start": "2023-04-07"
-      },
-      "Scottish Premiership 2019/20": {
-        "train_end_exclusive": "2020-01-25",
-        "calibration_end_exclusive": "2020-03-03",
-        "test_start": "2020-03-03"
-      },
-      "English League One 2014/15": {
-        "train_end_exclusive": "2015-02-07",
-        "calibration_end_exclusive": "2015-03-28",
-        "test_start": "2015-03-28"
-      },
-      "UEFA_1_europa-league": {
-        "train_end_exclusive": "2023-05-02",
-        "calibration_end_exclusive": "2024-05-08",
-        "test_start": "2024-05-08"
-      },
-      "Deutsche 3. Liga 2019/20": {
-        "train_end_exclusive": "2020-01-24",
-        "calibration_end_exclusive": "2020-03-08",
-        "test_start": "2020-03-08"
-      },
-      "Deutsche Bundesliga 2016/17": {
-        "train_end_exclusive": "2017-02-11",
-        "calibration_end_exclusive": "2017-04-02",
-        "test_start": "2017-04-02"
-      },
-      "French Ligue 1 2023/24": {
-        "train_end_exclusive": "2024-02-04",
-        "calibration_end_exclusive": "2024-03-31",
-        "test_start": "2024-03-31"
-      },
-      "Portuguese Primeira Liga 2019/20": {
-        "train_end_exclusive": "2020-02-28",
-        "calibration_end_exclusive": "2020-06-23",
-        "test_start": "2020-06-23"
-      },
-      "Nigeria | Premier Football League 2009/2010": {
-        "train_end_exclusive": "2009-05-29",
-        "calibration_end_exclusive": "2009-10-07",
-        "test_start": "2009-10-07"
-      },
-      "USA_3_usl-league-two": null,
-      "European_Championship": null,
-      "Russia Premier League 2020/21": {
-        "train_end_exclusive": "2020-12-16",
-        "calibration_end_exclusive": "2021-04-04",
-        "test_start": "2021-04-04"
-      },
-      "Deutsche 2. Bundesliga 2014/15": {
-        "train_end_exclusive": "2015-02-08",
-        "calibration_end_exclusive": "2015-03-23",
-        "test_start": "2015-03-23"
-      },
-      "Swiss Super League 2019/20": {
-        "train_end_exclusive": "2020-02-22",
-        "calibration_end_exclusive": "2020-07-08",
-        "test_start": "2020-07-08"
-      },
-      "Deutsche Bundesliga 2013/14": {
-        "train_end_exclusive": "2014-02-07",
-        "calibration_end_exclusive": "2014-03-23",
-        "test_start": "2014-03-23"
-      },
-      "\u00d6sterr. Erste Liga 2015/16": {
-        "train_end_exclusive": "2016-03-14",
-        "calibration_end_exclusive": "2016-04-25",
-        "test_start": "2016-04-25"
-      },
-      "English Championship 2019/20": {
-        "train_end_exclusive": "2019-12-10",
-        "calibration_end_exclusive": "2020-01-31",
-        "test_start": "2020-01-31"
-      },
-      "English Championship 2012/13": {
-        "train_end_exclusive": "2013-01-26",
-        "calibration_end_exclusive": "2013-03-12",
-        "test_start": "2013-03-12"
-      },
-      "WAL_1_cymru-premier": null,
-      "\u00d6sterr. 2. Liga 2020/21": {
-        "train_end_exclusive": "2021-03-12",
-        "calibration_end_exclusive": "2021-04-18",
-        "test_start": "2021-04-18"
-      },
-      "Swiss Super League 2020/21": {
-        "train_end_exclusive": "2021-02-20",
-        "calibration_end_exclusive": "2021-04-10",
-        "test_start": "2021-04-10"
-      },
-      "\u00d6FB Cup 2018/19": null,
-      "English Championship 2025/26": {
-        "train_end_exclusive": "2026-02-09",
-        "calibration_end_exclusive": "2026-03-18",
-        "test_start": "2026-03-18"
-      },
       "English Premier League 2018/19": {
         "train_end_exclusive": "2019-02-03",
         "calibration_end_exclusive": "2019-04-05",
         "test_start": "2019-04-05"
       },
-      "MKD_1_1-mfl": {
-        "train_end_exclusive": "2026-10-17",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "ENG_U21_premier-league-2": {
-        "train_end_exclusive": "2026-10-19",
-        "calibration_end_exclusive": "2026-11-07",
-        "test_start": "2026-11-07"
-      },
-      "JPN_1_j1-league": {
-        "train_end_exclusive": "2026-08-15",
-        "calibration_end_exclusive": "2026-10-17",
-        "test_start": "2026-10-17"
-      },
-      "English Championship 2015/16": {
-        "train_end_exclusive": "2016-01-13",
-        "calibration_end_exclusive": "2016-03-05",
-        "test_start": "2016-03-05"
-      },
-      "\u00d6sterr. Bundesliga 2010/11": {
-        "train_end_exclusive": "2011-02-20",
-        "calibration_end_exclusive": "2011-04-10",
-        "test_start": "2011-04-10"
-      },
-      "\u00d6sterr. 2. Liga 2024/25": {
-        "train_end_exclusive": "2025-02-22",
-        "calibration_end_exclusive": "2025-04-13",
-        "test_start": "2025-04-13"
-      },
-      "Deutsche Bundesliga 2026/27": {
-        "train_end_exclusive": "2026-12-05",
-        "calibration_end_exclusive": "2027-02-27",
-        "test_start": "2027-02-27"
-      },
-      "\u00d6sterr. Bundesliga 2014/15": {
-        "train_end_exclusive": "2015-03-01",
-        "calibration_end_exclusive": "2015-04-15",
-        "test_start": "2015-04-15"
-      },
-      "GRE_1_super-league": {
-        "train_end_exclusive": "2026-10-24",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "Deutsche 2. Bundesliga 2025/26": {
-        "train_end_exclusive": "2025-11-22",
-        "calibration_end_exclusive": "2026-02-14",
-        "test_start": "2026-02-14"
-      },
-      "ENG_6_national-league-north": null,
-      "FIN_1_veikkausliiga": {
-        "train_end_exclusive": "2026-09-13",
-        "calibration_end_exclusive": "2026-10-17",
-        "test_start": "2026-10-17"
-      },
-      "Deutsche 2. Bundesliga 2021/22": {
-        "train_end_exclusive": "2022-02-04",
-        "calibration_end_exclusive": "2022-03-19",
-        "test_start": "2022-03-19"
-      },
-      "Segunda Divisi\u00f3n de Espa\u00f1a 2018/19": {
-        "train_end_exclusive": "2019-02-16",
-        "calibration_end_exclusive": "2019-04-14",
-        "test_start": "2019-04-14"
-      },
-      "\u00d6sterr. Bundesliga 2019/20": {
-        "train_end_exclusive": "2019-12-14",
-        "calibration_end_exclusive": "2020-06-07",
-        "test_start": "2020-06-07"
-      },
-      "ITA_CUP_coppa-italia": null,
-      "Brasileiro S\u00e9rie A 2019": {
-        "train_end_exclusive": "2019-09-30",
-        "calibration_end_exclusive": "2019-11-06",
-        "test_start": "2019-11-06"
-      },
-      "English Championship 2018/19": {
-        "train_end_exclusive": "2019-01-21",
-        "calibration_end_exclusive": "2019-03-08",
-        "test_start": "2019-03-08"
-      },
-      "Italian Serie A 2016/17": {
-        "train_end_exclusive": "2017-02-07",
-        "calibration_end_exclusive": "2017-04-01",
-        "test_start": "2017-04-01"
-      },
-      "Italian Serie A 2026/27": {
-        "train_end_exclusive": "2026-11-23",
-        "calibration_end_exclusive": "2027-02-21",
-        "test_start": "2027-02-21"
-      },
-      "English League Two 2012/13": {
-        "train_end_exclusive": "2013-01-29",
-        "calibration_end_exclusive": "2013-03-09",
-        "test_start": "2013-03-09"
-      },
-      "Deutsche 2. Bundesliga 2018/19": {
-        "train_end_exclusive": "2019-02-03",
-        "calibration_end_exclusive": "2019-03-30",
-        "test_start": "2019-03-30"
-      },
-      "Turkish S\u00fcper Lig 2018/19": {
-        "train_end_exclusive": "2019-02-10",
-        "calibration_end_exclusive": "2019-04-13",
-        "test_start": "2019-04-13"
-      },
-      "Primera Divisi\u00f3n de Espa\u00f1a 2023/24": {
-        "train_end_exclusive": "2024-02-03",
-        "calibration_end_exclusive": "2024-04-01",
-        "test_start": "2024-04-01"
-      },
-      "\u00d6sterr. Bundesliga 2018/19": {
-        "train_end_exclusive": "2019-03-02",
-        "calibration_end_exclusive": "2019-04-24",
-        "test_start": "2019-04-24"
-      },
-      "\u00d6sterr. Bundesliga 2015/16": {
-        "train_end_exclusive": "2016-02-13",
-        "calibration_end_exclusive": "2016-04-02",
-        "test_start": "2016-04-02"
-      },
-      "SUI_1_super-league": {
-        "train_end_exclusive": "2026-10-10",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "English League Two 2015/16": {
-        "train_end_exclusive": "2016-01-30",
-        "calibration_end_exclusive": "2016-03-16",
-        "test_start": "2016-03-16"
+      "UEFA Champions League 2013/14": null,
+      "Primera Divisi\u00f3n de Espa\u00f1a 2022/23": {
+        "train_end_exclusive": "2023-02-18",
+        "calibration_end_exclusive": "2023-04-16",
+        "test_start": "2023-04-16"
       },
       "English League Two 2025/26": {
         "train_end_exclusive": "2026-01-10",
         "calibration_end_exclusive": "2026-03-07",
         "test_start": "2026-03-07"
       },
-      "Segunda Divisi\u00f3n de Espa\u00f1a 2017/18": {
-        "train_end_exclusive": "2018-02-02",
-        "calibration_end_exclusive": "2018-04-06",
-        "test_start": "2018-04-06"
-      },
-      "Nigeria | Premier Football League 2016/2017": {
-        "train_end_exclusive": "2016-06-11",
-        "calibration_end_exclusive": "2016-07-26",
-        "test_start": "2016-07-26"
-      },
-      "Italian Serie A 2013/14": {
-        "train_end_exclusive": "2014-02-15",
-        "calibration_end_exclusive": "2014-03-31",
-        "test_start": "2014-03-31"
-      },
-      "English Premier League 2020/21": {
-        "train_end_exclusive": "2021-02-22",
-        "calibration_end_exclusive": "2021-04-17",
-        "test_start": "2021-04-17"
-      },
-      "Turkish S\u00fcper Lig 2019/20": {
-        "train_end_exclusive": "2020-02-07",
-        "calibration_end_exclusive": "2020-06-13",
-        "test_start": "2020-06-13"
-      },
-      "ARG_2_primera-nacional": {
-        "train_end_exclusive": "2026-08-21",
-        "calibration_end_exclusive": "2026-09-28",
-        "test_start": "2026-09-28"
-      },
-      "\u00d6sterr. Bundesliga 2013/14": {
-        "train_end_exclusive": "2014-02-02",
-        "calibration_end_exclusive": "2014-03-25",
-        "test_start": "2014-03-25"
-      },
-      "English Premier League 2013/14": {
-        "train_end_exclusive": "2014-02-03",
-        "calibration_end_exclusive": "2014-04-05",
-        "test_start": "2014-04-05"
-      },
-      "GER_3_3-liga": {
-        "train_end_exclusive": "2026-10-18",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "AUT_1_bundesliga": {
-        "train_end_exclusive": "2020-02-20",
-        "calibration_end_exclusive": "2023-05-12",
-        "test_start": "2023-05-12"
-      },
-      "Russia Premier League 2019/20": {
-        "train_end_exclusive": "2019-11-30",
-        "calibration_end_exclusive": "2020-06-20",
-        "test_start": "2020-06-20"
-      },
-      "Italy": {
-        "train_end_exclusive": "2018-02-05",
-        "calibration_end_exclusive": "2018-04-03",
-        "test_start": "2018-04-03"
-      },
-      "Brasileiro S\u00e9rie B 2025": {
-        "train_end_exclusive": "2025-06-07",
-        "calibration_end_exclusive": "2025-08-29",
-        "test_start": "2025-08-29"
-      },
-      "POL_3_division-2": {
-        "train_end_exclusive": "2026-11-06",
-        "calibration_end_exclusive": "2026-11-22",
-        "test_start": "2026-11-22"
-      },
-      "Spain Primera Divisi\u00f3n 2026/27": {
-        "train_end_exclusive": "2026-11-01",
-        "calibration_end_exclusive": "2027-02-21",
-        "test_start": "2027-02-21"
-      },
-      "UEFA Champions League 2012/13": null,
-      "Japan | J1 League 2025": {
-        "train_end_exclusive": "2025-06-25",
-        "calibration_end_exclusive": "2025-08-22",
-        "test_start": "2025-08-22"
-      },
-      "Deutsche 2. Bundesliga 2023/24": {
-        "train_end_exclusive": "2024-02-09",
-        "calibration_end_exclusive": "2024-04-05",
-        "test_start": "2024-04-05"
-      },
-      "Morocco | Botola Pro 1 2024/25": {
-        "train_end_exclusive": "2024-12-25",
-        "calibration_end_exclusive": "2025-02-09",
-        "test_start": "2025-02-09"
-      },
-      "THA_1_thai-league-1": {
-        "train_end_exclusive": "2026-11-01",
-        "calibration_end_exclusive": "2026-11-22",
-        "test_start": "2026-11-22"
-      },
-      "Swiss Super League 2014/15": {
-        "train_end_exclusive": "2015-02-25",
-        "calibration_end_exclusive": "2015-04-19",
-        "test_start": "2015-04-19"
-      },
-      "SCO_1_premiership": {
-        "train_end_exclusive": "2024-02-07",
-        "calibration_end_exclusive": "2025-02-15",
-        "test_start": "2025-02-15"
-      },
-      "Portuguese Primeira Liga 2020/21": {
-        "train_end_exclusive": "2021-02-20",
-        "calibration_end_exclusive": "2021-04-11",
-        "test_start": "2021-04-11"
-      },
-      "England": {
-        "train_end_exclusive": "2018-01-22",
-        "calibration_end_exclusive": "2018-04-07",
-        "test_start": "2018-04-07"
-      },
-      "Netherlands Eredivisie 2019/20": {
-        "train_end_exclusive": "2020-01-26",
-        "calibration_end_exclusive": "2020-03-13",
-        "test_start": "2020-03-13"
-      },
-      "BEL_U21_pro-league": null,
-      "Italian Serie B 2017/18": {
-        "train_end_exclusive": "2018-02-16",
-        "calibration_end_exclusive": "2018-04-08",
-        "test_start": "2018-04-08"
-      },
-      "ROU_1_liga-1": {
-        "train_end_exclusive": "2026-10-24",
-        "calibration_end_exclusive": "2026-11-20",
-        "test_start": "2026-11-20"
-      },
-      "GRE_2_super-league-2": {
-        "train_end_exclusive": "2026-11-01",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "English Premier League 2017/18": {
-        "train_end_exclusive": "2018-01-22",
-        "calibration_end_exclusive": "2018-04-07",
-        "test_start": "2018-04-07"
-      },
-      "ISL_1_besta-deild-karla": {
-        "train_end_exclusive": "2026-08-17",
-        "calibration_end_exclusive": "2026-09-14",
-        "test_start": "2026-09-14"
-      },
-      "ENG_6_national-league-south": null,
-      "FRA_1_ligue-1": {
-        "train_end_exclusive": "2026-10-26",
-        "calibration_end_exclusive": "2026-11-20",
-        "test_start": "2026-11-20"
-      },
-      "BEL_1_pro-league": {
-        "train_end_exclusive": "2026-10-10",
-        "calibration_end_exclusive": "2026-11-06",
-        "test_start": "2026-11-06"
-      },
-      "BUL_1_efbet-liga": {
-        "train_end_exclusive": "2026-10-11",
-        "calibration_end_exclusive": "2026-11-20",
-        "test_start": "2026-11-20"
-      },
-      "\u00d6sterr. Erste Liga 2014/15": {
-        "train_end_exclusive": "2015-02-27",
-        "calibration_end_exclusive": "2015-04-20",
-        "test_start": "2015-04-20"
-      },
-      "French Ligue 1 2018/19": {
-        "train_end_exclusive": "2019-02-08",
-        "calibration_end_exclusive": "2019-04-03",
-        "test_start": "2019-04-03"
-      },
-      "English Championship 2024/25": {
-        "train_end_exclusive": "2025-01-27",
-        "calibration_end_exclusive": "2025-03-09",
-        "test_start": "2025-03-09"
-      },
-      "UEFA Champions League 2013/14": null,
-      "Brasileiro S\u00e9rie A 2025": {
-        "train_end_exclusive": "2025-09-28",
-        "calibration_end_exclusive": "2025-11-08",
-        "test_start": "2025-11-08"
-      },
-      "Italian Serie A 2024/25": {
-        "train_end_exclusive": "2025-02-06",
-        "calibration_end_exclusive": "2025-03-31",
-        "test_start": "2025-03-31"
-      },
-      "Netherlands Eredivisie 2024/25": {
-        "train_end_exclusive": "2025-02-01",
-        "calibration_end_exclusive": "2025-04-01",
-        "test_start": "2025-04-01"
-      },
-      "Swiss Super League 2018/19": {
-        "train_end_exclusive": "2019-02-23",
-        "calibration_end_exclusive": "2019-04-13",
-        "test_start": "2019-04-13"
-      },
-      "Argentina Primera Division 2025": {
-        "train_end_exclusive": "2025-03-20",
-        "calibration_end_exclusive": "2025-04-14",
-        "test_start": "2025-04-14"
-      },
-      "English League One 2013/14": {
-        "train_end_exclusive": "2014-02-04",
-        "calibration_end_exclusive": "2014-03-17",
-        "test_start": "2014-03-17"
-      },
-      "Netherlands Eredivisie 2026/27": {
-        "train_end_exclusive": "2026-12-12",
-        "calibration_end_exclusive": "2027-01-30",
-        "test_start": "2027-01-30"
-      },
-      "French Ligue 1 2024/25": {
-        "train_end_exclusive": "2025-02-02",
-        "calibration_end_exclusive": "2025-03-29",
-        "test_start": "2025-03-29"
-      },
-      "\u00d6sterr. Erste Liga 2012/13": {
-        "train_end_exclusive": "2013-03-29",
-        "calibration_end_exclusive": "2013-04-26",
-        "test_start": "2013-04-26"
-      },
-      "POL_1_ekstraklasa": {
-        "train_end_exclusive": "2026-10-30",
-        "calibration_end_exclusive": "2026-11-22",
-        "test_start": "2026-11-22"
-      },
-      "ARG_1_liga-profesional": {
-        "train_end_exclusive": "2026-08-11",
-        "calibration_end_exclusive": "2026-10-05",
-        "test_start": "2026-10-05"
-      },
-      "IRE_3_national-league": null,
-      "Belgium First Division A 2024/25": {
-        "train_end_exclusive": "2025-02-02",
-        "calibration_end_exclusive": "2025-04-11",
-        "test_start": "2025-04-11"
-      },
-      "Brasileiro S\u00e9rie A 2026": {
-        "train_end_exclusive": "2026-08-09",
-        "calibration_end_exclusive": "2026-09-16",
-        "test_start": "2026-09-16"
-      },
-      "\u00d6sterr. Bundesliga 2020/21": {
-        "train_end_exclusive": "2021-03-06",
-        "calibration_end_exclusive": "2021-04-24",
-        "test_start": "2021-04-24"
-      },
-      "Italian Serie B 2015/16": {
-        "train_end_exclusive": "2016-02-21",
-        "calibration_end_exclusive": "2016-04-16",
-        "test_start": "2016-04-16"
-      },
-      "Swiss Challenge League 2019/20": {
-        "train_end_exclusive": "2020-01-26",
-        "calibration_end_exclusive": "2020-06-27",
-        "test_start": "2020-06-27"
-      },
-      "\u00d6sterr. Bundesliga 2011/12": {
-        "train_end_exclusive": "2012-02-25",
-        "calibration_end_exclusive": "2012-03-31",
-        "test_start": "2012-03-31"
-      },
-      "Italian Serie A 2025/26": {
-        "train_end_exclusive": "2026-02-08",
-        "calibration_end_exclusive": "2026-04-04",
-        "test_start": "2026-04-04"
-      },
-      "UKR_1_premier-league": {
-        "train_end_exclusive": "2026-10-25",
-        "calibration_end_exclusive": "2026-11-22",
-        "test_start": "2026-11-22"
-      },
-      "Deutsche 2. Bundesliga 2017/18": {
-        "train_end_exclusive": "2018-01-25",
-        "calibration_end_exclusive": "2018-03-10",
-        "test_start": "2018-03-10"
-      },
-      "Turkish S\u00fcper Lig 2025/26": {
-        "train_end_exclusive": "2025-11-22",
-        "calibration_end_exclusive": "2026-01-25",
-        "test_start": "2026-01-25"
-      },
-      "Hungarian Nemzeti Bajnoks\u00e1g I 2018/19": {
-        "train_end_exclusive": "2018-12-01",
-        "calibration_end_exclusive": "2019-03-09",
-        "test_start": "2019-03-09"
-      },
-      "\u00d6sterr. Erste Liga 2011/12": {
-        "train_end_exclusive": "2012-03-09",
-        "calibration_end_exclusive": "2012-04-14",
-        "test_start": "2012-04-14"
-      },
-      "UEFA_1_conference-league": {
-        "train_end_exclusive": "2023-09-20",
-        "calibration_end_exclusive": "2024-05-08",
-        "test_start": "2024-05-08"
-      },
-      "POR_2_liga-portugal-2": {
-        "train_end_exclusive": "2026-10-26",
-        "calibration_end_exclusive": "2026-11-22",
-        "test_start": "2026-11-22"
-      },
-      "French Ligue 2 2017/18": {
-        "train_end_exclusive": "2018-01-29",
-        "calibration_end_exclusive": "2018-03-16",
-        "test_start": "2018-03-16"
-      },
-      "Deutsche Bundesliga 2019/20": {
-        "train_end_exclusive": "2020-02-02",
-        "calibration_end_exclusive": "2020-05-18",
-        "test_start": "2020-05-18"
-      },
-      "Russia Premier League 2018/19": {
-        "train_end_exclusive": "2018-12-09",
-        "calibration_end_exclusive": "2019-04-13",
-        "test_start": "2019-04-13"
-      },
-      "Italian Serie A 2014/15": {
-        "train_end_exclusive": "2015-02-22",
-        "calibration_end_exclusive": "2015-04-20",
-        "test_start": "2015-04-20"
-      },
-      "POL_2_division-1": {
-        "train_end_exclusive": "2026-10-30",
-        "calibration_end_exclusive": "2026-11-22",
-        "test_start": "2026-11-22"
-      },
-      "Netherlands Eredivisie 2023/24": {
-        "train_end_exclusive": "2024-02-02",
-        "calibration_end_exclusive": "2024-03-16",
-        "test_start": "2024-03-16"
-      },
-      "DFB Pokal 2019/20": null,
-      "NED_CUP_knvb-beker": null,
-      "English Championship 2023/24": {
-        "train_end_exclusive": "2024-01-31",
-        "calibration_end_exclusive": "2024-03-17",
-        "test_start": "2024-03-17"
-      },
-      "Italian Serie B 2020/21": {
-        "train_end_exclusive": "2021-02-09",
-        "calibration_end_exclusive": "2021-03-20",
-        "test_start": "2021-03-20"
-      },
-      "Primera Divisi\u00f3n de Espa\u00f1a 2012/13": {
-        "train_end_exclusive": "2013-02-15",
-        "calibration_end_exclusive": "2013-04-12",
-        "test_start": "2013-04-12"
-      },
-      "HUN_1_nb-i": {
-        "train_end_exclusive": "2026-10-10",
-        "calibration_end_exclusive": "2026-11-07",
-        "test_start": "2026-11-07"
-      },
-      "Deutsche 3. Liga 2018/19": {
-        "train_end_exclusive": "2019-02-09",
-        "calibration_end_exclusive": "2019-03-23",
-        "test_start": "2019-03-23"
-      },
-      "Primera Divisi\u00f3n de Espa\u00f1a 2021/22": {
-        "train_end_exclusive": "2022-02-07",
-        "calibration_end_exclusive": "2022-04-04",
-        "test_start": "2022-04-04"
-      },
-      "English Premier League 2024/25": {
-        "train_end_exclusive": "2025-02-14",
-        "calibration_end_exclusive": "2025-04-13",
-        "test_start": "2025-04-13"
-      },
-      "ISR_1_premier-league": {
-        "train_end_exclusive": "2026-10-25",
-        "calibration_end_exclusive": "2026-11-27",
-        "test_start": "2026-11-27"
-      },
-      "Deutsche Bundesliga 2014/15": {
-        "train_end_exclusive": "2015-02-08",
-        "calibration_end_exclusive": "2015-03-22",
-        "test_start": "2015-03-22"
-      },
-      "Deutsche Bundesliga 2025/26": {
-        "train_end_exclusive": "2026-02-01",
-        "calibration_end_exclusive": "2026-03-20",
-        "test_start": "2026-03-20"
+      "English Championship 2013/14": {
+        "train_end_exclusive": "2014-01-30",
+        "calibration_end_exclusive": "2014-03-22",
+        "test_start": "2014-03-22"
+      },
+      "English Premier League 2026/27": {
+        "train_end_exclusive": "2026-12-29",
+        "calibration_end_exclusive": "2027-02-20",
+        "test_start": "2027-02-20"
       },
       "Russia 1. Division 2019/20": {
         "train_end_exclusive": "2019-11-30",
         "calibration_end_exclusive": "2020-06-20",
         "test_start": "2020-06-20"
       },
-      "French Ligue 1 2026/27": {
-        "train_end_exclusive": "2026-12-13",
-        "calibration_end_exclusive": "2027-03-13",
-        "test_start": "2027-03-13"
+      "Netherlands Eredivisie 2022/23": {
+        "train_end_exclusive": "2023-02-05",
+        "calibration_end_exclusive": "2023-04-07",
+        "test_start": "2023-04-07"
+      },
+      "English Championship 2024/25": {
+        "train_end_exclusive": "2025-01-27",
+        "calibration_end_exclusive": "2025-03-09",
+        "test_start": "2025-03-09"
+      },
+      "French Ligue 1 2014/15": {
+        "train_end_exclusive": "2015-01-31",
+        "calibration_end_exclusive": "2015-03-22",
+        "test_start": "2015-03-22"
+      },
+      "\u00d6sterr. Bundesliga 2025/26": {
+        "train_end_exclusive": "2025-11-02",
+        "calibration_end_exclusive": "2025-12-06",
+        "test_start": "2025-12-06"
+      },
+      "Brasileiro S\u00e9rie A 2020": {
+        "train_end_exclusive": "2020-12-07",
+        "calibration_end_exclusive": "2021-01-24",
+        "test_start": "2021-01-24"
+      },
+      "French Ligue 2 2018/19": {
+        "train_end_exclusive": "2019-01-28",
+        "calibration_end_exclusive": "2019-03-18",
+        "test_start": "2019-03-18"
+      },
+      "French Ligue 2 2014/15": {
+        "train_end_exclusive": "2015-02-06",
+        "calibration_end_exclusive": "2015-04-03",
+        "test_start": "2015-04-03"
+      },
+      "English Championship 2020/21": {
+        "train_end_exclusive": "2021-02-10",
+        "calibration_end_exclusive": "2021-03-16",
+        "test_start": "2021-03-16"
+      },
+      "Italian Serie B 2025/26": {
+        "train_end_exclusive": "2025-12-12",
+        "calibration_end_exclusive": "2026-02-14",
+        "test_start": "2026-02-14"
+      },
+      "BEL_2_challenger-pro-league": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
       },
       "NED_2_eerste-divisie": {
         "train_end_exclusive": "2026-10-16",
@@ -1459,441 +119,1781 @@
         "test_start": "2026-11-07"
       },
       "DFB Pokal 2020/21": null,
-      "GER_CUP_dfb-pokal": null,
-      "Germany | Bundesliga 2025/26": {
-        "train_end_exclusive": "2026-02-01",
-        "calibration_end_exclusive": "2026-03-20",
-        "test_start": "2026-03-20"
+      "Italian Serie B 2020/21": {
+        "train_end_exclusive": "2021-02-09",
+        "calibration_end_exclusive": "2021-03-20",
+        "test_start": "2021-03-20"
       },
-      "Greek Super League 2024/25": {
-        "train_end_exclusive": "2025-01-24",
-        "calibration_end_exclusive": "2025-03-30",
-        "test_start": "2025-03-30"
-      },
-      "UEFA Champions League 2016/17": null,
-      "Greek Super League 2018/19": {
-        "train_end_exclusive": "2019-01-27",
-        "calibration_end_exclusive": "2019-03-04",
-        "test_start": "2019-03-04"
-      },
-      "Argentina Primera Division 2019/20": {
-        "train_end_exclusive": "2019-12-06",
-        "calibration_end_exclusive": "2020-02-10",
-        "test_start": "2020-02-10"
-      },
-      "Italian Serie A 2021/22": {
-        "train_end_exclusive": "2022-02-12",
-        "calibration_end_exclusive": "2022-04-10",
-        "test_start": "2022-04-10"
+      "English League One 2014/15": {
+        "train_end_exclusive": "2015-02-07",
+        "calibration_end_exclusive": "2015-03-28",
+        "test_start": "2015-03-28"
       },
       "\u00d6sterr. Bundesliga 2024/25": {
         "train_end_exclusive": "2025-03-09",
         "calibration_end_exclusive": "2025-04-25",
         "test_start": "2025-04-25"
       },
-      "French Ligue 1 2020/21": {
-        "train_end_exclusive": "2021-01-30",
-        "calibration_end_exclusive": "2021-03-20",
-        "test_start": "2021-03-20"
+      "IRE_3_national-league": null,
+      "Portuguese Primeira Liga 2024/25": {
+        "train_end_exclusive": "2025-02-01",
+        "calibration_end_exclusive": "2025-03-29",
+        "test_start": "2025-03-29"
       },
-      "ENG_7_northern-premier-league": null,
-      "English Championship 2020/21": {
-        "train_end_exclusive": "2021-02-10",
-        "calibration_end_exclusive": "2021-03-16",
-        "test_start": "2021-03-16"
-      },
-      "Greek Super League 2019/20": {
-        "train_end_exclusive": "2020-02-02",
-        "calibration_end_exclusive": "2020-06-20",
-        "test_start": "2020-06-20"
-      },
-      "IRE_2_first-division": {
-        "train_end_exclusive": "2026-09-04",
-        "calibration_end_exclusive": "2026-09-26",
-        "test_start": "2026-09-26"
-      },
-      "Deutsche 2. Bundesliga 2015/16": {
-        "train_end_exclusive": "2016-02-06",
-        "calibration_end_exclusive": "2016-03-18",
-        "test_start": "2016-03-18"
-      },
-      "Spain Primera Divisi\u00f3n 2025/26": {
-        "train_end_exclusive": "2026-02-06",
-        "calibration_end_exclusive": "2026-04-03",
-        "test_start": "2026-04-03"
-      },
-      "English Championship 2021/22": {
-        "train_end_exclusive": "2022-02-08",
-        "calibration_end_exclusive": "2022-04-02",
-        "test_start": "2022-04-02"
-      },
-      "TUR_2_1-lig": {
-        "train_end_exclusive": "2026-10-31",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "\u00d6sterr. Erste Liga 2010/11": {
-        "train_end_exclusive": "2011-03-04",
-        "calibration_end_exclusive": "2011-04-15",
-        "test_start": "2011-04-15"
-      },
-      "MAR_1_botola-pro": {
-        "train_end_exclusive": "2026-10-30",
+      "GRE_1_super-league": {
+        "train_end_exclusive": "2026-10-24",
         "calibration_end_exclusive": "2026-11-08",
         "test_start": "2026-11-08"
       },
-      "SCO_4_league-two": null,
-      "Netherlands Eredivisie 2018/19": {
-        "train_end_exclusive": "2019-02-08",
-        "calibration_end_exclusive": "2019-03-30",
-        "test_start": "2019-03-30"
+      "EGY_1_premier-league": {
+        "train_end_exclusive": "2026-10-12",
+        "calibration_end_exclusive": "2026-10-29",
+        "test_start": "2026-10-29"
       },
-      "English League One 2025/26": {
-        "train_end_exclusive": "2025-09-30",
-        "calibration_end_exclusive": "2025-11-06",
-        "test_start": "2025-11-06"
+      "Deutsche Bundesliga 2020/21": {
+        "train_end_exclusive": "2021-02-14",
+        "calibration_end_exclusive": "2021-04-09",
+        "test_start": "2021-04-09"
       },
-      "Czech Republic First League 2018/19": {
-        "train_end_exclusive": "2019-02-08",
-        "calibration_end_exclusive": "2019-04-05",
-        "test_start": "2019-04-05"
+      "BEL_1_pro-league": {
+        "train_end_exclusive": "2026-10-10",
+        "calibration_end_exclusive": "2026-11-06",
+        "test_start": "2026-11-06"
       },
-      "Deutsche Bundesliga 2022/23": {
-        "train_end_exclusive": "2023-02-17",
-        "calibration_end_exclusive": "2023-04-09",
-        "test_start": "2023-04-09"
+      "Nigeria | Premier Football League 2012/2013": {
+        "train_end_exclusive": "2012-07-07",
+        "calibration_end_exclusive": "2012-08-31",
+        "test_start": "2012-08-31"
       },
-      "England | Premier League 2025/26": {
-        "train_end_exclusive": "2026-02-07",
-        "calibration_end_exclusive": "2026-04-12",
-        "test_start": "2026-04-12"
+      "GER_3_3-liga": {
+        "train_end_exclusive": "2026-10-18",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
       },
-      "English League One 2010/11": {
-        "train_end_exclusive": "2011-02-08",
-        "calibration_end_exclusive": "2011-03-26",
-        "test_start": "2011-03-26"
+      "English Championship 2023/24": {
+        "train_end_exclusive": "2024-01-31",
+        "calibration_end_exclusive": "2024-03-17",
+        "test_start": "2024-03-17"
       },
-      "Italian Serie A 2019/20": {
-        "train_end_exclusive": "2020-02-09",
-        "calibration_end_exclusive": "2020-07-05",
-        "test_start": "2020-07-05"
+      "English Premier League 2024/25": {
+        "train_end_exclusive": "2025-02-14",
+        "calibration_end_exclusive": "2025-04-13",
+        "test_start": "2025-04-13"
       },
-      "France": {
+      "English Premier League 2015/16": {
+        "train_end_exclusive": "2016-02-02",
+        "calibration_end_exclusive": "2016-04-10",
+        "test_start": "2016-04-10"
+      },
+      "French Ligue 1 2017/18": {
         "train_end_exclusive": "2018-02-02",
         "calibration_end_exclusive": "2018-03-18",
         "test_start": "2018-03-18"
+      },
+      "England": {
+        "train_end_exclusive": "2018-01-22",
+        "calibration_end_exclusive": "2018-04-07",
+        "test_start": "2018-04-07"
+      },
+      "Deutsche 3. Liga 2019/20": {
+        "train_end_exclusive": "2020-01-24",
+        "calibration_end_exclusive": "2020-03-08",
+        "test_start": "2020-03-08"
+      },
+      "English Championship 2011/12": {
+        "train_end_exclusive": "2012-01-28",
+        "calibration_end_exclusive": "2012-03-13",
+        "test_start": "2012-03-13"
       },
       "Deutsche 2. Bundesliga 2019/20": {
         "train_end_exclusive": "2020-01-31",
         "calibration_end_exclusive": "2020-05-17",
         "test_start": "2020-05-17"
       },
-      "Major League Soccer 2025": {
-        "train_end_exclusive": "2025-07-06",
-        "calibration_end_exclusive": "2025-08-24",
-        "test_start": "2025-08-24"
+      "Deutsche Bundesliga 2019/20": {
+        "train_end_exclusive": "2020-02-02",
+        "calibration_end_exclusive": "2020-05-18",
+        "test_start": "2020-05-18"
       },
-      "English League Two 2020/21": {
-        "train_end_exclusive": "2021-02-17",
-        "calibration_end_exclusive": "2021-03-30",
-        "test_start": "2021-03-30"
+      "Spain Segunda Divisi\u00f3n 2024/25": {
+        "train_end_exclusive": "2025-02-08",
+        "calibration_end_exclusive": "2025-04-05",
+        "test_start": "2025-04-05"
       },
-      "Primera Divisi\u00f3n de Espa\u00f1a 2014/15": {
-        "train_end_exclusive": "2015-02-14",
-        "calibration_end_exclusive": "2015-04-07",
-        "test_start": "2015-04-07"
+      "SUI_1_super-league": {
+        "train_end_exclusive": "2026-10-10",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
       },
-      "English League Two 2019/20": {
-        "train_end_exclusive": "2020-01-28",
-        "calibration_end_exclusive": "2020-03-10",
-        "test_start": "2020-03-10"
+      "NED_CUP_knvb-beker": null,
+      "GER_2_2-bundesliga": {
+        "train_end_exclusive": "2026-10-24",
+        "calibration_end_exclusive": "2026-11-20",
+        "test_start": "2026-11-20"
       },
-      "UEFA Champions League 2017/18": null,
-      "French Ligue 2 2018/19": {
-        "train_end_exclusive": "2019-01-28",
-        "calibration_end_exclusive": "2019-03-18",
-        "test_start": "2019-03-18"
+      "Hungarian Nemzeti Bajnoks\u00e1g I 2018/19": {
+        "train_end_exclusive": "2018-12-01",
+        "calibration_end_exclusive": "2019-03-09",
+        "test_start": "2019-03-09"
       },
-      "French Ligue 1 2022/23": {
-        "train_end_exclusive": "2023-02-18",
-        "calibration_end_exclusive": "2023-04-14",
-        "test_start": "2023-04-14"
+      "English League Two 2012/13": {
+        "train_end_exclusive": "2013-01-29",
+        "calibration_end_exclusive": "2013-03-09",
+        "test_start": "2013-03-09"
       },
-      "Italian Serie A 2017/18": {
-        "train_end_exclusive": "2018-02-05",
-        "calibration_end_exclusive": "2018-04-03",
-        "test_start": "2018-04-03"
+      "ARG_1_liga-profesional": {
+        "train_end_exclusive": "2026-08-11",
+        "calibration_end_exclusive": "2026-10-05",
+        "test_start": "2026-10-05"
       },
-      "Belgium First Division A 2019/20": {
-        "train_end_exclusive": "2019-12-07",
-        "calibration_end_exclusive": "2020-02-01",
-        "test_start": "2020-02-01"
+      "Greek Super League 2024/25": {
+        "train_end_exclusive": "2025-01-24",
+        "calibration_end_exclusive": "2025-03-30",
+        "test_start": "2025-03-30"
       },
-      "Italian Serie A 2023/24": {
-        "train_end_exclusive": "2024-02-18",
-        "calibration_end_exclusive": "2024-04-15",
-        "test_start": "2024-04-15"
-      },
-      "Turkish S\u00fcper Lig 2020/21": {
-        "train_end_exclusive": "2021-02-04",
-        "calibration_end_exclusive": "2021-03-21",
-        "test_start": "2021-03-21"
-      },
-      "English Premier League 2011/12": {
-        "train_end_exclusive": "2012-02-11",
-        "calibration_end_exclusive": "2012-04-07",
-        "test_start": "2012-04-07"
-      },
-      "ENG_4_league-two": null,
-      "\u00d6sterr. Bundesliga 2021/22": {
-        "train_end_exclusive": "2022-02-20",
-        "calibration_end_exclusive": "2022-04-16",
-        "test_start": "2022-04-16"
-      },
-      "Portuguese Primeira Liga 2024/25": {
-        "train_end_exclusive": "2025-02-01",
-        "calibration_end_exclusive": "2025-03-29",
-        "test_start": "2025-03-29"
-      },
-      "Turkish 1. Lig 2019/20": {
-        "train_end_exclusive": "2020-02-07",
-        "calibration_end_exclusive": "2020-03-15",
-        "test_start": "2020-03-15"
-      },
-      "Deutsche 3. Liga 2016/17": {
-        "train_end_exclusive": "2017-02-25",
-        "calibration_end_exclusive": "2017-04-01",
-        "test_start": "2017-04-01"
-      },
-      "\u00d6sterr. 2. Liga 2025/26": {
-        "train_end_exclusive": "2025-11-09",
-        "calibration_end_exclusive": "2026-02-20",
-        "test_start": "2026-02-20"
-      },
-      "English League Two 2010/11": {
-        "train_end_exclusive": "2011-02-19",
-        "calibration_end_exclusive": "2011-03-30",
-        "test_start": "2011-03-30"
+      "Russia Premier League 2018/19": {
+        "train_end_exclusive": "2018-12-09",
+        "calibration_end_exclusive": "2019-04-13",
+        "test_start": "2019-04-13"
       },
       "Deutsche 3. Liga 2017/18": {
         "train_end_exclusive": "2018-02-10",
         "calibration_end_exclusive": "2018-03-25",
         "test_start": "2018-03-25"
       },
-      "Czech Republic First League 2020/21": {
-        "train_end_exclusive": "2021-02-20",
-        "calibration_end_exclusive": "2021-04-11",
-        "test_start": "2021-04-11"
+      "Primera Divisi\u00f3n de Espa\u00f1a 2023/24": {
+        "train_end_exclusive": "2024-02-03",
+        "calibration_end_exclusive": "2024-04-01",
+        "test_start": "2024-04-01"
       },
-      "TUR_1_super-lig": {
-        "train_end_exclusive": "2026-10-23",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
+      "Primera Divisi\u00f3n de Espa\u00f1a 2018/19": {
+        "train_end_exclusive": "2019-02-01",
+        "calibration_end_exclusive": "2019-03-29",
+        "test_start": "2019-03-29"
       },
-      "UEFA Champions League 2011/12": null,
-      "IND_1_super-league": {
-        "train_end_exclusive": "2026-11-07",
-        "calibration_end_exclusive": "2026-11-28",
-        "test_start": "2026-11-28"
-      },
-      "AUS_1_a-league": null,
-      "French Ligue 1 2019/20": {
-        "train_end_exclusive": "2020-01-24",
-        "calibration_end_exclusive": "2020-03-01",
-        "test_start": "2020-03-01"
-      },
-      "SCO_3_league-one": null,
-      "KOR_1_k-league-1": {
+      "BUL_1_efbet-liga": {
         "train_end_exclusive": "2026-10-11",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
+        "calibration_end_exclusive": "2026-11-20",
+        "test_start": "2026-11-20"
       },
-      "Segunda Divisi\u00f3n de Espa\u00f1a 2020/21": {
-        "train_end_exclusive": "2021-02-26",
-        "calibration_end_exclusive": "2021-04-12",
-        "test_start": "2021-04-12"
+      "KAZ_1_premier-league": {
+        "train_end_exclusive": "2026-09-12",
+        "calibration_end_exclusive": "2026-10-14",
+        "test_start": "2026-10-14"
       },
-      "Liga MX 2024/25": {
-        "train_end_exclusive": "2025-02-05",
-        "calibration_end_exclusive": "2025-03-30",
-        "test_start": "2025-03-30"
+      "\u00d6sterr. Bundesliga 2020/21": {
+        "train_end_exclusive": "2021-03-06",
+        "calibration_end_exclusive": "2021-04-24",
+        "test_start": "2021-04-24"
       },
-      "Hungarian Nemzeti Bajnoks\u00e1g I 2020/21": {
-        "train_end_exclusive": "2021-02-03",
-        "calibration_end_exclusive": "2021-04-03",
-        "test_start": "2021-04-03"
+      "Segunda Divisi\u00f3n de Espa\u00f1a 2015/16": {
+        "train_end_exclusive": "2016-02-14",
+        "calibration_end_exclusive": "2016-04-10",
+        "test_start": "2016-04-10"
       },
-      "China | Super League 2020": {
-        "train_end_exclusive": "2020-09-16",
-        "calibration_end_exclusive": "2020-10-24",
-        "test_start": "2020-10-24"
-      },
-      "USA_1_mls": {
-        "train_end_exclusive": "2026-09-10",
-        "calibration_end_exclusive": "2026-10-24",
-        "test_start": "2026-10-24"
-      },
-      "Copa Libertadores 2025": {
-        "train_end_exclusive": "2025-05-14",
-        "calibration_end_exclusive": "2025-09-16",
-        "test_start": "2025-09-16"
-      },
-      "MEX_2_liga-expansion": {
-        "train_end_exclusive": "2026-10-04",
-        "calibration_end_exclusive": "2026-10-31",
-        "test_start": "2026-10-31"
-      },
-      "Spain Primera Divisi\u00f3n 2024/25": {
-        "train_end_exclusive": "2025-02-02",
-        "calibration_end_exclusive": "2025-04-05",
-        "test_start": "2025-04-05"
-      },
-      "English Premier League 2010/11": {
-        "train_end_exclusive": "2011-02-06",
-        "calibration_end_exclusive": "2011-04-10",
-        "test_start": "2011-04-10"
-      },
-      "COL_1_primera-a": {
-        "train_end_exclusive": "2026-08-30",
-        "calibration_end_exclusive": "2026-10-17",
-        "test_start": "2026-10-17"
-      },
-      "NOR_1_eliteserien": {
-        "train_end_exclusive": "2026-10-30",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "French Ligue 1 2021/22": {
-        "train_end_exclusive": "2022-02-01",
-        "calibration_end_exclusive": "2022-03-20",
-        "test_start": "2022-03-20"
-      },
-      "Portuguese Primeira Liga 2026/27": {
-        "train_end_exclusive": "2026-11-08",
-        "calibration_end_exclusive": "2027-02-07",
-        "test_start": "2027-02-07"
-      },
-      "Deutsche Bundesliga 2024/25": {
-        "train_end_exclusive": "2025-02-02",
-        "calibration_end_exclusive": "2025-03-29",
-        "test_start": "2025-03-29"
+      "Turkish S\u00fcper Lig 2019/20": {
+        "train_end_exclusive": "2020-02-07",
+        "calibration_end_exclusive": "2020-06-13",
+        "test_start": "2020-06-13"
       },
       "ENG_2_championship": {
         "train_end_exclusive": "2024-03-07",
         "calibration_end_exclusive": "2025-03-13",
         "test_start": "2025-03-13"
       },
-      "French Ligue 1 2025/26": {
-        "train_end_exclusive": "2026-02-06",
-        "calibration_end_exclusive": "2026-03-22",
-        "test_start": "2026-03-22"
+      "FRA_2_ligue-2": {
+        "train_end_exclusive": "2026-10-19",
+        "calibration_end_exclusive": "2026-11-06",
+        "test_start": "2026-11-06"
       },
-      "Nigeria | Premier Football League 2011/2012": {
-        "train_end_exclusive": "2011-05-12",
-        "calibration_end_exclusive": "2011-06-26",
-        "test_start": "2011-06-26"
+      "\u00d6sterr. Erste Liga 2015/16": {
+        "train_end_exclusive": "2016-03-14",
+        "calibration_end_exclusive": "2016-04-25",
+        "test_start": "2016-04-25"
       },
-      "UEFA_1_champions-league": {
-        "train_end_exclusive": "2020-05-04",
-        "calibration_end_exclusive": "2023-09-19",
-        "test_start": "2023-09-19"
+      "Russia Premier League 2020/21": {
+        "train_end_exclusive": "2020-12-16",
+        "calibration_end_exclusive": "2021-04-04",
+        "test_start": "2021-04-04"
       },
-      "POR_CUP_taca-de-portugal": null,
-      "Primera Divisi\u00f3n de Espa\u00f1a 2018/19": {
-        "train_end_exclusive": "2019-02-01",
-        "calibration_end_exclusive": "2019-03-29",
-        "test_start": "2019-03-29"
+      "\u00d6sterr. Bundesliga 2015/16": {
+        "train_end_exclusive": "2016-02-13",
+        "calibration_end_exclusive": "2016-04-02",
+        "test_start": "2016-04-02"
       },
       "CHN_1_super-league": {
         "train_end_exclusive": "2026-07-17",
         "calibration_end_exclusive": "2026-08-23",
         "test_start": "2026-08-23"
       },
-      "Primera Divisi\u00f3n de Espa\u00f1a 2015/16": {
-        "train_end_exclusive": "2016-02-13",
-        "calibration_end_exclusive": "2016-04-03",
-        "test_start": "2016-04-03"
+      "Australia | A-League 2024/25": {
+        "train_end_exclusive": "2025-02-15",
+        "calibration_end_exclusive": "2025-04-06",
+        "test_start": "2025-04-06"
       },
-      "English Championship 2026/27": {
-        "train_end_exclusive": "2026-12-11",
-        "calibration_end_exclusive": "2027-02-27",
-        "test_start": "2027-02-27"
+      "\u00d6sterr. Bundesliga 2016/17": {
+        "train_end_exclusive": "2017-02-18",
+        "calibration_end_exclusive": "2017-04-15",
+        "test_start": "2017-04-15"
       },
-      "English League One 2018/19": {
-        "train_end_exclusive": "2019-02-16",
+      "Italian Serie A 2021/22": {
+        "train_end_exclusive": "2022-02-12",
+        "calibration_end_exclusive": "2022-04-10",
+        "test_start": "2022-04-10"
+      },
+      "Greek Super League 2025/26": {
+        "train_end_exclusive": "2025-12-06",
+        "calibration_end_exclusive": "2026-01-17",
+        "test_start": "2026-01-17"
+      },
+      "BOL_1_division-profesional": {
+        "train_end_exclusive": "2026-08-28",
+        "calibration_end_exclusive": "2026-10-26",
+        "test_start": "2026-10-26"
+      },
+      "USA_3_usl-league-two": null,
+      "ISL_1_besta-deild-karla": {
+        "train_end_exclusive": "2026-08-17",
+        "calibration_end_exclusive": "2026-09-14",
+        "test_start": "2026-09-14"
+      },
+      "Deutsche Bundesliga 2018/19": {
+        "train_end_exclusive": "2019-02-09",
+        "calibration_end_exclusive": "2019-03-29",
+        "test_start": "2019-03-29"
+      },
+      "UEFA_1_champions-league": {
+        "train_end_exclusive": "2020-05-04",
+        "calibration_end_exclusive": "2023-09-19",
+        "test_start": "2023-09-19"
+      },
+      "Swiss Super League 2014/15": {
+        "train_end_exclusive": "2015-02-25",
+        "calibration_end_exclusive": "2015-04-19",
+        "test_start": "2015-04-19"
+      },
+      "French Ligue 1 2026/27": {
+        "train_end_exclusive": "2026-12-13",
+        "calibration_end_exclusive": "2027-03-13",
+        "test_start": "2027-03-13"
+      },
+      "Liga MX 2024/25": {
+        "train_end_exclusive": "2025-02-05",
+        "calibration_end_exclusive": "2025-03-30",
+        "test_start": "2025-03-30"
+      },
+      "THA_1_thai-league-1": {
+        "train_end_exclusive": "2026-11-01",
+        "calibration_end_exclusive": "2026-11-22",
+        "test_start": "2026-11-22"
+      },
+      "\u00d6sterr. Bundesliga 2022/23": {
+        "train_end_exclusive": "2023-03-31",
+        "calibration_end_exclusive": "2023-05-05",
+        "test_start": "2023-05-05"
+      },
+      "SWE_1_allsvenskan": {
+        "train_end_exclusive": "2026-10-24",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "English Premier League 2020/21": {
+        "train_end_exclusive": "2021-02-22",
+        "calibration_end_exclusive": "2021-04-17",
+        "test_start": "2021-04-17"
+      },
+      "Deutsche 3. Liga 2020/21": {
+        "train_end_exclusive": "2021-02-19",
+        "calibration_end_exclusive": "2021-04-04",
+        "test_start": "2021-04-04"
+      },
+      "Italian Serie A 2024/25": {
+        "train_end_exclusive": "2025-02-06",
+        "calibration_end_exclusive": "2025-03-31",
+        "test_start": "2025-03-31"
+      },
+      "China | Super League 2020": {
+        "train_end_exclusive": "2020-09-16",
+        "calibration_end_exclusive": "2020-10-24",
+        "test_start": "2020-10-24"
+      },
+      "SCO_1_premiership": {
+        "train_end_exclusive": "2024-02-07",
+        "calibration_end_exclusive": "2025-02-15",
+        "test_start": "2025-02-15"
+      },
+      "WAL_3_cymru-south": null,
+      "\u00d6sterr. Erste Liga 2014/15": {
+        "train_end_exclusive": "2015-02-27",
+        "calibration_end_exclusive": "2015-04-20",
+        "test_start": "2015-04-20"
+      },
+      "CHI_1_primera-division": {
+        "train_end_exclusive": "2026-08-14",
+        "calibration_end_exclusive": "2026-10-02",
+        "test_start": "2026-10-02"
+      },
+      "Greek Super League 2019/20": {
+        "train_end_exclusive": "2020-02-02",
+        "calibration_end_exclusive": "2020-06-20",
+        "test_start": "2020-06-20"
+      },
+      "Nigeria Professional League 2021/2022": {
+        "train_end_exclusive": "2021-04-24",
+        "calibration_end_exclusive": "2021-06-08",
+        "test_start": "2021-06-08"
+      },
+      "English League Two 2011/12": {
+        "train_end_exclusive": "2012-02-11",
+        "calibration_end_exclusive": "2012-03-20",
+        "test_start": "2012-03-20"
+      },
+      "Netherlands Eredivisie 2018/19": {
+        "train_end_exclusive": "2019-02-08",
         "calibration_end_exclusive": "2019-03-30",
         "test_start": "2019-03-30"
       },
-      "Deutsche 2. Bundesliga 2013/14": {
-        "train_end_exclusive": "2014-02-07",
-        "calibration_end_exclusive": "2014-03-22",
-        "test_start": "2014-03-22"
+      "RSA_1_premiership": {
+        "train_end_exclusive": "2026-09-19",
+        "calibration_end_exclusive": "2026-11-24",
+        "test_start": "2026-11-24"
       },
-      "RUS_1_premier-liga": {
-        "train_end_exclusive": "2026-10-25",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
+      "\u00d6FB Cup 2019/20": null,
+      "Italian Serie B 2013/14": {
+        "train_end_exclusive": "2014-02-15",
+        "calibration_end_exclusive": "2014-04-12",
+        "test_start": "2014-04-12"
       },
-      "MEX_1_liga-mx": {
+      "Scottish Premiership 2025/26": {
+        "train_end_exclusive": "2025-12-13",
+        "calibration_end_exclusive": "2026-01-25",
+        "test_start": "2026-01-25"
+      },
+      "French Ligue 1 2025/26": {
+        "train_end_exclusive": "2026-02-06",
+        "calibration_end_exclusive": "2026-03-22",
+        "test_start": "2026-03-22"
+      },
+      "French Ligue 1 2018/19": {
+        "train_end_exclusive": "2019-02-08",
+        "calibration_end_exclusive": "2019-04-03",
+        "test_start": "2019-04-03"
+      },
+      "Primera Divisi\u00f3n de Espa\u00f1a 2014/15": {
+        "train_end_exclusive": "2015-02-14",
+        "calibration_end_exclusive": "2015-04-07",
+        "test_start": "2015-04-07"
+      },
+      "Algeria | Ligue 1 2024/25": {
+        "train_end_exclusive": "2025-01-30",
+        "calibration_end_exclusive": "2025-02-28",
+        "test_start": "2025-02-28"
+      },
+      "Major League Soccer 2025": {
+        "train_end_exclusive": "2025-07-06",
+        "calibration_end_exclusive": "2025-08-24",
+        "test_start": "2025-08-24"
+      },
+      "MEX_2_liga-expansion": {
+        "train_end_exclusive": "2026-10-04",
+        "calibration_end_exclusive": "2026-10-31",
+        "test_start": "2026-10-31"
+      },
+      "IRE_1_premier-division": {
+        "train_end_exclusive": "2026-09-04",
+        "calibration_end_exclusive": "2026-10-09",
+        "test_start": "2026-10-09"
+      },
+      "\u00d6sterr. Bundesliga 2023/24": {
+        "train_end_exclusive": "2024-03-10",
+        "calibration_end_exclusive": "2024-04-21",
+        "test_start": "2024-04-21"
+      },
+      "Argentina Primera Division 2025": {
+        "train_end_exclusive": "2025-03-20",
+        "calibration_end_exclusive": "2025-04-14",
+        "test_start": "2025-04-14"
+      },
+      "SCO_3_league-one": null,
+      "Brasileiro S\u00e9rie A 2019": {
+        "train_end_exclusive": "2019-09-30",
+        "calibration_end_exclusive": "2019-11-06",
+        "test_start": "2019-11-06"
+      },
+      "Egypt | Premiership 2024/25": {
+        "train_end_exclusive": "2025-02-28",
+        "calibration_end_exclusive": "2025-05-05",
+        "test_start": "2025-05-05"
+      },
+      "English Premier League 2017/18": {
+        "train_end_exclusive": "2018-01-22",
+        "calibration_end_exclusive": "2018-04-07",
+        "test_start": "2018-04-07"
+      },
+      "DEN_1_superliga": {
+        "train_end_exclusive": "2026-10-11",
+        "calibration_end_exclusive": "2026-11-06",
+        "test_start": "2026-11-06"
+      },
+      "\u00d6sterr. Erste Liga 2016/17": {
+        "train_end_exclusive": "2017-03-13",
+        "calibration_end_exclusive": "2017-04-21",
+        "test_start": "2017-04-21"
+      },
+      "Nigeria | Premier Football League 2016/2017": {
+        "train_end_exclusive": "2016-06-11",
+        "calibration_end_exclusive": "2016-07-26",
+        "test_start": "2016-07-26"
+      },
+      "Austria | Bundesliga 2025/26": {
+        "train_end_exclusive": "2026-03-13",
+        "calibration_end_exclusive": "2026-04-21",
+        "test_start": "2026-04-21"
+      },
+      "English Premier League 2021/22": {
+        "train_end_exclusive": "2022-02-15",
+        "calibration_end_exclusive": "2022-04-08",
+        "test_start": "2022-04-08"
+      },
+      "Deutsche Bundesliga 2022/23": {
+        "train_end_exclusive": "2023-02-17",
+        "calibration_end_exclusive": "2023-04-09",
+        "test_start": "2023-04-09"
+      },
+      "ESP_1_la-liga": {
         "train_end_exclusive": "2026-10-18",
-        "calibration_end_exclusive": "2026-11-09",
-        "test_start": "2026-11-09"
-      },
-      "ENG_3_league-one": {
-        "train_end_exclusive": "2026-10-24",
-        "calibration_end_exclusive": "2026-11-20",
-        "test_start": "2026-11-20"
-      },
-      "\u00d6sterr. 2. Liga 2018/19": {
-        "train_end_exclusive": "2019-03-03",
-        "calibration_end_exclusive": "2019-04-19",
-        "test_start": "2019-04-19"
-      },
-      "Nigeria | Premier Football League 2015/2016": {
-        "train_end_exclusive": "2015-06-24",
-        "calibration_end_exclusive": "2015-08-17",
-        "test_start": "2015-08-17"
-      },
-      "Segunda Divisi\u00f3n de Espa\u00f1a 2019/20": {
-        "train_end_exclusive": "2020-02-01",
-        "calibration_end_exclusive": "2020-06-19",
-        "test_start": "2020-06-19"
-      },
-      "Primera Divisi\u00f3n de Espa\u00f1a 2019/20": {
-        "train_end_exclusive": "2020-02-15",
-        "calibration_end_exclusive": "2020-06-22",
-        "test_start": "2020-06-22"
-      },
-      "English League One 2024/25": {
-        "train_end_exclusive": "2025-01-28",
-        "calibration_end_exclusive": "2025-03-18",
-        "test_start": "2025-03-18"
-      },
-      "\u00d6sterr. Bundesliga 2025/26": {
-        "train_end_exclusive": "2025-11-02",
-        "calibration_end_exclusive": "2025-12-06",
-        "test_start": "2025-12-06"
-      },
-      "Primera Divisi\u00f3n de Espa\u00f1a 2020/21": {
-        "train_end_exclusive": "2021-02-19",
-        "calibration_end_exclusive": "2021-04-09",
-        "test_start": "2021-04-09"
-      },
-      "English Premier League 2016/17": {
-        "train_end_exclusive": "2017-02-13",
-        "calibration_end_exclusive": "2017-04-17",
-        "test_start": "2017-04-17"
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
       },
       "\u00d6sterr. Erste Liga 2017/18": {
         "train_end_exclusive": "2018-03-09",
         "calibration_end_exclusive": "2018-04-13",
         "test_start": "2018-04-13"
       },
-      "Italian Serie B 2025/26": {
-        "train_end_exclusive": "2025-12-12",
+      "DFB Pokal 2018/19": null,
+      "Turkish S\u00fcper Lig 2018/19": {
+        "train_end_exclusive": "2019-02-10",
+        "calibration_end_exclusive": "2019-04-13",
+        "test_start": "2019-04-13"
+      },
+      "Nigeria | Premier Football League 2017/2018": {
+        "train_end_exclusive": "2017-04-11",
+        "calibration_end_exclusive": "2017-05-13",
+        "test_start": "2017-05-13"
+      },
+      "\u00d6sterr. 2. Liga 2018/19": {
+        "train_end_exclusive": "2019-03-03",
+        "calibration_end_exclusive": "2019-04-19",
+        "test_start": "2019-04-19"
+      },
+      "WAL_2_cymru-north": null,
+      "Hungarian Nemzeti Bajnoks\u00e1g I 2020/21": {
+        "train_end_exclusive": "2021-02-03",
+        "calibration_end_exclusive": "2021-04-03",
+        "test_start": "2021-04-03"
+      },
+      "Liga MX 2018/19": {
+        "train_end_exclusive": "2019-02-03",
+        "calibration_end_exclusive": "2019-04-05",
+        "test_start": "2019-04-05"
+      },
+      "Italy": {
+        "train_end_exclusive": "2018-02-05",
+        "calibration_end_exclusive": "2018-04-03",
+        "test_start": "2018-04-03"
+      },
+      "Portuguese Primeira Liga 2019/20": {
+        "train_end_exclusive": "2020-02-28",
+        "calibration_end_exclusive": "2020-06-23",
+        "test_start": "2020-06-23"
+      },
+      "Deutsche 2. Bundesliga 2012/13": {
+        "train_end_exclusive": "2013-02-08",
+        "calibration_end_exclusive": "2013-03-30",
+        "test_start": "2013-03-30"
+      },
+      "UEFA_1_conference-league": {
+        "train_end_exclusive": "2023-09-20",
+        "calibration_end_exclusive": "2024-05-08",
+        "test_start": "2024-05-08"
+      },
+      "IDN_1_liga-1": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "WAL_1_cymru-premier": null,
+      "English Premier League 2025/26": {
+        "train_end_exclusive": "2026-02-07",
+        "calibration_end_exclusive": "2026-04-12",
+        "test_start": "2026-04-12"
+      },
+      "Primera Divisi\u00f3n de Espa\u00f1a 2012/13": {
+        "train_end_exclusive": "2013-02-15",
+        "calibration_end_exclusive": "2013-04-12",
+        "test_start": "2013-04-12"
+      },
+      "Swiss Super League 2018/19": {
+        "train_end_exclusive": "2019-02-23",
+        "calibration_end_exclusive": "2019-04-13",
+        "test_start": "2019-04-13"
+      },
+      "English Premier League 2011/12": {
+        "train_end_exclusive": "2012-02-11",
+        "calibration_end_exclusive": "2012-04-07",
+        "test_start": "2012-04-07"
+      },
+      "POR_1_primeira-liga": {
+        "train_end_exclusive": "2023-08-26",
+        "calibration_end_exclusive": "2025-03-01",
+        "test_start": "2025-03-01"
+      },
+      "Scottish Premiership 2019/20": {
+        "train_end_exclusive": "2020-01-25",
+        "calibration_end_exclusive": "2020-03-03",
+        "test_start": "2020-03-03"
+      },
+      "Italian Serie A 2025/26": {
+        "train_end_exclusive": "2026-02-08",
+        "calibration_end_exclusive": "2026-04-04",
+        "test_start": "2026-04-04"
+      },
+      "POL_1_ekstraklasa": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-22",
+        "test_start": "2026-11-22"
+      },
+      "\u00d6sterr. Bundesliga 2021/22": {
+        "train_end_exclusive": "2022-02-20",
+        "calibration_end_exclusive": "2022-04-16",
+        "test_start": "2022-04-16"
+      },
+      "POR_2_liga-portugal-2": {
+        "train_end_exclusive": "2026-10-26",
+        "calibration_end_exclusive": "2026-11-22",
+        "test_start": "2026-11-22"
+      },
+      "NED_1_eredivisie": {
+        "train_end_exclusive": "2023-10-08",
+        "calibration_end_exclusive": "2025-04-04",
+        "test_start": "2025-04-04"
+      },
+      "English Premier League 2019/20": {
+        "train_end_exclusive": "2019-12-22",
+        "calibration_end_exclusive": "2020-02-17",
+        "test_start": "2020-02-17"
+      },
+      "Nigeria | Premier Football League 2015/2016": {
+        "train_end_exclusive": "2015-06-24",
+        "calibration_end_exclusive": "2015-08-17",
+        "test_start": "2015-08-17"
+      },
+      "Deutsche Bundesliga 2021/22": {
+        "train_end_exclusive": "2022-02-04",
+        "calibration_end_exclusive": "2022-03-20",
+        "test_start": "2022-03-20"
+      },
+      "Deutsche 2. Bundesliga 2014/15": {
+        "train_end_exclusive": "2015-02-08",
+        "calibration_end_exclusive": "2015-03-23",
+        "test_start": "2015-03-23"
+      },
+      "Deutsche Bundesliga 2010/11": {
+        "train_end_exclusive": "2011-01-30",
+        "calibration_end_exclusive": "2011-03-18",
+        "test_start": "2011-03-18"
+      },
+      "China | Super League 2025": {
+        "train_end_exclusive": "2025-08-08",
+        "calibration_end_exclusive": "2025-09-20",
+        "test_start": "2025-09-20"
+      },
+      "Netherlands Eredivisie 2023/24": {
+        "train_end_exclusive": "2024-02-02",
+        "calibration_end_exclusive": "2024-03-16",
+        "test_start": "2024-03-16"
+      },
+      "UEFA_1_europa-league": {
+        "train_end_exclusive": "2023-05-02",
+        "calibration_end_exclusive": "2024-05-08",
+        "test_start": "2024-05-08"
+      },
+      "\u00d6FB Cup 2020/21": null,
+      "Primera Divisi\u00f3n de Espa\u00f1a 2017/18": {
+        "train_end_exclusive": "2018-02-10",
+        "calibration_end_exclusive": "2018-04-02",
+        "test_start": "2018-04-02"
+      },
+      "POL_3_division-2": {
+        "train_end_exclusive": "2026-11-06",
+        "calibration_end_exclusive": "2026-11-22",
+        "test_start": "2026-11-22"
+      },
+      "Deutsche Bundesliga 2011/12": {
+        "train_end_exclusive": "2012-02-03",
+        "calibration_end_exclusive": "2012-03-18",
+        "test_start": "2012-03-18"
+      },
+      "Swiss Super League 2020/21": {
+        "train_end_exclusive": "2021-02-20",
+        "calibration_end_exclusive": "2021-04-10",
+        "test_start": "2021-04-10"
+      },
+      "Deutsche 2. Bundesliga 2016/17": {
+        "train_end_exclusive": "2017-02-06",
+        "calibration_end_exclusive": "2017-03-31",
+        "test_start": "2017-03-31"
+      },
+      "UEFA Champions League 2024/25": {
+        "train_end_exclusive": "2025-02-19",
+        "calibration_end_exclusive": "2025-04-15",
+        "test_start": "2025-04-15"
+      },
+      "\u00d6sterr. Erste Liga 2012/13": {
+        "train_end_exclusive": "2013-03-29",
+        "calibration_end_exclusive": "2013-04-26",
+        "test_start": "2013-04-26"
+      },
+      "ENG_7_northern-premier-league": null,
+      "Italian Serie B 2019/20": {
+        "train_end_exclusive": "2020-02-02",
+        "calibration_end_exclusive": "2020-06-17",
+        "test_start": "2020-06-17"
+      },
+      "ARG_2_primera-nacional": {
+        "train_end_exclusive": "2026-08-21",
+        "calibration_end_exclusive": "2026-09-28",
+        "test_start": "2026-09-28"
+      },
+      "Turkish S\u00fcper Lig 2025/26": {
+        "train_end_exclusive": "2025-11-22",
+        "calibration_end_exclusive": "2026-01-25",
+        "test_start": "2026-01-25"
+      },
+      "Primera Divisi\u00f3n de Espa\u00f1a 2013/14": {
+        "train_end_exclusive": "2014-02-14",
+        "calibration_end_exclusive": "2014-03-31",
+        "test_start": "2014-03-31"
+      },
+      "Argentina Primera Division 2019/20": {
+        "train_end_exclusive": "2019-12-06",
+        "calibration_end_exclusive": "2020-02-10",
+        "test_start": "2020-02-10"
+      },
+      "\u00d6sterr. 2. Liga 2025/26": {
+        "train_end_exclusive": "2025-11-09",
+        "calibration_end_exclusive": "2026-02-20",
+        "test_start": "2026-02-20"
+      },
+      "Segunda Divisi\u00f3n de Espa\u00f1a 2013/14": {
+        "train_end_exclusive": "2014-02-08",
+        "calibration_end_exclusive": "2014-04-06",
+        "test_start": "2014-04-06"
+      },
+      "English Championship 2026/27": {
+        "train_end_exclusive": "2026-12-11",
+        "calibration_end_exclusive": "2027-02-27",
+        "test_start": "2027-02-27"
+      },
+      "ESP_2_segunda-division": {
+        "train_end_exclusive": "2025-03-05",
+        "calibration_end_exclusive": "2025-10-04",
+        "test_start": "2025-10-04"
+      },
+      "BEL_U21_pro-league": null,
+      "BRA_2_serie-b": {
+        "train_end_exclusive": "2026-08-24",
+        "calibration_end_exclusive": "2026-10-03",
+        "test_start": "2026-10-03"
+      },
+      "France": {
+        "train_end_exclusive": "2018-02-02",
+        "calibration_end_exclusive": "2018-03-18",
+        "test_start": "2018-03-18"
+      },
+      "\u00d6sterr. Erste Liga 2013/14": {
+        "train_end_exclusive": "2014-03-14",
+        "calibration_end_exclusive": "2014-04-21",
+        "test_start": "2014-04-21"
+      },
+      "\u00d6sterr. Bundesliga 2011/12": {
+        "train_end_exclusive": "2012-02-25",
+        "calibration_end_exclusive": "2012-03-31",
+        "test_start": "2012-03-31"
+      },
+      "\u00d6sterr. Erste Liga 2010/11": {
+        "train_end_exclusive": "2011-03-04",
+        "calibration_end_exclusive": "2011-04-15",
+        "test_start": "2011-04-15"
+      },
+      "Nigeria Professional League 2023/2024": {
+        "train_end_exclusive": "2023-06-16",
+        "calibration_end_exclusive": "2023-11-12",
+        "test_start": "2023-11-12"
+      },
+      "Deutsche Bundesliga 2016/17": {
+        "train_end_exclusive": "2017-02-11",
+        "calibration_end_exclusive": "2017-04-02",
+        "test_start": "2017-04-02"
+      },
+      "Deutsche 2. Bundesliga 2020/21": {
+        "train_end_exclusive": "2021-02-20",
+        "calibration_end_exclusive": "2021-04-09",
+        "test_start": "2021-04-09"
+      },
+      "English Championship 2022/23": {
+        "train_end_exclusive": "2023-02-03",
+        "calibration_end_exclusive": "2023-03-31",
+        "test_start": "2023-03-31"
+      },
+      "Italian Serie A 2023/24": {
+        "train_end_exclusive": "2024-02-18",
+        "calibration_end_exclusive": "2024-04-15",
+        "test_start": "2024-04-15"
+      },
+      "Portuguese Primeira Liga 2018/19": {
+        "train_end_exclusive": "2019-02-11",
+        "calibration_end_exclusive": "2019-04-05",
+        "test_start": "2019-04-05"
+      },
+      "Turkish S\u00fcper Lig 2024/25": {
+        "train_end_exclusive": "2025-02-08",
+        "calibration_end_exclusive": "2025-04-11",
+        "test_start": "2025-04-11"
+      },
+      "Scottish Premiership 2024/25": {
+        "train_end_exclusive": "2025-01-14",
+        "calibration_end_exclusive": "2025-03-15",
+        "test_start": "2025-03-15"
+      },
+      "French Ligue 2 2017/18": {
+        "train_end_exclusive": "2018-01-29",
+        "calibration_end_exclusive": "2018-03-16",
+        "test_start": "2018-03-16"
+      },
+      "Germany | Bundesliga 2025/26": {
+        "train_end_exclusive": "2026-02-01",
+        "calibration_end_exclusive": "2026-03-20",
+        "test_start": "2026-03-20"
+      },
+      "Deutsche 2. Bundesliga 2013/14": {
+        "train_end_exclusive": "2014-02-07",
+        "calibration_end_exclusive": "2014-03-22",
+        "test_start": "2014-03-22"
+      },
+      "English League One 2018/19": {
+        "train_end_exclusive": "2019-02-16",
+        "calibration_end_exclusive": "2019-03-30",
+        "test_start": "2019-03-30"
+      },
+      "English Championship 2010/11": {
+        "train_end_exclusive": "2011-02-04",
+        "calibration_end_exclusive": "2011-03-15",
+        "test_start": "2011-03-15"
+      },
+      "Japan | J1 League 2020": {
+        "train_end_exclusive": "2020-10-14",
+        "calibration_end_exclusive": "2020-11-18",
+        "test_start": "2020-11-18"
+      },
+      "\u00d6sterr. 2. Liga 2024/25": {
+        "train_end_exclusive": "2025-02-22",
+        "calibration_end_exclusive": "2025-04-13",
+        "test_start": "2025-04-13"
+      },
+      "English Championship 2019/20": {
+        "train_end_exclusive": "2019-12-10",
+        "calibration_end_exclusive": "2020-01-31",
+        "test_start": "2020-01-31"
+      },
+      "Nigeria | Premier Football League 2014/2015": {
+        "train_end_exclusive": "2014-08-15",
+        "calibration_end_exclusive": "2014-09-27",
+        "test_start": "2014-09-27"
+      },
+      "Italian Serie B 2024/25": {
+        "train_end_exclusive": "2025-02-01",
+        "calibration_end_exclusive": "2025-03-29",
+        "test_start": "2025-03-29"
+      },
+      "Deutsche Bundesliga 2015/16": {
+        "train_end_exclusive": "2016-02-06",
+        "calibration_end_exclusive": "2016-03-19",
+        "test_start": "2016-03-19"
+      },
+      "\u00d6sterr. 2. Liga 2019/20": {
+        "train_end_exclusive": "2019-11-03",
+        "calibration_end_exclusive": "2020-03-08",
+        "test_start": "2020-03-08"
+      },
+      "JPN_1_j1-league": {
+        "train_end_exclusive": "2026-08-15",
+        "calibration_end_exclusive": "2026-10-17",
+        "test_start": "2026-10-17"
+      },
+      "Deutsche 3. Liga 2016/17": {
+        "train_end_exclusive": "2017-02-25",
+        "calibration_end_exclusive": "2017-04-01",
+        "test_start": "2017-04-01"
+      },
+      "English Premier League 2013/14": {
+        "train_end_exclusive": "2014-02-03",
+        "calibration_end_exclusive": "2014-04-05",
+        "test_start": "2014-04-05"
+      },
+      "Belgium First Division A 2019/20": {
+        "train_end_exclusive": "2019-12-07",
+        "calibration_end_exclusive": "2020-02-01",
+        "test_start": "2020-02-01"
+      },
+      "English League Two 2013/14": {
+        "train_end_exclusive": "2014-02-11",
+        "calibration_end_exclusive": "2014-03-19",
+        "test_start": "2014-03-19"
+      },
+      "Segunda Divisi\u00f3n de Espa\u00f1a 2016/17": {
+        "train_end_exclusive": "2017-02-24",
+        "calibration_end_exclusive": "2017-04-21",
+        "test_start": "2017-04-21"
+      },
+      "ITA_2_serie-b": {
+        "train_end_exclusive": "2018-09-17",
+        "calibration_end_exclusive": "2024-03-02",
+        "test_start": "2024-03-02"
+      },
+      "Deutsche Bundesliga 2017/18": {
+        "train_end_exclusive": "2018-02-04",
+        "calibration_end_exclusive": "2018-03-17",
+        "test_start": "2018-03-17"
+      },
+      "USA_1_mls": {
+        "train_end_exclusive": "2026-09-10",
+        "calibration_end_exclusive": "2026-10-24",
+        "test_start": "2026-10-24"
+      },
+      "English Championship 2012/13": {
+        "train_end_exclusive": "2013-01-26",
+        "calibration_end_exclusive": "2013-03-12",
+        "test_start": "2013-03-12"
+      },
+      "French Ligue 2 2020/21": {
+        "train_end_exclusive": "2021-02-05",
+        "calibration_end_exclusive": "2021-04-10",
+        "test_start": "2021-04-10"
+      },
+      "UEFA Champions League 2019/20": null,
+      "Spain Primera Divisi\u00f3n 2024/25": {
+        "train_end_exclusive": "2025-02-02",
+        "calibration_end_exclusive": "2025-04-05",
+        "test_start": "2025-04-05"
+      },
+      "Greek Super League 2020/21": {
+        "train_end_exclusive": "2021-01-31",
+        "calibration_end_exclusive": "2021-03-20",
+        "test_start": "2021-03-20"
+      },
+      "English Premier League 2010/11": {
+        "train_end_exclusive": "2011-02-06",
+        "calibration_end_exclusive": "2011-04-10",
+        "test_start": "2011-04-10"
+      },
+      "Liga MX 2019/20": {
+        "train_end_exclusive": "2020-01-24",
+        "calibration_end_exclusive": "2020-03-14",
+        "test_start": "2020-03-14"
+      },
+      "English League Two 2020/21": {
+        "train_end_exclusive": "2021-02-17",
+        "calibration_end_exclusive": "2021-03-30",
+        "test_start": "2021-03-30"
+      },
+      "ROU_1_liga-1": {
+        "train_end_exclusive": "2026-10-24",
+        "calibration_end_exclusive": "2026-11-20",
+        "test_start": "2026-11-20"
+      },
+      "Spain Segunda Divisi\u00f3n 2025/26": {
+        "train_end_exclusive": "2025-11-17",
+        "calibration_end_exclusive": "2026-02-01",
+        "test_start": "2026-02-01"
+      },
+      "Italian Serie A 2016/17": {
+        "train_end_exclusive": "2017-02-07",
+        "calibration_end_exclusive": "2017-04-01",
+        "test_start": "2017-04-01"
+      },
+      "Italian Serie B 2017/18": {
+        "train_end_exclusive": "2018-02-16",
+        "calibration_end_exclusive": "2018-04-08",
+        "test_start": "2018-04-08"
+      },
+      "French Ligue 2 2025/26": {
+        "train_end_exclusive": "2025-11-24",
+        "calibration_end_exclusive": "2026-02-13",
+        "test_start": "2026-02-13"
+      },
+      "Morocco | Botola Pro 1 2024/25": {
+        "train_end_exclusive": "2024-12-25",
+        "calibration_end_exclusive": "2025-02-09",
+        "test_start": "2025-02-09"
+      },
+      "Brasileiro S\u00e9rie A 2026": {
+        "train_end_exclusive": "2026-08-09",
+        "calibration_end_exclusive": "2026-09-16",
+        "test_start": "2026-09-16"
+      },
+      "French Ligue 1 2020/21": {
+        "train_end_exclusive": "2021-01-30",
+        "calibration_end_exclusive": "2021-03-20",
+        "test_start": "2021-03-20"
+      },
+      "\u00d6sterr. Bundesliga 2013/14": {
+        "train_end_exclusive": "2014-02-02",
+        "calibration_end_exclusive": "2014-03-25",
+        "test_start": "2014-03-25"
+      },
+      "FIN_1_veikkausliiga": {
+        "train_end_exclusive": "2026-09-13",
+        "calibration_end_exclusive": "2026-10-17",
+        "test_start": "2026-10-17"
+      },
+      "Swiss Challenge League 2019/20": {
+        "train_end_exclusive": "2020-01-26",
+        "calibration_end_exclusive": "2020-06-27",
+        "test_start": "2020-06-27"
+      },
+      "Primera Divisi\u00f3n de Espa\u00f1a 2019/20": {
+        "train_end_exclusive": "2020-02-15",
+        "calibration_end_exclusive": "2020-06-22",
+        "test_start": "2020-06-22"
+      },
+      "English League One 2012/13": {
+        "train_end_exclusive": "2013-02-02",
+        "calibration_end_exclusive": "2013-03-12",
+        "test_start": "2013-03-12"
+      },
+      "Brasileiro S\u00e9rie B 2025": {
+        "train_end_exclusive": "2025-06-07",
+        "calibration_end_exclusive": "2025-08-29",
+        "test_start": "2025-08-29"
+      },
+      "UEFA Champions League 2012/13": null,
+      "Czech Republic First League 2018/19": {
+        "train_end_exclusive": "2019-02-08",
+        "calibration_end_exclusive": "2019-04-05",
+        "test_start": "2019-04-05"
+      },
+      "POL_2_division-1": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-22",
+        "test_start": "2026-11-22"
+      },
+      "ESP_CUP_copa-del-rey": null,
+      "MEX_1_liga-mx": {
+        "train_end_exclusive": "2026-10-18",
+        "calibration_end_exclusive": "2026-11-09",
+        "test_start": "2026-11-09"
+      },
+      "English Premier League 2014/15": {
+        "train_end_exclusive": "2015-02-08",
+        "calibration_end_exclusive": "2015-04-11",
+        "test_start": "2015-04-11"
+      },
+      "ENG_U21_professional-development-league": {
+        "train_end_exclusive": "2026-10-18",
+        "calibration_end_exclusive": "2026-11-10",
+        "test_start": "2026-11-10"
+      },
+      "Belgium First Division A 2025/26": {
+        "train_end_exclusive": "2025-11-08",
+        "calibration_end_exclusive": "2025-12-19",
+        "test_start": "2025-12-19"
+      },
+      "Italian Serie A 2015/16": {
+        "train_end_exclusive": "2016-02-12",
+        "calibration_end_exclusive": "2016-04-03",
+        "test_start": "2016-04-03"
+      },
+      "ITA_1_serie-a": {
+        "train_end_exclusive": "2026-10-27",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "UEFA Champions League 2015/16": null,
+      "Germany": {
+        "train_end_exclusive": "2018-02-04",
+        "calibration_end_exclusive": "2018-03-17",
+        "test_start": "2018-03-17"
+      },
+      "ENG_CUP_efl-cup": null,
+      "Deutsche 2. Bundesliga 2017/18": {
+        "train_end_exclusive": "2018-01-25",
+        "calibration_end_exclusive": "2018-03-10",
+        "test_start": "2018-03-10"
+      },
+      "England | Premier League 2025/26": {
+        "train_end_exclusive": "2026-02-07",
+        "calibration_end_exclusive": "2026-04-12",
+        "test_start": "2026-04-12"
+      },
+      "English Championship 2025/26": {
+        "train_end_exclusive": "2026-02-09",
+        "calibration_end_exclusive": "2026-03-18",
+        "test_start": "2026-03-18"
+      },
+      "SAU_1_pro-league": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-10-30",
+        "test_start": "2026-10-30"
+      },
+      "English Premier League 2022/23": {
+        "train_end_exclusive": "2023-02-25",
+        "calibration_end_exclusive": "2023-04-22",
+        "test_start": "2023-04-22"
+      },
+      "Italian Serie A 2017/18": {
+        "train_end_exclusive": "2018-02-05",
+        "calibration_end_exclusive": "2018-04-03",
+        "test_start": "2018-04-03"
+      },
+      "TUR_1_super-lig": {
+        "train_end_exclusive": "2026-10-23",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "\u00d6sterr. Bundesliga 2019/20": {
+        "train_end_exclusive": "2019-12-14",
+        "calibration_end_exclusive": "2020-06-07",
+        "test_start": "2020-06-07"
+      },
+      "Netherlands Eredivisie 2026/27": {
+        "train_end_exclusive": "2026-12-12",
+        "calibration_end_exclusive": "2027-01-30",
+        "test_start": "2027-01-30"
+      },
+      "ENG_3_league-one": {
+        "train_end_exclusive": "2026-10-24",
+        "calibration_end_exclusive": "2026-11-20",
+        "test_start": "2026-11-20"
+      },
+      "English League One 2024/25": {
+        "train_end_exclusive": "2025-01-28",
+        "calibration_end_exclusive": "2025-03-18",
+        "test_start": "2025-03-18"
+      },
+      "SVN_1_prva-liga": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "Segunda Divisi\u00f3n de Espa\u00f1a 2017/18": {
+        "train_end_exclusive": "2018-02-02",
+        "calibration_end_exclusive": "2018-04-06",
+        "test_start": "2018-04-06"
+      },
+      "Netherlands Eredivisie 2020/21": {
+        "train_end_exclusive": "2021-02-06",
+        "calibration_end_exclusive": "2021-03-20",
+        "test_start": "2021-03-20"
+      },
+      "Primera Divisi\u00f3n de Espa\u00f1a 2015/16": {
+        "train_end_exclusive": "2016-02-13",
+        "calibration_end_exclusive": "2016-04-03",
+        "test_start": "2016-04-03"
+      },
+      "POR_CUP_taca-de-portugal": null,
+      "ITA_CUP_coppa-italia": null,
+      "Belgium First Division A 2018/19": {
+        "train_end_exclusive": "2019-01-25",
+        "calibration_end_exclusive": "2019-03-31",
+        "test_start": "2019-03-31"
+      },
+      "English League Two 2014/15": {
+        "train_end_exclusive": "2015-02-07",
+        "calibration_end_exclusive": "2015-03-18",
+        "test_start": "2015-03-18"
+      },
+      "Italian Serie B 2014/15": {
+        "train_end_exclusive": "2015-02-16",
+        "calibration_end_exclusive": "2015-04-14",
+        "test_start": "2015-04-14"
+      },
+      "\u00d6FB Cup 2018/19": null,
+      "UEFA Champions League 2017/18": null,
+      "DFB Pokal 2019/20": null,
+      "SCO_4_league-two": null,
+      "Netherlands Eredivisie 2024/25": {
+        "train_end_exclusive": "2025-02-01",
+        "calibration_end_exclusive": "2025-04-01",
+        "test_start": "2025-04-01"
+      },
+      "NOR_1_eliteserien": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "IRE_2_first-division": {
+        "train_end_exclusive": "2026-09-04",
+        "calibration_end_exclusive": "2026-09-26",
+        "test_start": "2026-09-26"
+      },
+      "ENG_U21_premier-league-2": {
+        "train_end_exclusive": "2026-10-19",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "MKD_1_1-mfl": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "Greek Super League 2018/19": {
+        "train_end_exclusive": "2019-01-27",
+        "calibration_end_exclusive": "2019-03-04",
+        "test_start": "2019-03-04"
+      },
+      "Portuguese Primeira Liga 2023/24": {
+        "train_end_exclusive": "2024-02-10",
+        "calibration_end_exclusive": "2024-04-01",
+        "test_start": "2024-04-01"
+      },
+      "HKG_1_premier-league": null,
+      "French Ligue 1 2023/24": {
+        "train_end_exclusive": "2024-02-04",
+        "calibration_end_exclusive": "2024-03-31",
+        "test_start": "2024-03-31"
+      },
+      "English League One 2013/14": {
+        "train_end_exclusive": "2014-02-04",
+        "calibration_end_exclusive": "2014-03-17",
+        "test_start": "2014-03-17"
+      },
+      "Italian Serie A 2022/23": {
+        "train_end_exclusive": "2023-02-25",
+        "calibration_end_exclusive": "2023-04-22",
+        "test_start": "2023-04-22"
+      },
+      "Italian Serie B 2018/19": {
+        "train_end_exclusive": "2019-02-16",
+        "calibration_end_exclusive": "2019-04-06",
+        "test_start": "2019-04-06"
+      },
+      "Scottish Premiership 2018/19": {
+        "train_end_exclusive": "2018-12-29",
+        "calibration_end_exclusive": "2019-02-27",
+        "test_start": "2019-02-27"
+      },
+      "Primera Divisi\u00f3n de Espa\u00f1a 2016/17": {
+        "train_end_exclusive": "2017-02-22",
+        "calibration_end_exclusive": "2017-04-08",
+        "test_start": "2017-04-08"
+      },
+      "English League Two 2015/16": {
+        "train_end_exclusive": "2016-01-30",
+        "calibration_end_exclusive": "2016-03-16",
+        "test_start": "2016-03-16"
+      },
+      "China | Super League 2019": {
+        "train_end_exclusive": "2019-07-13",
+        "calibration_end_exclusive": "2019-09-15",
+        "test_start": "2019-09-15"
+      },
+      "Deutsche Bundesliga 2014/15": {
+        "train_end_exclusive": "2015-02-08",
+        "calibration_end_exclusive": "2015-03-22",
+        "test_start": "2015-03-22"
+      },
+      "Netherlands Eredivisie 2021/22": {
+        "train_end_exclusive": "2022-01-23",
+        "calibration_end_exclusive": "2022-03-20",
+        "test_start": "2022-03-20"
+      },
+      "Deutsche Bundesliga 2025/26": {
+        "train_end_exclusive": "2026-02-01",
+        "calibration_end_exclusive": "2026-03-20",
+        "test_start": "2026-03-20"
+      },
+      "Italian Serie A 2013/14": {
+        "train_end_exclusive": "2014-02-15",
+        "calibration_end_exclusive": "2014-03-31",
+        "test_start": "2014-03-31"
+      },
+      "\u00d6sterr. Erste Liga 2011/12": {
+        "train_end_exclusive": "2012-03-09",
+        "calibration_end_exclusive": "2012-04-14",
+        "test_start": "2012-04-14"
+      },
+      "IND_1_super-league": {
+        "train_end_exclusive": "2026-11-07",
+        "calibration_end_exclusive": "2026-11-28",
+        "test_start": "2026-11-28"
+      },
+      "World_Cup": null,
+      "ISR_1_premier-league": {
+        "train_end_exclusive": "2026-10-25",
+        "calibration_end_exclusive": "2026-11-27",
+        "test_start": "2026-11-27"
+      },
+      "French Ligue 2 2019/20": {
+        "train_end_exclusive": "2020-01-18",
+        "calibration_end_exclusive": "2020-02-29",
+        "test_start": "2020-02-29"
+      },
+      "BRA_1_serie-a": {
+        "train_end_exclusive": "2026-09-06",
+        "calibration_end_exclusive": "2026-10-25",
+        "test_start": "2026-10-25"
+      },
+      "Deutsche 3. Liga 2018/19": {
+        "train_end_exclusive": "2019-02-09",
+        "calibration_end_exclusive": "2019-03-23",
+        "test_start": "2019-03-23"
+      },
+      "AUT_CUP_ofb-cup": null,
+      "Nigeria | Premier Football League 2010/2011": {
+        "train_end_exclusive": "2010-07-09",
+        "calibration_end_exclusive": "2010-11-02",
+        "test_start": "2010-11-02"
+      },
+      "English League Two 2018/19": {
+        "train_end_exclusive": "2019-02-05",
+        "calibration_end_exclusive": "2019-03-16",
+        "test_start": "2019-03-16"
+      },
+      "CYP_1_first-division": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-27",
+        "test_start": "2026-11-27"
+      },
+      "Nigeria | Premier Football League 2013/2014": {
+        "train_end_exclusive": "2013-06-08",
+        "calibration_end_exclusive": "2013-09-28",
+        "test_start": "2013-09-28"
+      },
+      "French Ligue 1 2016/17": {
+        "train_end_exclusive": "2017-02-08",
+        "calibration_end_exclusive": "2017-04-01",
+        "test_start": "2017-04-01"
+      },
+      "CZE_1_chance-liga": {
+        "train_end_exclusive": "2026-10-31",
+        "calibration_end_exclusive": "2026-11-27",
+        "test_start": "2026-11-27"
+      },
+      "Italian Serie A 2026/27": {
+        "train_end_exclusive": "2026-11-23",
+        "calibration_end_exclusive": "2027-02-21",
+        "test_start": "2027-02-21"
+      },
+      "Italian Serie B 2015/16": {
+        "train_end_exclusive": "2016-02-21",
+        "calibration_end_exclusive": "2016-04-16",
+        "test_start": "2016-04-16"
+      },
+      "Scottish Premiership 2020/21": {
+        "train_end_exclusive": "2021-01-02",
+        "calibration_end_exclusive": "2021-02-07",
+        "test_start": "2021-02-07"
+      },
+      "SCO_2_championship": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "GRE_2_super-league-2": {
+        "train_end_exclusive": "2026-11-01",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "European_Championship": null,
+      "Deutsche 2. Bundesliga 2023/24": {
+        "train_end_exclusive": "2024-02-09",
+        "calibration_end_exclusive": "2024-04-05",
+        "test_start": "2024-04-05"
+      },
+      "SUI_CUP_swiss-cup": null,
+      "CRO_1_hnl": {
+        "train_end_exclusive": "2026-10-18",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "\u00d6sterr. Bundesliga 2017/18": {
+        "train_end_exclusive": "2018-02-10",
+        "calibration_end_exclusive": "2018-04-07",
+        "test_start": "2018-04-07"
+      },
+      "Turkish 1. Lig 2019/20": {
+        "train_end_exclusive": "2020-02-07",
+        "calibration_end_exclusive": "2020-03-15",
+        "test_start": "2020-03-15"
+      },
+      "Belgium First Division A 2024/25": {
+        "train_end_exclusive": "2025-02-02",
+        "calibration_end_exclusive": "2025-04-11",
+        "test_start": "2025-04-11"
+      },
+      "Colombia Primera A 2025": {
+        "train_end_exclusive": "2025-03-31",
+        "calibration_end_exclusive": "2025-04-26",
+        "test_start": "2025-04-26"
+      },
+      "French Ligue 2 2024/25": {
+        "train_end_exclusive": "2025-01-31",
+        "calibration_end_exclusive": "2025-03-15",
+        "test_start": "2025-03-15"
+      },
+      "Segunda Divisi\u00f3n de Espa\u00f1a 2020/21": {
+        "train_end_exclusive": "2021-02-26",
+        "calibration_end_exclusive": "2021-04-12",
+        "test_start": "2021-04-12"
+      },
+      "Portuguese Primeira Liga 2025/26": {
+        "train_end_exclusive": "2026-01-31",
+        "calibration_end_exclusive": "2026-03-21",
+        "test_start": "2026-03-21"
+      },
+      "Deutsche 2. Bundesliga 2025/26": {
+        "train_end_exclusive": "2025-11-22",
         "calibration_end_exclusive": "2026-02-14",
         "test_start": "2026-02-14"
-      }
+      },
+      "SVK_1_nike-liga": {
+        "train_end_exclusive": "2026-10-18",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "French Ligue 1 2024/25": {
+        "train_end_exclusive": "2025-02-02",
+        "calibration_end_exclusive": "2025-03-29",
+        "test_start": "2025-03-29"
+      },
+      "Netherlands Eredivisie 2019/20": {
+        "train_end_exclusive": "2020-01-26",
+        "calibration_end_exclusive": "2020-03-13",
+        "test_start": "2020-03-13"
+      },
+      "Copa Libertadores 2025": {
+        "train_end_exclusive": "2025-05-14",
+        "calibration_end_exclusive": "2025-09-16",
+        "test_start": "2025-09-16"
+      },
+      "Deutsche 2. Bundesliga 2021/22": {
+        "train_end_exclusive": "2022-02-04",
+        "calibration_end_exclusive": "2022-03-19",
+        "test_start": "2022-03-19"
+      },
+      "Deutsche 2. Bundesliga 2018/19": {
+        "train_end_exclusive": "2019-02-03",
+        "calibration_end_exclusive": "2019-03-30",
+        "test_start": "2019-03-30"
+      },
+      "HUN_1_nb-i": {
+        "train_end_exclusive": "2026-10-10",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "Argentina Primera Division 2018/19": {
+        "train_end_exclusive": "2019-01-23",
+        "calibration_end_exclusive": "2019-02-23",
+        "test_start": "2019-02-23"
+      },
+      "Swiss Challenge League 2020/21": {
+        "train_end_exclusive": "2021-02-13",
+        "calibration_end_exclusive": "2021-04-09",
+        "test_start": "2021-04-09"
+      },
+      "English Championship 2021/22": {
+        "train_end_exclusive": "2022-02-08",
+        "calibration_end_exclusive": "2022-04-02",
+        "test_start": "2022-04-02"
+      },
+      "\u00d6sterr. 2. Liga 2020/21": {
+        "train_end_exclusive": "2021-03-12",
+        "calibration_end_exclusive": "2021-04-18",
+        "test_start": "2021-04-18"
+      },
+      "GER_1_bundesliga": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "COL_1_primera-a": {
+        "train_end_exclusive": "2026-08-30",
+        "calibration_end_exclusive": "2026-10-17",
+        "test_start": "2026-10-17"
+      },
+      "Czech Republic First League 2020/21": {
+        "train_end_exclusive": "2021-02-20",
+        "calibration_end_exclusive": "2021-04-11",
+        "test_start": "2021-04-11"
+      },
+      "English League One 2011/12": {
+        "train_end_exclusive": "2012-02-07",
+        "calibration_end_exclusive": "2012-03-17",
+        "test_start": "2012-03-17"
+      },
+      "Spain": {
+        "train_end_exclusive": "2018-02-10",
+        "calibration_end_exclusive": "2018-04-02",
+        "test_start": "2018-04-02"
+      },
+      "Deutsche Bundesliga 2026/27": {
+        "train_end_exclusive": "2026-12-05",
+        "calibration_end_exclusive": "2027-02-27",
+        "test_start": "2027-02-27"
+      },
+      "English League One 2010/11": {
+        "train_end_exclusive": "2011-02-08",
+        "calibration_end_exclusive": "2011-03-26",
+        "test_start": "2011-03-26"
+      },
+      "English League One 2020/21": {
+        "train_end_exclusive": "2021-02-13",
+        "calibration_end_exclusive": "2021-03-26",
+        "test_start": "2021-03-26"
+      },
+      "Primera Divisi\u00f3n de Espa\u00f1a 2021/22": {
+        "train_end_exclusive": "2022-02-07",
+        "calibration_end_exclusive": "2022-04-04",
+        "test_start": "2022-04-04"
+      },
+      "RUS_1_premier-liga": {
+        "train_end_exclusive": "2026-10-25",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "Portuguese Primeira Liga 2021/22": {
+        "train_end_exclusive": "2022-02-05",
+        "calibration_end_exclusive": "2022-04-01",
+        "test_start": "2022-04-01"
+      },
+      "KOR_1_k-league-1": {
+        "train_end_exclusive": "2026-10-11",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "UEFA Champions League 2018/19": null,
+      "Deutsche 2. Bundesliga 2024/25": {
+        "train_end_exclusive": "2025-02-02",
+        "calibration_end_exclusive": "2025-03-29",
+        "test_start": "2025-03-29"
+      },
+      "\u00d6sterr. Bundesliga 2014/15": {
+        "train_end_exclusive": "2015-03-01",
+        "calibration_end_exclusive": "2015-04-15",
+        "test_start": "2015-04-15"
+      },
+      "Australia | A-League 2018/19": {
+        "train_end_exclusive": "2019-02-09",
+        "calibration_end_exclusive": "2019-04-05",
+        "test_start": "2019-04-05"
+      },
+      "UEFA Champions League 2016/17": null,
+      "\u00d6sterr. Bundesliga 2018/19": {
+        "train_end_exclusive": "2019-03-02",
+        "calibration_end_exclusive": "2019-04-24",
+        "test_start": "2019-04-24"
+      },
+      "English Premier League 2012/13": {
+        "train_end_exclusive": "2013-02-02",
+        "calibration_end_exclusive": "2013-04-07",
+        "test_start": "2013-04-07"
+      },
+      "ENG_4_league-two": null,
+      "Deutsche Bundesliga 2013/14": {
+        "train_end_exclusive": "2014-02-07",
+        "calibration_end_exclusive": "2014-03-23",
+        "test_start": "2014-03-23"
+      },
+      "ENG_6_national-league-north": null,
+      "Turkish S\u00fcper Lig 2020/21": {
+        "train_end_exclusive": "2021-02-04",
+        "calibration_end_exclusive": "2021-03-21",
+        "test_start": "2021-03-21"
+      },
+      "French Ligue 1 2019/20": {
+        "train_end_exclusive": "2020-01-24",
+        "calibration_end_exclusive": "2020-03-01",
+        "test_start": "2020-03-01"
+      },
+      "SCO_CUP_scottish-cup": null,
+      "ENG_1_premier-league": {
+        "train_end_exclusive": "2025-12-27",
+        "calibration_end_exclusive": "2026-05-04",
+        "test_start": "2026-05-04"
+      },
+      "Italian Serie A 2018/19": {
+        "train_end_exclusive": "2019-02-16",
+        "calibration_end_exclusive": "2019-04-07",
+        "test_start": "2019-04-07"
+      },
+      "Japan | J1 League 2019": {
+        "train_end_exclusive": "2019-08-04",
+        "calibration_end_exclusive": "2019-10-04",
+        "test_start": "2019-10-04"
+      },
+      "Nigeria | Premier Football League 2020/2021": {
+        "train_end_exclusive": "2020-05-24",
+        "calibration_end_exclusive": "2020-07-01",
+        "test_start": "2020-07-01"
+      },
+      "FRA_1_ligue-1": {
+        "train_end_exclusive": "2026-10-26",
+        "calibration_end_exclusive": "2026-11-20",
+        "test_start": "2026-11-20"
+      },
+      "Deutsche Bundesliga 2023/24": {
+        "train_end_exclusive": "2024-02-07",
+        "calibration_end_exclusive": "2024-03-31",
+        "test_start": "2024-03-31"
+      },
+      "French Ligue 2 2016/17": {
+        "train_end_exclusive": "2017-02-04",
+        "calibration_end_exclusive": "2017-03-20",
+        "test_start": "2017-03-20"
+      },
+      "Nigeria | Premier Football League 2011/2012": {
+        "train_end_exclusive": "2011-05-12",
+        "calibration_end_exclusive": "2011-06-26",
+        "test_start": "2011-06-26"
+      },
+      "Deutsche 3. Liga 2014/15": {
+        "train_end_exclusive": "2015-02-03",
+        "calibration_end_exclusive": "2015-03-21",
+        "test_start": "2015-03-21"
+      },
+      "English League One 2015/16": {
+        "train_end_exclusive": "2016-02-06",
+        "calibration_end_exclusive": "2016-03-25",
+        "test_start": "2016-03-25"
+      },
+      "Deutsche 2. Bundesliga 2022/23": {
+        "train_end_exclusive": "2023-02-12",
+        "calibration_end_exclusive": "2023-04-09",
+        "test_start": "2023-04-09"
+      },
+      "Deutsche Bundesliga 2012/13": {
+        "train_end_exclusive": "2013-02-02",
+        "calibration_end_exclusive": "2013-03-30",
+        "test_start": "2013-03-30"
+      },
+      "\u00d6sterr. Bundesliga 2010/11": {
+        "train_end_exclusive": "2011-02-20",
+        "calibration_end_exclusive": "2011-04-10",
+        "test_start": "2011-04-10"
+      },
+      "English Premier League 2016/17": {
+        "train_end_exclusive": "2017-02-13",
+        "calibration_end_exclusive": "2017-04-17",
+        "test_start": "2017-04-17"
+      },
+      "Netherlands Eredivisie 2025/26": {
+        "train_end_exclusive": "2026-01-31",
+        "calibration_end_exclusive": "2026-03-13",
+        "test_start": "2026-03-13"
+      },
+      "Segunda Divisi\u00f3n de Espa\u00f1a 2019/20": {
+        "train_end_exclusive": "2020-02-01",
+        "calibration_end_exclusive": "2020-06-19",
+        "test_start": "2020-06-19"
+      },
+      "Spain Primera Divisi\u00f3n 2025/26": {
+        "train_end_exclusive": "2026-02-06",
+        "calibration_end_exclusive": "2026-04-03",
+        "test_start": "2026-04-03"
+      },
+      "ENG_CUP_fa-cup": null,
+      "Italian Serie B 2016/17": {
+        "train_end_exclusive": "2017-02-11",
+        "calibration_end_exclusive": "2017-04-04",
+        "test_start": "2017-04-04"
+      },
+      "Spain Primera Divisi\u00f3n 2026/27": {
+        "train_end_exclusive": "2026-11-01",
+        "calibration_end_exclusive": "2027-02-21",
+        "test_start": "2027-02-21"
+      },
+      "Segunda Divisi\u00f3n de Espa\u00f1a 2018/19": {
+        "train_end_exclusive": "2019-02-16",
+        "calibration_end_exclusive": "2019-04-14",
+        "test_start": "2019-04-14"
+      },
+      "Portuguese Primeira Liga 2026/27": {
+        "train_end_exclusive": "2026-11-08",
+        "calibration_end_exclusive": "2027-02-07",
+        "test_start": "2027-02-07"
+      },
+      "TUR_2_1-lig": {
+        "train_end_exclusive": "2026-10-31",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "Liga MX 2020/21": {
+        "train_end_exclusive": "2021-02-04",
+        "calibration_end_exclusive": "2021-03-21",
+        "test_start": "2021-03-21"
+      },
+      "Deutsche 2. Bundesliga 2015/16": {
+        "train_end_exclusive": "2016-02-06",
+        "calibration_end_exclusive": "2016-03-18",
+        "test_start": "2016-03-18"
+      },
+      "USA_2_usl-championship": {
+        "train_end_exclusive": "2026-08-20",
+        "calibration_end_exclusive": "2026-09-27",
+        "test_start": "2026-09-27"
+      },
+      "Deutsche 3. Liga 2015/16": {
+        "train_end_exclusive": "2016-01-23",
+        "calibration_end_exclusive": "2016-03-11",
+        "test_start": "2016-03-11"
+      },
+      "Nigeria | Premier Football League 2009/2010": {
+        "train_end_exclusive": "2009-05-29",
+        "calibration_end_exclusive": "2009-10-07",
+        "test_start": "2009-10-07"
+      },
+      "Segunda Divisi\u00f3n de Espa\u00f1a 2014/15": {
+        "train_end_exclusive": "2015-02-14",
+        "calibration_end_exclusive": "2015-04-12",
+        "test_start": "2015-04-12"
+      },
+      "GER_CUP_dfb-pokal": null,
+      "Italian Serie A 2020/21": {
+        "train_end_exclusive": "2021-02-20",
+        "calibration_end_exclusive": "2021-04-12",
+        "test_start": "2021-04-12"
+      },
+      "Brasileiro S\u00e9rie A 2025": {
+        "train_end_exclusive": "2025-09-28",
+        "calibration_end_exclusive": "2025-11-08",
+        "test_start": "2025-11-08"
+      },
+      "\u00d6sterr. Bundesliga 2012/13": {
+        "train_end_exclusive": "2013-02-20",
+        "calibration_end_exclusive": "2013-04-07",
+        "test_start": "2013-04-07"
+      },
+      "French Ligue 1 2022/23": {
+        "train_end_exclusive": "2023-02-18",
+        "calibration_end_exclusive": "2023-04-14",
+        "test_start": "2023-04-14"
+      },
+      "UEFA Champions League 2014/15": null,
+      "Japan | J1 League 2025": {
+        "train_end_exclusive": "2025-06-25",
+        "calibration_end_exclusive": "2025-08-22",
+        "test_start": "2025-08-22"
+      },
+      "English League Two 2010/11": {
+        "train_end_exclusive": "2011-02-19",
+        "calibration_end_exclusive": "2011-03-30",
+        "test_start": "2011-03-30"
+      },
+      "AUT_1_bundesliga": {
+        "train_end_exclusive": "2020-02-20",
+        "calibration_end_exclusive": "2023-05-12",
+        "test_start": "2023-05-12"
+      },
+      "UEFA Champions League 2011/12": null,
+      "ENG_5_national-league": {
+        "train_end_exclusive": "2021-10-12",
+        "calibration_end_exclusive": "2023-10-24",
+        "test_start": "2023-10-24"
+      },
+      "English Championship 2014/15": {
+        "train_end_exclusive": "2015-02-10",
+        "calibration_end_exclusive": "2015-03-18",
+        "test_start": "2015-03-18"
+      },
+      "MAR_1_botola-pro": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "Portuguese Primeira Liga 2022/23": {
+        "train_end_exclusive": "2023-02-13",
+        "calibration_end_exclusive": "2023-04-08",
+        "test_start": "2023-04-08"
+      },
+      "French Ligue 1 2015/16": {
+        "train_end_exclusive": "2016-01-29",
+        "calibration_end_exclusive": "2016-03-13",
+        "test_start": "2016-03-13"
+      },
+      "Italian Serie A 2014/15": {
+        "train_end_exclusive": "2015-02-22",
+        "calibration_end_exclusive": "2015-04-20",
+        "test_start": "2015-04-20"
+      },
+      "English League One 2025/26": {
+        "train_end_exclusive": "2025-09-30",
+        "calibration_end_exclusive": "2025-11-06",
+        "test_start": "2025-11-06"
+      },
+      "Primera Divisi\u00f3n de Espa\u00f1a 2020/21": {
+        "train_end_exclusive": "2021-02-19",
+        "calibration_end_exclusive": "2021-04-09",
+        "test_start": "2021-04-09"
+      },
+      "Nigeria Professional League 2024/2025": {
+        "train_end_exclusive": "2024-10-02",
+        "calibration_end_exclusive": "2024-11-23",
+        "test_start": "2024-11-23"
+      },
+      "English Premier League 2023/24": {
+        "train_end_exclusive": "2024-02-10",
+        "calibration_end_exclusive": "2024-04-04",
+        "test_start": "2024-04-04"
+      },
+      "English Championship 2018/19": {
+        "train_end_exclusive": "2019-01-21",
+        "calibration_end_exclusive": "2019-03-08",
+        "test_start": "2019-03-08"
+      },
+      "UKR_1_premier-league": {
+        "train_end_exclusive": "2026-10-25",
+        "calibration_end_exclusive": "2026-11-22",
+        "test_start": "2026-11-22"
+      },
+      "AUS_1_a-league": null,
+      "English Championship 2015/16": {
+        "train_end_exclusive": "2016-01-13",
+        "calibration_end_exclusive": "2016-03-05",
+        "test_start": "2016-03-05"
+      },
+      "ENG_6_national-league-south": null,
+      "Segunda Divisi\u00f3n de Espa\u00f1a 2012/13": {
+        "train_end_exclusive": "2013-02-09",
+        "calibration_end_exclusive": "2013-04-20",
+        "test_start": "2013-04-20"
+      },
+      "Swiss Super League 2019/20": {
+        "train_end_exclusive": "2020-02-22",
+        "calibration_end_exclusive": "2020-07-08",
+        "test_start": "2020-07-08"
+      },
+      "Deutsche Bundesliga 2024/25": {
+        "train_end_exclusive": "2025-02-02",
+        "calibration_end_exclusive": "2025-03-29",
+        "test_start": "2025-03-29"
+      },
+      "English League One 2019/20": {
+        "train_end_exclusive": "2020-01-29",
+        "calibration_end_exclusive": "2020-03-10",
+        "test_start": "2020-03-10"
+      },
+      "Portuguese Primeira Liga 2020/21": {
+        "train_end_exclusive": "2021-02-20",
+        "calibration_end_exclusive": "2021-04-11",
+        "test_start": "2021-04-11"
+      },
+      "Russia Premier League 2019/20": {
+        "train_end_exclusive": "2019-11-30",
+        "calibration_end_exclusive": "2020-06-20",
+        "test_start": "2020-06-20"
+      },
+      "SCO_CUP_league-cup": null
     }
   },
   "competition_metrics": {
