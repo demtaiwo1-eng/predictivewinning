@@ -224,7 +224,8 @@ def test_duplicate_observations_across_sources_count_once(tmp_path):
                              today=date(2026, 12, 7))
     assert len(eligible) == 1
     assert report["candidate_observations_by_source"] == {"source-a": 1, "source-b": 1}
-    assert sum(report["non_overlapping_candidate_observations_by_source"].values()) == 2
+    assert report["non_overlapping_candidate_observations_by_source"] == {"source-a": 1}
+    assert sum(report["non_overlapping_candidate_observations_by_source"].values()) == 1
     assert report["unique_candidate_fixtures"] == 1
 
 
