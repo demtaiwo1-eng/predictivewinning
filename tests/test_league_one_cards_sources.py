@@ -3,6 +3,7 @@ import json
 from datetime import date
 
 from scripts.audit_league_one_cards_sources import audit
+from scripts.train_independent_event_model import validate_league_one_cards_training_rows
 
 
 def _registry(path, sources):
@@ -225,3 +226,43 @@ def test_duplicate_observations_across_sources_count_once(tmp_path):
     assert report["candidate_observations_by_source"] == {"source-a": 1, "source-b": 1}
     assert sum(report["non_overlapping_candidate_observations_by_source"].values()) == 2
     assert report["unique_candidate_fixtures"] == 1
+
+
+def test_model_training_entrypoint_rejects_unadmitted_league_one_card_rows(tmp_path):
+    registry = _registry(tmp_path / "registry.json", [
+        _source("open_matchday", machine_learning_training=False,
+                source_url="https://github.com/oladeeayo/open-matchday")
+    ])
+    row = _row("2026-11-01", "Alpha", "Beta", "open_matchday",
+               cards_source_url="https://github.com/oladeeayo/open-matchday")
+    source = _write_rows(tmp_path / "training.csv", [row])
+    import pytest
+    with pytest.raises(ValueError, match="source_does_not_permit_ml_training"):
+        validate_league_one_cards_training_rows(source, registry)
+
+
+def test_model_training_entrypoint_accepts_only_fully_admitted_league_one_card_rows(tmp_path):
+    registry = _registry(tmp_path / "registry.json", [_source()])
+    source = _write_rows(tmp_path / "training.csv", [
+        _row("2026-11-01", "Alpha", "Beta")
+    ])
+    result = validate_league_one_cards_training_rows(source, registry)
+    assert result["admitted_league_one_card_matches"] == 1
+
+
+def test_model_training_entrypoint_rejects_incomplete_and_duplicate_card_rows(tmp_path):
+    import pytest
+    registry = _registry(tmp_path / "registry.json", [_source()])
+    incomplete = _row("2026-11-01", "Alpha", "Beta", away_cards="")
+    with pytest.raises(ValueError, match="incomplete card labels"):
+        validate_league_one_cards_training_rows(
+            _write_rows(tmp_path / "incomplete.csv", [incomplete]), registry
+        )
+    duplicate_rows = [
+        _row("2026-11-01", "Alpha", "Beta"),
+        _row("2026-11-01", "Alpha", "Beta"),
+    ]
+    with pytest.raises(ValueError, match="duplicate match identity"):
+        validate_league_one_cards_training_rows(
+            _write_rows(tmp_path / "duplicates.csv", duplicate_rows), registry
+        )
