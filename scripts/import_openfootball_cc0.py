@@ -39,11 +39,12 @@ def _score_pair(score: Any, key: str) -> tuple[Any, Any] | None:
     return values[0], values[1]
 
 
-def parse_dataset(path: Path, source_id: str = "openfootball/football.json") -> list[dict[str, Any]]:
+def parse_dataset(path: Path, source_id: str = "openfootball/football.json", source_url: str | None = None) -> list[dict[str, Any]]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(payload, dict) or not isinstance(payload.get("matches"), list):
         raise ValueError(f"{path}: expected a football.json object with a matches array")
     competition = str(payload.get("name") or path.parent.name or path.stem).strip()
+    source_url = source_url or ("https://github.com/openfootball/england" if source_id == "openfootball/england" else "https://github.com/openfootball/world" if source_id == "openfootball/world" else "https://github.com/openfootball/football.json")
     rows = []
     for index, match in enumerate(payload["matches"]):
         if not isinstance(match, dict):
@@ -67,7 +68,7 @@ def parse_dataset(path: Path, source_id: str = "openfootball/football.json") -> 
             "half_time_home_goals": ht[0] if ht else "",
             "half_time_away_goals": ht[1] if ht else "",
             "source_id": source_id,
-            "source_url": "https://github.com/openfootball/football.json",
+            "source_url": source_url,
             "source_license": "CC0-1.0",
             "source_file": path.as_posix(),
             "source_match_id": str(match.get("id") or f"{path.name}:{index}"),
@@ -110,8 +111,19 @@ def parse_football_txt(path: Path, source_id: str = "openfootball/world") -> lis
     )
     for line_no, line in enumerate(text.splitlines(), 1):
         dm = date_re.match(line)
-        if dm:
-            day, month = int(dm.group(1)), int(dm.group(2))
+        tm = text_date_re.match(line)
+        rtm = reverse_text_date_re.match(line)
+        if dm or tm or rtm:
+            if dm:
+                day, month = int(dm.group(1)), int(dm.group(2))
+            elif tm:
+                from datetime import datetime
+                month = datetime.strptime(tm.group(1)[:3].title(), "%b").month
+                day = int(tm.group(2))
+            else:
+                from datetime import datetime
+                day = int(rtm.group(1))
+                month = datetime.strptime(rtm.group(2)[:3].title(), "%b").month
             candidates = []
             for year in range(lower, upper + 1):
                 try:
@@ -128,8 +140,8 @@ def parse_football_txt(path: Path, source_id: str = "openfootball/world") -> lis
             elif len(candidates) > 1:
                 # If the source range genuinely spans repeated occurrences,
                 # retain only a unique chronological candidate.
-                later = [d for d in candidates if current_date is None or d.isoformat() >= current_date]
-                current_date = later[0].isoformat() if len(later) == 1 else None
+                later = [d for d in candidates if current_date is not None and d.isoformat() >= current_date]
+                current_date = later[0].isoformat() if later else None
             else:
                 current_date = None
             continue
@@ -168,9 +180,14 @@ def import_tree(root: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
         try:
             relative = path.relative_to(root)
             source_group = relative.parts[0].lower() if len(relative.parts) > 1 else ""
-            source_id = "openfootball/england" if source_group == "england" else "openfootball/world"
+            source_id = ("openfootball/england" if source_group == "england" else
+                         "openfootball/world" if source_group == "world" else
+                         "openfootball/football.json")
             if path.suffix.lower() == ".json":
-                rows.extend(parse_dataset(path, source_id="openfootball/football.json"))
+                source_url = ("https://github.com/openfootball/england" if source_id == "openfootball/england" else
+                              "https://github.com/openfootball/world" if source_id == "openfootball/world" else
+                              "https://github.com/openfootball/football.json")
+                rows.extend(parse_dataset(path, source_id=source_id, source_url=source_url))
             else:
                 rows.extend(parse_football_txt(path, source_id=source_id))
         except (ValueError, json.JSONDecodeError) as exc:
