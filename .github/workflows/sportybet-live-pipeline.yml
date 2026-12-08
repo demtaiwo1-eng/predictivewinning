@@ -83,8 +83,8 @@ permissions:
   contents: write
 
 concurrency:
-  # A unique group prevents newer pending refreshes from replacing an older live run.
-  group: sportybet-live-feed-${{ github.ref }}-${{ github.run_id }}
+  # Serialize public-feed requests so overlapping refreshes do not trigger provider rate limits.
+  group: sportybet-live-feed-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -107,8 +107,10 @@ jobs:
         run: node --test tests/js/scanner-contract.test.mjs
       - name: Capture public fixtures and non-result markets
         run: python scripts/sportybet_live_pipeline.py --hours 168 --pages 100 --output data/sportybet-live-snapshot.json
-      - name: Capture all discovered non-football sports as research-only fixtures
-        run: python scripts/collect_multisport_fixtures.py --snapshot data/sportybet-live-snapshot.json --hours 168 --pages 100
+      - name: Capture one discovered non-football sport per serialized run as research-only fixtures
+        run: |
+          SPORT_OFFSET=$(( (GITHUB_RUN_NUMBER - 1) % 26 ))
+          python scripts/collect_multisport_fixtures.py --snapshot data/sportybet-live-snapshot.json --hours 168 --pages 100 --max-sports 1 --sport-offset "$SPORT_OFFSET" --pause-seconds 5
       - name: Run independent non-result market scanner
         run: python scripts/scan_non_result_markets.py --output data/non-result-market-scan.json --approved-output data/model-approved-selections.json --snapshot data/sportybet-live-snapshot.json
       - name: Independently verify scanner output in Node.js
