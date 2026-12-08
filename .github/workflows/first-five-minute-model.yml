@@ -19,8 +19,10 @@ on:
       - "docs/la-liga-cards-source-registry.json"
       - "docs/la-liga-cards-provider-permission-request.md"
       - "scripts/collect_wfd_half_time.py"
+      - "scripts/collect_football_charts.py"
       - "scripts/import_openfootball_cc0.py"
       - "tests/test_collect_wfd_half_time.py"
+      - "tests/test_collect_football_charts.py"
       - "tests/test_openfootball_import.py"
       - "tests/test_openfootball_coverage_audit.py"
       - "scripts/audit_openfootball_coverage.py"
@@ -31,6 +33,7 @@ on:
       - "docs/combined-noncommercial-license-manifest.json"
       - "docs/openfootball-cc0-license-manifest.json"
       - "docs/wyscout-noncommercial-license-manifest.json"
+      - "docs/football-charts-license-manifest.json"
       - ".github/workflows/first-five-minute-model.yml"
 
 permissions:
@@ -94,6 +97,8 @@ jobs:
           ]
           p.write_text(json.dumps(report, indent=2))
           PY
+      - name: Download recent CC-BY-4.0 Football Charts half-time and goal-minute labels
+        run: python scripts/collect_football_charts.py --output /tmp/football-charts-half-time.csv --report /tmp/football-charts-coverage.json
       - name: Verify all declared dataset permissions
         run: |
           python - <<'PY'
@@ -102,20 +107,20 @@ jobs:
               "docs/combined-noncommercial-license-manifest.json",
               "docs/openfootball-cc0-license-manifest.json",
               "docs/wyscout-noncommercial-license-manifest.json",
+              "docs/football-charts-license-manifest.json",
           ):
               manifest = validate_license_manifest(path)
               print(path, manifest["license"], manifest["use_scope"])
           PY
       - name: Test importers and independent model without relaxing gates
         run: |
-          pytest -q tests/test_openfootball_import.py tests/test_openfootball_coverage_audit.py tests/test_independent_event_model.py tests/test_data_licensing.py tests/test_merge_event_csv.py tests/test_la_liga_cards_candidates.py tests/test_quarantine_unverified_la_liga_cards.py
+          pytest -q tests/test_openfootball_import.py tests/test_openfootball_coverage_audit.py tests/test_independent_event_model.py tests/test_data_licensing.py tests/test_merge_event_csv.py tests/test_la_liga_cards_candidates.py tests/test_quarantine_unverified_la_liga_cards.py tests/test_collect_football_charts.py
       - name: Merge independently observed historical labels with row-level provenance
         run: |
           python scripts/merge_event_csv.py \
             --input /tmp/wyscout-first5.csv \
-            --input /tmp/open-matchday-training.csv \
-            --input /tmp/la-liga-cards-training.csv \
             --input /tmp/wfd-half-time.csv \
+            --input /tmp/football-charts-half-time.csv \
             --input /tmp/openfootball/openfootball-cc0.csv \
             --conflict-policy exclude \
             --conflict-report /tmp/event-label-conflicts.json \
@@ -170,6 +175,7 @@ jobs:
             /tmp/la-liga-cards-candidate-audit.json
             /tmp/la-liga-card-label-quarantine.json
             /tmp/open-matchday-source-commit.txt
+            /tmp/football-charts-coverage.json
             /tmp/event-label-provenance.json
             /tmp/market-data-gap-report.json
             /tmp/market-model-experiment.json
