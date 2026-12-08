@@ -85,7 +85,7 @@ jobs:
         run: python scripts/sportybet_live_pipeline.py --hours 720 --pages 100 --output data/sportybet-live-snapshot.json
       - name: Run independent non-result market scanner
         run: python scripts/scan_non_result_markets.py --output data/non-result-market-scan.json --approved-output data/model-approved-selections.json --snapshot data/sportybet-live-snapshot.json
-      - name: Build 2.80–3.60 deep-odds research with market consensus and opposing model analysis
+      - name: Build 1.50–6.00 deep-odds discovery with market consensus and opposing model analysis
         run: python scripts/build_deep_odds_research.py --snapshot data/sportybet-live-snapshot.json --model-scan data/non-result-market-scan.json --output data/deep-odds-research.json
       - name: Reconcile exact SportyBet market IDs, outcomes and live prices
         run: python scripts/validate_market_prices.py --snapshot data/sportybet-live-snapshot.json --scan data/non-result-market-scan.json --output data/market-price-validation.json
