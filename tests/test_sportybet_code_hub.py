@@ -36,20 +36,20 @@ def test_parses_recommended_code_cards_and_provider_correct_count():
     assert second["placed_bet_verified"] is False
 
 def test_missing_code_hub_section_fails_closed():
-    result = parse_code_hub_text("SportyBet Home\\nNo codes today")
+    result = parse_code_hub_text("SportyBet Home\nNo codes today")
     assert result["status"] == "code_hub_section_not_found"
     assert result["cards"] == []
 
 def test_does_not_treat_random_six_character_token_as_a_code_card():
-    result = parse_code_hub_text("Recommended Football Codes\\nABC123\\nSome unrelated text")
+    result = parse_code_hub_text("Recommended Football Codes\nABC123\nSome unrelated text")
     assert result["status"] == "no_public_code_cards_found"
     assert result["card_count"] == 0
 
 def test_history_deduplicates_identical_snapshots(tmp_path):
     path = tmp_path / "history.jsonl"
-    one = parse_code_hub_text("Recommended Football Codes\\nABC123\\nFolds: 2\\nOdds: 4.50",
+    one = parse_code_hub_text("Recommended Football Codes\nABC123\nFolds: 2\nOdds: 4.50",
                               captured_at="2026-12-08T08:00:00+00:00")
-    two = parse_code_hub_text("Recommended Football Codes\\nABC123\\nFolds: 2\\nOdds: 4.50",
+    two = parse_code_hub_text("Recommended Football Codes\nABC123\nFolds: 2\nOdds: 4.50",
                               captured_at="2026-12-08T09:00:00+00:00")
     assert append_history(path, one) is True
     assert append_history(path, two) is False
@@ -57,8 +57,8 @@ def test_history_deduplicates_identical_snapshots(tmp_path):
 
 def test_changed_code_hub_snapshot_is_appended(tmp_path):
     path = tmp_path / "history.jsonl"
-    one = parse_code_hub_text("Recommended Football Codes\\nABC123\\nFolds: 2\\nOdds: 4.50")
-    two = parse_code_hub_text("Recommended Football Codes\\nXYZ789\\nFolds: 3\\nOdds: 7.50")
+    one = parse_code_hub_text("Recommended Football Codes\nABC123\nFolds: 2\nOdds: 4.50")
+    two = parse_code_hub_text("Recommended Football Codes\nXYZ789\nFolds: 3\nOdds: 7.50")
     assert append_history(path, one) is True
     assert append_history(path, two) is True
     assert len(path.read_text().splitlines()) == 2
