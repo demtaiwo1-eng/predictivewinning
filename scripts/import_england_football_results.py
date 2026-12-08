@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Import 2025/26 EFL League One full-time results with immutable provenance.
-
-The application owner attests that written maintainer clarification and
-permission covering the intended application use have been received. The
-private correspondence is not copied into this repository.
-"""
+"""Import permission-attested 2025/26 League One full-time results."""
 from __future__ import annotations
-import argparse, csv, hashlib, json, re
+import argparse
+import csv
+import hashlib
+import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -14,8 +13,16 @@ SOURCE_ID = "seanelvidge/England-football-results"
 SOURCE_FILE = "League_Results.csv"
 SOURCE_URL = "https://github.com/seanelvidge/England-football-results"
 LICENSE = "CC-BY-4.0+maintainer-written-permission"
-SEASON = "2025/2026"\n\ndef normalize_season(value: str) -> str:\n    match = re.fullmatch(r"\\s*(\\d{4})\\s*/\\s*(\\d{2}|\\d{4})\\s*", value or "")\n    if not match:\n        return ""\n    start, end = match.groups()\n    return start + "/" + (end if len(end) == 4 else start[:2] + end)
-DIVISION_PATTERN = re.compile(r"^(?:(?:english|efl)\\s+)?league\\s*(?:one|1)$", re.I)
+SEASON = "2025/2026"
+
+def normalize_season(value: str) -> str:
+    match = re.fullmatch(r"\s*(\d{4})\s*/\s*(\d{2}|\d{4})\s*", value or "")
+    if not match:
+        return ""
+    start, end = match.groups()
+    return start + "/" + (end if len(end) == 4 else start[:2] + end)
+
+DIVISION_PATTERN = re.compile(r"^(?:(?:english|efl)\s+)?league\s*(?:one|1)$", re.I)
 
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
@@ -45,11 +52,11 @@ def import_rows(source: Path, *, commit: str, expected_sha256: str,
         required = {"Date", "Season", "HomeTeam", "AwayTeam", "hGoal", "aGoal",
                     "Division", "Tier", "Expunged"}
         if not required.issubset(set(reader.fieldnames or [])):
-            raise ValueError(f"Missing required columns: {sorted(required - set(reader.fieldnames or []))}")
+            raise ValueError("Missing required columns: " + str(sorted(required - set(reader.fieldnames or []))))
         for row in reader:
-            if row.get("Season", "").strip() != SEASON or not DIVISION_PATTERN.fullmatch(
-                row.get("Division", "")
-            ) or row.get("Tier", "").strip() != "3":
+            season = normalize_season(row.get("Season", ""))
+            division = row.get("Division", "").strip()
+            if season != SEASON or not DIVISION_PATTERN.fullmatch(division) or row.get("Tier", "").strip() != "3":
                 rejected["wrong_season_or_division"] += 1
                 continue
             expunged = row.get("Expunged", "").strip()
@@ -84,14 +91,16 @@ def import_rows(source: Path, *, commit: str, expected_sha256: str,
                 rejected["duplicate"] += 1
                 continue
             seen.add(key)
-            rows.append({"date": match_date.isoformat(),
+            rows.append({
+                "date": match_date.isoformat(),
                 "competition": "English League One 2025/26",
                 "home_team": home, "away_team": away, "home_goals": hg, "away_goals": ag,
                 "source_id": SOURCE_ID, "source_url": SOURCE_URL,
                 "source_license": LICENSE, "source_file": SOURCE_FILE,
                 "source_match_id": "|".join(key), "source_commit_sha": commit,
                 "source_archive_sha256": actual_sha,
-                "permission_reference": permission_reference, "source_expunged": "0"})
+                "permission_reference": permission_reference, "source_expunged": "0",
+            })
     rows.sort(key=lambda item: (item["date"], item["home_team"], item["away_team"]))
     return rows, rejected
 
@@ -103,18 +112,30 @@ def main():
     parser.add_argument("--sha256", required=True)
     parser.add_argument("--permission-reference", required=True,
         help="Owner's reference to received written permission; do not paste private correspondence.")
-    parser.add_argument("--minimum-rows", type=int, default=1)\n    args = parser.parse_args()
+    parser.add_argument("--minimum-rows", type=int, default=1)
+    args = parser.parse_args()
     rows, rejected = import_rows(args.input, commit=args.commit,
-        expected_sha256=args.sha256, permission_reference=args.permission_reference)\n    if len(rows) < args.minimum_rows:\n        raise SystemExit("FAIL-CLOSED: too few eligible source rows: " + str(len(rows)) + "; rejected=" + json.dumps(rejected))
+        expected_sha256=args.sha256, permission_reference=args.permission_reference)
+    if len(rows) < args.minimum_rows:
+        raise SystemExit("FAIL-CLOSED: imported " + str(len(rows)) +
+                         " eligible fixtures; minimum is " + str(args.minimum_rows) +
+                         "; rejections=" + json.dumps(rejected))
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    fields = list(rows[0]) if rows else ["date","competition","home_team","away_team",
-        "home_goals","away_goals","source_id","source_url","source_license","source_file",
-        "source_match_id","source_commit_sha","source_archive_sha256","permission_reference","source_expunged"]
+    fields = list(rows[0]) if rows else [
+        "date", "competition", "home_team", "away_team", "home_goals", "away_goals",
+        "source_id", "source_url", "source_license", "source_file", "source_match_id",
+        "source_commit_sha", "source_archive_sha256", "permission_reference", "source_expunged",
+    ]
     with args.output.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields); writer.writeheader(); writer.writerows(rows)
-    print(json.dumps({"rows": len(rows), "rejected": rejected, "source_commit": args.commit,
-        "source_sha256": sha256_file(args.input), "permission_reference": args.permission_reference,
-        "attribution": "English Football League Data, compiled and maintained by Sean Elvidge. Source: https://github.com/seanelvidge/England-football-results. Licence: CC BY 4.0; additional written permission confirmed by application owner."}, indent=2))
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+    print(json.dumps({
+        "rows": len(rows), "rejected": rejected, "source_commit": args.commit,
+        "source_sha256": sha256_file(args.input),
+        "permission_reference": args.permission_reference,
+        "attribution": "English Football League Data, compiled and maintained by Sean Elvidge. Source: https://github.com/seanelvidge/England-football-results. Licence: CC BY 4.0; additional written permission confirmed by application owner."
+    }, indent=2))
 
 if __name__ == "__main__":
     main()
