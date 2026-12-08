@@ -100,3 +100,88 @@ def test_rejects_archive_without_documented_match_csv():
         assert "Expected exactly one Football Charts matches CSV" in str(exc)
     else:
         raise AssertionError("Unexpected archive layout must fail closed")
+
+
+
+def test_download_archive_falls_back_to_publisher_mirror_and_fails_closed(monkeypatch):
+    import json
+    import pytest
+    from scripts import collect_football_charts as collector
+
+    data = make_archive([{
+        "league": "eng-premier-league", "league_name": "Premier League",
+        "country": "England", "match_date": "2026-05-01",
+        "kickoff_utc": "2026-05-01T15:00:00Z", "home_team": "Alpha",
+        "away_team": "Beta", "ht_result": "1:0", "home_goals": "1",
+        "away_goals": "0", "total_goals": "1", "all_goal_times": "3",
+    }])
+
+    class Response:
+        def __init__(self, payload):
+            self.payload = payload
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            return False
+        def read(self):
+            return self.payload
+
+    calls = []
+    def fake_urlopen(request, timeout):
+        url = request.full_url
+        calls.append(url)
+        if "api/records" in url:
+            return Response(json.dumps({
+                "metadata": {"license": {"id": "cc-by-4.0"}},
+                "files": [],
+            }).encode())
+        return Response(data)
+
+    monkeypatch.setattr(collector.urllib.request, "urlopen", fake_urlopen)
+    with pytest.raises(ValueError, match="CSV SHA-256 mismatch"):
+        collector.download_archive()
+    assert calls[0] == collector.RECORD_URL
+    assert calls[1].endswith("football_charts_matches_v2026.10.zip")
+
+
+def test_download_archive_records_verified_publisher_mirror(monkeypatch):
+    import json
+    from scripts import collect_football_charts as collector
+
+    data = make_archive([{
+        "league": "eng-premier-league", "league_name": "Premier League",
+        "country": "England", "match_date": "2026-05-01",
+        "kickoff_utc": "2026-05-01T15:00:00Z", "home_team": "Alpha",
+        "away_team": "Beta", "ht_result": "1:0", "home_goals": "1",
+        "away_goals": "0", "total_goals": "1", "all_goal_times": "3",
+    }])
+
+    class Response:
+        def __init__(self, payload):
+            self.payload = payload
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            return False
+        def read(self):
+            return self.payload
+
+    def fake_urlopen(request, timeout):
+        if "api/records" in request.full_url:
+            return Response(json.dumps({
+                "metadata": {"license": {"id": "cc-by-4.0"}},
+                "files": [],
+            }).encode())
+        return Response(data)
+
+    class Digest:
+        def hexdigest(self):
+            return "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10"
+
+    monkeypatch.setattr(collector.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(collector.hashlib, "sha256", lambda payload: Digest())
+    archive, source = collector.download_archive()
+    assert archive == data
+    assert source["download_source"] == "publisher mirror"
+    assert source["license"] == "CC BY 4.0"
+    assert source["csv_sha256"] == Digest().hexdigest()
