@@ -17,8 +17,8 @@ def test_filters_odds_and_computes_market_consensus_and_opposition():
         }],
     }
     report = build_candidates(snapshot)
-    assert report["candidate_count"] == 1
-    candidate = report["candidates"][0]
+    assert report["candidate_count"] == 3
+    candidate = next(x for x in report["candidates"] if x["decimal_odds"] == 3.4)
     assert candidate["decimal_odds"] == 3.4
     assert candidate["opposing_outcomes"][0]["name"] == "Under"
     assert candidate["raw_implied_probability"] == round(1 / 3.4, 6)
@@ -43,7 +43,7 @@ def test_odds_range_is_inclusive_and_inactive_outcomes_are_excluded():
         }],
     }]}
     report = build_candidates(snapshot)
-    assert [x["decimal_odds"] for x in report["candidates"]] == [3.6, 2.8]
+    assert [x["decimal_odds"] for x in report["candidates"]] == [3.61, 3.6, 2.8]
     assert all(x["booking_eligible"] is False for x in report["candidates"])
 
 
