@@ -58,7 +58,7 @@ jobs:
       - name: Download current open-matchday match statistics and preserve exact source archive
         run: python scripts/collect_open_matchday.py --output /tmp/open-matchday.csv --archive-output /tmp/open-matchday-source.zip --archive-commit-output /tmp/open-matchday-source-commit.txt
       - name: Audit La Liga card-label candidates without admitting unverified data
-        run: python scripts/audit_la_liga_cards_candidates.py --archive /tmp/open-matchday-source.zip --source-commit "$(cat /tmp/open-matchday-source-commit.txt)" --output /tmp/la-liga-cards-candidate-audit.json
+        run: python scripts/audit_la_liga_cards_candidates.py --archive /tmp/open-matchday-source.zip --source-commit "$(cat /tmp/open-matchday-source-commit.txt)" --output /tmp/la-liga-cards-candidate-audit.json --training-output /tmp/la-liga-cards-training.csv
       - name: Quarantine La Liga card labels until field-level ML rights are verified
         run: python scripts/quarantine_unverified_la_liga_cards.py --input /tmp/open-matchday.csv --output /tmp/open-matchday-training.csv --report /tmp/la-liga-card-label-quarantine.json
       - name: Download CC-BY-4.0 World Football Database half-time labels
@@ -113,7 +113,8 @@ jobs:
         run: |
           python scripts/merge_event_csv.py \
             --input /tmp/wyscout-first5.csv \
-            --input /tmp/open-matchday-training.csv \
+            --input /tmp/open-matchday-training.csv \\
+            --input /tmp/la-liga-cards-training.csv \
             --input /tmp/wfd-half-time.csv \
             --input /tmp/openfootball/openfootball-cc0.csv \
             --conflict-policy exclude \
