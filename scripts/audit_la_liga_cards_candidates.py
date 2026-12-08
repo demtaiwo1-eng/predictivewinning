@@ -39,24 +39,49 @@ def _split(rows: list[dict]) -> dict:
     dates = sorted({r["date"] for r in rows})
     if len(dates) < 30:
         return {
-            "train_matches": 0, "calibration_matches": 0, "test_matches": 0,
-            "train_end_exclusive": None, "calibration_end_exclusive": None,
-            "test_start": None,
+            "train_matches": 0, "candidate_calibration_matches": 0,
+            "candidate_test_matches": 0, "effective_calibration_matches": 0,
+            "effective_test_matches": 0, "train_end_exclusive": None,
+            "calibration_end_exclusive": None, "test_start": None,
+            "calibration_positive": 0, "calibration_negative": 0,
         }
     train_end = dates[int(0.60 * len(dates))]
     test_start = dates[int(0.80 * len(dates))]
     train = [r for r in rows if r["date"] < train_end]
     calibration = [r for r in rows if train_end <= r["date"] < test_start]
     test = [r for r in rows if r["date"] >= test_start]
+
+    # Match the production model's 100-labelled-match availability floor and
+    # same-day batch prediction: no row from a date is predicted using another
+    # result from that same date.
+    history = len(train)
+    by_calibration_day: dict[str, list[dict]] = {}
+    for row in calibration:
+        by_calibration_day.setdefault(row["date"], []).append(row)
+    effective_calibration = 0
+    for match_day in sorted(by_calibration_day):
+        day_rows = by_calibration_day[match_day]
+        if history >= 100:
+            effective_calibration += len(day_rows)
+        history += len(day_rows)
+    effective_test = len(test) if history >= 100 else 0
+    positive = sum(
+        int(int(r["home_cards"]) + int(r["away_cards"]) >= 3)
+        for r in calibration if r.get("home_cards") is not None and r.get("away_cards") is not None
+    )
+    negative = len(calibration) - positive
     return {
         "train_matches": len(train),
-        "calibration_matches": len(calibration),
-        "test_matches": len(test),
+        "candidate_calibration_matches": len(calibration),
+        "candidate_test_matches": len(test),
+        "effective_calibration_matches": effective_calibration,
+        "effective_test_matches": effective_test,
         "train_end_exclusive": train_end,
         "calibration_end_exclusive": test_start,
         "test_start": test_start,
+        "calibration_positive": positive,
+        "calibration_negative": negative,
     }
-
 
 def audit_archive(archive_path: Path, as_of: date | None = None) -> dict:
     as_of = as_of or date.today()
@@ -117,8 +142,8 @@ def audit_archive(archive_path: Path, as_of: date | None = None) -> dict:
             "duplicate_rows": duplicate_count,
             "row_provider_counts": dict(sorted(provider_counts.items())),
             **split,
-            "test_sample_gap": max(0, MIN_TEST - split["test_matches"]),
-            "calibration_sample_gap": max(0, MIN_CALIBRATION - split["calibration_matches"]),
+            "test_sample_gap": max(0, MIN_TEST - split["effective_test_matches"]),
+            "calibration_sample_gap": max(0, MIN_CALIBRATION - split["effective_calibration_matches"]),
             "required_test_matches": MIN_TEST,
             "required_calibration_matches": MIN_CALIBRATION,
             "admitted_training_matches": 0,
@@ -126,8 +151,8 @@ def audit_archive(archive_path: Path, as_of: date | None = None) -> dict:
         }
 
     total_candidates = sum(v["complete_card_candidate_matches"] for v in seasons.values())
-    total_test = sum(v["test_matches"] for v in seasons.values())
-    total_cal = sum(v["calibration_matches"] for v in seasons.values())
+    total_test = sum(v["candidate_test_matches"] for v in seasons.values())
+    total_cal = sum(v["candidate_calibration_matches"] for v in seasons.values())
     return {
         "report_version": 1,
         "competition": "La Liga",
