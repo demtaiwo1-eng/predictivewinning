@@ -61,8 +61,38 @@ def market_line(specifier):
     return float(match.group(1)) if match else None
 
 
-def scan(snapshot, model):
-    approved, research, blocked = [], [], []
+def la_liga_cards_source_rights_verified(registry):
+    if not isinstance(registry, dict):
+        return False
+    sources = registry.get("sources") or []
+    mappings = registry.get("row_provider_mappings") or {}
+    for row_provider, mapping in mappings.items():
+        if not isinstance(mapping, dict) or mapping.get("field_level_source_verified") is not True:
+            continue
+        if not str(mapping.get("evidence_url") or "").strip():
+            continue
+        source_id = mapping.get("cards_source_id")
+        source = next((item for item in sources if item.get("source_id") == source_id), None)
+        if not isinstance(source, dict):
+            continue
+        if (
+            source.get("rights_status") == "verified_written_permission"
+            and source.get("machine_learning_training") is True
+            and source.get("derived_model_deployment") is True
+            and source.get("competition") == "ESP_1_la-liga"
+            and source.get("market") == "cards_over_2_5"
+            and source.get("card_definition") == "yellow_plus_red"
+            and str(source.get("permission_evidence_url") or "").strip()
+            and str(source.get("source_url") or "").strip()
+            and str(source.get("license") or "").strip()
+        ):
+            return True
+    return False
+
+
+def scan(snapshot, model, source_registry=None):
+    approved, research, blocked, rights_blocked = [], [], [], []
+    la_liga_cards_rights_ok = la_liga_cards_source_rights_verified(source_registry)
     captured_at = _capture_time(snapshot)
     now = datetime.now(timezone.utc)
     snapshot_age_seconds = (now - captured_at).total_seconds() if captured_at else None
@@ -95,6 +125,8 @@ def scan(snapshot, model):
             "freshness_error": freshness_error,
             "snapshot_age_seconds": snapshot_age_seconds,
             "booking_code": None, "booking_status": f"Not requested; {freshness_error}",
+            "la_liga_cards_source_rights_verified": la_liga_cards_rights_ok,
+            "rights_blocked_count": 0, "rights_blocked_markets": [],
         }
     for fixture in snapshot.get("fixtures", []):
         kickoff_at = _kickoff_time(fixture)
@@ -121,6 +153,19 @@ def scan(snapshot, model):
             except (ValueError, KeyError):
                 continue
             gate = prediction.get("market_gates", {}).get(model_key)
+            if feature == "cards" and prediction.get("competition") == "ESP_1_la-liga" and not la_liga_cards_rights_ok:
+                for outcome in market.get("outcomes", []):
+                    if outcome.get("active"):
+                        rights_blocked.append({
+                            "event_id": fixture.get("event_id"),
+                            "market_id": market.get("market_id"),
+                            "market_name": market.get("name"),
+                            "outcome_id": outcome.get("outcome_id"),
+                            "selection": outcome.get("name"),
+                            "competition": prediction.get("competition"),
+                            "blocked_reason": "La Liga card-label source rights are not verified for ML training and derived-model deployment.",
+                        })
+                continue
             for outcome in market.get("outcomes", []):
                 if not outcome.get("active"):
                     continue
@@ -222,6 +267,9 @@ def scan(snapshot, model):
         "research_only": research,
         "blocked_value_or_price_count": len(blocked),
         "blocked_value_or_price": blocked,
+        "la_liga_cards_source_rights_verified": la_liga_cards_rights_ok,
+        "rights_blocked_count": len(rights_blocked),
+        "rights_blocked_markets": rights_blocked,
         "booking_code": None,
         "booking_status": "Not requested by scanner. Only request a code after approved selections exist.",
     }
@@ -233,6 +281,7 @@ def main():
     parser.add_argument("--output", default="data/non-result-market-scan.json")
     parser.add_argument("--approved-output", default="data/model-approved-selections.json")
     parser.add_argument("--snapshot", help="Use an existing captured fixture snapshot instead of making a second live request.")
+    parser.add_argument("--la-liga-cards-source-registry", default="docs/la-liga-cards-source-registry.json")
     parser.add_argument("--hours", type=int, default=168)
     parser.add_argument("--pages", type=int, default=100)
     args = parser.parse_args()
@@ -255,7 +304,12 @@ def main():
             snapshot = SportyBetClient().get_fixtures(args.hours, args.pages)
         except SportyBetError as exc:
             raise SystemExit(f"SportyBet feed unavailable ({exc.code}): {exc}")
-    report = scan(snapshot, model)
+    registry_path = Path(args.la_liga_cards_source_registry)
+    try:
+        source_registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        source_registry = None  # Fail closed: no La Liga cards until the registry is readable.
+    report = scan(snapshot, model, source_registry)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2), encoding="utf-8")
@@ -267,6 +321,8 @@ def main():
         "approved_selection_count": report["approved_selection_count"],
         "research_only_count": report["research_only_count"],
         "blocked_value_or_price_count": report["blocked_value_or_price_count"],
+        "rights_blocked_count": report.get("rights_blocked_count", 0),
+        "la_liga_cards_source_rights_verified": report.get("la_liga_cards_source_rights_verified", False),
         "approved_file": str(approved_path),
         "booking_code_created": False,
     }, indent=2))
