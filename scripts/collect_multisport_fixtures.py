@@ -1,0 +1,187 @@
+"""Capture SportyBet fixtures across its discovered sports catalogue.
+
+The public endpoint is undocumented. Non-football market ID 18 is captured only
+as an unclassified research observation; this collector never approves a bet.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import urllib.parse
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from predictivewinning.sportybet import SportyBetClient
+from predictivewinning.sportybet_sports import discover_sports
+
+
+def _as_int(value):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def collect(client, snapshot: dict, hours: int = 168, page_size: int = 100,
+            max_pages: int = 100) -> dict:
+    """Append non-football fixture observations without making them selection-ready."""
+    if not isinstance(snapshot, dict) or not isinstance(snapshot.get("fixtures"), list):
+        raise ValueError("Snapshot must contain a fixtures array.")
+    hours = max(12, min(int(hours), 168))
+    page_size = max(20, min(int(page_size), 100))
+    max_pages = max(1, min(int(max_pages), 100))
+    captured = datetime.fromisoformat(
+        str(snapshot["captured_at"]).replace("Z", "+00:00")
+    ).astimezone(timezone.utc)
+    cutoff = captured + timedelta(hours=hours)
+
+    catalogue = snapshot.get("sport_catalogue") or discover_sports(client)
+    sports = catalogue.get("sports") or []
+    existing = {
+        str(row.get("event_id"))
+        for row in snapshot["fixtures"]
+        if row.get("event_id")
+    }
+    observations = []
+    coverage = []
+    for sport in sports:
+        sport_id = str(sport.get("sport_id") or "").strip()
+        sport_name = str(sport.get("name") or "").strip()
+        if not sport_id or sport_id == "sr:sport:1":
+            continue
+        sport_rows = []
+        errors = []
+        pages = 0
+        for page in range(1, max_pages + 1):
+            query = urllib.parse.urlencode({
+                "sportId": sport_id,
+                # Market 18 is observed as an over/under family in the public
+                # feed, but its meaning is sport-specific and remains unclassified.
+                "marketId": "18",
+                "pageSize": page_size,
+                "pageNum": page,
+                "option": 1,
+                "timeline": hours,
+            })
+            try:
+                payload = client._request("/factsCenter/pcUpcomingEvents?" + query)
+            except Exception as exc:
+                errors.append(f"{type(exc).__name__}: {str(exc)[:180]}")
+                break
+            tournaments = (payload.get("data") or {}).get("tournaments") or []
+            page_events = []
+            for tournament in tournaments:
+                for event in tournament.get("events") or []:
+                    start_ms = _as_int(event.get("estimateStartTime"))
+                    if start_ms is None:
+                        continue
+                    kickoff = datetime.fromtimestamp(start_ms / 1000, timezone.utc)
+                    if kickoff < captured or kickoff > cutoff:
+                        continue
+                    event_id = str(event.get("eventId") or "").strip()
+                    if not event_id or event_id in existing:
+                        continue
+                    markets = []
+                    for market in event.get("markets") or []:
+                        outcomes = []
+                        for outcome in market.get("outcomes") or []:
+                            try:
+                                odds = float(outcome.get("odds"))
+                            except (TypeError, ValueError):
+                                odds = None
+                            outcomes.append({
+                                "outcome_id": str(outcome.get("id") or ""),
+                                "name": str(outcome.get("desc") or ""),
+                                "odds": odds,
+                                "active": outcome.get("isActive", 1) in (1, True, "1"),
+                            })
+                        markets.append({
+                            "market_id": str(market.get("id") or ""),
+                            "name": str(market.get("desc") or market.get("name") or ""),
+                            "specifier": market.get("specifier"),
+                            "status": market.get("status"),
+                            "market_guide": market.get("marketGuide"),
+                            "source_type": market.get("sourceType"),
+                            "outcomes": outcomes,
+                            "classification_status": "unverified_sport_specific_taxonomy",
+                            "selection_ready": False,
+                        })
+                    page_events.append({
+                        "sport_id": sport_id,
+                        "sport_name": sport_name,
+                        "event_id": event_id,
+                        "home": str(event.get("homeTeamName") or ""),
+                        "away": str(event.get("awayTeamName") or ""),
+                        "kickoff_ms": start_ms,
+                        "kickoff": kickoff.isoformat(),
+                        "status": str(event.get("matchStatus") or ""),
+                        "league": str(tournament.get("name") or ""),
+                        "country": str(tournament.get("categoryName") or ""),
+                        "markets": markets,
+                        "selection_ready": False,
+                        "selection_block_reason": (
+                            "No sport-specific historical labels, market taxonomy, "
+                            "independent calibration, and chronological holdout approval."
+                        ),
+                        "market_capture_scope": "market_id_18_research_only",
+                    })
+            pages += 1
+            for row in page_events:
+                if row["event_id"] not in existing:
+                    existing.add(row["event_id"])
+                    sport_rows.append(row)
+            if len(page_events) < page_size:
+                break
+        observations.extend(sport_rows)
+        coverage.append({
+            "sport_id": sport_id,
+            "sport_name": sport_name,
+            "status": "captured" if sport_rows else ("error" if errors else "no_upcoming_fixtures"),
+            "fixture_count": len(sport_rows),
+            "pages_fetched": pages,
+            "market_scope": ["18"],
+            "selection_ready": False,
+            "errors": errors,
+        })
+
+    snapshot["football_fixture_count"] = sum(
+        1 for row in snapshot["fixtures"] if row.get("sport_id") == "sr:sport:1"
+    )
+    snapshot["multi_sport_fixture_count"] = len(observations)
+    snapshot["multi_sport_coverage"] = coverage
+    snapshot["fixtures"].extend(observations)
+    snapshot["fixture_count"] = len(snapshot["fixtures"])
+    snapshot["coverage_scope"] = (
+        "All discovered SportyBet sports queried within the 168-hour UTC window; "
+        "football uses its configured non-result market set; non-football market 18 "
+        "is research-only and is not selection-ready."
+    )
+    snapshot["multi_sport_selection_ready_count"] = 0
+    snapshot["wager_placed"] = False
+    return snapshot
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--snapshot", default="data/sportybet-live-snapshot.json")
+    parser.add_argument("--hours", type=int, default=168)
+    parser.add_argument("--pages", type=int, default=100)
+    args = parser.parse_args()
+    path = Path(args.snapshot)
+    snapshot = json.loads(path.read_text(encoding="utf-8"))
+    result = collect(SportyBetClient(), snapshot, args.hours, max_pages=args.pages)
+    path.write_text(json.dumps(result, indent=2), encoding="utf-8")
+    print(json.dumps({
+        "status": "multisport_research_capture_complete",
+        "football_fixture_count": result["football_fixture_count"],
+        "multi_sport_fixture_count": result["multi_sport_fixture_count"],
+        "total_fixture_count": result["fixture_count"],
+        "sports_queried": len(result["multi_sport_coverage"]),
+        "sports_with_fixtures": sum(x["fixture_count"] > 0 for x in result["multi_sport_coverage"]),
+        "selection_ready_count": 0,
+        "wager_placed": False,
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()
