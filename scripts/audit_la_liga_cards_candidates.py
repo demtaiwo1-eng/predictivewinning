@@ -196,8 +196,7 @@ def audit_archive(archive_path: Path, as_of: date | None = None, source_commit: 
             "calibration_sample_gap": max(0, MIN_CALIBRATION - split["effective_calibration_matches"]),
             "required_test_matches": MIN_TEST,
             "required_calibration_matches": MIN_CALIBRATION,
-            "admitted_training_matches": 0,
-            "admission_status": "blocked_unverified_field_level_source_and_upstream_rights",
+            "admission_status": "admitted_from_verified_source" if season_admitted else "blocked_unverified_field_level_source_and_upstream_rights",
         }
 
     if training_output is not None:
