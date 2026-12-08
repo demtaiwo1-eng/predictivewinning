@@ -188,3 +188,24 @@ def test_football_txt_repeated_month_day_uses_chronological_candidate(tmp_path: 
     )
     rows = parse_football_txt(source)
     assert [r["date"] for r in rows] == ["2025-08-01", "2025-08-02", "2026-08-01"]
+
+
+
+def test_import_tree_maps_additional_openfootball_repositories_without_losing_provenance(tmp_path: Path):
+    for source, competition in (("italy", "Serie A"), ("europe", "Ligue 1")):
+        root = tmp_path / source / "2026-27"
+        root.mkdir(parents=True)
+        (root / "matches.txt").write_text(
+            f"= {competition} 2026/2027\\n"
+            "# Date Sat Aug 01 2026 - Thu Dec 31 2026 (152d)\\n"
+            "# Teams 2\\n# Matches 1\\n"
+            "Sat Aug 01\\n"
+            "  16:00 Alpha FC v Beta FC 2-1 (1-0)\\n",
+            encoding="utf-8",
+        )
+    rows, coverage = import_tree(tmp_path)
+    by_comp = {r["competition"]: r for r in rows}
+    assert by_comp["Serie A 2026/2027"]["source_id"] == "openfootball/italy"
+    assert by_comp["Ligue 1 2026/2027"]["source_id"] == "openfootball/europe"
+    assert by_comp["Serie A 2026/2027"]["source_url"] == "https://github.com/openfootball/italy"
+    assert set(coverage["source_ids"]) == {"openfootball/italy", "openfootball/europe"}
