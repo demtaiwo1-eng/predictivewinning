@@ -153,17 +153,38 @@ def test_parses_current_football_txt_month_day_headers_with_explicit_season_rang
     source = tmp_path / "2025-26" / "3-league1.txt"
     source.parent.mkdir(parents=True)
     source.write_text(
-        "= League One 2025/26\\n"
-        "# Date Fri Aug/01 2025 - Sun May/31 2026 (303d)\\n"
-        "▪ Matchday 1\\n"
-        "Fri Aug 01\\n"
-        " 19:45 Alpha FC v Beta FC 2-1 (1-0)\\n"
-        "Sat Aug 02\\n"
-        " 15:00 Gamma FC v Delta FC 0-0\\n",
+        "= English League One 2025/26\\n"
+        "# Date Fri Aug 1 2025 - Tue Dec 29 2026 (515d)\\n"
+        "▪ 1. Round\\n"
+        "  Fri Aug 1 2025\\n"
+        "    19:00 Alpha FC v Beta FC 2-1 (1-0)\\n"
+        "  Sat Aug 2\\n"
+        "    14:00 Gamma FC v Delta FC 0-0\\n"
+        "  Tue Jan 6 2026\\n"
+        "    19:00 Epsilon FC v Zeta FC 1-0\\n",
         encoding="utf-8",
     )
     rows = parse_football_txt(source, source_id="openfootball/england")
-    assert [r["date"] for r in rows] == ["2025-08-01", "2025-08-02"]
+    assert [r["date"] for r in rows] == ["2025-08-01", "2025-08-02", "2026-01-06"]
     assert rows[0]["home_goals"] == 2
     assert rows[0]["half_time_home_goals"] == 1
     assert all(r["source_id"] == "openfootball/england" for r in rows)
+
+
+def test_football_txt_repeated_month_day_uses_chronological_candidate(tmp_path: Path):
+    from scripts.import_openfootball_cc0 import parse_football_txt
+
+    source = tmp_path / "long-range.txt"
+    source.write_text(
+        "= Long Range League\\n"
+        "# Date Fri Aug 1 2025 - Tue Dec 29 2026 (515d)\\n"
+        "  Fri Aug 1 2025\\n"
+        "    12:00 Alpha v Beta 1-0\\n"
+        "  Sat Aug 2\\n"
+        "    12:00 Gamma v Delta 0-0\\n"
+        "  Sun Aug 1 2026\\n"
+        "    12:00 Epsilon v Zeta 2-0\\n",
+        encoding="utf-8",
+    )
+    rows = parse_football_txt(source)
+    assert [r["date"] for r in rows] == ["2025-08-01", "2025-08-02", "2026-08-01"]
