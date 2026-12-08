@@ -44,7 +44,7 @@ def parse_dataset(path: Path, source_id: str = "openfootball/football.json", sou
     if not isinstance(payload, dict) or not isinstance(payload.get("matches"), list):
         raise ValueError(f"{path}: expected a football.json object with a matches array")
     competition = str(payload.get("name") or path.parent.name or path.stem).strip()
-    source_url = source_url or ("https://github.com/openfootball/england" if source_id == "openfootball/england" else "https://github.com/openfootball/world" if source_id == "openfootball/world" else "https://github.com/openfootball/football.json")
+    source_url = source_url or f"https://github.com/{source_id}"
     rows = []
     for index, match in enumerate(payload["matches"]):
         if not isinstance(match, dict):
@@ -101,7 +101,7 @@ def parse_football_txt(path: Path, source_id: str = "openfootball/world") -> lis
     lower, upper = start_date.year, end_date.year
     title = re.search(r"^=\s*(.+?)\s*$", text, re.MULTILINE)
     competition = title.group(1).strip() if title else path.parent.name
-    source_url = "https://github.com/openfootball/england" if source_id == "openfootball/england" else "https://github.com/openfootball/world"
+    source_url = f"https://github.com/{source_id}"
     rows = []
     current_date = None
     date_re = re.compile(r"^\s*(\d{1,2})\.(\d{1,2})\.\s*$")
@@ -187,13 +187,14 @@ def import_tree(root: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
         try:
             relative = path.relative_to(root)
             source_group = relative.parts[0].lower() if len(relative.parts) > 1 else ""
-            source_id = ("openfootball/england" if source_group == "england" else
-                         "openfootball/world" if source_group == "world" else
-                         "openfootball/football.json")
+            source_id = ("openfootball/football.json" if source_group == "football-json" else
+                         f"openfootball/{source_group}" if source_group in {
+                             "england", "world", "europe", "espana", "italy",
+                             "south-america", "internationals", "champions-league",
+                             "euro", "austria"
+                         } else "openfootball/football.json")
             if path.suffix.lower() == ".json":
-                source_url = ("https://github.com/openfootball/england" if source_id == "openfootball/england" else
-                              "https://github.com/openfootball/world" if source_id == "openfootball/world" else
-                              "https://github.com/openfootball/football.json")
+                source_url = f"https://github.com/{source_id}"
                 rows.extend(parse_dataset(path, source_id=source_id, source_url=source_url))
             else:
                 rows.extend(parse_football_txt(path, source_id=source_id))
