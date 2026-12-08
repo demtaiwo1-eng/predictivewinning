@@ -135,10 +135,9 @@ def audit(input_path: Path, registry_path: Path, today: date | None = None) -> t
     rejection_reasons: Counter = Counter()
     invalid_date = invalid_label = duplicate_rows = wrong_competition = 0
     seen_admitted = set()
-    seen_candidate_by_source = set()
-    seen_candidate_globally = set()
+    candidate_sources_by_fixture: dict[tuple, set[str]] = {}
+    permitted_sources_by_fixture: dict[tuple, set[str]] = {}
     candidate_observations_by_source: Counter = Counter()
-    non_overlapping_candidate_observations_by_source: Counter = Counter()
     admitted_observations_by_source: Counter = Counter()
     with input_path.open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
@@ -167,15 +166,12 @@ def audit(input_path: Path, registry_path: Path, today: date | None = None) -> t
             candidate_observations_by_source[source_id] += 1
             key = (match_date.isoformat(), row["home_team"].strip().casefold(),
                    row["away_team"].strip().casefold())
-            source_key = (source_id, key)
-            if source_key not in seen_candidate_by_source:
-                seen_candidate_by_source.add(source_key)
-                non_overlapping_candidate_observations_by_source[source_id] += 1
-            seen_candidate_globally.add(key)
+            candidate_sources_by_fixture.setdefault(key, set()).add(source_id)
             permitted, reason = source_is_eligible(source_id, row, registry)
             if not permitted:
                 rejection_reasons[reason] += 1
                 continue
+            permitted_sources_by_fixture.setdefault(key, set()).add(source_id)
             if key in seen_admitted:
                 duplicate_rows += 1
                 rejection_reasons["duplicate_fixture"] += 1
@@ -193,6 +189,11 @@ def audit(input_path: Path, registry_path: Path, today: date | None = None) -> t
                 "cards_source_url": row["cards_source_url"].strip(),
                 "cards_definition": CARD_DEFINITION,
             })
+    non_overlapping_candidate_observations_by_source: Counter = Counter()
+    for fixture_key, source_ids in candidate_sources_by_fixture.items():
+        admitted_sources = permitted_sources_by_fixture.get(fixture_key) or set()
+        attribution_source = sorted(admitted_sources or source_ids)[0]
+        non_overlapping_candidate_observations_by_source[attribution_source] += 1
     eligible_rows.sort(key=lambda r: (r["date"], r["home_team"], r["away_team"]))
     for row in eligible_rows:
         row["_date"] = date.fromisoformat(row["date"])
@@ -206,7 +207,7 @@ def audit(input_path: Path, registry_path: Path, today: date | None = None) -> t
         "market": MARKET,
         "card_definition": CARD_DEFINITION,
         "eligible_matches": len(eligible_rows),
-        "unique_candidate_fixtures": len(seen_candidate_globally),
+        "unique_candidate_fixtures": len(candidate_sources_by_fixture),
         "candidate_observations_by_source": dict(sorted(candidate_observations_by_source.items())),
         "non_overlapping_candidate_observations_by_source": dict(sorted(non_overlapping_candidate_observations_by_source.items())),
         "admitted_observations_by_source": dict(sorted(admitted_observations_by_source.items())),
@@ -230,7 +231,7 @@ def audit(input_path: Path, registry_path: Path, today: date | None = None) -> t
         "guardrails": [
             "Only verified written permission or an explicit compatible licence for this exact competition, card market, ML training and derived-model deployment admits a row.",
             "Every candidate source must identify its upstream providers and verify the complete rights chain.",
-            "Candidate observation counts are descriptive only; only admitted non-overlapping observations enter eligible output.",
+            "Raw candidate counts may include duplicate rows. Non-overlapping counts attribute each complete fixture exactly once, preferring an admitted source and otherwise the lexicographically first candidate source.",
             "Every admitted source must have verified zero access cost, no required subscription, no payment card, and no paid upgrade for the required scope.",
             "The chronological sample count is an acquisition audit, not a deployment approval.",
             "Brier, log loss, ECE and live market checks remain mandatory and unchanged.",
