@@ -231,3 +231,17 @@ SportyBet does not publish a fixed number of markets or priced outcomes for ever
 The deep-odds artifact now reports, for every fixture, the number of markets returned, active outcomes, active outcomes with valid prices, and outcomes within the configured 2.80–3.60 research band. It also reports per-market coverage and aggregate totals, distinguishing fixtures with no markets from markets with no active outcomes or partially missing prices. Market-normalized probabilities are calculated only when all observed active outcomes have valid prices; otherwise the report explicitly marks normalization unavailable.
 
 Research selection limits (including the maximum of 12 eventual share-code legs) are separate from feed coverage. A fixture can contribute any number of eligible candidate markets; final selection remains subject to the independent validation, exact live identity/price, freshness and positive-EV gates. The report does not fill a target count.
+
+## Open-source dataset ingestion and rights registry
+
+The initial CC0 importer is scripts/import_openfootball_cc0.py. It normalizes OpenFootball football.json files into a provenance-bearing CSV and records competition/market coverage. The scheduled/manual workflow is .github/workflows/openfootball-cc0-refresh.yml; it keeps raw data and model outputs in a short-retention Actions artifact, not in Git. It runs importer and independent-model tests without changing any approval constants.
+
+```bash
+python scripts/import_openfootball_cc0.py --input-dir /path/to/football.json --output /tmp/openfootball.csv --coverage /tmp/openfootball-coverage.json
+```
+
+See docs/open-source-football-data-registry.json for the multi-sport discovery ledger and docs/openfootball-cc0-license-manifest.json for the CC0 use declaration. The first adapter imports only observed full-time results and explicitly present half-time scores. Missing corners, cards and first-five event labels stay blank; no labels are inferred. The OpenFootball World, Europe, England, Italy, Germany, Spain, Austria, South America and international-results Football.TXT repositories are catalogued for the next parser adapter. Nigeria's Premier Football League is listed in OpenFootball World coverage.
+
+Other sport sources are catalogued separately: Cricsheet (cricket, CC BY-SA), nflverse (American football, attribution review), OpenPowerlifting (CC0), and tennis/baseball research sources with their own restrictions. They must use separate sport-specific schemas, models and validation. Non-commercial or unclear sources are quarantined from commercial/public training. Public access alone is never treated as a licence.
+
+**Current implementation boundary:** OpenFootball JSON is the only new source adapter implemented in this change. The Football.TXT adapter and non-football sport adapters remain follow-up work. This is not yet an all-sports live feed and does not provide SportyBet odds. Run the existing independent-event-model validation unchanged; a historical result dataset cannot validate corners/cards or another sport's markets without observed labels and its own holdout evidence.
