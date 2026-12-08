@@ -11,7 +11,6 @@ import re
 import sys
 from pathlib import Path
 from datetime import datetime, timezone
-from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -23,9 +22,6 @@ from predictivewinning.sportybet import SportyBetClient, SportyBetError
 MIN_ODDS = 2.80
 MAX_ODDS = 3.60
 SELECTION_LIMIT = 12
-LAGOS = ZoneInfo("Africa/Lagos")
-
-
 def _capture_time(snapshot):
     raw = snapshot.get("captured_at")
     if not isinstance(raw, str) or not raw.strip():
@@ -77,7 +73,7 @@ def scan(snapshot, model):
             "qualified_before_limit_count": 0, "approved_selections": [],
             "research_only_count": 0, "research_only": [],
             "blocked_value_or_price_count": 0, "blocked_value_or_price": [],
-            "hourly_qualification_counts": {}, "selection_strategy": "Africa/Lagos kickoff-hour expansion",
+            "selection_strategy": "Full fixture set; chronological UTC kickoff order",
             "booking_code": None, "booking_status": "Not requested; invalid or timezone-naive capture timestamp.",
         }
     for fixture in snapshot.get("fixtures", []):
@@ -138,7 +134,7 @@ def scan(snapshot, model):
                     "competition": fixture.get("league"),
                     "kickoff": fixture.get("kickoff"),
                     "kickoff_ms": int(fixture["kickoff_ms"]),
-                    "kickoff_hour_lagos": kickoff_at.astimezone(LAGOS).replace(minute=0, second=0, microsecond=0).isoformat(),
+                    "kickoff_utc": kickoff_at.isoformat(),
                     "market_id": market.get("market_id"),
                     "market_name": market.get("name"),
                     "specifier": market.get("specifier"),
@@ -184,10 +180,6 @@ def scan(snapshot, model):
     approved.sort(key=lambda row: (
         row["kickoff_ms"], row["event_id"], row["market_id"], row["outcome_id"]
     ))
-    hourly_counts = {}
-    for row in approved:
-        hour = row["kickoff_hour_lagos"]
-        hourly_counts[hour] = hourly_counts.get(hour, 0) + 1
     approved = approved[:SELECTION_LIMIT]
     return {
         "source": snapshot.get("source"),
@@ -198,8 +190,7 @@ def scan(snapshot, model):
         "maximum_odds": MAX_ODDS,
         "selection_limit": SELECTION_LIMIT,
         "qualified_before_limit_count": qualified_before_limit,
-        "selection_strategy": "Africa/Lagos kickoff-hour expansion; chronological within and across hours",
-        "hourly_qualification_counts": hourly_counts,
+        "selection_strategy": "Full fixture set; chronological UTC kickoff order",
         "approved_selection_count": len(approved),
         "approved_selections": approved,
         "research_only_count": len(research),
