@@ -16,7 +16,8 @@ class FakeClient:
         return {
             "fixtures": [{
                 "sport_id": "sr:sport:1",
-                "event_id": "event-1",
+                "sport_id": "sr:sport:1",
+        "event_id": "event-1",
                 "home": "Home",
                 "away": "Away",
                 "kickoff_ms": int(time.time() * 1000) + 3_600_000,
