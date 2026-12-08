@@ -134,7 +134,9 @@ def audit(input_path: Path, registry_path: Path, today: date | None = None) -> t
     eligible_rows: list[dict] = []
     rejection_reasons: Counter = Counter()
     invalid_date = invalid_label = duplicate_rows = wrong_competition = 0
-    seen = set()
+    seen_admitted = set()
+    seen_candidate_by_source = set()
+    seen_candidate_globally = set()
     candidate_observations_by_source: Counter = Counter()
     non_overlapping_candidate_observations_by_source: Counter = Counter()
     admitted_observations_by_source: Counter = Counter()
@@ -165,16 +167,20 @@ def audit(input_path: Path, registry_path: Path, today: date | None = None) -> t
             candidate_observations_by_source[source_id] += 1
             key = (match_date.isoformat(), row["home_team"].strip().casefold(),
                    row["away_team"].strip().casefold())
-            if key in seen:
-                duplicate_rows += 1
-                rejection_reasons["duplicate_fixture"] += 1
-                continue
-            seen.add(key)
-            non_overlapping_candidate_observations_by_source[source_id] += 1
+            source_key = (source_id, key)
+            if source_key not in seen_candidate_by_source:
+                seen_candidate_by_source.add(source_key)
+                non_overlapping_candidate_observations_by_source[source_id] += 1
+            seen_candidate_globally.add(key)
             permitted, reason = source_is_eligible(source_id, row, registry)
             if not permitted:
                 rejection_reasons[reason] += 1
                 continue
+            if key in seen_admitted:
+                duplicate_rows += 1
+                rejection_reasons["duplicate_fixture"] += 1
+                continue
+            seen_admitted.add(key)
             admitted_observations_by_source[source_id] += 1
             eligible_rows.append({
                 "date": match_date.isoformat(),
@@ -200,6 +206,7 @@ def audit(input_path: Path, registry_path: Path, today: date | None = None) -> t
         "market": MARKET,
         "card_definition": CARD_DEFINITION,
         "eligible_matches": len(eligible_rows),
+        "unique_candidate_fixtures": len(seen_candidate_globally),
         "candidate_observations_by_source": dict(sorted(candidate_observations_by_source.items())),
         "non_overlapping_candidate_observations_by_source": dict(sorted(non_overlapping_candidate_observations_by_source.items())),
         "admitted_observations_by_source": dict(sorted(admitted_observations_by_source.items())),
