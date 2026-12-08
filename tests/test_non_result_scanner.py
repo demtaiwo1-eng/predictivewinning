@@ -77,6 +77,10 @@ def test_only_gate_approved_positive_value_selections_are_exported():
     assert report["approved_selections"][0]["away_team"] == "Beta"
     assert report["approved_selections"][0]["market_name"] == "Corners - Over/Under"
     assert report["research_only_count"] == 0
+    assert report["approval_minimum_odds"] == 2.8
+    assert report["approval_maximum_odds"] == 3.6
+    assert report["approved_selections"][0]["odds"] == 3.2
+    assert any("2.80 and 3.60" in row["blocked_reason"] for row in report["blocked_value_or_price"])
 
 
 def test_unvalidated_market_is_research_only_not_bookable():
@@ -197,3 +201,18 @@ def test_non_finite_model_probabilities_are_research_only():
         "non-finite" in row["blocked_reason"]
         for row in report["research_only"]
     )
+
+
+
+def test_discovery_band_prices_outside_approval_band_are_never_approved():
+    snapshot = sample_snapshot()
+    snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["odds"] = 2.79
+    snapshot["fixtures"][0]["markets"][0]["outcomes"][1]["odds"] = 3.61
+    report = scan(snapshot, FakeModel(True))
+    assert report["minimum_odds"] == 1.5
+    assert report["maximum_odds"] == 6.0
+    assert report["approval_minimum_odds"] == 2.8
+    assert report["approval_maximum_odds"] == 3.6
+    assert report["approved_selection_count"] == 0
+    assert report["blocked_value_or_price_count"] == 2
+    assert all("2.80 and 3.60" in row["blocked_reason"] for row in report["blocked_value_or_price"])
