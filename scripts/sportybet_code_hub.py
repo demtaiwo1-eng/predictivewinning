@@ -133,9 +133,29 @@ def capture(url: str, wait_seconds: int = 45) -> dict[str, Any]:
             pass
         WebDriverWait(driver, wait_seconds).until(
             lambda d: d.execute_script("return document.readyState") in ("interactive", "complete"))
-        WebDriverWait(driver, wait_seconds).until(
-            lambda d: len(d.find_element(By.TAG_NAME, "body").text.strip()) > 50)
-        return parse_code_hub_text(driver.find_element(By.TAG_NAME, "body").text, driver.current_url)
+        try:
+            WebDriverWait(driver, wait_seconds).until(
+                lambda d: len(d.find_element(By.TAG_NAME, "body").text.strip()) > 50)
+        except TimeoutException:
+            body = driver.find_element(By.TAG_NAME, "body").text
+            result = parse_code_hub_text(body, driver.current_url)
+            result["status"] = "browser_page_not_rendered"
+            result["diagnostic"] = {
+                "page_title": driver.title,
+                "body_text_excerpt": body[:2000],
+                "page_source_excerpt": driver.page_source[:3000],
+                "note": "Standard headless Chrome did not render enough public page text. No evasion or alternate access was attempted."
+            }
+            return result
+        body = driver.find_element(By.TAG_NAME, "body").text
+        result = parse_code_hub_text(body, driver.current_url)
+        if not result.get("cards"):
+            result["diagnostic"] = {
+                "page_title": driver.title,
+                "body_text_excerpt": body[:2000],
+                "note": "The page rendered, but the expected public Code Hub card section was not present."
+            }
+        return result
     finally:
         driver.quit()
 
