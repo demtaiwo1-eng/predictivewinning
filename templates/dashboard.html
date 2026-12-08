@@ -3,23 +3,47 @@
 <title>PredictiveWinning | Application Dashboard</title>
 <style>
 :root{--bg:#08111f;--panel:#111e31;--line:#283a54;--ink:#edf4ff;--muted:#9aabc2;--accent:#4bd2a0;--gold:#f1c56b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#19334a 0,transparent 35%),var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}.wrap{max-width:1100px;margin:auto;padding:24px 16px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{font-size:22px;font-weight:850}.brand span{color:var(--accent)}.pill{border:1px solid #356b60;color:var(--accent);border-radius:99px;padding:6px 11px;font-size:11px}.panel{background:linear-gradient(145deg,#17253b,#101a2c);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:18px}.panel h1,.panel h2{margin:0 0 10px}.muted{color:var(--muted);font-size:12px}.booking{margin-top:14px;border:1px solid #3b5a70;background:#071321;border-radius:16px;padding:20px;text-align:center}.booking-label{font-size:11px;letter-spacing:.2em;color:var(--muted);font-weight:800}.booking-code{font-size:clamp(28px,8vw,54px);font-weight:900;line-height:1.2;letter-spacing:.04em;overflow-wrap:anywhere;color:var(--gold);margin:10px 0}.booking-status{color:var(--muted);font-size:13px}.btn{border:0;border-radius:10px;background:var(--accent);color:#062017;font-weight:850;padding:11px 16px;margin-top:12px;cursor:pointer}.btn:disabled{opacity:.5}.feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}.card{background:#0b1526;border:1px solid var(--line);border-radius:12px;padding:14px}.card b{display:block;font-size:16px;color:var(--accent)}.card .meta{color:var(--muted);font-size:12px;margin:5px 0}.status{display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:4px 8px;border:1px solid var(--line);border-radius:99px;margin-top:8px}.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.filter{border:1px solid var(--line);background:#0b1526;color:var(--ink);border-radius:9px;padding:9px 12px;cursor:pointer}.filter[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}.tracker{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:14px}.tracker .card{min-height:112px}.tracker .status{white-space:normal}.warning{border-left:3px solid var(--gold);padding:10px 12px;background:#322a1b55;color:#e8d7b2;font-size:12px;margin-top:14px}@media(max-width:520px){.top{align-items:flex-start;flex-direction:column}.wrap{padding:16px 12px}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#19334a 0,transparent 35%),var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}.wrap{max-width:1100px;margin:auto;padding:24px 16px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{font-size:22px;font-weight:850}.brand span{color:var(--accent)}.pill{border:1px solid #356b60;color:var(--accent);border-radius:99px;padding:6px 11px;font-size:11px}.panel{background:linear-gradient(145deg,#17253b,#101a2c);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:18px}.panel h1,.panel h2{margin:0 0 10px}.muted{color:var(--muted);font-size:12px}.booking{margin-top:14px;border:1px solid #3b5a70;background:#071321;border-radius:16px;padding:20px;text-align:center}.booking-label{font-size:11px;letter-spacing:.2em;color:var(--muted);font-weight:800}.booking-code{font-size:clamp(28px,8vw,54px);font-weight:900;line-height:1.2;letter-spacing:.04em;overflow-wrap:anywhere;color:var(--gold);margin:10px 0}.booking-status{color:var(--muted);font-size:13px}.btn{border:0;border-radius:10px;background:var(--accent);color:#062017;font-weight:850;padding:11px 16px;margin-top:12px;cursor:pointer}.btn:disabled{opacity:.5}.feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}.card{background:#0b1526;border:1px solid var(--line);border-radius:12px;padding:14px}.card b{display:block;font-size:16px;color:var(--accent)}.card .meta{color:var(--muted);font-size:12px;margin:5px 0}.status{display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:4px 8px;border:1px solid var(--line);border-radius:99px;margin-top:8px}.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.filter{border:1px solid var(--line);background:#0b1526;color:var(--ink);border-radius:9px;padding:9px 12px;cursor:pointer}.filter[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}.tracker{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:14px}.tracker .card{min-height:112px}.tracker .status{white-space:normal}.game-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}.game-tools input{flex:1;min-width:200px;background:#0b1526;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit}.game-card{background:#0b1526;border:1px solid var(--line);border-radius:12px;padding:14px}.game-card b{display:block;font-size:16px;color:var(--ink)}.game-card .meta{color:var(--muted);font-size:12px;margin:5px 0}.game-card .status{margin-top:6px}.warning{border-left:3px solid var(--gold);padding:10px 12px;background:#322a1b55;color:#e8d7b2;font-size:12px;margin-top:14px}@media(max-width:520px){.top{align-items:flex-start;flex-direction:column}.wrap{padding:16px 12px}}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand">Predictive<span>Winning</span></div><div class="pill">APPLICATION DASHBOARD · RESEARCH MODE</div></header>
-<section class="panel"><h1>Booking code</h1><p class="muted">A genuine share code is shown here only after the bookmaker returns it. Fixture predictions are not booking codes.</p>
-<div class="booking"><div class="booking-label">SPORTYBET BOOKING CODE</div><div id="bookingCode" class="booking-code">NOT AVAILABLE</div><div id="bookingStatus" class="booking-status">Waiting for a verified bookmaker market feed and eligible selections.</div></div>
-</section>
-<section class="panel"><h2>Upcoming fixtures and model predictions</h2><p class="muted">Fixtures are collected independently from ESPN. Market probabilities are research estimates unless their competition-specific validation gate has passed. No odds are inferred.</p>
+<section class="panel"><h1>Possible upcoming games</h1><p class="muted">The complete fixture list currently available to this feed, ordered by kickoff. These are fixtures to research, not confirmed SportyBet markets or betting recommendations.</p>
+<div class="game-tools"><input id="gameSearch" type="search" placeholder="Search teams or competition" aria-label="Search teams or competition"><span id="gameCount" class="muted">Loading fixtures…</span></div>
+<div id="gamesFeed" class="feed"></div><button id="moreGames" class="btn" type="button" hidden>Show more games</button>
+<div class="warning">Fixture source and bookmaker prices are separate. A game may be listed even when SportyBet has not supplied a current market or price.</div></section>
+<section class="panel"><h2>Market research estimates</h2><p class="muted">Market-level estimates linked to upcoming fixtures. Probabilities remain research-only unless the competition-specific validation gate has passed. No odds are inferred.</p>
 <button id="refresh" class="btn">Refresh predictions</button><div id="summary" class="muted" aria-live="polite" style="margin-top:10px">Loading current fixture feed…</div><div class="filters" aria-label="Filter prediction availability"><button class="filter" data-filter="all" aria-pressed="true">All estimates</button><button class="filter" data-filter="live" aria-pressed="false">Exact live prices</button><button class="filter" data-filter="fixture" aria-pressed="false">Fixture-only</button><button class="filter" data-filter="approved" aria-pressed="false">Model validated</button></div><div id="feed" class="feed"></div>
 <div class="warning">No bet is placed by this dashboard. A fixture estimate without a live bookmaker market, exact selection identifiers and passed validation is not eligible for a booking code.</div></section>
 <section class="panel"><h2>Selection progress · maximum 12</h2><p class="muted">Only real candidates from the current feed are shown. Each remains research-only until its own historical, calibration, exact-market, fresh-price and positive-EV gates pass. No empty slot is filled with a guess.</p><div id="selectionProgressSummary" class="muted" aria-live="polite">Waiting for current candidate feed…</div><div id="selectionProgress" class="tracker"></div><div class="warning">Approval count means the feed explicitly marks a candidate eligible for the bookmaker share-code gate. It does not mean a code has been returned.</div></section>
 <section class="panel"><h2>Historical odds archive</h2><p class="muted">Timestamped full-board price snapshots, including prices outside the candidate odds band. Archive coverage is not the same as verified result labels or model training data.</p><div id="oddsHistorySummary" class="muted" aria-live="polite">Checking durable archive…</div></section>
 <section class="panel"><h2>Public SportyBet Code Hub</h2><p class="muted">Publicly shared community slips, captured for comparison and research. These are not verified placed bets or model-approved selections.</p><div id="communitySummary" class="muted" aria-live="polite">Loading public Code Hub observations…</div><div id="communityFeed" class="feed"></div><div class="warning">“Correct x of y” is a bookmaker-displayed aggregate only. It does not identify each leg's result or prove that the slip was staked. Community slips are a benchmark, not independent training labels.</div></section>
+<section class="panel"><h1>Booking code</h1><p class="muted">A genuine share code is shown here only after the bookmaker returns it. Fixture predictions are not booking codes.</p>
+<div class="booking"><div class="booking-label">SPORTYBET BOOKING CODE</div><div id="bookingCode" class="booking-code">NOT AVAILABLE</div><div id="bookingStatus" class="booking-status">Waiting for a verified bookmaker market feed and eligible selections.</div></div>
+</section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 function addText(parent,tag,text,cls){const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;parent.append(el);return el}
-let allItems=[];let activeFilter='all';
+let allItems=[];let allFixtures=[];let activeFilter='all';let visibleGameCount=40;
+function formatKickoff(value){
+ const date=new Date(value);if(Number.isNaN(date.getTime()))return 'Kickoff time unavailable';
+ return new Intl.DateTimeFormat('en-NG',{timeZone:'Africa/Lagos',dateStyle:'medium',timeStyle:'short'}).format(date)+' WAT';
+}
+function renderGames(){
+ const node=$('gamesFeed');node.replaceChildren();
+ const q=$('gameSearch').value.trim().toLowerCase();
+ const games=allFixtures.filter(x=>[x.home,x.away,x.league,x.country,x.source_competition].filter(Boolean).join(' ').toLowerCase().includes(q));
+ $('gameCount').textContent=games.length+' games found · '+allFixtures.length+' fixtures in current feed · Lagos time';
+ for(const game of games.slice(0,visibleGameCount)){
+  const card=document.createElement('article');card.className='game-card';
+  addText(card,'b',[game.home,game.away].filter(Boolean).join(' vs ')||'Fixture');
+  addText(card,'div',[game.league,game.country,formatKickoff(game.kickoff)].filter(Boolean).join(' · '),'meta');
+  addText(card,'span',game.market_data_available===true?'Bookmaker market data attached':'Fixture listed · no verified bookmaker market','status');
+  node.append(card);
+ }
+ $('moreGames').hidden=games.length<=visibleGameCount;
+ $('moreGames').textContent='Show more games ('+(games.length-visibleGameCount)+' remaining)';
+ if(!games.length)addText(node,'p','No fixtures match this search.','muted');
+}
 function renderItems(){
  const feed=$('feed');feed.replaceChildren();
  const items=allItems.filter(item=>activeFilter==='all'||
@@ -90,6 +114,8 @@ async function load(){
   $('bookingCode').textContent=code||'NOT AVAILABLE';
   $('bookingStatus').textContent=code?'Returned by bookmaker. Verify the selection set before use.':(booking.status||'No genuine bookmaker share code has been returned.');
   allItems=d.predictions||[];
+  allFixtures=(d.fixtures||[]).slice().sort((a,b)=>String(a.kickoff||'').localeCompare(String(b.kickoff||'')));
+  visibleGameCount=40;renderGames();
   renderSelectionProgress();
   summary.textContent=(d.fixture_count||0)+' upcoming fixtures · '+allItems.length+' estimates · Updated '+(d.generated_at||'unknown time')+(d.source_error?' · Bookmaker feed: '+d.source_error.message:'');
   renderItems();
@@ -124,5 +150,7 @@ async function loadCommunity(){
   }
  }catch(e){summary.textContent=e.message}
 }
+$('gameSearch').addEventListener('input',()=>{visibleGameCount=40;renderGames()});
+$('moreGames').addEventListener('click',()=>{visibleGameCount+=40;renderGames()});
 $('refresh').addEventListener('click',load);load();loadCommunity();loadOddsHistory();
 </script></body></html>
