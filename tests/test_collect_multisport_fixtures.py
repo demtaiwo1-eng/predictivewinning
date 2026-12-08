@@ -1,6 +1,3 @@
-import copy
-from datetime import datetime, timezone
-
 from scripts.collect_multisport_fixtures import collect
 
 
@@ -82,4 +79,34 @@ def test_ignores_events_outside_the_requested_window():
                 "estimateStartTime": 1800000000000, "markets": [],
             }]}]}}
     result = collect(LateClient(), snapshot)
+    assert result["multi_sport_fixture_count"] == 0
+
+def test_rejects_timezone_naive_snapshot_timestamp():
+    snapshot = {
+        "captured_at": "2026-12-08T15:45:41",
+        "fixtures": [],
+        "sport_catalogue": {"sports": [{"sport_id": "sr:sport:2", "name": "Basketball"}]},
+    }
+    import pytest
+    with pytest.raises(ValueError, match="explicit timezone"):
+        collect(FakeClient(), snapshot)
+
+
+def test_rejects_mismatched_provider_sport_identity():
+    snapshot = {
+        "captured_at": "2026-12-08T15:45:41+00:00",
+        "fixtures": [],
+        "sport_catalogue": {"sports": [{"sport_id": "sr:sport:2", "name": "Basketball"}]},
+    }
+    class WrongSportClient:
+        def _request(self, path):
+            return {"bizCode": 10000, "data": {"tournaments": [{
+                "events": [{
+                    "eventId": "wrong-sport", "homeTeamName": "A", "awayTeamName": "B",
+                    "estimateStartTime": 1796924700000,
+                    "sport": {"id": "sr:sport:5"},
+                    "markets": [],
+                }],
+            }]}}
+    result = collect(WrongSportClient(), snapshot)
     assert result["multi_sport_fixture_count"] == 0
