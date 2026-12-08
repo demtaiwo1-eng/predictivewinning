@@ -18,9 +18,9 @@ from selenium.webdriver.support.ui import WebDriverWait
 
 DEFAULT_URL = "https://www.sportybet.com/ng/m/code-hub/codes?category=featured"
 CODE_LINE = re.compile(r"^([A-Z0-9]{6,8})(?:\s+(\d+))?$", re.I)
-FOLDS_RE = re.compile(r"\bFolds?\s*:\s*(\d+)", re.I)
+FOLDS_RE = re.compile(r"\bFolds?\s*:?\s*(\d+)", re.I)
 CORRECT_RE = re.compile(r"\bCorrect\s*:\s*(\d+)\s+of\s+(\d+)", re.I)
-ODDS_RE = re.compile(r"\bOdds?\s*:\s*([0-9][0-9,.]*(?:\.\d+)?[KkMm]?)", re.I)
+ODDS_RE = re.compile(r"\bOdds?\s*:?\s*([0-9][0-9,.]*(?:\.\d+)?[KkMm]?)", re.I)
 PRICE_RE = re.compile(r"@\s*([0-9]+(?:\.[0-9]+)?)")
 
 def _number(value: str) -> float | None:
