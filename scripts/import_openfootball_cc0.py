@@ -105,6 +105,16 @@ def parse_football_txt(path: Path, source_id: str = "openfootball/world") -> lis
     rows = []
     current_date = None
     date_re = re.compile(r"^\s*(\d{1,2})\.(\d{1,2})\.\s*$")
+    text_date_re = re.compile(
+        r"^\s*(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:day)?[,]?\s+)?"
+        r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2})[,]?\s*$",
+        re.IGNORECASE,
+    )
+    reverse_text_date_re = re.compile(
+        r"^\s*(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:day)?[,]?\s+)?"
+        r"(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[,]?\s*$",
+        re.IGNORECASE,
+    )
     match_re = re.compile(
         r"^\s*(?:\d{1,2}:\d{2}\s+)?(.+?)\s+v\s+(.+?)"
         r"(?:\s+(\d+)\s*-\s*(\d+)(?:\s+\((\d+)\s*-\s*(\d+)\))?)?\s*$"
