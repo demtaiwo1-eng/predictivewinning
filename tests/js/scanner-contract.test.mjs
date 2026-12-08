@@ -4,8 +4,8 @@ import { validateScan } from "../../scripts/verify_scanner_contract.mjs";
 
 const base = {
   selection_strategy: "Full fixture set; chronological UTC kickoff order",
-  minimum_odds: 2.8,
-  maximum_odds: 3.6,
+  minimum_odds: 1.5,
+  maximum_odds: 6.0,
   selection_limit: 12,
   approved_selection_count: 0,
   approved_selections: [],
@@ -28,8 +28,8 @@ test("accepts an empty fail-closed scan without inventing picks", () => {
 test("accepts a correctly gated UTC-ordered selection", () => {
   assert.equal(validateScan(withPicks(pick())).ok, true);
 });
-test("rejects odds outside the unchanged inclusive range", () => {
-  assert.equal(validateScan(withPicks(pick({ odds: 3.61 }))).ok, false);
+test("rejects odds outside the widened inclusive discovery range", () => {
+  assert.equal(validateScan(withPicks(pick({ odds: 6.01 }))).ok, false);
 });
 test("rejects a selection without a passed independent market gate", () => {
   assert.equal(validateScan(withPicks(pick({ model_validation: { passed: false } }))).ok, false);
