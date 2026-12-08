@@ -37,6 +37,7 @@ on:
       - "docs/goal-results-cc0-source-registry.json"
       - "docs/openfootball-cc0-license-manifest.json"
       - "tests/test_openfootball_import.py"
+      - "tests/test_openfootball_provenance.py"
       - ".github/workflows/openfootball-cc0-refresh.yml"
       - "tests/test_publish_prediction_research.py"
       - "scripts/diagnose_service.py"
