@@ -1,42 +1,35 @@
 # League One 2025/26 result-source assessment
 
-Status: **blocked pending upstream provenance and rights confirmation**.
+Status: **owner-attested written permission received; controlled import enabled**.
 
-## Existing CC0 baseline
+## Permission and attribution basis
 
-The OpenFootball import remains the only source currently approved for the goal-results training pipeline. Its immutable source snapshots, archive checksums and fixture-level provenance are recorded by the CC0 refresh workflow. The latest successful snapshot still has an incomplete 2025/26 League One season: 340 labelled fixtures out of 541 fixtures in the expected regular-season window, with the latest label dated 2026-02-07.
+The application owner has confirmed receipt of the source maintainer's written clarification and permission for use in the application, including the intended results research and model-training workflow. The private correspondence is retained by the owner and is not reproduced in this public repository. The import records the owner's permission reference rather than publishing private correspondence.
 
-Do not infer scores for missing fixtures, and do not treat future, postponed, abandoned or awarded fixtures as played matches without explicit status and source evidence.
+The maintainer's published licence is CC BY 4.0 for rights held by the maintainer. The source README also requires attribution and retention of applicable upstream credits. The import therefore preserves a source identifier, immutable commit, downloaded-file SHA-256, source file, fixture identity, licence/permission reference and attribution. Only the 2025/26 League One full-time score fields are imported. Expunged results are excluded from the standings-oriented model dataset.
 
-## Candidate investigated: England-football-results
+Required attribution:
+
+> English Football League Data, compiled and maintained by Sean Elvidge. Source: https://github.com/seanelvidge/England-football-results. Licence: CC BY 4.0. Additional written permission confirmed to the application owner.
+
+## Candidate and scope
 
 - Repository: https://github.com/seanelvidge/England-football-results
 - Results file: `League_Results.csv`
-- Maintainer's stated database compilation licence: CC BY 4.0.
-- Potential coverage: repository README states that results are maintained through 2026-12-06 and include the top four English tiers.
-- Important limitation: the licence file says the CC BY 4.0 grant covers only copyright/database rights the maintainer holds in the compilation and original contributions. It explicitly does not relicense third-party material. The repository acknowledges multiple upstream sources, including Football-Data.co.uk and BBC.
+- Season: `2025/2026`
+- Competition: League One, tier 3
+- Allowed labels: observed full-time home and away goals only
+- Excluded: expunged rows, corners, cards, first-five-minute events and all unobserved event statistics
 
-**Decision: do not import this candidate into model training yet.** The public licence statement is not sufficient to establish the rights for every 2025/26 League One result row or the intended machine-learning training and derived-model deployment uses. The underlying per-row source provenance and any applicable upstream restrictions must first be clarified.
+## Import integrity gates
 
-A public clarification request was opened with the maintainer:
-https://github.com/seanelvidge/England-football-results/issues/8
+- Download the source file from an immutable 40-character commit SHA.
+- Calculate and verify the downloaded CSV SHA-256.
+- Require exact season, League One division and tier 3.
+- Exclude `Expunged=1`; reject invalid flags, dates, scores and duplicate fixture identities.
+- Preserve source and permission provenance on every imported fixture.
+- Reconcile imported results against the competition fixture schedule; quarantine ambiguous or conflicting matches.
+- Run the untouched chronological holdout. No model, calibration, split, threshold or final-test policy may be changed.
+- Keep the current-season completeness gate fail-closed until fixture reconciliation proves the required coverage.
 
-Requested confirmation covers:
-1. Per-source provenance for 2025/26 League One rows.
-2. Whether match score/date/team fields were independently collected or copied from upstream datasets.
-3. Whether CC BY 4.0 reuse rights cover ML training and derived-model deployment for the relevant rows, or whether separate upstream permissions are required.
-4. A pinned revision or checksum for reproducibility.
-
-If the maintainer confirms only some rows are independently sourced or cleared, import only those rows with row-level provenance and retain the others as excluded. A blanket repository-level permission must not override explicit third-party restrictions.
-
-## Required acceptance gates before import
-
-- Written rights evidence covers the exact result fields and intended use (including ML training and derived-model deployment).
-- A pinned immutable commit/revision and SHA-256 snapshot checksum are recorded.
-- Each imported fixture has source ID, source URL, licence, source file or upstream reference, source match ID, and immutable snapshot provenance.
-- Fixtures are reconciled against the existing competition schedule using date, normalized home/away identities and explicit match status. Conflicts and ambiguous matches are quarantined, not auto-merged.
-- Only observed full-time goals are imported. No corners, cards, first-five-minute or other event labels are inferred from score data.
-- The untouched chronological holdout is rerun after import; no model, calibration, split, threshold or test-set rule is changed.
-- The seven-day all-sports live scanner and exact fresh SportyBet market/price reconciliation are run independently after historical-data acceptance.
-
-Until all applicable gates pass, the 2025/26 League One completeness gate stays fail-closed and no selection can be approved from this incomplete season.
+Permission enables the controlled import; it does not waive data-integrity, holdout, calibration or live-price approval gates.
