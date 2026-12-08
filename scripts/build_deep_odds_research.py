@@ -16,8 +16,8 @@ if str(ROOT) not in sys.path:
 
 from predictivewinning.sportybet_team_info import normalize_name
 
-MIN_ODDS = 2.80
-MAX_ODDS = 3.60
+MIN_ODDS = 1.50
+MAX_ODDS = 6.00
 
 
 def _valid_odds(value):
