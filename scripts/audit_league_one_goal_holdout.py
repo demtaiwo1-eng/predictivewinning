@@ -131,6 +131,8 @@ def audit(input_path: Path, today: date | None = None) -> dict:
     today = today or date.today()
     season_counts = defaultdict(Counter)
     season_fixture_identities = defaultdict(set)
+    season_source_fixture_pairs = defaultdict(lambda: defaultdict(set))
+    season_source_fixture_rows = defaultdict(Counter)
     rejected = Counter()
     accepted = {}
     accepted_sources = defaultdict(set)
@@ -172,10 +174,11 @@ def audit(input_path: Path, today: date | None = None) -> dict:
             if not home or not away or home.casefold() == away.casefold():
                 rejected["invalid_team_identity"] += 1
                 continue
-            season_fixture_identities[competition].add((
-                match_date.isoformat(), " ".join(home.casefold().split()),
-                " ".join(away.casefold().split())
-            ))
+            normalized_home = " ".join(home.casefold().split())
+            normalized_away = " ".join(away.casefold().split())
+            season_fixture_identities[competition].add((match_date.isoformat(), normalized_home, normalized_away))
+            season_source_fixture_pairs[competition][source_id].add((normalized_home, normalized_away))
+            season_source_fixture_rows[competition][source_id] += 1
             hg, ag = (row.get("home_goals") or "").strip(), (row.get("away_goals") or "").strip()
             if not hg or not ag:
                 season_counts[competition]["unlabelled_fixtures"] += 1
@@ -265,7 +268,20 @@ def audit(input_path: Path, today: date | None = None) -> dict:
         latest_season_rows.get("fixture_rows", 0) -
         latest_season_rows.get("out_of_season_rows", 0)
     )
-    latest_fixture_identity_count = len(season_fixture_identities.get(latest_season, set()))
+    latest_cross_source_fixture_identity_count = len(season_fixture_identities.get(latest_season, set()))
+    latest_source_pair_counts = {
+        source: len(pairs)
+        for source, pairs in sorted(season_source_fixture_pairs.get(latest_season, {}).items())
+    }
+    latest_source_row_counts = dict(sorted(season_source_fixture_rows.get(latest_season, {}).items()))
+    # The permission-attested results source is a single-source count, not a
+    # claim of independent schedule verification. Prefer it over the union of
+    # partially overlapping feeds, which can inflate one season above 552.
+    permission_source_pairs = latest_source_pair_counts.get("seanelvidge/England-football-results")
+    latest_fixture_identity_count = (
+        permission_source_pairs if permission_source_pairs is not None
+        else latest_cross_source_fixture_identity_count
+    )
     latest_labelled_fixtures = latest_season_rows.get("labelled_unique_fixtures", 0)
     schedule_reconciliation_status = "blocked_no_independent_authoritative_fixture_schedule"
     season_complete = bool(
@@ -300,6 +316,13 @@ def audit(input_path: Path, today: date | None = None) -> dict:
         "latest_season_in_window_fixture_rows": latest_in_window_fixture_rows,
         "latest_season_in_window_fixtures": latest_in_window_fixtures,
         "latest_season_fixture_identity_count": latest_fixture_identity_count,
+        "latest_season_cross_source_fixture_identity_count": latest_cross_source_fixture_identity_count,
+        "latest_season_source_fixture_pair_counts": latest_source_pair_counts,
+        "latest_season_source_fixture_row_counts": latest_source_row_counts,
+        "latest_season_fixture_identity_count_basis": (
+            "permission_attested_source_home_away_pairs; not independently reconciled to EFL schedule"
+            if permission_source_pairs is not None else "cross_source_date_home_away_union; not independently reconciled to EFL schedule"
+        ),
         "latest_season_labelled_fixtures": latest_labelled_fixtures,
         "schedule_reconciliation_status": schedule_reconciliation_status,
         "latest_season_fixture_coverage_ratio": round(latest_fixture_identity_count / 552, 4) if latest_season else None,
