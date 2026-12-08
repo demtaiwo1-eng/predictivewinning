@@ -115,14 +115,19 @@ def parse_football_txt(path: Path, source_id: str = "openfootball/world") -> lis
             candidates = []
             for year in range(lower, upper + 1):
                 try:
-                    candidates.append(date(year, month, day))
+                    candidate = date(year, month, day)
                 except ValueError:
-                    pass
+                    continue
+                # The explicit source date range is authoritative. A season
+                # spanning two calendar years must not leave both years
+                # eligible for a month/day that occurs in only one year.
+                if start_date <= candidate <= end_date:
+                    candidates.append(candidate)
             if len(candidates) == 1:
                 current_date = candidates[0].isoformat()
             elif len(candidates) > 1:
-                # Select only if the season header bounds make exactly one
-                # candidate plausible based on chronological file sequence.
+                # If the source range genuinely spans repeated occurrences,
+                # retain only a unique chronological candidate.
                 later = [d for d in candidates if current_date is None or d.isoformat() >= current_date]
                 current_date = later[0].isoformat() if len(later) == 1 else None
             else:
