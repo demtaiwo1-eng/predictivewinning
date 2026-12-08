@@ -66,7 +66,8 @@ def source_is_eligible(source_id: str, row: dict, registry: dict[str, dict]) -> 
     if source is None:
         return False, "source_id_not_registered"
     # Project-wide zero-cost policy: free access must cover the required scope.
-    if source.get("access_cost_usd") != 0:
+    access_cost = source.get("access_cost_usd")
+    if isinstance(access_cost, bool) or not isinstance(access_cost, (int, float)) or not math.isfinite(access_cost) or access_cost != 0:
         return False, "source_cost_not_verified_zero"
     if source.get("subscription_required") is not False:
         return False, "source_requires_subscription_or_unverified"
