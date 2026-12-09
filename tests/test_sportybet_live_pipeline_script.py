@@ -6,7 +6,7 @@ from scripts import sportybet_live_pipeline as pipeline
 
 def test_upstream_rejection_writes_explicit_empty_snapshot(monkeypatch, tmp_path):
     class RejectedClient:
-        def get_fixtures(self, timeline_hours=720, max_pages=100):
+        def get_fixtures(self, timeline_hours=720, max_pages=100, page_size=100):
             raise pipeline.SportyBetError("UPSTREAM_REJECTED", "provider rejected request")
 
     output = tmp_path / "snapshot.json"
@@ -26,9 +26,10 @@ def test_fixture_window_and_page_limit_are_passed_to_public_feed(monkeypatch, tm
     calls = {}
     class CapturingClient:
         def __init__(self): pass
-        def get_fixtures(self, timeline_hours=720, max_pages=100):
+        def get_fixtures(self, timeline_hours=720, max_pages=100, page_size=100):
             calls["timeline_hours"] = timeline_hours
             calls["max_pages"] = max_pages
+            calls["page_size"] = page_size
             return {"captured_at": "2026-12-07T00:00:00+00:00", "fixture_count": 0, "fixtures": []}
     output = tmp_path / "snapshot.json"
     monkeypatch.setattr(pipeline, "SportyBetClient", CapturingClient)
@@ -36,14 +37,14 @@ def test_fixture_window_and_page_limit_are_passed_to_public_feed(monkeypatch, tm
         "sportybet_live_pipeline.py", "--output", str(output), "--hours", "168", "--pages", "100"
     ])
     pipeline.main()
-    assert calls == {"timeline_hours": 168, "max_pages": 100}
+    assert calls == {"timeline_hours": 168, "max_pages": 100, "page_size": 50}
     assert json.loads(output.read_text(encoding="utf-8"))["fixture_count"] == 0
 
 
 
 def test_upstream_rejection_uses_fixture_only_fallback_without_odds(monkeypatch, tmp_path):
     class RejectedClient:
-        def get_fixtures(self, timeline_hours=720, max_pages=100):
+        def get_fixtures(self, timeline_hours=720, max_pages=100, page_size=100):
             raise pipeline.SportyBetError(
                 "UPSTREAM_REJECTED", "provider rejected request",
                 upstream_code="19411", upstream_message="request rejected",
