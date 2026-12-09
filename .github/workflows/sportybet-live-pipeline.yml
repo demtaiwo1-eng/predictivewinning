@@ -2,10 +2,6 @@
 name: SportyBet live market feed
 
 on:
-  push:
-    branches: [feat/prediction-research-engine]
-    paths:
-      - "data/independent-event-model.json.gz.b64"
   workflow_dispatch:
     inputs:
       request_share_code:
@@ -13,8 +9,8 @@ on:
         required: false
         type: boolean
         default: false
-  # Scheduled polling is intentionally paused after SportyBet bizCode=19411.
-  # Resume only when the provider's cooldown is confirmed; manual dispatch remains available.
+  # All automatic feed triggers are intentionally disabled after SportyBet bizCode=19411.
+  # Resume only after the provider's cooldown is confirmed; dispatch manually then.
 
 permissions:
   actions: read
@@ -125,7 +121,6 @@ jobs:
             data/selection-readiness-audit.json
           if-no-files-found: ignore
           retention-days: 90
-
 
   team-info-context:
     needs: test-and-capture
