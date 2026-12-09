@@ -82,7 +82,14 @@ COMPETITIONS = {
 # Country-prefixed fallback keys let independently labelled lower divisions
 # participate without merging same-named leagues from different countries.
 COUNTRY_CODES = {
-    "algeria": "ALG", "argentina": "ARG", "australia": "AUS", "austria": "AUT",
+    "albania": "ALB", "algeria": "ALG", "andorra": "AND", "argentina": "ARG",
+    "armenia": "ARM", "australia": "AUS", "austria": "AUT", "azerbaijan": "AZE",
+    "belarus": "BLR", "bosnia and herzegovina": "BIH", "ghana": "GHA",
+    "gibraltar": "GIB", "kenya": "KEN", "kosovo": "KVX", "liechtenstein": "LIE",
+    "luxembourg": "LUX", "malawi": "MWI", "malta": "MLT", "moldova": "MDA",
+    "montenegro": "MNE", "north macedonia": "MKD", "northern ireland": "NIR",
+    "rwanda": "RWA", "san marino": "SMR", "senegal": "SEN", "tanzania": "TAN",
+    "uganda": "UGA", "zambia": "ZAM", "zimbabwe": "ZIM", "wales": "WAL",
     "belgium": "BEL", "brazil": "BRA", "bulgaria": "BUL", "canada": "CAN",
     "chile": "CHI", "china": "CHN", "colombia": "COL", "costa rica": "CRC",
     "croatia": "CRO", "cyprus": "CYP", "czech republic": "CZE", "czechia": "CZE",
