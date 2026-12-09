@@ -10,18 +10,112 @@ import argparse
 import csv
 import json
 import re
+import unicodedata
 from datetime import date
 from pathlib import Path
 from typing import Any
 
 FIELDS = [
-    "date", "competition", "home_team", "away_team",
+    "date", "competition", "source_competition", "home_team", "away_team",
     "home_goals", "away_goals",
     "half_time_home_goals", "half_time_away_goals",
     "home_corners", "away_corners", "home_cards", "away_cards",
     "first5_goal", "source_id", "source_url", "source_license",
     "source_file", "source_match_id",
 ]
+
+def _competition_scope(source_id: str, explicit_scope: str | None = None) -> str:
+    return (explicit_scope or source_id.rsplit("/", 1)[-1]).strip().casefold()
+
+
+def _competition_token(value: str) -> str:
+    value = unicodedata.normalize("NFKD", str(value or ""))
+    value = "".join(ch for ch in value if not unicodedata.combining(ch))
+    value = re.sub(r"\\s+(?:19|20)\\d{2}(?:\\s*[-/]\\s*(?:\\d{2}|20\\d{2}))?$", "", value)
+    return re.sub(r"[^a-z0-9]+", "", value.casefold())
+
+
+def canonical_competition(name: str, source_id: str = "", scope: str | None = None) -> str:
+    """Map only unambiguous OpenFootball league labels to stable competition IDs."""
+    token = _competition_token(name)
+    group = _competition_scope(source_id, scope)
+    aliases = {
+        "englishpremierleague": "ENG_1_premier-league",
+        "englishchampionship": "ENG_2_championship",
+        "englishleagueone": "ENG_3_league-one",
+        "englishleaguetwo": "ENG_4_league-two",
+        "englishnationallleague": "ENG_5_national-league",
+        "italianseriea": "ITA_1_serie-a",
+        "italianserieb": "ITA_2_serie-b",
+        "frenchligue1": "FRA_1_ligue-1",
+        "frenchligue2": "FRA_2_ligue-2",
+        "deutschebundesliga": "GER_1_bundesliga",
+        "germanbundesliga": "GER_1_bundesliga",
+        "deutsche2bundesliga": "GER_2_2-bundesliga",
+        "deutsche3liga": "GER_3_3-liga",
+        "spanishprimera division": "ESP_1_la-liga",
+        "primeradivisiondeespana": "ESP_1_la-liga",
+        "spainprimeradivision": "ESP_1_la-liga",
+        "segundadivisiondeespana": "ESP_2_segunda-division",
+        "spainsegundadivision": "ESP_2_segunda-division",
+        "portugueseprimeiraliga": "POR_1_primeira-liga",
+        "scottishpremiership": "SCO_1_premiership",
+        "netherlandseredivisie": "NED_1_eredivisie",
+        "swisssuperleague": "SUI_1_super-league",
+        "belgiumfirstdivisiona": "BEL_1_first-division-a",
+        "turkicsuperlig": "TUR_1_super-lig",
+        "turkishsuperlig": "TUR_1_super-lig",
+        "greeksuperleague": "GRE_1_super-league",
+        "argentinaprimeradivision": "ARG_1_primera-division",
+        "ligamx": "MEX_1_liga-mx",
+        "australiaaleague": "AUS_1_a-league",
+        "brasileiroseriea": "BRA_1_serie-a",
+        "japanj1league": "JPN_1_j1-league",
+        "chinasuperleague": "CHN_1_super-league",
+        "uefachampionsleague": "UEFA_1_champions-league",
+        "uefaeuropaleague": "UEFA_1_europa-league",
+        "uefaeuropaconferenceleague": "UEFA_1_conference-league",
+        "cafchampionsleague": "CAF_1_champions-league",
+        "moroccobotolapro1": "MAR_1_botola-pro-1",
+        "israelpremierleague": "ISR_1_premier-league",
+        "israelnationalleague": "ISR_2_national-league",
+        "saudiarabiasaudiProfessionalLeague".casefold(): "SAU_1_pro-league",
+        "southafricapremierleague": "RSA_1_premier-league",
+        "colombiaprimeraA".casefold(): "COL_1_primera-a",
+        "cupalibertadores": "CONMEBOL_1_copa-libertadores",
+        "majorleaguesoccer": "USA_1_mls",
+        "costaricaprimeradivision": "CRC_1_primera-division",
+        "ligadeexpansionmx": "MEX_2_liga-de-expansion",
+        "ascensomx": "MEX_2_liga-de-expansion",
+        "czechrepublicfirstleague": "CZE_1_first-league",
+        "russiapremierleague": "RUS_1_premier-league",
+        "hungariannemzetibajnoksagi": "HUN_1_nemzeti-bajnoksag-i",
+        "turkish1lig": "TUR_2_1-lig",
+        "swisschallengeleague": "SUI_2_challenge-league",
+        "osterreich2liga": "AUT_2_2-liga",
+        "osterreichbundesliga": "AUT_1_bundesliga",
+    }
+    if token in aliases:
+        return aliases[token]
+    scoped = {
+        ("england", "premierleague"): "ENG_1_premier-league",
+        ("england", "championship"): "ENG_2_championship",
+        ("england", "leagueone"): "ENG_3_league-one",
+        ("england", "leaguetwo"): "ENG_4_league-two",
+        ("england", "nationallleague"): "ENG_5_national-league",
+        ("italy", "seriea"): "ITA_1_serie-a",
+        ("italy", "serieb"): "ITA_2_serie-b",
+        ("espana", "laliga"): "ESP_1_la-liga",
+        ("espana", "primeradivision"): "ESP_1_la-liga",
+        ("espana", "segundadivision"): "ESP_2_segunda-division",
+        ("austria", "bundesliga"): "AUT_1_bundesliga",
+        ("austria", "2liga"): "AUT_2_2-liga",
+        ("champions-league", "championsleague"): "UEFA_1_champions-league",
+        ("euro", "europeanchampionship"): "UEFA_1_european-championship",
+        ("world", "worldcup"): "FIFA_1_world-cup",
+        ("south-america", "cupalibertadores"): "CONMEBOL_1_copa-libertadores",
+    }
+    return scoped.get((group, token), name.strip())
 
 
 def _score_pair(score: Any, key: str) -> tuple[Any, Any] | None:
@@ -39,11 +133,13 @@ def _score_pair(score: Any, key: str) -> tuple[Any, Any] | None:
     return values[0], values[1]
 
 
-def parse_dataset(path: Path, source_id: str = "openfootball/football.json", source_url: str | None = None) -> list[dict[str, Any]]:
+def parse_dataset(path: Path, source_id: str = "openfootball/football.json", source_url: str | None = None,
+                  competition_scope: str | None = None) -> list[dict[str, Any]]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(payload, dict) or not isinstance(payload.get("matches"), list):
         raise ValueError(f"{path}: expected a football.json object with a matches array")
-    competition = str(payload.get("name") or path.parent.name or path.stem).strip()
+    source_competition = str(payload.get("name") or path.parent.name or path.stem).strip()
+    competition = canonical_competition(source_competition, source_id, competition_scope)
     source_url = source_url or f"https://github.com/{source_id}"
     rows = []
     for index, match in enumerate(payload["matches"]):
@@ -61,6 +157,7 @@ def parse_dataset(path: Path, source_id: str = "openfootball/football.json", sou
         row.update({
             "date": date,
             "competition": competition,
+            "source_competition": source_competition,
             "home_team": home,
             "away_team": away,
             "home_goals": ft[0] if ft else "",
@@ -78,7 +175,8 @@ def parse_dataset(path: Path, source_id: str = "openfootball/football.json", sou
 
 
 
-def parse_football_txt(path: Path, source_id: str = "openfootball/world") -> list[dict[str, Any]]:
+def parse_football_txt(path: Path, source_id: str = "openfootball/world",
+                       competition_scope: str | None = None) -> list[dict[str, Any]]:
     """Parse OpenFootball Football.TXT match lines conservatively.
 
     Supports observed weekday/month/day lines, optional explicit years, and DD.MM. lines.
@@ -100,7 +198,8 @@ def parse_football_txt(path: Path, source_id: str = "openfootball/world") -> lis
         raise ValueError(f"{path}: invalid Football.TXT Date range")
     lower, upper = start_date.year, end_date.year
     title = re.search(r"^=\s*(.+?)\s*$", text, re.MULTILINE)
-    competition = title.group(1).strip() if title else path.parent.name
+    source_competition = title.group(1).strip() if title else path.parent.name
+    competition = canonical_competition(source_competition, source_id, competition_scope)
     source_url = f"https://github.com/{source_id}"
     rows = []
     current_date = None
@@ -163,7 +262,7 @@ def parse_football_txt(path: Path, source_id: str = "openfootball/world") -> lis
         row = {field: "" for field in FIELDS}
         row.update({
             "date": current_date, "competition": competition,
-            "home_team": home, "away_team": away,
+            "source_competition": source_competition, "home_team": home, "away_team": away,
             "home_goals": int(mm.group(3)) if mm.group(3) is not None else "",
             "away_goals": int(mm.group(4)) if mm.group(4) is not None else "",
             "half_time_home_goals": int(mm.group(5)) if mm.group(5) is not None else "",
@@ -193,11 +292,21 @@ def import_tree(root: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
                              "south-america", "internationals", "champions-league",
                              "euro", "austria"
                          } else "openfootball/football.json")
+            competition_scope = (
+                relative.parts[1].lower()
+                if source_group == "football-json" and len(relative.parts) > 2
+                else source_group
+            )
             if path.suffix.lower() == ".json":
                 source_url = f"https://github.com/{source_id}"
-                rows.extend(parse_dataset(path, source_id=source_id, source_url=source_url))
+                rows.extend(parse_dataset(
+                    path, source_id=source_id, source_url=source_url,
+                    competition_scope=competition_scope,
+                ))
             else:
-                rows.extend(parse_football_txt(path, source_id=source_id))
+                rows.extend(parse_football_txt(
+                    path, source_id=source_id, competition_scope=competition_scope,
+                ))
         except (ValueError, json.JSONDecodeError) as exc:
             rejected.append({"file": path.as_posix(), "reason": str(exc)})
     # Deduplicate by exact source match identity; do not merge ambiguous fixtures.
@@ -205,8 +314,12 @@ def import_tree(root: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     unique = []
     duplicates = 0
     for row in rows:
+        # Deduplicate within the same source file only. Cross-source copies
+        # must reach merge_event_csv so complementary observed labels can combine
+        # and disagreements can be quarantined with provenance.
         key = (row["date"], row["competition"].casefold(),
-               row["home_team"].casefold(), row["away_team"].casefold())
+               row["home_team"].casefold(), row["away_team"].casefold(),
+               row["source_id"], row["source_file"])
         if key in seen:
             duplicates += 1
             continue
