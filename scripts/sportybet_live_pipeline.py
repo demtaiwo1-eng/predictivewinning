@@ -16,12 +16,13 @@ def main():
     parser.add_argument("--output",default="data/sportybet-live-snapshot.json")
     parser.add_argument("--hours", type=int, default=168, help="Upcoming fixture window in hours (12–720).")
     parser.add_argument("--pages", type=int, default=100, help="Maximum fixture pages to request (1–100).")
+    parser.add_argument("--page-size", type=int, default=50, help="Events per provider page; reduced from 100 to lower upstream gateway load.")
     parser.add_argument("--selections",help="JSON with independently model-approved exact selection IDs")
     parser.add_argument("--book",action="store_true",help="Create a non-staking SportyBet share code after fresh validation")
     args=parser.parse_args()
     client=SportyBetClient()
     try:
-        snapshot=client.get_fixtures(timeline_hours=args.hours, max_pages=args.pages)
+        snapshot=client.get_fixtures(timeline_hours=args.hours, max_pages=args.pages, page_size=args.page_size)
         # Discover provider-issued sport IDs alongside the football feed. This is
         # catalogue discovery only: no cross-sport selection is approved until
         # that sport has its own labels, market taxonomy and validation gate.
@@ -93,6 +94,8 @@ def main():
             "fallback_mode": fallback.get("fallback_mode", "unavailable_no_predictions"),
             "odds_available": False,
             "output": args.output,
+            "request_path": exc.request_path,
+            "http_status": exc.status,
             "wager_placed": False,
         }, indent=2))
         return
