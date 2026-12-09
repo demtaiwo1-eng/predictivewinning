@@ -283,8 +283,13 @@ def experiment(rows: list[dict[str, Any]]) -> dict[str, Any]:
             passed, reasons = _gate(
                 logistic_raw, logistic_calibrated, baseline, len(y_cal), data_age_days
             )
+            poisson_passed, poisson_reasons = _gate(
+                poisson_raw, poisson_calibrated, baseline, len(y_cal), data_age_days
+            )
             market_results[_market_key(line)] = {
                 "passed": passed,
+                "poisson_passed": poisson_passed,
+                "poisson_reasons": poisson_reasons,
                 "train_matches": len(y_train),
                 "calibration_matches": len(y_cal),
                 "test_matches": len(y_test),
@@ -308,6 +313,10 @@ def experiment(rows: list[dict[str, Any]]) -> dict[str, Any]:
             1 for markets in output.values() for market in markets.values()
             if market.get("passed") is True
         ),
+        "strict_frozen_poisson_passed_market_count": sum(
+            1 for markets in output.values() for market in markets.values()
+            if market.get("poisson_passed") is True
+        ),
         "competitions": output,
     }
 
@@ -324,6 +333,7 @@ def main() -> int:
         "output": str(args.output),
         "competitions": result["competition_count"],
         "logistic_passed_markets": result["logistic_passed_market_count"],
+        "strict_frozen_poisson_passed_markets": result["strict_frozen_poisson_passed_market_count"],
         "promotion_status": "research_only_not_used_by_production_model",
     }))
     return 0
