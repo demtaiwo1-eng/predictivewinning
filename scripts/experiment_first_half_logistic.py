@@ -232,8 +232,12 @@ def experiment(rows: list[dict[str, Any]]) -> dict[str, Any]:
                     "poisson": {line: float(prediction[_market_key(line)]) for line in LINES},
                 }
                 samples[phase].append(record)
-            for row in batch:
-                model.update(row)
+            # Strict frozen holdout: only the first 60% train slice may
+            # update the feature model. Calibration and final test labels are
+            # never admitted to this model state.
+            if phase == "train":
+                for row in batch:
+                    model.update(row)
 
         if latest_label_date is None:
             continue
@@ -298,7 +302,7 @@ def experiment(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "experiment": "first_half_team_rate_logistic_vs_poisson",
         "purpose": "Research only; never changes production gates or authorizes selections.",
-        "split": "chronological 60% train / 20% calibration / 20% final prequential holdout; same-day rows predicted before same-day updates",
+        "split": "strict frozen chronological 60% train / 20% calibration / 20% final holdout; only train labels update model state; calibration fits Platt scaling; calibration and test labels never update features",
         "competition_count": len(output),
         "logistic_passed_market_count": sum(
             1 for markets in output.values() for market in markets.values()
