@@ -90,13 +90,10 @@ Production evaluation uses chronological **prequential** splits within each comp
 A first-five probability is not automatically eligible for live selection just because it can be calculated. The trainer records a per-competition deployment gate and only exposes `first5_goal_yes/no` to the market engine when the untouched test set has at least 50 matches, calibrated Brier score and log loss both beat the training-rate baseline, ECE is at most 0.05, a sufficiently sampled calibrator exists, and the newest labelled data is no more than 365 days old. Otherwise the API returns a research-only estimate with `first5_market_eligible=false`; the betting-market engine receives no probability and fails closed. This prevents old Wyscout history or weak current-season samples from being treated as live-ready predictions.
 
 
-## Latest collected dataset and holdout result
+## Latest public-data result
 
-The combined non-commercial refresh completed successfully with **15,906 match rows**. The merged file contained 2,996 first-five-minute labels, 2,466 matches with both teams' corner totals, 2,466 with both teams' card totals, and 2,636 with half-time goal scores. The raw datasets were kept in the GitHub runner's temporary storage; only the trained model and report were published to the feature branch.
+The former 15,906-row snapshot and its 2,996 first-five labels / 2,466 corner-card rows came from an earlier research pipeline that included Wyscout and open-matchday candidate data. Those figures are retired and are **not** the coverage of the current public runtime model. The current public training workflow excludes Wyscout and open-matchday from training; it uses only WFD CC BY 4.0, Football Charts CC BY 4.0 and OpenFootball CC0-1.0. The latest successful historical-refresh artifact is the authority for current row counts, competition coverage, calibration metrics and holdout results.
 
-The first-five-minute holdout is not yet live-eligible:
-- Wyscout's 2017/18 league matches produced 66–87 out-of-sample matches per competition. France and Spain modestly beat the training-rate baseline on Brier score and log loss, but the latest observations are from May 2018 and fail the 365-day freshness gate. England, Germany and Italy also fail at least one baseline comparison.
-- The current open-matchday first-five test sets for top leagues contained only 17–23 matches, below the 50-match minimum; several also failed baseline/ECE checks.
-- Therefore **zero competitions currently pass the first-five deployment gate**. The API can return research-only estimates, but it withholds the Yes/No probabilities from the live market engine. This is intentional; no weak or stale estimate should enter a booking slip.
+No selection is approved merely because a market has sufficient rows. It must still beat the training-rate baseline on the untouched chronological evaluation, meet calibration and freshness limits, and reconcile to a fresh exact SportyBet market and price. Corners and cards remain disabled because the current public training sources do not provide independently verified labels for those markets.
 
-The current event-statistics corpus is useful for building and evaluating the models, but corners/cards/first-half predictions also need larger per-competition holdouts and stronger calibration before being treated as production-ready.
+
