@@ -10,7 +10,7 @@ on:
       - "scripts/selection_readiness_audit.py"
       - "predictivewinning/independent_event_model.py"
       - "predictivewinning/audit.py"
-      - "data/independent-event-model.json"
+      - "data/independent-event-model.json.gz.b64"
       - ".github/workflows/sportybet-live-pipeline.yml"
   workflow_dispatch:
     inputs:
