@@ -22,6 +22,38 @@ COMPETITION_ALIASES = {
     "world cup": "World_Cup", "fifa world cup": "World_Cup",
 }
 
+COUNTRY_COMPETITION_ALIASES = {
+    ("BRA", "brasileiroseriea"): "BRA_1_serie-a",
+    ("BRA", "brazilianseriea"): "BRA_1_serie-a",
+    ("BRA", "brasileiroserieb"): "BRA_2_serie-b",
+    ("ARG", "argentinaprimeradivision"): "ARG_1_primera-division",
+    ("MEX", "ligamx"): "MEX_1_liga-mx",
+    ("AUS", "aleague"): "AUS_1_a-league",
+    ("JPN", "j1league"): "JPN_1_j1-league",
+    ("CHN", "superleague"): "CHN_1_super-league",
+    ("NED", "eredivisie"): "NED_1_eredivisie",
+    ("POR", "primeiraliga"): "POR_1_primeira-liga",
+    ("SCO", "premiership"): "SCO_1_premiership",
+    ("AUT", "bundesliga"): "AUT_1_bundesliga",
+    ("SUI", "superleague"): "SUI_1_super-league",
+    ("BEL", "firstdivisiona"): "BEL_1_first-division-a",
+    ("TUR", "superlig"): "TUR_1_super-lig",
+    ("GRE", "superleague"): "GRE_1_super-league",
+    ("MAR", "botolapro1"): "MAR_1_botola-pro-1",
+    ("ISR", "premierleague"): "ISR_1_premier-league",
+    ("RSA", "premierleague"): "RSA_1_premier-league",
+    ("COL", "primeraa"): "COL_1_primera-a",
+    ("USA", "majorleaguesoccer"): "USA_1_mls",
+    ("CRC", "primeradivision"): "CRC_1_primera-division",
+    ("CZE", "firstleague"): "CZE_1_first-league",
+    ("RUS", "premierleague"): "RUS_1_premier-league",
+    ("HUN", "nemzetibajnoksagi"): "HUN_1_nemzeti-bajnoksag-i",
+    ("EGY", "premiership"): "EGY_1_premiership",
+    ("SAU", "saudiprofessionalleague"): "SAU_1_pro-league",
+    ("NGA", "nigeriaprofessionalleague"): "NGA_1_premier-football-league",
+    ("NGA", "nigeriapremierfootballleague"): "NGA_1_premier-football-league",
+}
+
 FEATURES = {
     "corners": ("home_corners", "away_corners", (7.5, 8.5, 9.5, 10.5)),
     "cards": ("home_cards", "away_cards", (2.5, 3.5, 4.5, 5.5)),
@@ -332,6 +364,9 @@ class IndependentEventModel:
                     matches.append(key)
             if code:
                 matches = [key for key in matches if key.startswith(code + "_")]
+                country_alias = COUNTRY_COMPETITION_ALIASES.get((code, suffix))
+                if country_alias in self.competitions:
+                    matches = [country_alias]
             if len(matches) == 1:
                 comp = matches[0]
             elif len(matches) > 1:
