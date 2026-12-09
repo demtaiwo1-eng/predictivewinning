@@ -154,6 +154,15 @@ def test_country_scoped_non_top_flight_competition_resolves_by_country():
     assert "home_corners_rate" in prediction
 
 
+def test_country_prefixed_competition_matching_normalizes_accents():
+    m = IndependentEventModel()
+    for row in sample(120):
+        row["competition"] = "BRA_brasileiro-serie-a"
+        m.update(row)
+    prediction = m.predict("Brasileiro Série A", "Alpha", "Beta", country="Brazil")
+    assert prediction["competition"] == "BRA_brasileiro-serie-a"
+
+
 def test_competition_matching_keeps_ambiguous_names_blocked():
     m = IndependentEventModel()
     for row in sample(100):
