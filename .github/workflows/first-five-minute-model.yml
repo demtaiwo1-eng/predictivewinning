@@ -1,4 +1,4 @@
-name: Non-commercial first-five-minute model refresh
+name: Public first-five-minute model refresh
 
 on:
   workflow_dispatch:
