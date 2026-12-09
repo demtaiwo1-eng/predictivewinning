@@ -184,6 +184,15 @@ def test_country_prefixed_competition_matching_normalizes_accents():
     assert prediction["competition"] == "BRA_1_serie-a"
 
 
+def test_country_prefixed_competition_matching_resolves_algerian_league():
+    m = IndependentEventModel()
+    for row in sample(120):
+        row["competition"] = "ALG_ligue-1"
+        m.update(row)
+    prediction = m.predict("Ligue 1", "Alpha", "Beta", country="Algeria")
+    assert prediction["competition"] == "ALG_ligue-1"
+
+
 def test_competition_matching_keeps_ambiguous_names_blocked():
     m = IndependentEventModel()
     for row in sample(100):
