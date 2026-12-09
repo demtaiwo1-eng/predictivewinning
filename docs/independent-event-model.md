@@ -18,7 +18,7 @@ Run:
 python scripts/train_independent_event_model.py --input data/licensed-event-results.csv --license-manifest data/data-license-manifest.json
 ```
 
-The script writes `data/independent-event-model.json` and `data/independent-event-report.json`. It uses chronological 60/20/20 partitions, predicts all matches on the same date before updating with any same-day outcomes, fits sigmoid calibrators on the middle partition, and evaluates raw and calibrated Brier score, log loss and 10-bin ECE on the final untouched partition. Metrics are reported by competition and market line. Calibration is omitted when the middle partition lacks both outcome classes or 30 observations.
+The training workflow writes the compact runtime model to `data/independent-event-model.json.gz.b64` (base64-encoded deterministic gzip JSON) and uploads the full `data/independent-event-report.json` as a workflow artifact rather than committing the report to the application branch. The production event-rate evaluation uses chronological 60/20/20 partitions: all matches on a date are predicted before same-day outcomes update the rolling state; earlier settled holdout dates may inform later dates, but the final holdout is not used for hyperparameter selection. Sigmoid calibrators are fit on the middle partition, and raw/calibrated Brier score, log loss and 10-bin ECE are evaluated by competition and market line. Calibration is omitted when the middle partition lacks both outcome classes or 30 observations. A separate research-only logistic/Poisson comparison uses a strict frozen chronological holdout; calibration and test labels never update its feature model and it cannot change production approvals.
 
 ## Live-market integration
 
