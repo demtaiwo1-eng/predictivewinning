@@ -191,7 +191,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/independent-event-model.json data/independent-event-report.json
+          # Keep only the compact runtime model in Git; full training reports and
+          # raw-source provenance remain in the short-retention Actions artifact.
+          git add -f data/independent-event-model.json
           if git diff --cached --quiet; then
             echo "Baseline model artifact unchanged"
           else
