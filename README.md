@@ -195,20 +195,23 @@ Choose `use_scope` as `private_noncommercial` or `commercial_public` in the lice
 
 ## First five minutes: Goal / No Goal
 
-A separate binary model estimates whether at least one goal (including an own goal) occurs in the first 300 seconds of the first half. It uses actual event timestamps rather than full-time or half-time goal averages. The non-commercial research workflow downloads the CC BY 4.0 Wyscout/Pappalardo event archive, extracts first-five-minute labels, trains/calibrates chronologically, reports untouched test metrics, and publishes model/report artifacts to the feature branch.
+A separate binary model estimates whether at least one goal (including an own goal) occurs in the first 300 seconds of the first half. Public model training derives this label only from complete goal-minute lists in the Football Charts CC BY 4.0 dataset; it does not infer labels from full-time or half-time scores. OpenFootball CC0 results and World Football Database CC BY 4.0 labels supplement the public historical corpus. Wyscout/Pappalardo remains a separate private non-commercial research source and is deliberately excluded from the public runtime model.
 
-- Collector: `scripts/collect_wyscout_first5.py`
+- Public collector: `scripts/collect_football_charts.py`
 - Workflow: `.github/workflows/first-five-minute-model.yml`
-- Manifest/attribution: `docs/wyscout-noncommercial-license-manifest.json`
+- Public attribution: `docs/football-charts-license-manifest.json`
+- Private Wyscout research manifest: `docs/wyscout-noncommercial-license-manifest.json`
 - Market: `first_5_minutes_goal`, selections `Yes` / `No`
 
-Coverage is a historical pilot across seven competitions (about 1,941 matches), not all SportyBet leagues. The model withholds a prediction unless the competition has 100 labelled matches and each named team has at least five relevant home/away observations. It does not guarantee a goal or no goal. The data is used for private non-commercial research with CC BY attribution.
+Football Charts covers 92 leagues across 42 countries, with completed-season labels through 5 July 2026. That is broad source coverage, not proof that every SportyBet competition has enough independent samples. The model withholds a live probability unless the competition passes the market-specific sample, baseline, calibration and freshness gates. It does not guarantee a goal or no goal.
 
-### Latest non-commercial collection result
+### Public model-data scope and validation
 
-The automated combined collector/trainer completed and published a model/report from 15,906 match rows: 2,996 first-five goal/no-goal labels, 2,466 corner-stat rows, 2,466 card-stat rows and 2,636 half-time score rows. Raw files are not committed.
+The public model refresh merges only World Football Database CC BY 4.0, Football Charts CC BY 4.0 and OpenFootball CC0-1.0. Open-matchday is downloaded only for rights auditing; unverified corner/card candidates are quarantined. Wyscout data is not included in the public model artifact because its project-specific manifest limits use to private non-commercial research. Raw source files are not committed.
 
-**Live first-five status: blocked by the quality gate.** The old Wyscout league holdouts are stale (latest May 2018); current open-matchday first-five test samples are only 17–23 matches in the top leagues. No competition currently passes the 50-match, baseline-improvement, calibration-error and 365-day freshness requirements. Research estimates are available through the model endpoint, but the Yes/No probability is withheld from the live booking-selection engine until fresh evidence passes.
+The production evaluation is chronological and prequential: same-date fixtures are predicted before same-day outcomes update the rolling state, and the final holdout is not used for hyperparameter selection. A separate strict frozen logistic/Poisson experiment keeps calibration and final-test labels out of feature updates. The latest successful historical-refresh artifact is the source of truth for current counts and per-competition metrics.
+
+**Live selection status:** the most recent completed SportyBet readiness audit found zero independently approved and zero live-eligible selections. No share code is issued unless both the independent model and exact live market/price gates pass.
 
 ## Production web deployment
 
