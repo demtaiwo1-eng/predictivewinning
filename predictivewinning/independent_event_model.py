@@ -618,4 +618,4 @@ def train_event_model(rows, decay=0.94, shrinkage=5.0):
         model.market_gates.setdefault(comp, {"first5_goal": False, "reasons": ["No adequate first-five holdout report"]})
     return {"model":model,"sample":{"total":len(rows),"competition_splits":{comp:({"train_end_exclusive":v[0].isoformat(),"calibration_end_exclusive":v[1].isoformat(),"test_start":v[1].isoformat()} if v else None) for comp,v in splits.items()}},
             "competition_metrics":reports,
-            "method":"competition-specific event rates; same-date batch prediction; chronological 60/20/20; calibration fit only on middle slice"}
+            "method":"competition-specific event rates; chronological 60/20/20 prequential evaluation; same-date batches are predicted before updates; earlier settled test outcomes may update later test rows; calibration is fit only on the middle slice; final test is not used for hyperparameter selection"}
