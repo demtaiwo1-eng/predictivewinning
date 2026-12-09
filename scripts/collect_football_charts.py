@@ -221,7 +221,7 @@ def normalize_archive(archive: bytes) -> tuple[list[dict], dict]:
             "Only observed half-time scores are retained.",
             "First-five labels require complete goal-minute coverage; 0-0 is a verified negative.",
             "No corners or cards are inferred.",
-            "Only the five mapped domestic top-flight competitions are imported.",
+            "Country-scoped mappings cover the source's published leagues; unsupported country labels are skipped.",
         ],
     }
     return rows, report
