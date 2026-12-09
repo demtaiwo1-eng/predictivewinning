@@ -53,7 +53,12 @@ def canonical_competition(name: str, source_id: str = "", scope: str | None = No
         "germanbundesliga": "GER_1_bundesliga",
         "deutsche2bundesliga": "GER_2_2-bundesliga",
         "deutsche3liga": "GER_3_3-liga",
-        "spanishprimera division": "ESP_1_la-liga",
+        "spanishprimeradivision": "ESP_1_la-liga",
+        "spainprimeradivision": "ESP_1_la-liga",
+        "spainsegundadivision": "ESP_2_segunda-division",
+        "germanybundesliga": "GER_1_bundesliga",
+        "austriabundesliga": "AUT_1_bundesliga",
+        "osterreichbundesliga": "AUT_1_bundesliga",
         "primeradivisiondeespana": "ESP_1_la-liga",
         "spainprimeradivision": "ESP_1_la-liga",
         "segundadivisiondeespana": "ESP_2_segunda-division",
@@ -325,6 +330,11 @@ def import_tree(root: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
             continue
         seen.add(key)
         unique.append(row)
+    competition_aliases: dict[str, set[str]] = {}
+    for row in unique:
+        original = row.get("source_competition", "")
+        if original and original != row["competition"]:
+            competition_aliases.setdefault(row["competition"], set()).add(original)
     coverage = {
         "source": "OpenFootball CC0 JSON and Football.TXT across the registered 11-repository snapshot",
         "source_ids": sorted({r["source_id"] for r in unique}),
@@ -336,6 +346,10 @@ def import_tree(root: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
         "rows_imported": len(unique),
         "duplicate_rows_skipped": duplicates,
         "competitions": sorted({r["competition"] for r in unique}),
+        "competition_count": len({r["competition"] for r in unique}),
+        "competition_aliases": {
+            canonical: sorted(names) for canonical, names in sorted(competition_aliases.items())
+        },
         "labels": {
             key: sum(1 for row in unique if row[key] != "")
             for key in ("home_goals", "half_time_home_goals", "home_corners",
