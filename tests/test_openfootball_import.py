@@ -65,8 +65,8 @@ def test_cross_source_duplicate_fixture_rows_are_preserved_for_label_merge(tmp_p
     provenance = []
     merged = merge(source_files, provenance_report=provenance)
     assert len(merged) == 1
-    assert merged[0]["half_time_home_goals"] == 1
-    assert merged[0]["half_time_away_goals"] == 0
+    assert merged[0]["half_time_home_goals"] == "1"
+    assert merged[0]["half_time_away_goals"] == "0"
     assert provenance[0]["labels"]["half_time_home_goals"]["sources"] == [
         "source-0.csv", "source-1.csv"
     ]
@@ -126,7 +126,8 @@ def test_parses_openfootball_world_football_txt_with_explicit_year_and_ht(tmp_pa
     rows = parse_football_txt(source)
     assert len(rows) == 2
     assert rows[0]["date"] == "2024-09-08"
-    assert rows[0]["competition"] == "Nigeria Professional League 2024/2025"
+    assert rows[0]["competition"] == "NGA_1_premier-football-league"
+    assert rows[0]["source_competition"] == "Nigeria Professional League 2024/2025"
     assert rows[0]["home_goals"] == 0
     assert rows[0]["away_goals"] == 2
     assert rows[0]["half_time_home_goals"] == 0
