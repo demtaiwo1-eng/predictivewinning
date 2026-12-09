@@ -43,7 +43,14 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          ODDS_LEDGER_REQUIRED: "true"
         run: python scripts/sportybet_live_pipeline.py --hours 168 --pages 100 --output data/sportybet-live-snapshot.json
+      - name: Verify durable Supabase odds archive read-back
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python -c 'import json; from pathlib import Path; from predictivewinning.audit import read_odds_snapshots; live=json.loads(Path("data/sportybet-live-snapshot.json").read_text()); rows=read_odds_snapshots(limit=5); assert rows and rows[0].get("captured_at")==live.get("captured_at"), "Latest live snapshot was not found in durable Supabase odds history"; print("Verified durable Supabase archive read-back:", rows[0].get("captured_at"))'
       - name: Capture one discovered non-football sport per serialized run as research-only fixtures
         run: |
           SPORT_OFFSET=$(( (GITHUB_RUN_NUMBER - 1) % 26 ))
