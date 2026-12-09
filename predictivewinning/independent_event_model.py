@@ -57,7 +57,7 @@ def write_model_artifact(path, model):
     raw = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     if artifact_path.name.endswith(".json.gz.b64"):
         encoded = base64.b64encode(gzip.compress(raw, compresslevel=9, mtime=0))
-        artifact_path.write_bytes(encoded + b"\\n")
+        artifact_path.write_bytes(encoded + b"\n")
     elif artifact_path.suffix == ".gz":
         artifact_path.write_bytes(gzip.compress(raw, compresslevel=9, mtime=0))
     else:
