@@ -181,7 +181,7 @@ def test_country_prefixed_competition_matching_normalizes_accents():
         row["competition"] = "BRA_1_serie-a"
         m.update(row)
     prediction = m.predict("Brasileiro Série A", "Alpha", "Beta", country="Brazil")
-    assert prediction["competition"] == "BRA_brasileiro-serie-a"
+    assert prediction["competition"] == "BRA_1_serie-a"
 
 
 def test_competition_matching_keeps_ambiguous_names_blocked():
