@@ -31,7 +31,7 @@ def _competition_scope(source_id: str, explicit_scope: str | None = None) -> str
 def _competition_token(value: str) -> str:
     value = unicodedata.normalize("NFKD", str(value or ""))
     value = "".join(ch for ch in value if not unicodedata.combining(ch))
-    value = re.sub(r"\\s+(?:19|20)\\d{2}(?:\\s*[-/]\\s*(?:\\d{2}|20\\d{2}))?$", "", value)
+    value = re.sub(r"\s+(?:19|20)\d{2}(?:\s*[-/]\s*(?:\d{2}|20\d{2}))?$", "", value)
     return re.sub(r"[^a-z0-9]+", "", value.casefold())
 
 
