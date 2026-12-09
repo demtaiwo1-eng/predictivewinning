@@ -78,6 +78,20 @@ def test_imports_only_mapped_leagues_and_observed_half_time_and_first5_labels():
     assert report["first5_labels_by_competition"]["ENG_1_premier-league"] == 2
 
 
+def test_expands_to_country_scoped_non_top_flight_leagues():
+    rows, report = normalize_archive(make_archive([{
+        "league": "algir1", "league_name": "Ligue 1", "country": "Algeria",
+        "season": "2025-2026", "match_date": "2026-04-01",
+        "kickoff_utc": "2026-04-01T15:00:00Z", "home_team": "Alger",
+        "away_team": "Setif", "ht_result": "0:0", "home_goals": "1",
+        "away_goals": "0", "total_goals": "1", "all_goal_times": "70",
+    }]))
+    assert len(rows) == 1
+    assert rows[0]["competition"] == "ALG_ligue-1"
+    assert report["competitions"]["ALG_ligue-1"] == 1
+    assert report["half_time_labels_by_competition"]["ALG_ligue-1"] == 1
+
+
 def test_utc_kickoff_date_is_used_for_chronological_ordering():
     rows, _ = normalize_archive(make_archive([{
         "league": "ita-serie-a", "league_name": "Serie A", "country": "Italy",
