@@ -13,8 +13,8 @@ on:
         required: false
         type: boolean
         default: false
-  schedule:
-    - cron: "*/30 * * * *"
+  # Scheduled polling is intentionally paused after SportyBet bizCode=19411.
+  # Resume only when the provider's cooldown is confirmed; manual dispatch remains available.
 
 permissions:
   actions: read
