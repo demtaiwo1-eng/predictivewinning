@@ -56,6 +56,7 @@ def main():
     p.add_argument("--archive-output", help="Optional copy of the exact downloaded ZIP for independent source audit")
     p.add_argument("--archive-commit-output", help="Optional file to record the immutable upstream commit SHA")
     p.add_argument("--source-commit", help="Upstream commit SHA when --archive is supplied")
+    p.add_argument("--metadata-output", help="Optional JSON with immutable source and fallback provenance")
     a=p.parse_args()
     source_commit = a.source_commit
     source_resolution = "provided_archive" if a.archive else "latest_api"
