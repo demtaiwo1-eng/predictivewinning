@@ -259,14 +259,26 @@ class IndependentEventModel:
                 return "".join(ch for ch in str(value).casefold() if ch.isalnum())
             suffix = norm(raw_comp)
             country_codes = {
-                "italy": "ITA", "italia": "ITA", "england": "ENG", "spain": "ESP",
-                "france": "FRA", "germany": "GER", "netherlands": "NED",
-                "portugal": "POR", "scotland": "SCO", "brazil": "BRA",
-                "turkey": "TUR", "türkiye": "TUR", "belgium": "BEL",
-                "greece": "GRE", "switzerland": "SUI", "austria": "AUT",
-                "denmark": "DEN", "norway": "NOR", "sweden": "SWE",
-                "usa": "USA", "united states": "USA", "mexico": "MEX",
-                "argentina": "ARG", "japan": "JPN", "south korea": "KOR",
+                "algeria": "ALG", "argentina": "ARG", "australia": "AUS",
+                "austria": "AUT", "belgium": "BEL", "brazil": "BRA",
+                "bulgaria": "BUL", "canada": "CAN", "chile": "CHI",
+                "china": "CHN", "colombia": "COL", "croatia": "CRO",
+                "czech republic": "CZE", "czechia": "CZE", "denmark": "DEN",
+                "england": "ENG", "estonia": "EST", "finland": "FIN",
+                "france": "FRA", "germany": "GER", "greece": "GRE",
+                "hungary": "HUN", "iceland": "ISL", "india": "IND",
+                "indonesia": "IDN", "ireland": "IRL", "republic of ireland": "IRL",
+                "israel": "ISR", "italy": "ITA", "italia": "ITA",
+                "japan": "JPN", "latvia": "LVA", "lithuania": "LTU",
+                "mexico": "MEX", "netherlands": "NED", "portugal": "POR",
+                "new zealand": "NZL", "northern ireland": "NIR", "norway": "NOR",
+                "poland": "POL", "romania": "ROU", "russia": "RUS",
+                "scotland": "SCO", "serbia": "SRB", "slovakia": "SVK",
+                "slovenia": "SVN", "south africa": "RSA", "south korea": "KOR",
+                "korea republic": "KOR", "spain": "ESP", "sweden": "SWE",
+                "switzerland": "SUI", "turkey": "TUR", "türkiye": "TUR",
+                "ukraine": "UKR", "usa": "USA", "united states": "USA",
+                "united states of america": "USA", "wales": "WAL",
             }
             code = country_codes.get(str(country or "").strip().casefold())
             matches = []
