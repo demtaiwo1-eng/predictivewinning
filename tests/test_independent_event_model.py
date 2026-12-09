@@ -2,7 +2,7 @@ import json
 from datetime import datetime, timedelta
 import pytest
 from predictivewinning.independent_event_model import (
-    FEATURES, IndependentEventModel, load_event_matches, train_event_model, _Calibrator
+    FEATURES, IndependentEventModel, load_event_matches, load_model_artifact, write_model_artifact, train_event_model, _Calibrator
 )
 
 def sample(n=420):
@@ -16,6 +16,27 @@ def sample(n=420):
           "half_time_home_goals":float((i*7)%3),"half_time_away_goals":float((i*11)%2),
           "first5_goal":int((i*13)%7==0)})
     return rows
+
+def test_compressed_model_artifact_round_trips_with_large_size_reduction(tmp_path):
+    model = IndependentEventModel()
+    for row in sample(250):
+        model.update(row)
+    before = model.predict("League A", "Alpha", "Beta")
+    artifact = model.to_dict()
+    uncompressed_size = len(json.dumps(artifact, separators=(",", ":")).encode("utf-8"))
+
+    path = tmp_path / "independent-event-model.json.gz.b64"
+    written_size = write_model_artifact(path, model)
+    loaded = load_model_artifact(path)
+    restored = IndependentEventModel.from_dict(loaded)
+    after = restored.predict("League A", "Alpha", "Beta")
+
+    assert written_size < uncompressed_size * 0.6
+    assert loaded["history_encoding"] == "decayed_sufficient_statistics_v1"
+    for key, value in before.items():
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            assert after[key] == pytest.approx(value)
+
 
 def test_independent_rates_are_not_derived_from_goal_xg():
     m=IndependentEventModel()
