@@ -60,7 +60,7 @@ def test_cross_source_duplicate_fixture_rows_are_preserved_for_label_merge(tmp_p
         with source_path.open("w", newline="", encoding="utf-8") as stream:
             writer = csv.DictWriter(stream, fieldnames=MERGE_FIELDS)
             writer.writeheader()
-            writer.writerow(row)
+            writer.writerow({field: row.get(field, "") for field in MERGE_FIELDS})
         source_files.append(source_path)
     provenance = []
     merged = merge(source_files, provenance_report=provenance)
