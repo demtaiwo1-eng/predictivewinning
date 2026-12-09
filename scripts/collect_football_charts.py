@@ -50,6 +50,40 @@ COMPETITIONS = {
     ("germany", "german bundesliga"): "GER_1_bundesliga",
 }
 
+# Country-prefixed fallback keys let independently labelled lower divisions
+# participate without merging same-named leagues from different countries.
+COUNTRY_CODES = {
+    "algeria": "ALG", "argentina": "ARG", "australia": "AUS", "austria": "AUT",
+    "belgium": "BEL", "brazil": "BRA", "bulgaria": "BUL", "canada": "CAN",
+    "chile": "CHI", "china": "CHN", "colombia": "COL", "croatia": "CRO",
+    "czech republic": "CZE", "czechia": "CZE", "denmark": "DEN",
+    "england": "ENG", "estonia": "EST", "finland": "FIN", "france": "FRA",
+    "germany": "GER", "greece": "GRE", "hungary": "HUN", "iceland": "ISL",
+    "india": "IND", "indonesia": "IDN", "ireland": "IRL",
+    "republic of ireland": "IRL", "israel": "ISR", "italy": "ITA",
+    "japan": "JPN", "latvia": "LVA", "lithuania": "LTU", "mexico": "MEX",
+    "netherlands": "NED", "new zealand": "NZL", "northern ireland": "NIR",
+    "norway": "NOR", "poland": "POL", "portugal": "POR", "romania": "ROU",
+    "russia": "RUS", "scotland": "SCO", "serbia": "SRB", "slovakia": "SVK",
+    "slovenia": "SVN", "south africa": "RSA", "south korea": "KOR",
+    "korea republic": "KOR", "spain": "ESP", "sweden": "SWE",
+    "switzerland": "SUI", "turkey": "TUR", "türkiye": "TUR",
+    "ukraine": "UKR", "usa": "USA", "united states": "USA",
+    "united states of america": "USA", "wales": "WAL",
+}
+
+
+def competition_id(country: str, league_name: str) -> str | None:
+    country_key, league_key = _norm(country), _norm(league_name)
+    known = COMPETITIONS.get((country_key, league_key))
+    if known:
+        return known
+    country_code = COUNTRY_CODES.get(country_key)
+    if not country_code or not league_key:
+        return None
+    slug = re.sub(r"[^a-z0-9]+", "-", league_key).strip("-")
+    return f"{country_code}_{slug}" if slug else None
+
 
 def _norm(value: str) -> str:
     return re.sub(r"\s+", " ", str(value or "").strip().casefold())
@@ -133,10 +167,10 @@ def normalize_archive(archive: bytes) -> tuple[list[dict], dict]:
         with bundle.open(candidates[0]) as raw:
             stream = io.TextIOWrapper(raw, encoding="utf-8-sig", newline="")
             for source_row in csv.DictReader(stream):
-                competition = COMPETITIONS.get((
-                    _norm(source_row.get("country", "")),
-                    _norm(source_row.get("league_name", "")),
-                ))
+                competition = competition_id(
+                    source_row.get("country", ""),
+                    source_row.get("league_name", ""),
+                )
                 if not competition:
                     continue
                 match_date = _parse_date(source_row)
