@@ -6,7 +6,7 @@ home_corners/away_corners,home_cards/away_cards,half_time_home_goals/
 half_time_away_goals. Missing target labels are not imputed.
 """
 from __future__ import annotations
-import csv, json, math, unicodedata
+import base64, csv, gzip, json, math, unicodedata
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -37,6 +37,33 @@ def _date(value):
             try: return datetime.strptime(value, fmt)
             except ValueError: pass
     raise ValueError(f"Unsupported date: {value}")
+
+def load_model_artifact(path):
+    """Load a JSON, gzip JSON, or base64-encoded gzip JSON model artifact."""
+    artifact_path = Path(path)
+    raw = artifact_path.read_bytes()
+    if artifact_path.name.endswith(".json.gz.b64"):
+        raw = gzip.decompress(base64.b64decode(raw.strip()))
+    elif artifact_path.suffix == ".gz":
+        raw = gzip.decompress(raw)
+    return json.loads(raw.decode("utf-8"))
+
+
+def write_model_artifact(path, model):
+    """Write compact model JSON; use deterministic gzip+base64 for .json.gz.b64."""
+    artifact_path = Path(path)
+    artifact_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = model.to_dict() if hasattr(model, "to_dict") else model
+    raw = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    if artifact_path.name.endswith(".json.gz.b64"):
+        encoded = base64.b64encode(gzip.compress(raw, compresslevel=9, mtime=0))
+        artifact_path.write_bytes(encoded + b"\\n")
+    elif artifact_path.suffix == ".gz":
+        artifact_path.write_bytes(gzip.compress(raw, compresslevel=9, mtime=0))
+    else:
+        artifact_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    return artifact_path.stat().st_size
+
 
 def load_event_matches(path, quarantine_path=None):
     rows = []
