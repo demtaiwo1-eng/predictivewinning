@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse, json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from predictivewinning.independent_event_model import load_event_matches, train_event_model
+from predictivewinning.independent_event_model import load_event_matches, train_event_model, write_model_artifact
 from predictivewinning.data_licensing import validate_license_manifest
 from scripts.audit_league_one_cards_sources import load_registry, source_is_eligible, parse_date, valid_count
 import csv
@@ -43,7 +43,7 @@ def main():
     p.add_argument("--input",required=True)
     p.add_argument("--license-manifest",required=True)
     p.add_argument("--report",default="data/independent-event-report.json")
-    p.add_argument("--model",default="data/independent-event-model.json")
+    p.add_argument("--model",default="data/independent-event-model.json.gz.b64")
     p.add_argument("--cards-source-registry",default="docs/league-one-cards-source-registry.json")
     p.add_argument("--future-quarantine-report",default="data/future-dated-training-rows-quarantine.json")
     a=p.parse_args()
@@ -64,7 +64,7 @@ def main():
     result["feature_coverage"]={k:sum(1 for r in rows if r.get(v[0]) is not None and r.get(v[1]) is not None) for k,v in __import__("predictivewinning.independent_event_model",fromlist=["FEATURES"]).FEATURES.items()}
     result["feature_coverage"]["first5_goal_labelled"]=sum(1 for r in rows if r.get("first5_goal") is not None)
     Path(a.model).parent.mkdir(parents=True,exist_ok=True)
-    Path(a.model).write_text(json.dumps(model.to_dict(),indent=2),encoding="utf-8")
+    write_model_artifact(a.model, model)
     Path(a.report).parent.mkdir(parents=True,exist_ok=True)
     Path(a.report).write_text(json.dumps(result,indent=2),encoding="utf-8")
     print(json.dumps(result,indent=2))
