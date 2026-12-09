@@ -14,6 +14,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
+from predictivewinning.independent_event_model import load_model_artifact
 
 FEATURES = {
     "corners": ("home_corners", "away_corners"),
@@ -334,7 +335,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=Path("data/licensed-event-results.csv"))
     parser.add_argument("--model-report", type=Path, default=Path("data/independent-event-report.json"))
-    parser.add_argument("--model-artifact", type=Path, default=Path("data/independent-event-model.json"))
+    parser.add_argument("--model-artifact", type=Path, default=Path("data/independent-event-model.json.gz.b64"))
     parser.add_argument("--live-scan", type=Path, default=Path("data/non-result-market-scan.json"))
     parser.add_argument("--license-manifest", type=Path, default=Path("docs/combined-noncommercial-license-manifest.json"))
     parser.add_argument("--output", type=Path, default=Path("data/selection-readiness-audit.json"))
@@ -345,8 +346,12 @@ def main() -> int:
     if raw_model_report:
         model_report = audit_model_report(raw_model_report)
     else:
-        artifact_report = _model_artifact_report(read_json(args.model_artifact))
-        model_report = audit_model_artifact(read_json(args.model_artifact))
+        try:
+            model_artifact = load_model_artifact(args.model_artifact)
+        except (OSError, ValueError, json.JSONDecodeError):
+            model_artifact = None
+        artifact_report = _model_artifact_report(model_artifact)
+        model_report = audit_model_artifact(model_artifact)
         if not csv_report.get("available") and artifact_report:
             csv_report = audit_report_coverage(artifact_report)
     live_report = audit_live_scan(read_json(args.live_scan))
