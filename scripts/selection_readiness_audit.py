@@ -162,8 +162,8 @@ def audit_model_report(report: dict[str, Any] | None) -> dict[str, Any]:
     }
 
 
-def audit_model_artifact(model: dict[str, Any] | None) -> dict[str, Any] | None:
-    """Adapt compact runtime model gates to the same audit contract as a full report."""
+def _model_artifact_report(model: dict[str, Any] | None) -> dict[str, Any] | None:
+    """Adapt compact runtime model gates to the same source shape as a full report."""
     if not model or not isinstance(model.get("market_gates"), dict):
         return None
     competition_metrics: dict[str, Any] = {}
@@ -177,6 +177,7 @@ def audit_model_artifact(model: dict[str, Any] | None) -> dict[str, Any] | None:
                     "first5_goal": gates.get("first5_goal") is True,
                     "test_matches": gates.get("test_matches", 0),
                     "data_age_days": gates.get("first5_data_age_days", gates.get("data_age_days")),
+                    "latest_data_date": gates.get("latest_first5_label_date", gates.get("latest_data_date")),
                     "reasons": gates.get("reasons", []),
                 }
             }
@@ -192,6 +193,14 @@ def audit_model_artifact(model: dict[str, Any] | None) -> dict[str, Any] | None:
         "competition_metrics": competition_metrics,
         "source": "compact_runtime_model_market_gates",
     }
+
+
+def audit_model_artifact(model: dict[str, Any] | None) -> dict[str, Any]:
+    """Audit compact runtime gates using the same summary as a full model report."""
+    adapted = _model_artifact_report(model)
+    if adapted is None:
+        return {"available": False, "reason": "No compact model market gates found."}
+    return audit_model_report(adapted)
 
 
 def audit_report_coverage(report: dict[str, Any]) -> dict[str, Any]:
@@ -332,12 +341,14 @@ def main() -> int:
     args = parser.parse_args()
 
     raw_model_report = read_json(args.model_report)
-    if not raw_model_report:
-        raw_model_report = audit_model_artifact(read_json(args.model_artifact))
     csv_report = audit_csv(args.input)
-    if not csv_report.get("available") and raw_model_report:
-        csv_report = audit_report_coverage(raw_model_report)
-    model_report = audit_model_report(raw_model_report)
+    if raw_model_report:
+        model_report = audit_model_report(raw_model_report)
+    else:
+        artifact_report = _model_artifact_report(read_json(args.model_artifact))
+        model_report = audit_model_artifact(read_json(args.model_artifact))
+        if not csv_report.get("available") and artifact_report:
+            csv_report = audit_report_coverage(artifact_report)
     live_report = audit_live_scan(read_json(args.live_scan))
     actions = build_actions(csv_report, model_report, live_report, args.license_manifest)
     result = {
