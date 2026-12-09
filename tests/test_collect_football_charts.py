@@ -92,6 +92,17 @@ def test_expands_to_country_scoped_non_top_flight_leagues():
     assert report["half_time_labels_by_competition"]["ALG_ligue-1"] == 1
 
 
+def test_country_scoped_league_slug_normalizes_accents():
+    rows, _ = normalize_archive(make_archive([{
+        "league": "bra-serie-a", "league_name": "Brasileiro Série A", "country": "Brazil",
+        "season": "2025", "match_date": "2025-05-01",
+        "kickoff_utc": "2025-05-01T15:00:00Z", "home_team": "Home",
+        "away_team": "Away", "ht_result": "0:0", "home_goals": "1",
+        "away_goals": "0", "total_goals": "1", "all_goal_times": "70",
+    }]))
+    assert rows[0]["competition"] == "BRA_brasileiro-serie-a"
+
+
 def test_utc_kickoff_date_is_used_for_chronological_ordering():
     rows, _ = normalize_archive(make_archive([{
         "league": "ita-serie-a", "league_name": "Serie A", "country": "Italy",
