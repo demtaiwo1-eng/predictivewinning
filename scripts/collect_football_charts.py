@@ -4,7 +4,8 @@
 Source: Devetak, D. (2026), Football Match Results and Goal Timing, 92 Leagues
 (2023-2026), Zenodo record 23348754, version 2026.10, CC BY 4.0.
 
-Only the five live top-flight domestic competitions are mapped. Half-time scores
+Country-scoped mappings cover supported leagues across the source's 42 countries.
+Unknown country labels are skipped rather than merged ambiguously. Half-time scores
 are retained only when explicitly present. First-five-minute labels are derived
 only when every scored goal has a corresponding recorded minute; a 0-0 match is
 a verified negative. Corners and cards are never inferred from this dataset.
@@ -18,6 +19,7 @@ import io
 import json
 import re
 import urllib.request
+import unicodedata
 import zipfile
 from collections import Counter
 from datetime import date, datetime, timezone
@@ -55,20 +57,26 @@ COMPETITIONS = {
 COUNTRY_CODES = {
     "algeria": "ALG", "argentina": "ARG", "australia": "AUS", "austria": "AUT",
     "belgium": "BEL", "brazil": "BRA", "bulgaria": "BUL", "canada": "CAN",
-    "chile": "CHI", "china": "CHN", "colombia": "COL", "croatia": "CRO",
-    "czech republic": "CZE", "czechia": "CZE", "denmark": "DEN",
+    "chile": "CHI", "china": "CHN", "colombia": "COL", "costa rica": "CRC",
+    "croatia": "CRO", "cyprus": "CYP", "czech republic": "CZE", "czechia": "CZE",
+    "egypt": "EGY", "el salvador": "SLV", "denmark": "DEN",
     "england": "ENG", "estonia": "EST", "finland": "FIN", "france": "FRA",
     "germany": "GER", "greece": "GRE", "hungary": "HUN", "iceland": "ISL",
     "india": "IND", "indonesia": "IDN", "ireland": "IRL",
     "republic of ireland": "IRL", "israel": "ISR", "italy": "ITA",
+    "morocco": "MAR", "nigeria": "NGA",
     "japan": "JPN", "latvia": "LVA", "lithuania": "LTU", "mexico": "MEX",
     "netherlands": "NED", "new zealand": "NZL", "northern ireland": "NIR",
     "norway": "NOR", "poland": "POL", "portugal": "POR", "romania": "ROU",
-    "russia": "RUS", "scotland": "SCO", "serbia": "SRB", "slovakia": "SVK",
-    "slovenia": "SVN", "south africa": "RSA", "south korea": "KOR",
+    "russia": "RUS", "saudi arabia": "SAU", "scotland": "SCO",
+    "serbia": "SRB", "slovakia": "SVK", "slovenia": "SVN",
+    "south africa": "RSA", "south korea": "KOR",
     "korea republic": "KOR", "spain": "ESP", "sweden": "SWE",
-    "switzerland": "SUI", "turkey": "TUR", "türkiye": "TUR",
+    "switzerland": "SUI", "turkey": "TUR", "turkiye": "TUR",
     "ukraine": "UKR", "usa": "USA", "united states": "USA",
+    "united arab emirates": "UAE", "uae": "UAE", "peru": "PER",
+    "uruguay": "URU", "ecuador": "ECU", "paraguay": "PAR", "bolivia": "BOL",
+    "venezuela": "VEN", "panama": "PAN", "honduras": "HON",
     "united states of america": "USA", "wales": "WAL",
 }
 
@@ -86,7 +94,9 @@ def competition_id(country: str, league_name: str) -> str | None:
 
 
 def _norm(value: str) -> str:
-    return re.sub(r"\s+", " ", str(value or "").strip().casefold())
+    value = unicodedata.normalize("NFKD", str(value or ""))
+    value = "".join(ch for ch in value if not unicodedata.combining(ch))
+    return re.sub(r"\s+", " ", value.strip().casefold())
 
 
 def _parse_date(row: dict) -> str | None:
