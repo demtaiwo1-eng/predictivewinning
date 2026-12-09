@@ -288,7 +288,8 @@ class IndependentEventModel:
                 "ukraine": "UKR", "usa": "USA", "united states": "USA",
                 "united states of america": "USA", "wales": "WAL",
             }
-            code = country_codes.get(norm(country or ""))
+            country_value = str(country or "").strip().casefold()
+            code = country_codes.get(country_value) or country_codes.get(norm(country_value))
             matches = []
             for key in self.competitions:
                 candidates = [norm(key)]
