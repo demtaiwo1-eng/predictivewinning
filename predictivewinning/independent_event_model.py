@@ -203,10 +203,54 @@ class IndependentEventModel:
             "home_for": {f: [] for f in FEATURES}, "home_against": {f: [] for f in FEATURES},
             "away_for": {f: [] for f in FEATURES}, "away_against": {f: [] for f in FEATURES},
             "played": 0, "home_first5": [], "away_first5": []})
+    @staticmethod
+    def _sum_count(values):
+        """Return unweighted totals for either raw or compact event histories."""
+        if isinstance(values, dict) and values.get("_compact") is True:
+            return float(values["sum"]), int(values["count"])
+        return float(sum(values)), len(values)
+
     def _mean(self, values, prior):
+        if isinstance(values, dict) and values.get("_compact") is True:
+            if not values["count"]:
+                return prior
+            return (values["weighted_sum"] + prior*self.shrinkage) / (values["weight_sum"] + self.shrinkage)
         if not values: return prior
         weights = [self.decay ** (len(values)-1-i) for i in range(len(values))]
         return (sum(v*w for v,w in zip(values,weights))+prior*self.shrinkage)/(sum(weights)+self.shrinkage)
+
+    def _append_value(self, values, value):
+        """Append to raw training histories or update a compact loaded state."""
+        if isinstance(values, dict) and values.get("_compact") is True:
+            values["weighted_sum"] = self.decay * values["weighted_sum"] + float(value)
+            values["weight_sum"] = self.decay * values["weight_sum"] + 1.0
+            values["sum"] += float(value)
+            values["count"] += 1
+        else:
+            values.append(value)
+
+    def _compact_values(self, values):
+        if isinstance(values, dict) and values.get("_compact") is True:
+            return dict(values)
+        weights = [self.decay ** (len(values)-1-i) for i in range(len(values))]
+        return {
+            "_compact": True,
+            "weighted_sum": sum(v*w for v, w in zip(values, weights)),
+            "weight_sum": sum(weights),
+            "sum": sum(values),
+            "count": len(values),
+        }
+
+    def _compact_team_state(self, state):
+        return {
+            "home_for": {feature: self._compact_values(values) for feature, values in state["home_for"].items()},
+            "home_against": {feature: self._compact_values(values) for feature, values in state["home_against"].items()},
+            "away_for": {feature: self._compact_values(values) for feature, values in state["away_for"].items()},
+            "away_against": {feature: self._compact_values(values) for feature, values in state["away_against"].items()},
+            "played": state["played"],
+            "home_first5": self._compact_values(state["home_first5"]),
+            "away_first5": self._compact_values(state["away_first5"]),
+        }
     def predict(self, competition, home, away, country=None):
         raw_comp = str(competition).strip()
         comp = raw_comp if raw_comp in self.competitions else None
@@ -260,9 +304,16 @@ class IndependentEventModel:
         # League baseline is built only from the selected competition's history.
         baseline = {}
         for feature, (hk, ak, _) in FEATURES.items():
-            hf = [v for t in teams.values() for v in t["home_for"][feature]]
-            af = [v for t in teams.values() for v in t["away_for"][feature]]
-            baseline[feature] = (sum(hf)/len(hf) if hf else None, sum(af)/len(af) if af else None)
+            hf_sum = hf_count = af_sum = af_count = 0
+            for team_state in teams.values():
+                total, count = self._sum_count(team_state["home_for"][feature])
+                hf_sum += total; hf_count += count
+                total, count = self._sum_count(team_state["away_for"][feature])
+                af_sum += total; af_count += count
+            baseline[feature] = (
+                hf_sum / hf_count if hf_count else None,
+                af_sum / af_count if af_count else None,
+            )
         empty_state = {"home_for": {f: [] for f in FEATURES}, "home_against": {f: [] for f in FEATURES},
                        "away_for": {f: [] for f in FEATURES}, "away_against": {f: [] for f in FEATURES},
                        "played": 0, "home_first5": [], "away_first5": []}
@@ -271,11 +322,16 @@ class IndependentEventModel:
         output = {"competition": comp, "team_sample": {"home": h["played"], "away": a["played"]},
                   "market_gates": self.market_gates.get(comp, {})}
         available = 0
-        first5_home = [v for t in teams.values() for v in t["home_first5"]]
-        first5_away = [v for t in teams.values() for v in t["away_first5"]]
-        if (len(first5_home) >= MIN_FEATURE_HISTORY and len(first5_away) >= MIN_FEATURE_HISTORY
-                and len(h["home_first5"]) >= 5 and len(a["away_first5"]) >= 5):
-            prior5 = sum(first5_home + first5_away) / len(first5_home + first5_away)
+        first5_home_sum = first5_home_count = first5_away_sum = first5_away_count = 0
+        for team_state in teams.values():
+            total, count = self._sum_count(team_state["home_first5"])
+            first5_home_sum += total; first5_home_count += count
+            total, count = self._sum_count(team_state["away_first5"])
+            first5_away_sum += total; first5_away_count += count
+        if (first5_home_count >= MIN_FEATURE_HISTORY and first5_away_count >= MIN_FEATURE_HISTORY
+                and self._sum_count(h["home_first5"])[1] >= 5
+                and self._sum_count(a["away_first5"])[1] >= 5):
+            prior5 = (first5_home_sum + first5_away_sum) / (first5_home_count + first5_away_count)
             h5 = self._mean(h["home_first5"], prior5)
             a5 = self._mean(a["away_first5"], prior5)
             raw5 = max(.001, min(.999, (h5 + a5) / 2))
@@ -321,15 +377,25 @@ class IndependentEventModel:
         h, a = self._state(comp, home), self._state(comp, away)
         h["played"] += 1; a["played"] += 1
         if row.get("first5_goal") is not None:
-            h["home_first5"].append(int(row["first5_goal"]))
-            a["away_first5"].append(int(row["first5_goal"]))
+            self._append_value(h["home_first5"], int(row["first5_goal"]))
+            self._append_value(a["away_first5"], int(row["first5_goal"]))
         for feature, (hk, ak, _) in FEATURES.items():
             if row.get(hk) is None or row.get(ak) is None: continue
-            h["home_for"][feature].append(row[hk]); h["home_against"][feature].append(row[ak])
-            a["away_for"][feature].append(row[ak]); a["away_against"][feature].append(row[hk])
+            self._append_value(h["home_for"][feature], row[hk])
+            self._append_value(h["home_against"][feature], row[ak])
+            self._append_value(a["away_for"][feature], row[ak])
+            self._append_value(a["away_against"][feature], row[hk])
     def to_dict(self):
+        compact_competitions = {
+            competition: {
+                team: self._compact_team_state(state)
+                for team, state in teams.items()
+            }
+            for competition, teams in self.competitions.items()
+        }
         return {"version":"independent-event-model-v1","decay":self.decay,
-                "shrinkage":self.shrinkage,"competitions":self.competitions,
+                "shrinkage":self.shrinkage,"competitions":compact_competitions,
+                "history_encoding":"decayed_sufficient_statistics_v1",
                 "calibrators":{c:{k:{"slope":v.slope,"intercept":v.intercept} for k,v in d.items()}
                                for c,d in self.calibrators.items()}, "market_gates":self.market_gates}
     @classmethod
