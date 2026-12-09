@@ -24,15 +24,48 @@ FIELDS = [
     "source_file", "source_match_id",
 ]
 
+COUNTRY_CODES = {
+    "albania": "ALB", "algeria": "ALG", "andorra": "AND", "argentina": "ARG",
+    "armenia": "ARM", "australia": "AUS", "austria": "AUT", "azerbaijan": "AZE",
+    "belarus": "BLR", "belgium": "BEL", "bolivia": "BOL",
+    "bosnia and herzegovina": "BIH", "brazil": "BRA", "bulgaria": "BUL",
+    "canada": "CAN", "chile": "CHI", "china": "CHN", "colombia": "COL",
+    "costa rica": "CRC", "croatia": "CRO", "cyprus": "CYP",
+    "czech republic": "CZE", "denmark": "DEN", "ecuador": "ECU", "egypt": "EGY",
+    "el salvador": "SLV", "england": "ENG", "estonia": "EST", "finland": "FIN",
+    "france": "FRA", "germany": "GER", "ghana": "GHA", "gibraltar": "GIB",
+    "greece": "GRE", "hungary": "HUN", "iceland": "ISL", "india": "IND",
+    "indonesia": "IDN", "ireland": "IRL", "israel": "ISR", "italy": "ITA",
+    "japan": "JPN", "kenya": "KEN", "kosovo": "KVX", "latvia": "LVA",
+    "liechtenstein": "LIE", "lithuania": "LTU", "luxembourg": "LUX",
+    "malawi": "MWI", "malta": "MLT", "mexico": "MEX", "moldova": "MDA",
+    "montenegro": "MNE", "morocco": "MAR", "netherlands": "NED",
+    "new zealand": "NZL", "nigeria": "NGA", "north macedonia": "MKD",
+    "northern ireland": "NIR", "norway": "NOR", "panama": "PAN",
+    "paraguay": "PAR", "peru": "PER", "poland": "POL", "portugal": "POR",
+    "romania": "ROU", "russia": "RUS", "rwanda": "RWA", "saudi arabia": "SAU",
+    "san marino": "SMR", "scotland": "SCO", "senegal": "SEN", "serbia": "SRB",
+    "slovakia": "SVK", "slovenia": "SVN", "south africa": "RSA",
+    "south korea": "KOR", "spain": "ESP", "sweden": "SWE", "switzerland": "SUI",
+    "tanzania": "TAN", "turkey": "TUR", "türkiye": "TUR", "uganda": "UGA",
+    "ukraine": "UKR", "united arab emirates": "UAE", "united states": "USA",
+    "uruguay": "URU", "venezuela": "VEN", "wales": "WAL", "zambia": "ZAM",
+    "zimbabwe": "ZIM",
+}
+
+
 def _competition_scope(source_id: str, explicit_scope: str | None = None) -> str:
     return (explicit_scope or source_id.rsplit("/", 1)[-1]).strip().casefold()
 
 
-def _competition_token(value: str) -> str:
+def _competition_cleaned(value: str) -> str:
     value = unicodedata.normalize("NFKD", str(value or ""))
     value = "".join(ch for ch in value if not unicodedata.combining(ch))
-    value = re.sub(r"\s+(?:19|20)\d{2}(?:\s*[-/]\s*(?:\d{2}|20\d{2}))?$", "", value)
-    return re.sub(r"[^a-z0-9]+", "", value.casefold())
+    return re.sub(r"\s+(?:19|20)\d{2}(?:\s*[-/]\s*(?:\d{2}|20\d{2}))?$", "", value).strip()
+
+
+def _competition_token(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", _competition_cleaned(value).casefold())
 
 
 def canonical_competition(name: str, source_id: str = "", scope: str | None = None) -> str:
@@ -123,7 +156,23 @@ def canonical_competition(name: str, source_id: str = "", scope: str | None = No
         ("world", "worldcup"): "FIFA_1_world-cup",
         ("south-america", "cupalibertadores"): "CONMEBOL_1_copa-libertadores",
     }
-    return scoped.get((group, token), name.strip())
+    scoped_value = scoped.get((group, token))
+    if scoped_value:
+        return scoped_value
+
+    # OpenFootball publishes country-prefixed labels such as "Algeria | Ligue 1"
+    # and "Albania Super League". Strip the season and longest-match the country
+    # so all seasons and sources use the same country-scoped competition key.
+    cleaned = _competition_cleaned(name)
+    cleaned_ascii = cleaned.casefold()
+    for country, code in sorted(COUNTRY_CODES.items(), key=lambda item: len(item[0]), reverse=True):
+        country_ascii = _competition_cleaned(country).casefold()
+        if cleaned_ascii.startswith(country_ascii):
+            remainder = cleaned[len(country):].lstrip(" |-:")
+            slug = re.sub(r"[^a-z0-9]+", "-", remainder.casefold()).strip("-")
+            if slug:
+                return f"{code}_{slug}"
+    return name.strip()
 
 
 def _score_pair(score: Any, key: str) -> tuple[Any, Any] | None:
