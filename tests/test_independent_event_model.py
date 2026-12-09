@@ -144,6 +144,16 @@ def test_sportybet_competition_name_matches_full_country_prefixed_id():
     assert "home_corners_rate" in prediction
 
 
+def test_country_scoped_non_top_flight_competition_resolves_by_country():
+    m = IndependentEventModel()
+    for row in sample(120):
+        row["competition"] = "ALG_ligue-1"
+        m.update(row)
+    prediction = m.predict("Ligue 1", "Alpha", "Beta", country="Algeria")
+    assert prediction["competition"] == "ALG_ligue-1"
+    assert "home_corners_rate" in prediction
+
+
 def test_competition_matching_keeps_ambiguous_names_blocked():
     m = IndependentEventModel()
     for row in sample(100):
