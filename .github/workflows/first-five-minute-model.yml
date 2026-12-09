@@ -129,7 +129,7 @@ jobs:
             --conflict-report /tmp/event-label-conflicts.json \
             --provenance-report /tmp/event-label-provenance.json \
             --output /tmp/combined-event-history.csv
-      - name: Tune and train the production model with an untouched final holdout
+      - name: Tune and train the production model with a prequential final holdout not used for tuning
         run: |
           python scripts/optimise_market_model.py \
             --input /tmp/combined-event-history.csv \
