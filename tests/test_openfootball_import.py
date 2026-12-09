@@ -2,7 +2,14 @@ import csv
 import json
 from pathlib import Path
 
-from scripts.import_openfootball_cc0 import FIELDS, import_tree, parse_dataset
+from scripts.import_openfootball_cc0 import FIELDS, canonical_competition, import_tree, parse_dataset
+
+
+def test_country_prefixed_competitions_share_stable_ids_across_seasons():
+    assert canonical_competition("Algeria | Ligue 1 2024/25") == "ALG_ligue-1"
+    assert canonical_competition("Albania Super League 2023/24") == "ALB_super-league"
+    assert canonical_competition("England | Premier League 2025/26") == "ENG_1_premier-league"
+    assert canonical_competition("Copa Sudamericana 2025") == "CONMEBOL_2_copa-sudamericana"
 
 
 def test_imports_only_observed_full_time_and_half_time_scores(tmp_path: Path):
