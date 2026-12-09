@@ -15,7 +15,6 @@ import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
 
 from selenium import webdriver
 from selenium.common.exceptions import TimeoutException, WebDriverException
@@ -32,12 +31,13 @@ CODE_RE = re.compile(
 
 
 def extract_code(text: str, url: str = "") -> str | None:
-    for key in ("shareCode", "bookingCode", "booking_code"):
-        for candidate in parse_qs(urlparse(url).query).get(key, []):
-            if re.fullmatch(r"[A-Z0-9]{6,12}", candidate, re.IGNORECASE):
-                return candidate.upper()
-    match = CODE_RE.search(text or "")
-    return match.group(1).upper() if match else None
+    """Passive DOM text and URL parameters are not proof of a generated share code.
+
+    A code is accepted only by the dedicated share-request adapter after it
+    validates SportyBet's successful /orders/share response. This observer
+    never has that response object, so it must never claim code creation.
+    """
+    return None
 
 
 def build_driver() -> webdriver.Chrome:
