@@ -141,6 +141,7 @@ def canonical_competition(name: str, source_id: str = "", scope: str | None = No
         "osterr2liga": "AUT_2_2-liga",
         "osterrbundesliga": "AUT_1_bundesliga",
         "englandpremierleague": "ENG_1_premier-league",
+        "englishpremierleague": "ENG_1_premier-league",
         "copasudamericana": "CONMEBOL_2_copa-sudamericana",
         "concacafchampionsleague": "CONCACAF_1_champions-league",
         "uefaconferenceleague": "UEFA_1_conference-league",
