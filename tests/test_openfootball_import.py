@@ -10,6 +10,10 @@ def test_country_prefixed_competitions_share_stable_ids_across_seasons():
     assert canonical_competition("Albania Super League 2023/24") == "ALB_super-league"
     assert canonical_competition("England | Premier League 2025/26") == "ENG_1_premier-league"
     assert canonical_competition("Copa Sudamericana 2025") == "CONMEBOL_2_copa-sudamericana"
+    assert canonical_competition("Copa Libertadores 2025") == "CONMEBOL_1_copa-libertadores"
+    assert canonical_competition("Brasileiro Série B 2024/25") == "BRA_2_serie-b"
+    assert canonical_competition("Hungarian Cup 2024/25") == "HUN_cup"
+    assert canonical_competition("English National League 2024/25") == "ENG_5_national-league"
 
 
 def test_imports_only_observed_full_time_and_half_time_scores(tmp_path: Path):
