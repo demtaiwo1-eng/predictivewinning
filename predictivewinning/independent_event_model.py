@@ -6,7 +6,7 @@ home_corners/away_corners,home_cards/away_cards,half_time_home_goals/
 half_time_away_goals. Missing target labels are not imputed.
 """
 from __future__ import annotations
-import csv, json, math
+import csv, json, math, unicodedata
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -256,7 +256,9 @@ class IndependentEventModel:
         comp = raw_comp if raw_comp in self.competitions else None
         if comp is None:
             def norm(value):
-                return "".join(ch for ch in str(value).casefold() if ch.isalnum())
+                normalized = unicodedata.normalize("NFKD", str(value).casefold())
+                return "".join(ch for ch in normalized
+                               if not unicodedata.combining(ch) and ch.isalnum())
             suffix = norm(raw_comp)
             country_codes = {
                 "algeria": "ALG", "argentina": "ARG", "australia": "AUS",
@@ -272,17 +274,21 @@ class IndependentEventModel:
                 "japan": "JPN", "latvia": "LVA", "lithuania": "LTU",
                 "mexico": "MEX", "morocco": "MAR", "nigeria": "NGA",
                 "egypt": "EGY", "saudi arabia": "SAU", "costa rica": "CRC",
+                "cyprus": "CYP", "el salvador": "SLV", "united arab emirates": "UAE",
+                "uae": "UAE", "peru": "PER", "uruguay": "URU", "ecuador": "ECU",
+                "paraguay": "PAR", "bolivia": "BOL", "venezuela": "VEN",
+                "panama": "PAN", "honduras": "HON",
                 "netherlands": "NED", "portugal": "POR",
                 "new zealand": "NZL", "northern ireland": "NIR", "norway": "NOR",
                 "poland": "POL", "romania": "ROU", "russia": "RUS",
                 "scotland": "SCO", "serbia": "SRB", "slovakia": "SVK",
                 "slovenia": "SVN", "south africa": "RSA", "south korea": "KOR",
                 "korea republic": "KOR", "spain": "ESP", "sweden": "SWE",
-                "switzerland": "SUI", "turkey": "TUR", "türkiye": "TUR",
+                "switzerland": "SUI", "turkey": "TUR", "turkiye": "TUR",
                 "ukraine": "UKR", "usa": "USA", "united states": "USA",
                 "united states of america": "USA", "wales": "WAL",
             }
-            code = country_codes.get(str(country or "").strip().casefold())
+            code = country_codes.get(norm(country or ""))
             matches = []
             for key in self.competitions:
                 candidates = [norm(key)]
