@@ -73,4 +73,4 @@ jobs:
       - run: pytest -q
       - run: python -m compileall -q predictivewinning scripts
       - name: Audit per-competition event-market gates
-        run: python scripts/audit_event_market_eligibility.py --input data/independent-event-model.json --output data/event-market-eligibility-audit.json
+        run: python scripts/audit_event_market_eligibility.py --input data/independent-event-model.json.gz.b64 --output data/event-market-eligibility-audit.json
