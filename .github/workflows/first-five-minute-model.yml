@@ -9,7 +9,6 @@ on:
     branches: [feat/prediction-research-engine]
     paths:
       - "predictivewinning/independent_event_model.py"
-      - "scripts/collect_wyscout_first5.py"
       - "scripts/collect_open_matchday.py"
       - "scripts/audit_la_liga_cards_candidates.py"
       - "scripts/quarantine_unverified_la_liga_cards.py"
@@ -35,7 +34,6 @@ on:
       - "tests/test_first_half_logistic_experiment.py"
       - "docs/combined-noncommercial-license-manifest.json"
       - "docs/openfootball-cc0-license-manifest.json"
-      - "docs/wyscout-noncommercial-license-manifest.json"
       - "docs/football-charts-license-manifest.json"
       - ".github/workflows/first-five-minute-model.yml"
 
@@ -59,8 +57,6 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Download Wyscout first-five-minute event labels
-        run: python scripts/collect_wyscout_first5.py --download --data-dir /tmp/wyscout --output /tmp/wyscout-first5.csv
       - name: Download open-matchday candidate snapshot for rights audit
         run: python scripts/collect_open_matchday.py --output /tmp/open-matchday.csv --archive-output /tmp/open-matchday-source.zip --archive-commit-output /tmp/open-matchday-source-commit.txt --metadata-output /tmp/open-matchday-source-metadata.json
       - name: Audit La Liga card-label candidates without admitting unverified data
@@ -109,7 +105,6 @@ jobs:
           for path in (
               "docs/combined-noncommercial-license-manifest.json",
               "docs/openfootball-cc0-license-manifest.json",
-              "docs/wyscout-noncommercial-license-manifest.json",
               "docs/football-charts-license-manifest.json",
           ):
               manifest = validate_license_manifest(path)
@@ -121,7 +116,6 @@ jobs:
       - name: Merge independently observed historical labels with row-level provenance
         run: |
           python scripts/merge_event_csv.py \
-            --input /tmp/wyscout-first5.csv \
             --input /tmp/wfd-half-time.csv \
             --input /tmp/football-charts-half-time.csv \
             --input /tmp/openfootball/openfootball-cc0.csv \
