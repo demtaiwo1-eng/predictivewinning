@@ -169,6 +169,10 @@ python scripts/train_historical_model.py --input data/historical-results.csv --l
 
 This writes a backtest report and a reusable `data/historical-team-model.json` artifact. The Flask endpoint `POST /api/historical-model/predict` accepts `{"home_team":"Team A","away_team":"Team B"}` and uses that artifact (override its path with `HISTORICAL_MODEL_PATH`). Backtests use chronological 60/20/20 splits; matches on the same date are predicted as a batch before that date's results update ratings, preventing same-day leakage. The final 20% is held out from calibration fitting.
 
+## Chronological validation policy
+
+The production event-rate model uses a prequential chronological 60/20/20 evaluation: all fixtures on a date are predicted before that date's results update the rolling state, and previously settled holdout dates may inform later dates. The final holdout is not used to select hyperparameters. A separate research-only logistic experiment uses a strict frozen 60/20/20 split: only training labels update the feature model, calibration labels fit the calibrator, and calibration/test labels never update model features. That candidate is not promoted automatically and cannot change approval gates.
+
 ## Generated research artifacts
 
 The inference model committed at `data/independent-event-model.json` uses compact decayed sufficient statistics rather than retaining every historical event in the runtime artifact. Full chronological model reports, source-row provenance, tuning experiments, data-gap reports and quarantines are uploaded as GitHub Actions artifacts with retention limits; they are not committed as application source. The readiness audit reads the compact model's market gates when the detailed report is absent. The artifact round-trip tests require identical predictions before and after compaction.
