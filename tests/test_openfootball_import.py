@@ -1,3 +1,4 @@
+import csv
 import json
 from pathlib import Path
 
@@ -51,6 +52,24 @@ def test_cross_source_duplicate_fixture_rows_are_preserved_for_label_merge(tmp_p
         "openfootball/football.json", "openfootball/england"
     }
     assert coverage["duplicate_rows_skipped"] == 0
+
+    from scripts.merge_event_csv import FIELDS as MERGE_FIELDS, merge
+    source_files = []
+    for index, row in enumerate(rows):
+        source_path = tmp_path / f"source-{index}.csv"
+        with source_path.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=MERGE_FIELDS)
+            writer.writeheader()
+            writer.writerow(row)
+        source_files.append(source_path)
+    provenance = []
+    merged = merge(source_files, provenance_report=provenance)
+    assert len(merged) == 1
+    assert merged[0]["half_time_home_goals"] == 1
+    assert merged[0]["half_time_away_goals"] == 0
+    assert provenance[0]["labels"]["half_time_home_goals"]["sources"] == [
+        "source-0.csv", "source-1.csv"
+    ]
 
 
 def test_import_tree_reports_competition_and_market_coverage(tmp_path: Path):
