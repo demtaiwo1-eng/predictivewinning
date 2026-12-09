@@ -42,7 +42,7 @@ def test_cross_source_duplicate_fixture_rows_are_preserved_for_label_merge(tmp_p
         "= English Premier League 2025/26\\n"
         "# Date Fri Aug 1 2025 - Fri Aug 1 2025 (0d)\\n"
         "  Fri Aug 1 2025\\n"
-        "    19:00 Alpha v Beta 2-1\\n",
+        "    19:00 Alpha v Beta 2-1 (1-0)\\n",
         encoding="utf-8",
     )
     rows, coverage = import_tree(tmp_path)
