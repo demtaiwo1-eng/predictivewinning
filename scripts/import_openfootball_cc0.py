@@ -65,7 +65,10 @@ def _competition_cleaned(value: str) -> str:
 
 
 def _competition_token(value: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "", _competition_cleaned(value).casefold())
+    token = re.sub(r"[^a-z0-9]+", "", _competition_cleaned(value).casefold())
+    # Some upstream competition labels append a bare season year without a
+    # separator format; remove a terminal four-digit year as a final guard.
+    return re.sub(r"(?:19|20)\d{2}$", "", token)
 
 
 def canonical_competition(name: str, source_id: str = "", scope: str | None = None) -> str:
@@ -156,6 +159,8 @@ def canonical_competition(name: str, source_id: str = "", scope: str | None = No
         "welshpremierleague": "WAL_premier-league",
         "turkiyekupasi": "TUR_kupasi",
         "brazilianserieb": "BRA_2_serie-b",
+        "brasileiroserieb": "BRA_2_serie-b",
+        "hungariancup": "HUN_cup",
     }
     if token in aliases:
         return aliases[token]
