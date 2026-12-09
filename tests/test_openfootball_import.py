@@ -27,6 +27,32 @@ def test_imports_only_observed_full_time_and_half_time_scores(tmp_path: Path):
     assert rows[0]["source_license"] == "CC0-1.0"
 
 
+def test_cross_source_duplicate_fixture_rows_are_preserved_for_label_merge(tmp_path: Path):
+    json_dir = tmp_path / "football-json" / "england" / "2025-26"
+    txt_dir = tmp_path / "england"
+    json_dir.mkdir(parents=True)
+    txt_dir.mkdir(parents=True, exist_ok=True)
+    payload = {"name": "English Premier League 2025/26", "matches": [
+        {"date": "2025-08-01", "team1": "Alpha", "team2": "Beta",
+         "score": {"ht": [1, 0]}}
+    ]}
+    (json_dir / "premier-league.json").write_text(json.dumps(payload), encoding="utf-8")
+    (txt_dir / "premier-league.txt").write_text(
+        "= English Premier League 2025/26\\n"
+        "# Date Fri Aug 1 2025 - Fri Aug 1 2025 (0d)\\n"
+        "  Fri Aug 1 2025\\n"
+        "    19:00 Alpha v Beta 2-1\\n",
+        encoding="utf-8",
+    )
+    rows, coverage = import_tree(tmp_path)
+    assert len(rows) == 2
+    assert {row["competition"] for row in rows} == {"ENG_1_premier-league"}
+    assert {row["source_id"] for row in rows} == {
+        "openfootball/football.json", "openfootball/england"
+    }
+    assert coverage["duplicate_rows_skipped"] == 0
+
+
 def test_import_tree_reports_competition_and_market_coverage(tmp_path: Path):
     (tmp_path / "2025-26").mkdir()
     payload = {"name": "Serie A", "matches": [
@@ -124,9 +150,10 @@ def test_import_tree_preserves_world_and_england_source_attribution(tmp_path: Pa
     )
     rows, coverage = import_tree(tmp_path)
     by_comp = {row["competition"]: row for row in rows}
-    assert by_comp["English League One 2024/2025"]["source_id"] == "openfootball/england"
+    assert by_comp["ENG_3_league-one"]["source_id"] == "openfootball/england"
     assert by_comp["International Friendly 2024"]["source_id"] == "openfootball/world"
-    assert by_comp["English League One 2024/2025"]["source_url"] == "https://github.com/openfootball/england"
+    assert by_comp["ENG_3_league-one"]["source_url"] == "https://github.com/openfootball/england"
+    assert by_comp["ENG_3_league-one"]["source_competition"] == "English League One 2024/2025"
     assert "openfootball/england" in coverage["source_ids"]
     assert all(row["home_cards"] == "" and row["away_cards"] == "" for row in rows)
 
@@ -144,6 +171,8 @@ def test_import_tree_preserves_england_json_source_and_url(tmp_path: Path):
     assert len(rows) == 1
     assert rows[0]["source_id"] == "openfootball/england"
     assert rows[0]["source_url"] == "https://github.com/openfootball/england"
+    assert rows[0]["competition"] == "ENG_3_league-one"
+    assert rows[0]["source_competition"] == "League One 2025/26"
     assert coverage["source_ids"] == ["openfootball/england"]
 
 
@@ -205,7 +234,8 @@ def test_import_tree_maps_additional_openfootball_repositories_without_losing_pr
         )
     rows, coverage = import_tree(tmp_path)
     by_comp = {r["competition"]: r for r in rows}
-    assert by_comp["Serie A 2026/2027"]["source_id"] == "openfootball/italy"
+    assert by_comp["ITA_1_serie-a"]["source_id"] == "openfootball/italy"
     assert by_comp["Ligue 1 2026/2027"]["source_id"] == "openfootball/europe"
-    assert by_comp["Serie A 2026/2027"]["source_url"] == "https://github.com/openfootball/italy"
+    assert by_comp["ITA_1_serie-a"]["source_url"] == "https://github.com/openfootball/italy"
+    assert by_comp["ITA_1_serie-a"]["source_competition"] == "Serie A 2026/2027"
     assert set(coverage["source_ids"]) == {"openfootball/italy", "openfootball/europe"}
