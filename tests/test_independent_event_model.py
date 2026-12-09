@@ -58,6 +58,41 @@ def test_artifact_round_trip():
     assert a["home_corners_rate"]==pytest.approx(b["home_corners_rate"])
     assert a["first5_goal_yes"]==pytest.approx(b["first5_goal_yes"])
 
+def test_compact_artifact_preserves_predictions_and_supports_incremental_updates():
+    import json
+
+    model = IndependentEventModel()
+    rows = sample(100)
+    for row in rows:
+        model.update(row)
+    before = model.predict("League A", "Alpha", "Beta")
+
+    artifact = model.to_dict()
+    state = artifact["competitions"]["League A"]["Alpha"]
+    assert artifact["history_encoding"] == "decayed_sufficient_statistics_v1"
+    assert state["home_for"]["corners"]["_compact"] is True
+    assert "home_corners_rate" in before
+
+    compact_size = len(json.dumps(artifact))
+    raw_size = len(json.dumps(model.competitions))
+    assert compact_size < raw_size * 0.5
+
+    restored = IndependentEventModel.from_dict(artifact)
+    after = restored.predict("League A", "Alpha", "Beta")
+    for key, value in before.items():
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            assert after[key] == pytest.approx(value)
+
+    next_row = sample(101)[-1]
+    model.update(next_row)
+    restored.update(next_row)
+    expected = model.predict("League A", "Alpha", "Beta")
+    actual = restored.predict("League A", "Alpha", "Beta")
+    for key, value in expected.items():
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            assert actual[key] == pytest.approx(value)
+
+
 def test_loader_requires_competition_and_event_labels(tmp_path):
     p=tmp_path/"bad.csv"
     p.write_text("date,home_team,away_team\n2024-01-01,A,B\n",encoding="utf-8")
