@@ -29,6 +29,7 @@ def test_logistic_candidate_uses_train_only_and_runs_frozen_chronological_holdou
     assert market["train_matches"] >= 100
     assert market["calibration_matches"] >= 30
     assert market["test_matches"] >= 50
+    assert "poisson_passed" in market
     assert market["promotion_status"] == "research_only_not_used_by_production_model"
 
 
