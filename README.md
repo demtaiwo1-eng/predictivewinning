@@ -175,7 +175,7 @@ The production event-rate model uses a prequential chronological 60/20/20 evalua
 
 ## Generated research artifacts
 
-The inference model committed at `data/independent-event-model.json` uses compact decayed sufficient statistics rather than retaining every historical event in the runtime artifact. Full chronological model reports, source-row provenance, tuning experiments, data-gap reports and quarantines are uploaded as GitHub Actions artifacts with retention limits; they are not committed as application source. The readiness audit reads the compact model's market gates when the detailed report is absent. The artifact round-trip tests require identical predictions before and after compaction.
+The inference model committed at `data/independent-event-model.json.gz.b64` uses compact decayed sufficient statistics rather than retaining every historical event in the runtime artifact. Full chronological model reports, source-row provenance, tuning experiments, data-gap reports and quarantines are uploaded as GitHub Actions artifacts with retention limits; they are not committed as application source. The readiness audit reads the compact model's market gates when the detailed report is absent. The artifact round-trip tests require identical predictions before and after compaction.
 
 ## Independent event models: corners, cards and first-half goals
 
@@ -187,7 +187,7 @@ Prepare a CSV containing `date,competition,home_team,away_team` plus the availab
 python scripts/train_independent_event_model.py --input data/licensed-event-results.csv --license-manifest data/data-license-manifest.json
 ```
 
-This creates `data/independent-event-model.json` and `data/independent-event-report.json`. The API endpoint `POST /api/independent-event-model/predict` accepts `competition`, `home_team` and `away_team`; its `model_inputs` can be passed to the market probability engine. Unknown or missing rates fail closed.
+This creates `data/independent-event-model.json.gz.b64` and `data/independent-event-report.json`. The API endpoint `POST /api/independent-event-model/predict` accepts `competition`, `home_team` and `away_team`; its `model_inputs` can be passed to the market probability engine. Unknown or missing rates fail closed.
 
 **Data gate:** no sufficiently large dataset has yet been verified as licensed for this product's intended deployment across all SportyBet competitions. Public datasets with CC-BY-NC or non-commercial restrictions must not be used for commercial training. See `docs/independent-event-model.md` for current licence findings and the required data contract. No real-world event-model backtest is claimed until a permitted dataset is imported and trained.
 
