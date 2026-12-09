@@ -364,9 +364,9 @@ class IndependentEventModel:
                 continue
             # Do not publish a feature rate until its own competition history
             # has at least 100 labelled matches for this event type.
-            if len([v for t in teams.values() for v in t["home_for"][feature]]) < MIN_FEATURE_HISTORY:
-                continue
-            if len([v for t in teams.values() for v in t["away_for"][feature]]) < MIN_FEATURE_HISTORY:
+            home_feature_count = sum(self._sum_count(t["home_for"][feature])[1] for t in teams.values())
+            away_feature_count = sum(self._sum_count(t["away_for"][feature])[1] for t in teams.values())
+            if home_feature_count < MIN_FEATURE_HISTORY or away_feature_count < MIN_FEATURE_HISTORY:
                 continue
             available += 1
             ha = self._mean(h["home_for"][feature], lh)
