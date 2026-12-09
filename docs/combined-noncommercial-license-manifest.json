@@ -1,9 +1,9 @@
 {
-  "source_name": "Pappalardo-Massucco Wyscout event data, World Football Database match results, OpenFootball public-domain results, and Football Charts match results and goal timing",
-  "source_url": "https://figshare.com/collections/Soccer_match_event_dataset/4415000 ; https://huggingface.co/datasets/mattcrawford/world-football-match-results ; https://github.com/openfootball/football.json ; https://github.com/openfootball/world ; https://doi.org/10.5281/zenodo.23348754",
-  "license": "CC BY 4.0 (Wyscout, World Football Database, and Football Charts); CC0-1.0 (OpenFootball)",
-  "license_evidence_url": "https://www.nature.com/articles/s41597-019-0247-7 ; https://huggingface.co/datasets/mattcrawford/world-football-match-results ; https://github.com/openfootball/football.json ; https://github.com/openfootball/world ; https://doi.org/10.5281/zenodo.23348754",
-  "permission_verified_by": "Published CC BY 4.0 and CC0-1.0 source licences reviewed 2026-12-08; the Football Charts collector verifies Zenodo CC BY 4.0 metadata and the archive checksum. open-matchday is deliberately excluded from model training pending written confirmation of upstream AI/ML training rights.",
+  "source_name": "World Football Database match results, OpenFootball public-domain results, and Football Charts match results and goal timing",
+  "source_url": "https://huggingface.co/datasets/mattcrawford/world-football-match-results ; https://github.com/openfootball/football.json ; https://github.com/openfootball/world ; https://doi.org/10.5281/zenodo.23348754",
+  "license": "CC BY 4.0 (World Football Database and Football Charts); CC0-1.0 (OpenFootball)",
+  "license_evidence_url": "https://huggingface.co/datasets/mattcrawford/world-football-match-results ; https://github.com/openfootball/football.json ; https://github.com/openfootball/world ; https://doi.org/10.5281/zenodo.23348754",
+  "permission_verified_by": "Published CC BY 4.0 and CC0-1.0 source licences reviewed 2026-12-08; the Football Charts collector verifies Zenodo CC BY 4.0 metadata and the archive checksum. Wyscout is excluded from the public model pipeline because its separate manifest limits the project to private non-commercial research. open-matchday remains excluded pending written confirmation of upstream AI/ML training rights.",
   "accessed_on": "2026-12-08",
   "use_scope": "commercial_public",
   "commercial_use": true,
@@ -11,12 +11,11 @@
   "machine_learning_training": true,
   "derived_model_deployment": true,
   "redistribute_raw_data": false,
-  "attribution_text": "Wyscout event data: Pappalardo, L. & Massucco, E. (2019), Figshare collection 4415000, CC BY 4.0. World Football Database: Crawford, M. (2026), DOI 10.5281/zenodo.24420784, CC BY 4.0. Football Charts: Devetak, D. (2026), DOI 10.5281/zenodo.23348754, CC BY 4.0. OpenFootball public-domain match and explicit half-time results: https://github.com/openfootball, CC0-1.0.",
+  "attribution_text": "World Football Database: Crawford, M. (2026), DOI 10.5281/zenodo.24420784, CC BY 4.0. Football Charts: Devetak, D. (2026), DOI 10.5281/zenodo.23348754, CC BY 4.0. OpenFootball public-domain match and explicit half-time results: https://github.com/openfootball, CC0-1.0.",
   "competitions": [
-    "Wyscout seven competition sets",
     "World Football Database mapped competitions",
-    "OpenFootball JSON and Football.TXT competitions; names remain source-native until reviewed mapping",
-    "Football Charts 2023-2026: 92 leagues across 42 countries; country-scoped league mapping with explicit aliases for the five major domestic top flights"
+    "OpenFootball JSON and Football.TXT competitions normalized to stable country-scoped IDs",
+    "Football Charts 2023-2026: 92 leagues across 42 countries; country-scoped league mapping with reviewed aliases"
   ],
-  "notes": "Only independently licensed sources are merged into model training: Wyscout CC BY 4.0, World Football Database CC BY 4.0, Football Charts CC BY 4.0, and OpenFootball CC0-1.0. open-matchday is still downloaded for source auditing and candidate discovery but is not merged into model training until written upstream permission for automated AI/ML training is established. OpenFootball contributes only observed full-time and explicit half-time scores; Football Charts contributes only observed half-time scores and first-five labels from complete goal-minute lists; Wyscout contributes event-derived first-five labels. No missing labels are inferred. Raw datasets are not committed or redistributed. Preserve source URLs, pinned versions or commits, archive checksums and row-level provenance."
+  "notes": "Only sources cleared for public/commercial use are merged into the public runtime model: World Football Database CC BY 4.0, Football Charts CC BY 4.0, and OpenFootball CC0-1.0. Wyscout is kept separate for private non-commercial research and is not included in the public model artifact. open-matchday is downloaded for source auditing and candidate discovery but is not merged into model training until written upstream permission for automated AI/ML training is established. OpenFootball contributes only observed full-time and explicit half-time scores; Football Charts contributes only observed half-time scores and first-five labels from complete goal-minute lists; WFD contributes only independently observed match and half-time labels. No missing labels are inferred. Raw datasets are not committed or redistributed. Preserve source URLs, pinned versions or commits, archive checksums and row-level provenance."
 }
