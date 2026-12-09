@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-09T13:46:17.086222+00:00",
+  "generated_at": "2026-12-09T13:53:27.950954+00:00",
   "source": "SportyBet Nigeria public web feed (undocumented; unsupported)",
   "source_error": null,
-  "captured_at": "2026-12-09T13:45:34.335088+00:00",
+  "captured_at": "2026-12-09T13:52:50.398332+00:00",
   "fixture_count": 292,
   "fixtures": [
     {
@@ -4095,12 +4095,12 @@
     }
   ],
   "market_data_available": true,
-  "prediction_count": 616,
+  "prediction_count": 614,
   "status_counts": {
     "validation_pending": 410,
     "validation_passed": 106,
     "blocked_price_or_value": 24,
-    "blocked_live_market": 70,
+    "blocked_live_market": 68,
     "live_price_research_only": 6
   },
   "validation_policy": {
@@ -22919,108 +22919,6 @@
       ],
       "model_validation_passed": false,
       "positive_expected_value": true,
-      "eligible_for_share_code": false,
-      "display_note": "Live market integrity check failed; do not use this price."
-    },
-    {
-      "sport_id": "sr:sport:1",
-      "event_id": "sr:match:75807060",
-      "home_team": "Hull City",
-      "away_team": "Tottenham",
-      "competition": "Premier League",
-      "kickoff": "2026-12-14T20:00:00+00:00",
-      "kickoff_ms": 1797278400000,
-      "kickoff_utc": "2026-12-14T20:00:00+00:00",
-      "market_id": "68",
-      "market_name": "1st Half - Over/Under",
-      "specifier": "total=1.5",
-      "outcome_id": "12",
-      "selection": "Over 1.5",
-      "odds": 2.7,
-      "model_probability": 0.354317,
-      "model_market_key": "first_half_goals_over_1_5",
-      "model_validation": {
-        "passed": false,
-        "sport_id": "sr:sport:1",
-        "market_key": "first_half_goals_over_1_5",
-        "test_matches": 421,
-        "calibration_matches": 454,
-        "brier": 0.23009465775668175,
-        "baseline_brier": 0.2296021090712568,
-        "log_loss": 0.653128444378,
-        "baseline_log_loss": 0.6518873049559539,
-        "ece": 0.021463793208219416,
-        "data_age_days": 198,
-        "latest_label_date": "2026-05-24",
-        "latest_competition_fixture_date": "2026-05-24",
-        "reasons": [
-          "Brier score does not beat training-rate baseline",
-          "log loss does not beat training-rate baseline"
-        ]
-      },
-      "expected_value": -0.043345,
-      "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "blocked_live_market",
-      "availability_tier": "live_market_research",
-      "is_bet": false,
-      "market_integrity_passed": false,
-      "exact_live_price": null,
-      "market_blockers": [
-        "live odds are outside the required 2.80\u20133.60 selection range"
-      ],
-      "model_validation_passed": false,
-      "positive_expected_value": false,
-      "eligible_for_share_code": false,
-      "display_note": "Live market integrity check failed; do not use this price."
-    },
-    {
-      "sport_id": "sr:sport:1",
-      "event_id": "sr:match:75807060",
-      "home_team": "Hull City",
-      "away_team": "Tottenham",
-      "competition": "Premier League",
-      "kickoff": "2026-12-14T20:00:00+00:00",
-      "kickoff_ms": 1797278400000,
-      "kickoff_utc": "2026-12-14T20:00:00+00:00",
-      "market_id": "68",
-      "market_name": "1st Half - Over/Under",
-      "specifier": "total=1.5",
-      "outcome_id": "13",
-      "selection": "Under 1.5",
-      "odds": 1.5,
-      "model_probability": 0.645683,
-      "model_market_key": "first_half_goals_over_1_5",
-      "model_validation": {
-        "passed": false,
-        "sport_id": "sr:sport:1",
-        "market_key": "first_half_goals_over_1_5",
-        "test_matches": 421,
-        "calibration_matches": 454,
-        "brier": 0.23009465775668175,
-        "baseline_brier": 0.2296021090712568,
-        "log_loss": 0.653128444378,
-        "baseline_log_loss": 0.6518873049559539,
-        "ece": 0.021463793208219416,
-        "data_age_days": 198,
-        "latest_label_date": "2026-05-24",
-        "latest_competition_fixture_date": "2026-05-24",
-        "reasons": [
-          "Brier score does not beat training-rate baseline",
-          "log loss does not beat training-rate baseline"
-        ]
-      },
-      "expected_value": -0.031475,
-      "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
-      "validation_status": "blocked_live_market",
-      "availability_tier": "live_market_research",
-      "is_bet": false,
-      "market_integrity_passed": false,
-      "exact_live_price": null,
-      "market_blockers": [
-        "live odds are outside the required 2.80\u20133.60 selection range"
-      ],
-      "model_validation_passed": false,
-      "positive_expected_value": false,
       "eligible_for_share_code": false,
       "display_note": "Live market integrity check failed; do not use this price."
     },
