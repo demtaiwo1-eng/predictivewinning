@@ -11,7 +11,7 @@ import json
 import os
 from pathlib import Path
 from predictivewinning.historical_model import HistoricalTeamModel, predict_upcoming
-from predictivewinning.independent_event_model import IndependentEventModel
+from predictivewinning.independent_event_model import IndependentEventModel, load_model_artifact
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
@@ -43,12 +43,12 @@ def _audit_storage_misconfigured():
 @app.get("/api/status")
 def status():
     historical_path = Path(os.getenv("HISTORICAL_MODEL_PATH", "data/historical-team-model.json"))
-    event_path = Path(os.getenv("INDEPENDENT_EVENT_MODEL_PATH", "data/independent-event-model.json"))
+    event_path = Path(os.getenv("INDEPENDENT_EVENT_MODEL_PATH", "data/independent-event-model.json.gz.b64"))
     eligible = []
     event_model_available = event_path.is_file()
     if event_model_available:
         try:
-            model = IndependentEventModel.from_dict(json.loads(event_path.read_text(encoding="utf-8")))
+            model = IndependentEventModel.from_dict(load_model_artifact(event_path))
             eligible = sorted(name for name, gates in model.market_gates.items()
                               if gates.get("first5_goal") is True)
         except (OSError, ValueError, TypeError, json.JSONDecodeError):
@@ -225,10 +225,10 @@ def independent_event_model_predict():
         home, away = str(body["home_team"]).strip(), str(body["away_team"]).strip()
         if not competition or not home or not away or home.casefold() == away.casefold():
             raise ValueError("Enter a competition and two different team names")
-        artifact = Path(os.getenv("INDEPENDENT_EVENT_MODEL_PATH", "data/independent-event-model.json"))
+        artifact = Path(os.getenv("INDEPENDENT_EVENT_MODEL_PATH", "data/independent-event-model.json.gz.b64"))
         if not artifact.is_file():
             return jsonify(error="Independent event model is not trained from licensed historical statistics."), 503
-        model = IndependentEventModel.from_dict(json.loads(artifact.read_text(encoding="utf-8")))
+        model = IndependentEventModel.from_dict(load_model_artifact(artifact))
         prediction = model.predict(competition, home, away)
         return jsonify(competition=competition, home_team=home, away_team=away,
                        model_inputs=prediction, calibration_status="market-specific calibration where available")
