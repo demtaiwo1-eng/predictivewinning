@@ -56,32 +56,33 @@ The event model withholds a competition-feature prediction until it has at least
 
 ## First five minutes: Goal / No Goal
 
-This is a separate binary target from first-half Over/Under. A match is labelled **Goal** if at least one goal or own goal occurs during the first 300 seconds of the first half; otherwise it is **No Goal**. Wyscout events use `matchPeriod == "1H"`, `eventSec <= 300`, and goal tags 101/102. The collector does not treat second-half goals or goals after 5:00 as first-five goals.
+This is a separate binary target from first-half Over/Under. A match is labelled **Goal** if at least one goal or own goal occurs during the first 300 seconds of the first half; otherwise it is **No Goal**. The public model derives this label only from Football Charts' complete recorded goal-minute lists. A 0-0 match is a verified No Goal only when the source provides complete goal-time coverage; missing or incomplete lists remain unlabelled.
 
-Collect the CC BY 4.0 Pappalardo & Massucco event data and build a labelled match CSV:
+The public collector is:
 
 ```bash
-python scripts/collect_wyscout_first5.py --download --data-dir data/wyscout --output data/wyscout-first5.csv
-python scripts/train_independent_event_model.py --input data/wyscout-first5.csv --license-manifest docs/wyscout-noncommercial-license-manifest.json
+python scripts/collect_football_charts.py --output /tmp/football-charts-half-time.csv --report /tmp/football-charts-coverage.json
 ```
 
-The source contains approximately 1,941 matches across England, France, Germany, Italy, Spain, Euro 2016 and World Cup 2018. It is a useful non-commercial research pilot, not coverage of every SportyBet competition or current-season team form. The model requires 100 first-five-labelled matches in a competition and at least five relevant home/away matches for the named teams before returning a first-five probability. Common competition names are mapped to the Wyscout competition labels; team names must still match the source spelling.
+The Football Charts 2026.10 source contains 92 leagues across 42 countries, with completed-season data through 5 July 2026. It contributes observed half-time scores and first-five labels only where complete goal-minute lists are available. Its licence is CC BY 4.0; preserve the attribution in `docs/football-charts-license-manifest.json`. OpenFootball CC0 results and WFD CC BY 4.0 half-time labels add further historical coverage. Wyscout/Pappalardo remains a separate private non-commercial research source under `docs/wyscout-noncommercial-license-manifest.json` and is deliberately excluded from the public runtime model until public/commercial deployment rights are unambiguous.
 
-The model returns `first5_goal_yes` and `first5_goal_no`, and the market engine supports `first_5_minutes_goal` with Yes/No selections. The chronological 60/20/20 report includes raw and calibrated Brier score, log loss and ECE for this binary market. If the historical split does not provide enough labelled calibration or test cases, the report exposes the sample count and does not pretend calibration is reliable.
+The model returns `first5_goal_yes` and `first5_goal_no` only when the competition-specific model gate passes. The market engine supports `first_5_minutes_goal` with Yes/No selections, but a calculable research estimate is not automatically live-eligible. Raw and calibrated Brier score, log loss and ECE are checked against the training-rate baseline, with minimum calibration/test sample counts and a 365-day freshness limit.
 
-**Attribution:** Pappalardo, L. & Massucco, E. (2019), *Soccer match event dataset*, Figshare collection 4415000, CC BY 4.0, https://doi.org/10.6084/m9.figshare.c.4415000. Raw files are downloaded at workflow runtime and are not committed. This workflow is configured for private non-commercial research; do not use it for a paid/public commercial service without reviewing the applicable rights.
+**Public-source attribution:** Devetak, D. (2026), *Football Match Results and Goal Timing, 92 Leagues (2023-2026), version 2026.10*, Zenodo, https://doi.org/10.5281/zenodo.23348754, CC BY 4.0; OpenFootball, https://github.com/openfootball, CC0-1.0; World Football Database, DOI 10.5281/zenodo.24420784, CC BY 4.0. Raw source files are downloaded at workflow runtime and are not committed.
 
+## Combined public historical-data refresh
 
-## Combined non-commercial data refresh
+The public model workflow merges only sources cleared for public/commercial model use:
 
-The automated research workflow now collects two sources at runtime:
+1. **World Football Database** — independently observed match results and half-time labels, CC BY 4.0.
+2. **Football Charts** — observed half-time scores and first-five goal/no-goal labels from complete goal-minute lists, CC BY 4.0.
+3. **OpenFootball JSON and Football.TXT** — observed full-time and explicit half-time scores, CC0-1.0.
 
-1. **Wyscout/Pappalardo CC BY 4.0 event archive** — supplies event-level first-five-minute goal/no-goal labels for the 2016–2018 competition sample.
-2. **open-matchday** — supplies current-season match statistics, including corners, cards, half-time scores and first-half goal-minute labels where available, across its published competitions. Its terms are informational/non-commercial and underlying provider terms still apply.
+Wyscout is kept out of this public training merge because its project-specific manifest is limited to private non-commercial research. open-matchday is downloaded only for source/rights auditing; its corner/card candidates remain quarantined and are not training labels until written upstream permission for automated AI/ML use is established.
 
-The collector merges labels by match key and rejects conflicting values. Missing statistics remain blank; they are never changed to zero. Raw datasets stay in the runner's temporary directory and are not committed. The combined training manifest is `docs/combined-noncommercial-license-manifest.json`.
+The importer canonicalizes country-prefixed competition names across seasons. Cross-source fixture copies are preserved until the merge stage so agreeing observed labels can be combined and disagreements quarantined with row-level provenance. Missing statistics remain blank; they are never changed to zero. Raw datasets stay in the runner's temporary directory and are not committed. The public training manifest is `docs/combined-noncommercial-license-manifest.json`.
 
-Evaluation splits are now chronological **within each competition**, not globally across the entire multi-source file. This prevents the 2026/27 open-matchday dates from pushing the older Wyscout league test matches into the training window or erasing their holdout. Competitions with fewer than 30 distinct match dates do not receive a backtest split; market predictions remain subject to each feature's 100-labelled-match history gate.
+Production evaluation uses chronological **prequential** splits within each competition: all fixtures on a date are predicted before same-day results update the rolling state; earlier settled dates may inform later dates, while the final holdout is not used for hyperparameter selection. A separate research-only logistic/Poisson comparison uses a strict frozen 60/20/20 split in which calibration and test labels never update the feature model. Competitions with insufficient distinct dates or labelled samples remain blocked.
 
 
 ## First-five live-market safety gate
