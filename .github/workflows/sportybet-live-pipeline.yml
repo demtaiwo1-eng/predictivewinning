@@ -44,7 +44,7 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           ODDS_LEDGER_REQUIRED: "true"
-        run: python scripts/sportybet_live_pipeline.py --hours 168 --pages 100 --output data/sportybet-live-snapshot.json
+        run: python scripts/sportybet_live_pipeline.py --hours 168 --pages 100 --page-size 50 --output data/sportybet-live-snapshot.json
       - name: Verify durable Supabase odds archive read-back
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
