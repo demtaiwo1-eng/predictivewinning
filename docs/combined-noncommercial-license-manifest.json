@@ -16,7 +16,7 @@
     "Wyscout seven competition sets",
     "World Football Database mapped competitions",
     "OpenFootball JSON and Football.TXT competitions; names remain source-native until reviewed mapping",
-    "Football Charts 2023-2026: England Premier League, Spain LaLiga, Italy Serie A, France Ligue 1, Germany Bundesliga"
+    "Football Charts 2023-2026: 92 leagues across 42 countries; country-scoped league mapping with explicit aliases for the five major domestic top flights"
   ],
   "notes": "Only independently licensed sources are merged into model training: Wyscout CC BY 4.0, World Football Database CC BY 4.0, Football Charts CC BY 4.0, and OpenFootball CC0-1.0. open-matchday is still downloaded for source auditing and candidate discovery but is not merged into model training until written upstream permission for automated AI/ML training is established. OpenFootball contributes only observed full-time and explicit half-time scores; Football Charts contributes only observed half-time scores and first-five labels from complete goal-minute lists; Wyscout contributes event-derived first-five labels. No missing labels are inferred. Raw datasets are not committed or redistributed. Preserve source URLs, pinned versions or commits, archive checksums and row-level provenance."
 }
