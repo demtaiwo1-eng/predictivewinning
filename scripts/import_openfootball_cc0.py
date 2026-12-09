@@ -126,7 +126,7 @@ def canonical_competition(name: str, source_id: str = "", scope: str | None = No
         "saudiarabiasaudiprofessionalleague": "SAU_1_pro-league",
         "southafricapremierleague": "RSA_1_premier-league",
         "colombiaprimeraA".casefold(): "COL_1_primera-a",
-        "cupalibertadores": "CONMEBOL_1_copa-libertadores",
+        "copalibertadores": "CONMEBOL_1_copa-libertadores",
         "majorleaguesoccer": "USA_1_mls",
         "costaricaprimeradivision": "CRC_1_primera-division",
         "ligadeexpansionmx": "MEX_2_liga-de-expansion",
@@ -181,7 +181,7 @@ def canonical_competition(name: str, source_id: str = "", scope: str | None = No
         ("champions-league", "championsleague"): "UEFA_1_champions-league",
         ("euro", "europeanchampionship"): "UEFA_1_european-championship",
         ("world", "worldcup"): "FIFA_1_world-cup",
-        ("south-america", "cupalibertadores"): "CONMEBOL_1_copa-libertadores",
+        ("south-america", "copalibertadores"): "CONMEBOL_1_copa-libertadores",
     }
     scoped_value = scoped.get((group, token))
     if scoped_value:
