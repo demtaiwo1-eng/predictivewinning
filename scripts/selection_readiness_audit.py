@@ -162,6 +162,38 @@ def audit_model_report(report: dict[str, Any] | None) -> dict[str, Any]:
     }
 
 
+def audit_model_artifact(model: dict[str, Any] | None) -> dict[str, Any] | None:
+    """Adapt compact runtime model gates to the same audit contract as a full report."""
+    if not model or not isinstance(model.get("market_gates"), dict):
+        return None
+    competition_metrics: dict[str, Any] = {}
+    for competition, gates in model["market_gates"].items():
+        if competition == "*" or not isinstance(gates, dict):
+            continue
+        metrics: dict[str, Any] = {}
+        if "first5_goal" in gates:
+            metrics["first5_goal_yes_no"] = {
+                "deployment_gate": {
+                    "first5_goal": gates.get("first5_goal") is True,
+                    "test_matches": gates.get("test_matches", 0),
+                    "data_age_days": gates.get("first5_data_age_days", gates.get("data_age_days")),
+                    "reasons": gates.get("reasons", []),
+                }
+            }
+        for market_key, gate in gates.items():
+            if isinstance(gate, dict) and "passed" in gate:
+                metrics[market_key] = {"deployment_gate": gate}
+        if metrics:
+            competition_metrics[competition] = metrics
+    if not competition_metrics:
+        return None
+    return {
+        "sample": {"total": None, "competition_splits": {}},
+        "competition_metrics": competition_metrics,
+        "source": "compact_runtime_model_market_gates",
+    }
+
+
 def audit_report_coverage(report: dict[str, Any]) -> dict[str, Any]:
     """Use published training summaries when raw licensed CSV is ephemeral."""
     sample = report.get("sample", {})
@@ -293,12 +325,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=Path("data/licensed-event-results.csv"))
     parser.add_argument("--model-report", type=Path, default=Path("data/independent-event-report.json"))
+    parser.add_argument("--model-artifact", type=Path, default=Path("data/independent-event-model.json"))
     parser.add_argument("--live-scan", type=Path, default=Path("data/non-result-market-scan.json"))
     parser.add_argument("--license-manifest", type=Path, default=Path("docs/combined-noncommercial-license-manifest.json"))
     parser.add_argument("--output", type=Path, default=Path("data/selection-readiness-audit.json"))
     args = parser.parse_args()
 
     raw_model_report = read_json(args.model_report)
+    if not raw_model_report:
+        raw_model_report = audit_model_artifact(read_json(args.model_artifact))
     csv_report = audit_csv(args.input)
     if not csv_report.get("available") and raw_model_report:
         csv_report = audit_report_coverage(raw_model_report)
