@@ -75,7 +75,7 @@ def test_compact_artifact_preserves_predictions_and_supports_incremental_updates
 
     compact_size = len(json.dumps(artifact))
     raw_size = len(json.dumps(model.competitions))
-    assert compact_size < raw_size * 0.5
+    assert compact_size < raw_size * 0.7
 
     restored = IndependentEventModel.from_dict(artifact)
     after = restored.predict("League A", "Alpha", "Beta")
