@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from predictivewinning.independent_event_model import IndependentEventModel
+from predictivewinning.independent_event_model import IndependentEventModel, load_model_artifact
 from predictivewinning.sportybet import SportyBetClient, SportyBetError
 
 MIN_ODDS = 1.50
@@ -290,7 +290,7 @@ def scan(snapshot, model, source_registry=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", default="data/independent-event-model.json")
+    parser.add_argument("--model", default="data/independent-event-model.json.gz.b64")
     parser.add_argument("--output", default="data/non-result-market-scan.json")
     parser.add_argument("--approved-output", default="data/model-approved-selections.json")
     parser.add_argument("--snapshot", help="Use an existing captured fixture snapshot instead of making a second live request.")
@@ -301,7 +301,7 @@ def main():
     model_path = Path(args.model)
     if not model_path.is_file():
         raise SystemExit(f"Model artifact not found: {model_path}")
-    model = IndependentEventModel.from_dict(json.loads(model_path.read_text(encoding="utf-8")))
+    model = IndependentEventModel.from_dict(load_model_artifact(model_path))
     if args.snapshot:
         snapshot_path = Path(args.snapshot)
         if not snapshot_path.is_file():
