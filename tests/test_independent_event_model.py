@@ -121,14 +121,15 @@ def test_loader_requires_competition_and_event_labels(tmp_path):
         load_event_matches(p)
 
 
-def test_common_competition_alias_resolves_to_training_competition():
+def test_common_competition_alias_resolves_to_country_scoped_training_competition():
     m=IndependentEventModel()
     for row in sample(100):
         m.update(row)
-    # Existing fixture uses League A; add a known Wyscout alias separately.
-    m.competitions["England"] = m.competitions.pop("League A")
-    p=m.predict("Premier League","Alpha","Beta")
-    assert p["competition"] == "England"
+    # The live league name is ambiguous without its country; resolve to the
+    # canonical tiered ID only when the country context is present.
+    m.competitions["ENG_1_premier-league"] = m.competitions.pop("League A")
+    p=m.predict("Premier League","Alpha","Beta",country="England")
+    assert p["competition"] == "ENG_1_premier-league"
     assert "first5_goal_yes" in p
 
 
