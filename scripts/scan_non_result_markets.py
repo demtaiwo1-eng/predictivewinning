@@ -21,8 +21,8 @@ from predictivewinning.sportybet import SportyBetClient, SportyBetError
 
 MIN_ODDS = 1.50
 MAX_ODDS = 6.00
-APPROVAL_MIN_ODDS = 2.80
-APPROVAL_MAX_ODDS = 3.60
+APPROVAL_MIN_ODDS = 2.00
+APPROVAL_MAX_ODDS = 4.00
 SELECTION_LIMIT = 12
 def _capture_time(snapshot):
     raw = snapshot.get("captured_at")
