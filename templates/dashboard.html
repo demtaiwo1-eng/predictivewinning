@@ -39,11 +39,11 @@ function renderGames(){
   const card=document.createElement('article');card.className='game-card';
   addText(card,'b',[game.home,game.away].filter(Boolean).join(' vs ')||'Fixture');
   addText(card,'div',[game.league,game.country,formatKickoff(game.kickoff)].filter(Boolean).join(' · '),'meta');
-  addText(card,'span',game.market_data_available===true?'Bookmaker market data attached':'Fixture listed · no verified bookmaker market','status');
+  addText(card,'span',!marketFeedFresh()&&game.market_data_available===true?'Historical market snapshot · not current':(game.market_data_available===true?'Bookmaker market data attached':'Fixture listed · no verified bookmaker market'),'status');
   node.append(card);
  }
  $('moreGames').hidden=games.length<=visibleGameCount;
- $('moreGames').textContent='Show more games ('+(games.length-visibleGameCount)+' remaining)';
+ $('moreGames').textContent='Show more games ('+Math.max(0,games.length-visibleGameCount)+' remaining)';
  if(!games.length)addText(node,'p','No fixtures match this search.','muted');
 }
 function renderItems(){
@@ -119,10 +119,18 @@ async function load(){
   $('bookingCode').textContent=fresh&&code?code:'NOT AVAILABLE';
   $('bookingStatus').textContent=!fresh?'Feed is stale. A fresh market capture is required; no booking code is displayed.':(code?'Returned by bookmaker. Verify the selection set before use.':(booking.status||'No genuine bookmaker share code has been returned.'));
   allItems=d.predictions||[];
-  allFixtures=(d.fixtures||[]).slice().sort((a,b)=>String(a.kickoff||'').localeCompare(String(b.kickoff||'')));
+  const inferredFixtures=allItems.map(item=>({event_id:item.event_id,home:item.home_team,away:item.away_team,league:item.competition,country:item.country,kickoff:item.kickoff,market_data_available:item.market_integrity_passed===true}));
+  const fixtureIndex=new Map();
+  for(const game of [...(Array.isArray(d.fixtures)?d.fixtures:[]),...inferredFixtures]){
+   const kickoff=Date.parse(game.kickoff||'');
+   if(!game.home||!game.away||!Number.isFinite(kickoff)||kickoff<=Date.now())continue;
+   const key=game.event_id||[game.home,game.away,game.kickoff].join('|');
+   if(!fixtureIndex.has(key))fixtureIndex.set(key,game);
+  }
+  allFixtures=[...fixtureIndex.values()].sort((a,b)=>String(a.kickoff||'').localeCompare(String(b.kickoff||'')));
   visibleGameCount=40;renderGames();
   renderSelectionProgress();
-  summary.textContent=(d.fixture_count||0)+' fixtures · '+allItems.length+' estimates · Generated '+(d.generated_at||'unknown time')+' · '+(fresh?'Market capture within 15-minute freshness limit':'STALE MARKET FEED — captured '+(d.captured_at||'at unknown time')+'; live-price and share-code eligibility disabled')+(d.source_error?' · Bookmaker feed: '+d.source_error.message:'');
+  summary.textContent=allFixtures.length+' upcoming fixtures displayed · '+allItems.length+' estimates · Generated '+(d.generated_at||'unknown time')+' · '+(fresh?'Market capture within 15-minute freshness limit':'STALE MARKET FEED — captured '+(d.captured_at||'at unknown time')+'; live-price and share-code eligibility disabled')+(d.source_error?' · Bookmaker feed: '+d.source_error.message:'');
   renderItems();
  }catch(e){summary.textContent=e.message;allItems=[];renderItems();$('bookingCode').textContent='NOT AVAILABLE';$('bookingStatus').textContent='No booking code can be shown while the feed is unavailable.'}
  finally{btn.disabled=false}
