@@ -21,7 +21,7 @@ class FakeClient:
 
 def leg(**kwargs):
     value={"sport_id":"sr:sport:1","event_id":"sr:match:123","market_id":"18","specifier":"total=2.5",
-           "outcome_id":"12","model_probability":0.4,"model_market_key":"corners_over_8_5",
+           "outcome_id":"12","source_provider":"sportybet","booking_compatible":True,"model_probability":0.4,"model_market_key":"corners_over_8_5",
            "model_validation":{"passed":True,"sport_id":"sr:sport:1","market_key":"corners_over_8_5","test_matches":80,
              "calibration_matches":40,"brier":0.12,"baseline_brier":0.18,
              "log_loss":0.38,"baseline_log_loss":0.52,"ece":0.03,"data_age_days":2}}
