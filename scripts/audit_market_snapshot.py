@@ -43,7 +43,7 @@ def build_audit(snapshot, now):
         "source_captured_at": snapshot.get("captured_at"),
         "season": snapshot.get("season"),
         "competition_coverage": snapshot.get("coverage", []),
-        "odds_band": {"minimum": 2.80, "maximum": 5.00, "inclusive": True},
+        "odds_band": {"minimum": 2.00, "maximum": 4.00, "inclusive": True},
         "qualified_research_selection_count": len(rows),
         "qualified_research_selections": rows,
         "opposing_outcome_analysis": opposing,
