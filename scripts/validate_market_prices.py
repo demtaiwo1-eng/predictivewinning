@@ -126,7 +126,7 @@ def validate(snapshot, scan, now=None):
             "fixture kickoff has passed", "fixture kickoff is missing or invalid",
             "fixture kickoff is missing or has passed", "market is not active or status is missing",
             "outcome is not active", "live odds are outside valid decimal-price bounds",
-            "live odds are missing or invalid", "live odds are outside the required 2.80–3.60 selection range",
+            "live odds are missing or invalid", "live odds are outside the required 2.00–4.00 selection range",
             "scanned price does not match captured live price",
             "scanned price is missing or invalid",
         }
