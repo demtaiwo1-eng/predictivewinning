@@ -53,9 +53,9 @@ def test_external_provider_ids_are_never_sent_to_sportybet(monkeypatch):
     assert any("external odds-provider IDs" in error for error in result["errors"])
 
 
-def test_non_staking_share_code_generation_is_enabled_by_default():
+def test_non_staking_share_code_generation_is_disabled_by_default():
     from predictivewinning import sportybet
-    assert sportybet.SHARE_CODE_ENABLED is True
+    assert sportybet.SHARE_CODE_ENABLED is False
 
 
 def test_http_429_is_not_retried_and_retry_after_blocks_followup(monkeypatch):
