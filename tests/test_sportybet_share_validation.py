@@ -48,6 +48,8 @@ def selection():
         "sport_id": "sr:sport:1",
         "event_id": "event-1",
         "market_id": "18",
+        "source_provider": "sportybet",
+        "booking_compatible": True,
         "specifier": "total=4.5",
         "outcome_id": "over",
         "model_probability": 0.6,
@@ -76,6 +78,21 @@ def selection():
         ("", None, "fixture is not confirmed upcoming"),
     ],
 )
+
+def test_missing_sportybet_provenance_or_exact_specifier_fails_closed():
+    for overrides in (
+        {"booking_compatible": False},
+        {"booking_compatible": None},
+        {"source_provider": "api-football"},
+        {"specifier": None},
+    ):
+        client = FakeClient()
+        row = selection()
+        row.update(overrides)
+        result = validate_and_book(client, [row])
+        assert result["status"] == "validation_failed_no_booking_created"
+        assert client.share_called is False
+
 def test_share_request_is_blocked_when_live_fixture_or_market_not_active(
     fixture_status, market_status, expected_fragment
 ):
