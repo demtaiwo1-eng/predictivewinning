@@ -17,7 +17,7 @@ REGION = os.getenv("SPORTYBET_REGION", "ng").lower()
 TIMEOUT = float(os.getenv("SPORTYBET_TIMEOUT_SECONDS", "15"))
 # Enables only a non-staking share-code reservation after every live/model gate.
 # SportyBet's actual Place Bet / stake submission is deliberately not implemented.
-SHARE_CODE_ENABLED = os.getenv("SPORTYBET_SHARE_CODE_ENABLED", "true").strip().lower() in {"1", "true", "yes", "on"}
+SHARE_CODE_ENABLED = os.getenv("SPORTYBET_SHARE_CODE_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"}
 MIN_INTERVAL = float(os.getenv("SPORTYBET_MIN_INTERVAL_SECONDS", "0.5"))
 SPORT_ID = "sr:sport:1"
 NON_RESULT_MARKET_IDS = ["18","23","24","26","27","28","29","30","31","32","33","34","36","45","55","56","57","58","59","68","71","74","75","76","77","90","93","95","98","166","172"]
@@ -250,9 +250,9 @@ def validate_and_book(client, selections):
         if not outcome or not outcome["active"]:
             errors.append(f"Leg {i}: exact outcome is unavailable."); continue
         odds = outcome["odds"]
-        if odds < 2.80 or odds > 3.60:
+        if odds < 2.00 or odds > 4.00:
             errors.append(
-                f"Leg {i}: live odds {odds:.2f} are outside the 2.80–3.60 booking range."
+                f"Leg {i}: live odds {odds:.2f} are outside the 2.00–4.00 booking range."
             ); continue
         try: probability = float(s["model_probability"])
         except (KeyError,TypeError,ValueError): probability = 0
