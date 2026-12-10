@@ -92,6 +92,7 @@ def read_predictions(path: Path = DEFAULT_PATH) -> list[dict]:
     if _supabase_config():
         query = "?" + urlencode({
             "select": "payload",
+            "status": "eq.PENDING",
             "order": "recorded_at.desc",
             "limit": "500",
         })
