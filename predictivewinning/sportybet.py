@@ -212,7 +212,7 @@ def validate_and_book(client, selections):
     errors, resolved, seen = [], [], set()
     for i, s in enumerate(selections, 1):
         if s.get("booking_compatible") is not True or str(s.get("source_provider") or "").strip().lower() != "sportybet":
-            errors.append(f"Leg {i}: exact SportyBet provider provenance is required; external or unverified IDs cannot be used.")
+            errors.append(f"Leg {i}: external odds-provider IDs cannot be used; exact SportyBet provider provenance is required.")
             continue
         event_id, market_id, specifier, outcome_id = (
             str(s.get(k) or "").strip() for k in ("event_id", "market_id", "specifier", "outcome_id")
