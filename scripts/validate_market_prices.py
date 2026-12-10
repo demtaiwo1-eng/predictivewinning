@@ -15,8 +15,8 @@ from pathlib import Path
 MAX_SNAPSHOT_AGE_SECONDS = 15 * 60
 MIN_VALID_ODDS = 1.01
 MAX_VALID_ODDS = 1000.0
-MIN_SELECTION_ODDS = 2.80
-MAX_SELECTION_ODDS = 3.60
+MIN_SELECTION_ODDS = 2.00
+MAX_SELECTION_ODDS = 4.00
 
 
 def parse_time(value: str) -> datetime:
@@ -96,7 +96,7 @@ def validate(snapshot, scan, now=None):
                 if not math.isfinite(live_odds) or not MIN_VALID_ODDS <= live_odds <= MAX_VALID_ODDS:
                     reasons.append("live odds are outside valid decimal-price bounds")
                 elif not MIN_SELECTION_ODDS <= live_odds <= MAX_SELECTION_ODDS:
-                    reasons.append("live odds are outside the required 2.80–3.60 selection range")
+                    reasons.append("live odds are outside the required 2.00–4.00 selection range")
             except (TypeError, ValueError):
                 live_odds = None
                 reasons.append("live odds are missing or invalid")
