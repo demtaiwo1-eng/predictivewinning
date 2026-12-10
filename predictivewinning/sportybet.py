@@ -211,15 +211,15 @@ def validate_and_book(client, selections):
     by_id = {f["event_id"]:f for f in live["fixtures"]}
     errors, resolved, seen = [], [], set()
     for i, s in enumerate(selections, 1):
-        if s.get("booking_compatible") is False or (
-            s.get("source_provider") and str(s.get("source_provider")).lower() != "sportybet"
-        ):
-            errors.append(f"Leg {i}: external odds-provider IDs cannot be used to create a SportyBet share code.")
+        if s.get("booking_compatible") is not True or str(s.get("source_provider") or "").strip().lower() != "sportybet":
+            errors.append(f"Leg {i}: exact SportyBet provider provenance is required; external or unverified IDs cannot be used.")
             continue
-        event_id, market_id, outcome_id = (str(s.get(k) or "") for k in ("event_id","market_id","outcome_id"))
-        key = (event_id, market_id, outcome_id, s.get("specifier"))
-        if not all((event_id,market_id,outcome_id)):
-            errors.append(f"Leg {i}: event_id, market_id and outcome_id are required."); continue
+        event_id, market_id, specifier, outcome_id = (
+            str(s.get(k) or "").strip() for k in ("event_id", "market_id", "specifier", "outcome_id")
+        )
+        key = (event_id, market_id, outcome_id, specifier)
+        if not all((event_id, market_id, specifier, outcome_id)):
+            errors.append(f"Leg {i}: exact event_id, market_id, specifier and outcome_id are required."); continue
         if key in seen:
             errors.append(f"Leg {i}: duplicate selection."); continue
         seen.add(key)
@@ -236,11 +236,9 @@ def validate_and_book(client, selections):
         if fixture_status not in ("not start", "not_started", "not started", "0"):
             errors.append(f"Leg {i}: fixture is not confirmed upcoming."); continue
         markets = [m for m in fixture["markets"] if m["market_id"] == market_id and
-                   (s.get("specifier") is None or m["specifier"] == s.get("specifier"))]
+                   m.get("specifier") == specifier]
         if not markets:
             errors.append(f"Leg {i}: exact market/specifier is no longer available."); continue
-        if s.get("specifier") is None and len(markets) != 1:
-            errors.append(f"Leg {i}: exact market specifier is required because this market has multiple lines."); continue
         market = markets[0]
         if market.get("status") not in (0, "0"):
             errors.append(f"Leg {i}: exact market is not confirmed active."); continue
