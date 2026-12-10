@@ -13,11 +13,11 @@ def snapshot():
         "source_url": "https://www.sportybet.com/ng/lite",
         "fixtures": [
             {"id": "a", "home": "Home A", "away": "Away A", "kickoff": "2026-12-06T17:20:00+01:00", "status": "upcoming", "model_inputs": {"home_xg": 1.5, "away_xg": 1.1},
-             "markets": [{"market_type": "total_goals", "selection": "Over", "line": 2.5, "odds": 2.9, "source": "SportyBet"}]},
+             "event_id": "sporty-event-a", "markets": [{"market_type": "total_goals", "selection": "Over", "line": 2.5, "odds": 2.9, "source": "SportyBet", "market_id": "tg-a", "specifier": "total=2.5", "outcome_id": "over-a"}]},
             {"id": "b", "home": "Home B", "away": "Away B", "kickoff": "2026-12-06T17:30:00+01:00", "status": "scheduled", "model_inputs": {"home_xg": 1.6, "away_xg": 1.2},
-             "markets": [{"market_type": "total_goals", "selection": "Under", "line": 3.5, "odds": 2.9, "source": "SportyBet"}]},
+             "event_id": "sporty-event-b", "markets": [{"market_type": "total_goals", "selection": "Under", "line": 3.5, "odds": 2.9, "source": "SportyBet", "market_id": "tg-b", "specifier": "total=3.5", "outcome_id": "under-b"}]},
             {"id": "c", "home": "Home C", "away": "Away C", "kickoff": "2026-12-06T18:00:00+01:00", "status": "upcoming", "model_inputs": {"home_xg": 1.7, "away_xg": 1.1},
-             "markets": [{"market_type": "total_goals", "selection": "Over", "line": 1.5, "odds": 3.1, "source": "SportyBet"}]},
+             "event_id": "sporty-event-c", "markets": [{"market_type": "total_goals", "selection": "Over", "line": 1.5, "odds": 3.1, "source": "SportyBet", "market_id": "tg-c", "specifier": "total=1.5", "outcome_id": "over-c"}]},
         ],
     }
 
@@ -29,6 +29,22 @@ def test_cutoff_excludes_started_and_later_matches():
     assert report["windows"]["by_1800"]["eligible_selections"] == 3
     assert report["windows"]["by_1730"]["proposals"]
 
+
+
+def test_missing_provider_identity_is_never_booking_compatible():
+    data = snapshot()
+    data["fixtures"][0]["markets"][0].pop("market_id")
+    data["fixtures"][0]["markets"][0].pop("specifier")
+    data["fixtures"][0]["markets"][0].pop("outcome_id")
+    rows = candidate_rows(data, datetime.fromisoformat("2026-12-06T17:15:00+01:00"))
+    assert all(row["fixture_id"] != "a" for row in rows)
+    report = build_report(data, datetime.fromisoformat("2026-12-06T17:15:00+01:00"))
+    for window in report["windows"].values():
+        for ticket in window["proposals"]:
+            for leg in ticket["legs"]:
+                assert leg["event_id"] and leg["market_id"] and leg["specifier"] and leg["outcome_id"]
+                assert leg["source_provider"] == "sportybet"
+                assert leg["booking_compatible"] is True
 
 def test_no_fake_booking_code_is_ever_returned():
     report = build_report(snapshot(), datetime.fromisoformat("2026-12-06T17:15:00+01:00"))
@@ -88,7 +104,7 @@ def test_shortlist_enriches_fixtures_from_server_side_event_model(tmp_path, monk
             "kickoff": "2026-12-06T17:25:00+01:00", "status": "upcoming",
             "markets": [{"market_type": "total_corners", "selection": "Over",
                          "line": 8.5, "odds": 3.0, "market_id": "corners",
-                         "outcome_id": "over", "specifier": "total=8.5"}],
+                         "outcome_id": "over", "specifier": "total=8.5", "source": "SportyBet"}],
         }],
     }
     rows = candidate_rows(data, datetime.fromisoformat("2026-12-06T17:15:00+01:00"))
