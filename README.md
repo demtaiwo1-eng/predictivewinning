@@ -34,7 +34,7 @@ Configure the GitHub Actions repository secrets `SUPABASE_URL` and `SUPABASE_SER
 
 `GET /api/odds-history` exposes snapshot metadata, not raw private odds payloads. Historical outcomes are not yet settled by this change: result labels must come from a rights-cleared independent source, match exact event/market/specifier/outcome identity, and be checked against market settlement rules before model training. No bookmaker-implied probability is treated as independent evidence. No odds snapshot alone can approve a selection or create a share code.
 
-The dashboard tracks at most 12 actual candidate rows and shows their current model/live-price gate state. It never fills missing slots. The existing 2.80–3.60 selection odds, positive-EV, independent validation, freshness, exact-market and maximum-12 approval requirements are unchanged.
+The dashboard tracks at most 12 actual candidate rows and shows their current model/live-price gate state. It never fills missing slots. The 2.00–4.00 inclusive selection odds, positive-EV, independent validation, freshness, exact-market and maximum-12 approval requirements are unchanged.
 
 ## Expert selection-readiness audit
 
@@ -143,7 +143,7 @@ Prepare a JSON file containing exact SportyBet event/market/specifier/outcome ID
 python scripts/sportybet_live_pipeline.py --selections data/model-approved-selections.json --book
 ```
 
-The pipeline re-fetches current fixtures and validates each event is upcoming, the exact market and outcome are still active, the current price is at least 2.80, the model probability is valid, expected value is positive, and the selection is not H/D/A or a duplicate. It stops without booking if any check fails. The only write operation is SportyBet's non-staking share-code reservation route; no login, stake, wallet, payment, or Place Bet operation exists. Booking POST is single-attempt and never auto-retried.
+The pipeline re-fetches current fixtures and validates each event is upcoming, the exact market and outcome are still active, the current price is between 2.00 and 4.00 inclusive, the model probability is valid, expected value is positive, and the selection is not H/D/A or a duplicate. It stops without booking if any check fails. The only write operation is SportyBet's non-staking share-code reservation route; no login, stake, wallet, payment, or Place Bet operation exists. Booking POST is single-attempt and never auto-retried.
 
 The GitHub Actions workflow `.github/workflows/sportybet-live-pipeline.yml` captures the public feed remotely every 30 minutes and on manual dispatch. The artifact is retained for 3 days.
 
@@ -232,7 +232,7 @@ The public Nigeria match-details page exposes a Sportradar-branded team-informat
 
 The recent-form cards do **not** expose match dates. Their provider IDs are captured as provenance, but they are not yet independently resolved to dated historical events with verified team identities and final results. Team-information coverage is fixture-dependent: some public match pages expose only the event header and markets, and the collector records those pages separately rather than reporting a missing panel as a successful team-information capture. Therefore all form cards and aggregate summaries remain context-only, are marked ineligible as training labels and model inputs, and cannot change model probabilities or pass a selection gate. The result letters and displayed scores are retained as page context only; they are not silently promoted to independent labels.
 
-The read-only collector opens each exact live-feed match route, verifies the \`sr:match\` ID and both team names against the fixture, and records capture time, source URL, visible provider match IDs, head-to-head text, lineup text and form/league-position context. It prioritizes up to eight fixtures with the most active outcomes priced 2.80–3.60. It uses ordinary headless Chrome and does not sign in, select odds, submit a betslip, request a share code, or place a wager. The optional context job cannot block or alter the core live-market selection pipeline.
+The read-only collector opens each exact live-feed match route, verifies the \`sr:match\` ID and both team names against the fixture, and records capture time, source URL, visible provider match IDs, head-to-head text, lineup text and form/league-position context. It prioritizes up to eight fixtures with the most active outcomes priced in the 1.50–6.00 discovery band. It uses ordinary headless Chrome and does not sign in, select odds, submit a betslip, request a share code, or place a wager. The optional context job cannot block or alter the core live-market selection pipeline.
 
 Run the collector manually against an existing snapshot:
 
@@ -249,7 +249,7 @@ Before any recent-form card can become a historical model row, the project must 
 
 SportyBet does not publish a fixed number of markets or priced outcomes for every fixture. The collector and research report therefore treat market/outcome counts as variable per event. They do not pad missing markets, infer unavailable prices, or reject a fixture merely because it has fewer markets than another.
 
-The deep-odds artifact now reports, for every fixture, the number of markets returned, active outcomes, active outcomes with valid prices, and outcomes within the configured 2.80–3.60 research band. It also reports per-market coverage and aggregate totals, distinguishing fixtures with no markets from markets with no active outcomes or partially missing prices. Market-normalized probabilities are calculated only when all observed active outcomes have valid prices; otherwise the report explicitly marks normalization unavailable.
+The deep-odds artifact now reports, for every fixture, the number of markets returned, active outcomes, active outcomes with valid prices, and outcomes within the configured 1.50–6.00 discovery band. It also reports per-market coverage and aggregate totals, distinguishing fixtures with no markets from markets with no active outcomes or partially missing prices. Market-normalized probabilities are calculated only when all observed active outcomes have valid prices; otherwise the report explicitly marks normalization unavailable.
 
 Research selection limits (including the maximum of 12 eventual share-code legs) are separate from feed coverage. A fixture can contribute any number of eligible candidate markets; final selection remains subject to the independent validation, exact live identity/price, freshness and positive-EV gates. The report does not fill a target count.
 
