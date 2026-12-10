@@ -23,7 +23,9 @@
 <script>
 const $=id=>document.getElementById(id);
 function addText(parent,tag,text,cls){const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;parent.append(el);return el}
-let allItems=[];let allFixtures=[];let activeFilter='all';let visibleGameCount=40;
+let allItems=[];let allFixtures=[];let activeFilter='all';let visibleGameCount=40;let feedCapturedAt=null;
+const marketFeedFresh=()=>{const stamp=Date.parse(feedCapturedAt||'');const age=Date.now()-stamp;return Number.isFinite(stamp)&&age>=0&&age<=15*60*1000};
+const shareCodeEligible=item=>marketFeedFresh()&&item.eligible_for_share_code===true;
 function formatKickoff(value){
  const date=new Date(value);if(Number.isNaN(date.getTime()))return 'Kickoff time unavailable';
  return new Intl.DateTimeFormat('en-NG',{timeZone:'Africa/Lagos',dateStyle:'medium',timeStyle:'short'}).format(date)+' WAT';
@@ -47,11 +49,11 @@ function renderGames(){
 function renderItems(){
  const feed=$('feed');feed.replaceChildren();
  const items=allItems.filter(item=>activeFilter==='all'||
-  (activeFilter==='live'&&item.market_integrity_passed===true)||
+  (activeFilter==='live'&&marketFeedFresh()&&item.market_integrity_passed===true)||
   (activeFilter==='fixture'&&item.availability_tier==='fixture_estimate')||
   (activeFilter==='approved'&&item.validation_status==='validation_passed'));
  items.sort((a,b)=>{
-  const rank=x=>x.eligible_for_share_code===true?0:(x.market_integrity_passed===true&&x.positive_expected_value===true?1:(x.market_integrity_passed===true?2:3));
+  const rank=x=>shareCodeEligible(x)?0:(marketFeedFresh()&&x.market_integrity_passed===true&&x.positive_expected_value===true?1:(marketFeedFresh()&&x.market_integrity_passed===true?2:3));
   return rank(a)-rank(b)||String(a.kickoff||'').localeCompare(String(b.kickoff||''));
  });
  if(!items.length){addText(feed,'p','No estimates in this category.','muted');return}
@@ -61,10 +63,10 @@ function renderItems(){
   addText(card,'div',[item.competition,item.kickoff,item.market_name,item.selection].filter(Boolean).join(' · '),'meta');
   const probability=Number(item.model_probability);
   addText(card,'div','Model probability: '+(Number.isFinite(probability)?(probability*100).toFixed(1)+'%':'not available'));
-  addText(card,'div',item.market_integrity_passed===true?'Exact live price: '+(item.exact_live_price??item.odds??'not supplied'):'No verified live price available','meta');
+  addText(card,'div',item.market_integrity_passed===true?(marketFeedFresh()?'Exact live price: ':'Last captured price (STALE — not current): ')+(item.exact_live_price??item.odds??'not supplied'):'No verified live price available','meta');
   addText(card,'span',String(item.validation_status||'research_only').replaceAll('_',' '),'status');
   if(item.display_note)addText(card,'div',item.display_note,'meta');
-  addText(card,'div',item.eligible_for_share_code===true?'Share-code checks: passed':'Share-code checks: not passed','meta');
+  addText(card,'div',shareCodeEligible(item)?'Share-code checks: passed':'Share-code checks: not passed','meta');
   if(item.market_blockers?.length)addText(card,'div','Market checks: '+item.market_blockers.join('; '),'meta');
   if(item.blocked_reason)addText(card,'div',item.blocked_reason,'meta');
   feed.append(card);
@@ -74,10 +76,10 @@ function renderItems(){
 function renderSelectionProgress(){
  const target=$('selectionProgress');target.replaceChildren();
  const candidates=allItems.slice().sort((a,b)=>{
-  const rank=x=>x.eligible_for_share_code===true?0:(x.market_integrity_passed===true?1:(x.validation_status==='validation_passed'?2:3));
+  const rank=x=>shareCodeEligible(x)?0:(marketFeedFresh()&&x.market_integrity_passed===true?1:(x.validation_status==='validation_passed'?2:3));
   return rank(a)-rank(b)||String(a.kickoff||'').localeCompare(String(b.kickoff||''));
  }).slice(0,12);
- const approved=candidates.filter(x=>x.eligible_for_share_code===true).length;
+ const approved=candidates.filter(shareCodeEligible).length;
  $('selectionProgressSummary').textContent=approved+' of '+candidates.length+' displayed candidates explicitly marked eligible · '+allItems.length+' total feed rows · maximum 12 tracked';
  if(!candidates.length){addText(target,'p','0 candidates currently qualify for tracking. The system will not pad the list.','muted');return}
  candidates.forEach((item,index)=>{
@@ -85,8 +87,9 @@ function renderSelectionProgress(){
   addText(card,'b','Selection '+(index+1)+' · '+([item.home_team,item.away_team].filter(Boolean).join(' vs ')||'Fixture'));
   addText(card,'div',[item.competition,item.kickoff,item.market_name,item.selection].filter(Boolean).join(' · '),'meta');
   let stage='Research only — validation not passed';
-  if(item.eligible_for_share_code===true)stage='All feed approval gates marked passed';
-  else if(item.market_integrity_passed===true)stage='Exact live market price matched — other gates remain';
+  if(shareCodeEligible(item))stage='All feed approval gates marked passed';
+  else if(item.market_integrity_passed===true&&marketFeedFresh())stage='Exact live market price matched — other gates remain';
+  else if(item.market_integrity_passed===true)stage='Stale price — fresh market reconciliation required';
   else if(item.validation_status==='validation_passed')stage='Model validation passed — live price reconciliation remains';
   addText(card,'span',stage,'status');
   addText(card,'div','Odds history: archived snapshots are collected globally; this event/market is not yet confirmed matched to a settled historical label.','meta');
@@ -110,14 +113,16 @@ async function load(){
  const btn=$('refresh'), summary=$('summary');btn.disabled=true;summary.textContent='Refreshing…';
  try{
   const r=await fetch('/api/predictions',{cache:'no-store'}),d=await r.json();if(!r.ok)throw Error(d.error||'Prediction feed unavailable');
+  feedCapturedAt=d.captured_at||null;
+  const fresh=marketFeedFresh();
   const booking=d.booking||{};const code=booking.booking_code||booking.share_code||null;
-  $('bookingCode').textContent=code||'NOT AVAILABLE';
-  $('bookingStatus').textContent=code?'Returned by bookmaker. Verify the selection set before use.':(booking.status||'No genuine bookmaker share code has been returned.');
+  $('bookingCode').textContent=fresh&&code?code:'NOT AVAILABLE';
+  $('bookingStatus').textContent=!fresh?'Feed is stale. A fresh market capture is required; no booking code is displayed.':(code?'Returned by bookmaker. Verify the selection set before use.':(booking.status||'No genuine bookmaker share code has been returned.'));
   allItems=d.predictions||[];
   allFixtures=(d.fixtures||[]).slice().sort((a,b)=>String(a.kickoff||'').localeCompare(String(b.kickoff||'')));
   visibleGameCount=40;renderGames();
   renderSelectionProgress();
-  summary.textContent=(d.fixture_count||0)+' upcoming fixtures · '+allItems.length+' estimates · Updated '+(d.generated_at||'unknown time')+(d.source_error?' · Bookmaker feed: '+d.source_error.message:'');
+  summary.textContent=(d.fixture_count||0)+' fixtures · '+allItems.length+' estimates · Generated '+(d.generated_at||'unknown time')+' · '+(fresh?'Market capture within 15-minute freshness limit':'STALE MARKET FEED — captured '+(d.captured_at||'at unknown time')+'; live-price and share-code eligibility disabled')+(d.source_error?' · Bookmaker feed: '+d.source_error.message:'');
   renderItems();
  }catch(e){summary.textContent=e.message;allItems=[];renderItems();$('bookingCode').textContent='NOT AVAILABLE';$('bookingStatus').textContent='No booking code can be shown while the feed is unavailable.'}
  finally{btn.disabled=false}
