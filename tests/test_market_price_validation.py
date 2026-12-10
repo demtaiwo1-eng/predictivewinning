@@ -80,13 +80,13 @@ def test_missing_market_status_is_not_assumed_active():
  
 def test_exact_price_outside_requested_odds_band_is_blocked():
     now, snapshot, scan = sample()
-    snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["odds"] = 2.79
-    scan["research_only"][0]["odds"] = 2.79
+    snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["odds"] = 1.99
+    scan["research_only"][0]["odds"] = 1.99
     report = validate(snapshot, scan, now)
     assert report["exact_market_matches"] == 1
     assert report["eligible_selection_count"] == 0
     assert report["selections"][0]["market_integrity_passed"] is False
-    assert any("2.80–3.60" in x for x in report["selections"][0]["blockers"])
+    assert any("2.80–4.00" in x for x in report["selections"][0]["blockers"])
 
 
 def test_naive_snapshot_timestamp_is_rejected():
@@ -99,16 +99,16 @@ def test_naive_snapshot_timestamp_is_rejected():
 
 def test_upper_odds_boundary_is_inclusive_and_next_price_is_blocked():
     now, snapshot, scan = sample()
-    snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["odds"] = 3.60
-    scan["research_only"][0]["odds"] = 3.60
+    snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["odds"] = 4.00
+    scan["research_only"][0]["odds"] = 4.00
     report = validate(snapshot, scan, now)
     assert report["eligible_selection_count"] == 1
 
-    snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["odds"] = 3.61
-    scan["research_only"][0]["odds"] = 3.61
+    snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["odds"] = 4.01
+    scan["research_only"][0]["odds"] = 4.01
     report = validate(snapshot, scan, now)
     assert report["eligible_selection_count"] == 0
-    assert any("2.80–3.60" in x for x in report["selections"][0]["blockers"])
+    assert any("2.80–4.00" in x for x in report["selections"][0]["blockers"])
 
 
 def test_empty_specifier_is_valid_when_exact_market_identity_matches():
