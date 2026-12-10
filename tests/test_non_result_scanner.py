@@ -206,7 +206,7 @@ def test_non_finite_model_probabilities_are_research_only():
 
 def test_discovery_band_prices_outside_approval_band_are_never_approved():
     snapshot = sample_snapshot()
-    snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["odds"] = 2.79
+    snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["odds"] = 1.99
     snapshot["fixtures"][0]["markets"][0]["outcomes"][1]["odds"] = 4.01
     report = scan(snapshot, FakeModel(True))
     assert report["minimum_odds"] == 1.5
