@@ -16,8 +16,8 @@ REQUIRED = {
     "market_id", "specifier", "outcome_id", "market_type", "selection",
     "line", "odds", "odds_last_update",
 }
-MIN_SELECTION_ODDS = 2.80
-MAX_SELECTION_ODDS = 3.60
+MIN_SELECTION_ODDS = 2.00
+MAX_SELECTION_ODDS = 4.00
 ALLOWED_COMPETITIONS = {
     "ITA_2_serie-b", "AUT_1_bundesliga", "ENG_5_national-league",
     "NED_1_eredivisie", "SCO_1_premiership",
