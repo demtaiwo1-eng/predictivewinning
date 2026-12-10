@@ -62,6 +62,7 @@ def test_supabase_history_reads_payload_rows(monkeypatch):
 
     def fake_urlopen(request, timeout):
         assert request.method == "GET"
+        assert "status=eq.PENDING" in request.full_url
         assert "order=recorded_at.desc" in request.full_url
         return FakeResponse(json.dumps([{"payload": expected[0]}]).encode("utf-8"))
 
