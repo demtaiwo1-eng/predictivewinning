@@ -86,7 +86,7 @@ def test_exact_price_outside_requested_odds_band_is_blocked():
     assert report["exact_market_matches"] == 1
     assert report["eligible_selection_count"] == 0
     assert report["selections"][0]["market_integrity_passed"] is False
-    assert any("2.80–4.00" in x for x in report["selections"][0]["blockers"])
+    assert any("2.00–4.00" in x for x in report["selections"][0]["blockers"])
 
 
 def test_naive_snapshot_timestamp_is_rejected():
@@ -108,7 +108,7 @@ def test_upper_odds_boundary_is_inclusive_and_next_price_is_blocked():
     scan["research_only"][0]["odds"] = 4.01
     report = validate(snapshot, scan, now)
     assert report["eligible_selection_count"] == 0
-    assert any("2.80–4.00" in x for x in report["selections"][0]["blockers"])
+    assert any("2.00–4.00" in x for x in report["selections"][0]["blockers"])
 
 
 def test_empty_specifier_is_valid_when_exact_market_identity_matches():
