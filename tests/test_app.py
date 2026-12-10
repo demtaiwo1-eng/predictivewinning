@@ -49,6 +49,15 @@ def test_live_prediction_feed_serves_generated_report(monkeypatch, tmp_path):
     assert payload["predictions"][0]["home_team"] == "Alpha"
 
 
+def test_dashboard_fails_closed_on_stale_market_data_and_derives_upcoming_fixtures():
+    response = webapp.app.test_client().get("/dashboard")
+    assert response.status_code == 200
+    assert b"marketFeedFresh" in response.data
+    assert b"STALE MARKET FEED" in response.data
+    assert b"inferredFixtures" in response.data
+    assert b"Historical market snapshot" in response.data
+
+
 def test_application_dashboard_is_separate_from_public_landing_page():
     client = webapp.app.test_client()
     dashboard = client.get("/dashboard")
