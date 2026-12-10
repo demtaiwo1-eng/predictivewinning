@@ -70,15 +70,6 @@ def selection():
     }
 
 
-@pytest.mark.parametrize(
-    ("fixture_status", "market_status", "expected_fragment"),
-    [
-        ("inplay", "0", "fixture is not confirmed upcoming"),
-        ("not start", "1", "market is not confirmed active"),
-        ("", None, "fixture is not confirmed upcoming"),
-    ],
-)
-
 def test_missing_sportybet_provenance_or_exact_specifier_fails_closed():
     for overrides in (
         {"booking_compatible": False},
@@ -92,6 +83,15 @@ def test_missing_sportybet_provenance_or_exact_specifier_fails_closed():
         result = validate_and_book(client, [row])
         assert result["status"] == "validation_failed_no_booking_created"
         assert client.share_called is False
+
+@pytest.mark.parametrize(
+    ("fixture_status", "market_status", "expected_fragment"),
+    [
+        ("inplay", "0", "fixture is not confirmed upcoming"),
+        ("not start", "1", "market is not confirmed active"),
+        ("", None, "fixture is not confirmed upcoming"),
+    ],
+)
 
 def test_share_request_is_blocked_when_live_fixture_or_market_not_active(
     fixture_status, market_status, expected_fragment
