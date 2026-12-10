@@ -25,7 +25,7 @@ python scripts/import_manual_odds.py --csv data/manual-odds.csv --output data/ma
 python scripts/run_keyless_research.py --input data/manual-odds-snapshot.json --output data/keyless-qualified-research.json
 ```
 
-The pipeline applies the existing independent-model market gates, 2.80–3.60 decimal odds band, four-hour quote freshness check and positive expected-value test. It reports opposing outcomes separately.
+The pipeline applies the existing independent-model market gates, 2.00–4.00 decimal odds band, four-hour quote freshness check and positive expected-value test. It reports opposing outcomes separately.
 
 ## 3. GitHub Actions
 
