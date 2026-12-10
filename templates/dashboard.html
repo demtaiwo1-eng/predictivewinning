@@ -11,7 +11,7 @@
 <div id="gamesFeed" class="feed"></div><button id="moreGames" class="btn" type="button" hidden>Show more games</button>
 <div class="warning">Fixture source and bookmaker prices are separate. A game may be listed even when SportyBet has not supplied a current market or price.</div></section>
 <section class="panel"><h2>Market research estimates</h2><p class="muted">Market-level estimates linked to upcoming fixtures. The final candidate odds range is 2.00–4.00 inclusive; the wider 1.50–6.00 band is discovery-only. Probabilities remain research-only unless the competition-specific validation gate has passed. No odds are inferred.</p>
-<button id="refresh" class="btn">Refresh predictions</button><div id="summary" class="muted" aria-live="polite" style="margin-top:10px">Loading current fixture feed…</div><div class="filters" aria-label="Filter prediction availability"><button class="filter" data-filter="all" aria-pressed="true">All estimates</button><button class="filter" data-filter="live" aria-pressed="false">Exact live prices</button><button class="filter" data-filter="fixture" aria-pressed="false">Fixture-only</button><button class="filter" data-filter="approved" aria-pressed="false">Model validated</button></div><div id="feed" class="feed"></div>
+<button id="refresh" class="btn">Refresh predictions</button><div id="summary" class="muted" aria-live="polite" style="margin-top:10px">Loading current fixture feed…</div><div class="filters" aria-label="Filter prediction availability"><button class="filter" data-filter="all" aria-pressed="false">All research estimates</button><button class="filter" data-filter="live" aria-pressed="true">Fresh exact bookmaker prices</button><button class="filter" data-filter="fixture" aria-pressed="false">Fixture-only</button><button class="filter" data-filter="approved" aria-pressed="false">Model validated</button></div><div id="feed" class="feed"></div>
 <div class="warning">No bet is placed by this dashboard. A fixture estimate without a live bookmaker market, exact selection identifiers and passed validation is not eligible for a booking code.</div></section>
 <section class="panel"><h2>Selection progress · maximum 12</h2><p class="muted">Only real candidates from the current feed are shown. Each remains research-only until its own historical, calibration, exact-market, fresh-price and positive-EV gates pass. No empty slot is filled with a guess.</p><div id="selectionProgressSummary" class="muted" aria-live="polite">Waiting for current candidate feed…</div><div id="selectionProgress" class="tracker"></div><div class="warning">Approval count means the feed explicitly marks a candidate eligible for the bookmaker share-code gate. It does not mean a code has been returned.</div></section>
 <section class="panel"><h2>Historical odds archive</h2><p class="muted">Timestamped full-board price snapshots, including prices outside the candidate odds band. Archive coverage is not the same as verified result labels or model training data.</p><div id="oddsHistorySummary" class="muted" aria-live="polite">Checking durable archive…</div></section>
@@ -23,9 +23,10 @@
 <script>
 const $=id=>document.getElementById(id);
 function addText(parent,tag,text,cls){const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;parent.append(el);return el}
-let allItems=[];let allFixtures=[];let activeFilter='all';let visibleGameCount=40;let feedCapturedAt=null;
+let allItems=[];let allFixtures=[];let activeFilter='live';let visibleGameCount=40;let feedCapturedAt=null;
 const marketFeedFresh=()=>{const stamp=Date.parse(feedCapturedAt||'');const age=Date.now()-stamp;return Number.isFinite(stamp)&&age>=0&&age<=15*60*1000};
-const shareCodeEligible=item=>marketFeedFresh()&&item.eligible_for_share_code===true;
+const exactLiveMarket=item=>item.market_integrity_passed===true&&Boolean(item.event_id)&&Boolean(item.market_id)&&Boolean(item.outcome_id)&&Number.isFinite(Number(item.exact_live_price??item.odds));
+const shareCodeEligible=item=>marketFeedFresh()&&exactLiveMarket(item)&&item.eligible_for_share_code===true;
 function formatKickoff(value){
  const date=new Date(value);if(Number.isNaN(date.getTime()))return 'Kickoff time unavailable';
  return new Intl.DateTimeFormat('en-NG',{timeZone:'Africa/Lagos',dateStyle:'medium',timeStyle:'short'}).format(date)+' WAT';
@@ -49,7 +50,7 @@ function renderGames(){
 function renderItems(){
  const feed=$('feed');feed.replaceChildren();
  const items=allItems.filter(item=>activeFilter==='all'||
-  (activeFilter==='live'&&marketFeedFresh()&&item.market_integrity_passed===true)||
+  (activeFilter==='live'&&marketFeedFresh()&&exactLiveMarket(item))||
   (activeFilter==='fixture'&&item.availability_tier==='fixture_estimate')||
   (activeFilter==='approved'&&item.validation_status==='validation_passed'));
  items.sort((a,b)=>{
@@ -65,6 +66,8 @@ function renderItems(){
   addText(card,'div','Model probability: '+(Number.isFinite(probability)?(probability*100).toFixed(1)+'%':'not available'));
   addText(card,'div',item.market_integrity_passed===true?(marketFeedFresh()?'Exact live price: ':'Last captured price (STALE — not current): ')+(item.exact_live_price??item.odds??'not supplied'):'No verified live price available','meta');
   addText(card,'span',String(item.validation_status||'research_only').replaceAll('_',' '),'status');
+  if(item.availability_tier==='fixture_estimate')addText(card,'div','NOT A SPORTYBET SELECTION — fixture estimate only; no bookmaker market or price was supplied.','meta');
+  else if(!exactLiveMarket(item))addText(card,'div','NOT VERIFIED FOR SPORTYBET — exact event, market, outcome and current price are not all confirmed.','meta');
   if(item.display_note)addText(card,'div',item.display_note,'meta');
   addText(card,'div',shareCodeEligible(item)?'Share-code checks: passed':'Share-code checks: not passed','meta');
   if(item.market_blockers?.length)addText(card,'div','Market checks: '+item.market_blockers.join('; '),'meta');
@@ -75,13 +78,13 @@ function renderItems(){
 
 function renderSelectionProgress(){
  const target=$('selectionProgress');target.replaceChildren();
- const candidates=allItems.slice().sort((a,b)=>{
+ const candidates=allItems.filter(item=>marketFeedFresh()&&exactLiveMarket(item)).slice().sort((a,b)=>{
   const rank=x=>shareCodeEligible(x)?0:(marketFeedFresh()&&x.market_integrity_passed===true?1:(x.validation_status==='validation_passed'?2:3));
   return rank(a)-rank(b)||String(a.kickoff||'').localeCompare(String(b.kickoff||''));
  }).slice(0,12);
  const approved=candidates.filter(shareCodeEligible).length;
- $('selectionProgressSummary').textContent=approved+' of '+candidates.length+' displayed candidates explicitly marked eligible · '+allItems.length+' total feed rows · maximum 12 tracked';
- if(!candidates.length){addText(target,'p','0 candidates currently qualify for tracking. The system will not pad the list.','muted');return}
+ $('selectionProgressSummary').textContent=approved+' of '+candidates.length+' fresh exact bookmaker-market matches explicitly marked eligible · '+allItems.length+' total research rows · maximum 12 tracked';
+ if(!candidates.length){addText(target,'p','0 fresh exact SportyBet market matches. Fixture-only estimates and stale or unverified prices are excluded from this tracker. The list will not be padded.','muted');return}
  candidates.forEach((item,index)=>{
   const card=document.createElement('article');card.className='card';
   addText(card,'b','Selection '+(index+1)+' · '+([item.home_team,item.away_team].filter(Boolean).join(' vs ')||'Fixture'));
@@ -130,7 +133,7 @@ async function load(){
   allFixtures=[...fixtureIndex.values()].sort((a,b)=>String(a.kickoff||'').localeCompare(String(b.kickoff||'')));
   visibleGameCount=40;renderGames();
   renderSelectionProgress();
-  summary.textContent=allFixtures.length+' upcoming fixtures displayed · '+allItems.length+' estimates · Generated '+(d.generated_at||'unknown time')+' · '+(fresh?'Market capture within 15-minute freshness limit':'STALE MARKET FEED — captured '+(d.captured_at||'at unknown time')+'; live-price and share-code eligibility disabled')+(d.source_error?' · Bookmaker feed: '+d.source_error.message:'');
+  summary.textContent=allFixtures.length+' upcoming fixtures displayed · '+allItems.length+' research estimates · '+allItems.filter(item=>marketFeedFresh()&&exactLiveMarket(item)).length+' fresh exact bookmaker-market matches · Generated '+(d.generated_at||'unknown time')+' · '+(fresh?'Market capture within 15-minute freshness limit':'STALE MARKET FEED — captured '+(d.captured_at||'at unknown time')+'; live-price and share-code eligibility disabled')+(d.source_error?' · Bookmaker feed: '+d.source_error.message:'');
   renderItems();
  }catch(e){summary.textContent=e.message;allItems=[];renderItems();$('bookingCode').textContent='NOT AVAILABLE';$('bookingStatus').textContent='No booking code can be shown while the feed is unavailable.'}
  finally{btn.disabled=false}
