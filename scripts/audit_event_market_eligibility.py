@@ -7,7 +7,14 @@ and positive expected value are still required.
 from __future__ import annotations
 import argparse
 import json
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from predictivewinning.independent_event_model import load_model_artifact
 
 MIN_SELECTION_ODDS = 2.80
 MAX_SELECTION_ODDS = 3.60
@@ -82,7 +89,7 @@ def main():
     parser.add_argument("--input", default="data/independent-event-model.json")
     parser.add_argument("--output", default="data/event-market-eligibility-audit.json")
     args = parser.parse_args()
-    model = json.loads(Path(args.input).read_text(encoding="utf-8"))
+    model = load_model_artifact(args.input)
     report = build_report(model)
     target = Path(args.output)
     target.parent.mkdir(parents=True, exist_ok=True)

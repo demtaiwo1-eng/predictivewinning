@@ -9,12 +9,6 @@ on:
         default: "180"
   schedule:
     - cron: "*/30 * * * *"
-  push:
-    branches: [main]
-    paths:
-      - "scripts/sportybet_headless_worker.py"
-      - "tests/test_sportybet_headless_worker.py"
-      - ".github/workflows/sportybet-headless-observer.yml"
 
 permissions:
   contents: read

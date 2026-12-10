@@ -13,8 +13,8 @@ from predictivewinning.independent_event_model import IndependentEventModel
 
 TZ = ZoneInfo("Africa/Lagos")
 WINDOWS = (("by_1730", time(17, 30)), ("by_1800", time(18, 0)))
-MIN_SELECTION_ODDS = 2.80
-MAX_SELECTION_ODDS = 3.60
+MIN_SELECTION_ODDS = 2.00
+MAX_SELECTION_ODDS = 4.00
 RESULT_MARKETS = {"1x2", "match_result", "home_draw_away", "home win", "draw", "away win", "double chance", "double_chance", "draw no bet", "draw_no_bet"}
 
 
@@ -116,7 +116,23 @@ def candidate_rows(snapshot: dict, now: datetime) -> list[dict]:
                     except (TypeError, ValueError):
                         continue
                 market_type = str(market.get("market_type", market.get("market", ""))).strip().lower()
-                if market_type in RESULT_MARKETS:
+                if market_type in RESULT_MARKETS or not market_type:
+                    continue
+
+                # A proposal must be selectable on SportyBet, not merely modelable.
+                # Names and internal fixture IDs are insufficient: require the provider's
+                # exact event, market, line/specifier and outcome identifiers.
+                source_name = str(market.get("source") or "").strip().casefold()
+                provider = str(market.get("source_provider") or "").strip().casefold()
+                if not provider and source_name == "sportybet":
+                    provider = "sportybet"
+                if provider != "sportybet" or market.get("booking_compatible") is False:
+                    continue
+                event_id = str(fixture.get("event_id") or "").strip()
+                market_id = str(market.get("market_id") or "").strip()
+                specifier = str(market.get("specifier") or "").strip()
+                outcome_id = str(market.get("outcome_id") or "").strip()
+                if not all((event_id, market_id, specifier, outcome_id)):
                     continue
                 try:
                     odds = float(market["odds"])
@@ -154,9 +170,9 @@ def candidate_rows(snapshot: dict, now: datetime) -> list[dict]:
                     continue
                 rows.append({
                     "fixture_id": fixture_id,
-                    "event_id": str(fixture.get("event_id") or fixture.get("id") or ""),
-                    "market_id": market.get("market_id"), "specifier": market.get("specifier"),
-                    "outcome_id": market.get("outcome_id"),
+                    "event_id": event_id,
+                    "market_id": market_id, "specifier": specifier,
+                    "outcome_id": outcome_id,
                     "match": f'{fixture["home"]} vs {fixture["away"]}',
                     "kickoff": kickoff.isoformat(),
                     "market": market_type, "selection": str(market["selection"]),
@@ -170,7 +186,7 @@ def candidate_rows(snapshot: dict, now: datetime) -> list[dict]:
                     "source_bookmaker": market.get("source_bookmaker"),
                     "source_bookmaker_id": market.get("source_bookmaker_id"),
                     "odds_last_update": market.get("odds_last_update"),
-                    "booking_compatible": market.get("booking_compatible", provider in ("", "sportybet") and market.get("source") == "SportyBet"),
+                    "booking_compatible": True,
                 })
     return rows
 
@@ -179,6 +195,16 @@ def make_pair_tickets(rows: list[dict], limit: int = 2) -> list[dict]:
     pairs = []
     for left, right in itertools.combinations(rows, 2):
         if left["fixture_id"] == right["fixture_id"]:
+            continue
+        if any(not str(leg.get(key) or "").strip()
+               for leg in (left, right)
+               for key in ("event_id", "market_id", "specifier", "outcome_id")):
+            continue
+        if any(leg.get("source_provider") != "sportybet" or leg.get("booking_compatible") is not True
+               for leg in (left, right)):
+            continue
+        if any(not MIN_SELECTION_ODDS <= float(leg.get("odds", 0)) <= MAX_SELECTION_ODDS
+               for leg in (left, right)):
             continue
         combined = left["odds"] * right["odds"]
         score = left["edge"] + right["edge"] + 0.25 * (left["estimated_ev"] + right["estimated_ev"])
@@ -215,7 +241,7 @@ def build_report(snapshot: dict, now: datetime) -> dict:
         "windows": {},
         "limitations": [
             "No H/D/A markets are considered; every proposed leg must be a supported alternative market.",
-            "Every individual selection must have odds of between 2.80 and 3.60 inclusive, with positive model expected value.",
+            "Every individual selection must have odds of between 2.00 and 4.00 inclusive, with positive model expected value.",
             "Goal, corner, card and half markets require the corresponding independent model rates.",
             "Model rates require historical data, opponent adjustment, calibration and out-of-sample backtesting.",
             "Proposals are not booking codes or bets; verify current SportyBet price and event status before use.",

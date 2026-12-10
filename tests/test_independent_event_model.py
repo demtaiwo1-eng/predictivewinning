@@ -1,7 +1,8 @@
+import json
 from datetime import datetime, timedelta
 import pytest
 from predictivewinning.independent_event_model import (
-    FEATURES, IndependentEventModel, load_event_matches, train_event_model, _Calibrator
+    FEATURES, IndependentEventModel, load_event_matches, load_model_artifact, write_model_artifact, train_event_model, _Calibrator
 )
 
 def sample(n=420):
@@ -15,6 +16,27 @@ def sample(n=420):
           "half_time_home_goals":float((i*7)%3),"half_time_away_goals":float((i*11)%2),
           "first5_goal":int((i*13)%7==0)})
     return rows
+
+def test_compressed_model_artifact_round_trips_with_large_size_reduction(tmp_path):
+    model = IndependentEventModel()
+    for row in sample(250):
+        model.update(row)
+    before = model.predict("League A", "Alpha", "Beta")
+    artifact = model.to_dict()
+    uncompressed_size = len(json.dumps(artifact, separators=(",", ":")).encode("utf-8"))
+
+    path = tmp_path / "independent-event-model.json.gz.b64"
+    written_size = write_model_artifact(path, model)
+    loaded = load_model_artifact(path)
+    restored = IndependentEventModel.from_dict(loaded)
+    after = restored.predict("League A", "Alpha", "Beta")
+
+    assert written_size < uncompressed_size * 0.6
+    assert loaded["history_encoding"] == "decayed_sufficient_statistics_v1"
+    for key, value in before.items():
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            assert after[key] == pytest.approx(value)
+
 
 def test_independent_rates_are_not_derived_from_goal_xg():
     m=IndependentEventModel()
@@ -45,6 +67,7 @@ def test_chronological_backtest_and_market_metrics():
     assert metrics["first5_goal_yes_no"]["training_base_rate_baseline"]["count"] > 0
     assert metrics["first5_goal_yes_no"]["calibration_sample_count"] >= 30
     assert metrics["first5_goal_yes_no"]["deployment_gate"]["first5_goal"] is False
+    assert metrics["corners_over_8_5"]["deployment_gate"]["sport_id"] == "sr:sport:1"
     assert "historical data is older than 365 days" in metrics["first5_goal_yes_no"]["deployment_gate"]["reasons"]
 
 def test_artifact_round_trip():
@@ -56,6 +79,41 @@ def test_artifact_round_trip():
     assert a["home_corners_rate"]==pytest.approx(b["home_corners_rate"])
     assert a["first5_goal_yes"]==pytest.approx(b["first5_goal_yes"])
 
+def test_compact_artifact_preserves_predictions_and_supports_incremental_updates():
+    import json
+
+    model = IndependentEventModel()
+    rows = sample(100)
+    for row in rows:
+        model.update(row)
+    before = model.predict("League A", "Alpha", "Beta")
+
+    artifact = model.to_dict()
+    state = artifact["competitions"]["League A"]["Alpha"]
+    assert artifact["history_encoding"] == "decayed_sufficient_statistics_v1"
+    assert state["home_for"]["corners"]["_compact"] is True
+    assert "home_corners_rate" in before
+
+    compact_size = len(json.dumps(artifact))
+    raw_size = len(json.dumps(model.competitions))
+    assert compact_size < raw_size * 0.7
+
+    restored = IndependentEventModel.from_dict(artifact)
+    after = restored.predict("League A", "Alpha", "Beta")
+    for key, value in before.items():
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            assert after[key] == pytest.approx(value)
+
+    next_row = sample(101)[-1]
+    model.update(next_row)
+    restored.update(next_row)
+    expected = model.predict("League A", "Alpha", "Beta")
+    actual = restored.predict("League A", "Alpha", "Beta")
+    for key, value in expected.items():
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            assert actual[key] == pytest.approx(value)
+
+
 def test_loader_requires_competition_and_event_labels(tmp_path):
     p=tmp_path/"bad.csv"
     p.write_text("date,home_team,away_team\n2024-01-01,A,B\n",encoding="utf-8")
@@ -63,14 +121,15 @@ def test_loader_requires_competition_and_event_labels(tmp_path):
         load_event_matches(p)
 
 
-def test_common_competition_alias_resolves_to_training_competition():
+def test_common_competition_alias_resolves_to_country_scoped_training_competition():
     m=IndependentEventModel()
     for row in sample(100):
         m.update(row)
-    # Existing fixture uses League A; add a known Wyscout alias separately.
-    m.competitions["England"] = m.competitions.pop("League A")
-    p=m.predict("Premier League","Alpha","Beta")
-    assert p["competition"] == "England"
+    # The live league name is ambiguous without its country; resolve to the
+    # canonical tiered ID only when the country context is present.
+    m.competitions["ENG_1_premier-league"] = m.competitions.pop("League A")
+    p=m.predict("Premier League","Alpha","Beta",country="England")
+    assert p["competition"] == "ENG_1_premier-league"
     assert "first5_goal_yes" in p
 
 
@@ -105,6 +164,34 @@ def test_sportybet_competition_name_matches_full_country_prefixed_id():
     prediction = m.predict("Serie A", "Alpha", "Beta", country="Italy")
     assert prediction["competition"] == "ITA_Serie_A"
     assert "home_corners_rate" in prediction
+
+
+def test_country_scoped_non_top_flight_competition_resolves_by_country():
+    m = IndependentEventModel()
+    for row in sample(120):
+        row["competition"] = "ALG_ligue-1"
+        m.update(row)
+    prediction = m.predict("Ligue 1", "Alpha", "Beta", country="Algeria")
+    assert prediction["competition"] == "ALG_ligue-1"
+    assert "home_corners_rate" in prediction
+
+
+def test_country_prefixed_competition_matching_normalizes_accents():
+    m = IndependentEventModel()
+    for row in sample(120):
+        row["competition"] = "BRA_1_serie-a"
+        m.update(row)
+    prediction = m.predict("Brasileiro Série A", "Alpha", "Beta", country="Brazil")
+    assert prediction["competition"] == "BRA_1_serie-a"
+
+
+def test_country_prefixed_competition_matching_resolves_algerian_league():
+    m = IndependentEventModel()
+    for row in sample(120):
+        row["competition"] = "ALG_ligue-1"
+        m.update(row)
+    prediction = m.predict("Ligue 1", "Alpha", "Beta", country="Algeria")
+    assert prediction["competition"] == "ALG_ligue-1"
 
 
 def test_competition_matching_keeps_ambiguous_names_blocked():
@@ -233,3 +320,26 @@ def test_loader_rejects_duplicate_match_rows_even_when_team_case_differs(tmp_pat
     p.write_text(header+"\n".join(rows)+"\n",encoding="utf-8")
     with pytest.raises(ValueError,match="Duplicate match identity"):
         load_event_matches(p)
+
+def test_loader_quarantines_future_dated_rows_and_preserves_audit(tmp_path):
+    from datetime import date, datetime, timedelta
+    p = tmp_path / "future.csv"
+    quarantine = tmp_path / "quarantine.json"
+    historical = [
+        f"{(date(2024, 1, 1) + timedelta(days=i)).isoformat()},League A,Home{i},Away{i},5,4"
+        for i in range(200)
+    ]
+    future = (datetime.now().date() + timedelta(days=2)).isoformat()
+    historical.append(f"{future},League A,FutureHome,FutureAway,5,4")
+    p.write_text(
+        "date,competition,home_team,away_team,home_corners,away_corners\n"
+        + "\n".join(historical) + "\n",
+        encoding="utf-8",
+    )
+    rows = load_event_matches(p, quarantine_path=quarantine)
+    audit = json.loads(quarantine.read_text(encoding="utf-8"))
+    assert len(rows) == 200
+    assert audit["quarantined_row_count"] == 1
+    assert audit["rows"][0]["date"] == future
+    assert audit["rows"][0]["reason"] == "Future-dated fixture is not an observed historical result."
+

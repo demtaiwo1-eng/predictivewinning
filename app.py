@@ -5,13 +5,13 @@ from predictivewinning.model import (
     market_probabilities, accumulator_odds, independent_accumulator_probability,
 )
 from predictivewinning.markets import market_catalog
-from predictivewinning.audit import record_prediction, read_predictions, audit_storage_mode, AuditStoreError
+from predictivewinning.audit import record_prediction, read_predictions, read_odds_snapshots, audit_storage_mode, AuditStoreError
 from scripts.build_kickoff_slips import build_report
 import json
 import os
 from pathlib import Path
 from predictivewinning.historical_model import HistoricalTeamModel, predict_upcoming
-from predictivewinning.independent_event_model import IndependentEventModel
+from predictivewinning.independent_event_model import IndependentEventModel, load_model_artifact
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
@@ -43,12 +43,12 @@ def _audit_storage_misconfigured():
 @app.get("/api/status")
 def status():
     historical_path = Path(os.getenv("HISTORICAL_MODEL_PATH", "data/historical-team-model.json"))
-    event_path = Path(os.getenv("INDEPENDENT_EVENT_MODEL_PATH", "data/independent-event-model.json"))
+    event_path = Path(os.getenv("INDEPENDENT_EVENT_MODEL_PATH", "data/independent-event-model.json.gz.b64"))
     eligible = []
     event_model_available = event_path.is_file()
     if event_model_available:
         try:
-            model = IndependentEventModel.from_dict(json.loads(event_path.read_text(encoding="utf-8")))
+            model = IndependentEventModel.from_dict(load_model_artifact(event_path))
             eligible = sorted(name for name, gates in model.market_gates.items()
                               if gates.get("first5_goal") is True)
         except (OSError, ValueError, TypeError, json.JSONDecodeError):
@@ -143,6 +143,24 @@ def live_prediction_feed():
                        error="The latest prediction feed is temporarily unavailable."), 503
 
 
+@app.get("/api/community-code-hub")
+def community_code_hub():
+    """Serve the latest public Code Hub observation as research-only context."""
+    feed_path = Path(os.getenv("SPORTYBET_CODE_HUB_PATH", "data/sportybet-code-hub.json"))
+    if not feed_path.is_file():
+        return jsonify(available=False, card_count=0, cards=[],
+                       message="No public Code Hub observation has been captured yet.")
+    try:
+        payload = json.loads(feed_path.read_text(encoding="utf-8"))
+        if not isinstance(payload, dict) or not isinstance(payload.get("cards"), list):
+            raise ValueError("Code Hub observation has an invalid structure.")
+        return jsonify(available=True, **payload)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        app.logger.warning("Public Code Hub feed unavailable: %s", exc)
+        return jsonify(available=False, card_count=0, cards=[],
+                       error="The public Code Hub observation is temporarily unavailable."), 503
+
+
 @app.get("/api/history")
 def history():
     try:
@@ -151,6 +169,36 @@ def history():
         app.logger.warning("Prediction history read failed: %s", exc)
         return jsonify(error="Prediction history is temporarily unavailable.",
                        diagnostic="Check Render application logs for the Supabase HTTP status; credentials are never returned here."), 503
+
+
+
+@app.get("/api/odds-history")
+def odds_history():
+    """Return metadata for the most recent durable bookmaker odds snapshots."""
+    try:
+        snapshots = read_odds_snapshots(100)
+        return jsonify(
+            available=True,
+            snapshot_count=len(snapshots),
+            window="latest_100_archived_snapshots",
+            snapshots=[{
+                "captured_at": row.get("captured_at"),
+                "recorded_at": row.get("recorded_at"),
+                "snapshot_sha256": row.get("snapshot_sha256"),
+                "fixture_count": row.get("fixture_count", 0),
+                "market_count": row.get("market_count", 0),
+                "active_outcome_count": row.get("active_outcome_count", 0),
+                "priced_active_outcome_count": row.get("priced_active_outcome_count", 0),
+                "settlement_status": row.get("settlement_status", "unsettled"),
+            } for row in snapshots],
+            settlement_labels_linked=False,
+            message="Odds snapshots are archived; verified result settlement and historical model eligibility remain separate gates.",
+        )
+    except AuditStoreError:
+        return jsonify(
+            available=False, snapshot_count=0, snapshots=[],
+            error="Durable odds history is unavailable. Check server-side Supabase configuration.",
+        ), 503
 
 
 @app.post("/api/historical-model/predict")
@@ -177,10 +225,10 @@ def independent_event_model_predict():
         home, away = str(body["home_team"]).strip(), str(body["away_team"]).strip()
         if not competition or not home or not away or home.casefold() == away.casefold():
             raise ValueError("Enter a competition and two different team names")
-        artifact = Path(os.getenv("INDEPENDENT_EVENT_MODEL_PATH", "data/independent-event-model.json"))
+        artifact = Path(os.getenv("INDEPENDENT_EVENT_MODEL_PATH", "data/independent-event-model.json.gz.b64"))
         if not artifact.is_file():
             return jsonify(error="Independent event model is not trained from licensed historical statistics."), 503
-        model = IndependentEventModel.from_dict(json.loads(artifact.read_text(encoding="utf-8")))
+        model = IndependentEventModel.from_dict(load_model_artifact(artifact))
         prediction = model.predict(competition, home, away)
         return jsonify(competition=competition, home_team=home, away_team=away,
                        model_inputs=prediction, calibration_status="market-specific calibration where available")

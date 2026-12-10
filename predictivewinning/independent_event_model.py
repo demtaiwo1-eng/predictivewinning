@@ -6,20 +6,68 @@ home_corners/away_corners,home_cards/away_cards,half_time_home_goals/
 half_time_away_goals. Missing target labels are not imputed.
 """
 from __future__ import annotations
-import csv, json, math
+import base64, csv, gzip, json, math, unicodedata
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
 MIN_FEATURE_HISTORY = 100
 COMPETITION_ALIASES = {
-    "premier league": "England", "english premier league": "England", "epl": "England",
-    "la liga": "Spain", "spanish la liga": "Spain",
-    "serie a": "Italy", "italian serie a": "Italy",
-    "bundesliga": "Germany", "german bundesliga": "Germany",
-    "ligue 1": "France", "french ligue 1": "France",
-    "euro 2016": "European_Championship", "uefa european championship": "European_Championship",
-    "world cup": "World_Cup", "fifa world cup": "World_Cup",
+    "english premier league": "ENG_1_premier-league",
+    "epl": "ENG_1_premier-league",
+    "la liga": "ESP_1_la-liga",
+    "spanish la liga": "ESP_1_la-liga",
+    "italian serie a": "ITA_1_serie-a",
+    "german bundesliga": "GER_1_bundesliga",
+    "french ligue 1": "FRA_1_ligue-1",
+    "euro 2016": "UEFA_1_european-championship",
+    "uefa european championship": "UEFA_1_european-championship",
+    "world cup": "FIFA_1_world-cup",
+    "fifa world cup": "FIFA_1_world-cup",
+    "copa libertadores": "CONMEBOL_1_copa-libertadores",
+    "copa sudamericana": "CONMEBOL_2_copa-sudamericana",
+    "concacaf champions league": "CONCACAF_1_champions-league",
+    "uefa conference league": "UEFA_1_conference-league",
+    "uefa champions league": "UEFA_1_champions-league",
+    "uefa europa league": "UEFA_1_europa-league",
+    "fa cup": "ENG_fa-cup",
+    "efl cup": "ENG_efl-cup",
+    "coupe de france": "FRA_coupe-de-france",
+    "dfb pokal": "GER_dfb-pokal",
+    "coppa italia": "ITA_coppa-italia",
+    "ofb cup": "AUT_ofb-cup",
+}
+
+COUNTRY_COMPETITION_ALIASES = {
+    ("BRA", "brasileiroseriea"): "BRA_1_serie-a",
+    ("BRA", "brazilianseriea"): "BRA_1_serie-a",
+    ("BRA", "brasileiroserieb"): "BRA_2_serie-b",
+    ("ARG", "argentinaprimeradivision"): "ARG_1_primera-division",
+    ("MEX", "ligamx"): "MEX_1_liga-mx",
+    ("AUS", "aleague"): "AUS_1_a-league",
+    ("JPN", "j1league"): "JPN_1_j1-league",
+    ("CHN", "superleague"): "CHN_1_super-league",
+    ("NED", "eredivisie"): "NED_1_eredivisie",
+    ("POR", "primeiraliga"): "POR_1_primeira-liga",
+    ("SCO", "premiership"): "SCO_1_premiership",
+    ("AUT", "bundesliga"): "AUT_1_bundesliga",
+    ("SUI", "superleague"): "SUI_1_super-league",
+    ("BEL", "firstdivisiona"): "BEL_1_first-division-a",
+    ("TUR", "superlig"): "TUR_1_super-lig",
+    ("GRE", "superleague"): "GRE_1_super-league",
+    ("MAR", "botolapro1"): "MAR_1_botola-pro-1",
+    ("ISR", "premierleague"): "ISR_1_premier-league",
+    ("RSA", "premierleague"): "RSA_1_premier-league",
+    ("COL", "primeraa"): "COL_1_primera-a",
+    ("USA", "majorleaguesoccer"): "USA_1_mls",
+    ("CRC", "primeradivision"): "CRC_1_primera-division",
+    ("CZE", "firstleague"): "CZE_1_first-league",
+    ("RUS", "premierleague"): "RUS_1_premier-league",
+    ("HUN", "nemzetibajnoksagi"): "HUN_1_nemzeti-bajnoksag-i",
+    ("EGY", "premiership"): "EGY_1_premiership",
+    ("SAU", "saudiprofessionalleague"): "SAU_1_pro-league",
+    ("NGA", "nigeriaprofessionalleague"): "NGA_1_premier-football-league",
+    ("NGA", "nigeriapremierfootballleague"): "NGA_1_premier-football-league",
 }
 
 FEATURES = {
@@ -38,8 +86,36 @@ def _date(value):
             except ValueError: pass
     raise ValueError(f"Unsupported date: {value}")
 
-def load_event_matches(path):
+def load_model_artifact(path):
+    """Load a JSON, gzip JSON, or base64-encoded gzip JSON model artifact."""
+    artifact_path = Path(path)
+    raw = artifact_path.read_bytes()
+    if artifact_path.name.endswith(".json.gz.b64"):
+        raw = gzip.decompress(base64.b64decode(raw.strip()))
+    elif artifact_path.suffix == ".gz":
+        raw = gzip.decompress(raw)
+    return json.loads(raw.decode("utf-8"))
+
+
+def write_model_artifact(path, model):
+    """Write compact model JSON; use deterministic gzip+base64 for .json.gz.b64."""
+    artifact_path = Path(path)
+    artifact_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = model.to_dict() if hasattr(model, "to_dict") else model
+    raw = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    if artifact_path.name.endswith(".json.gz.b64"):
+        encoded = base64.b64encode(gzip.compress(raw, compresslevel=9, mtime=0))
+        artifact_path.write_bytes(encoded + b"\n")
+    elif artifact_path.suffix == ".gz":
+        artifact_path.write_bytes(gzip.compress(raw, compresslevel=9, mtime=0))
+    else:
+        artifact_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    return artifact_path.stat().st_size
+
+
+def load_event_matches(path, quarantine_path=None):
     rows = []
+    quarantined_future_rows = []
     required = {"date", "competition", "home_team", "away_team"}
     with open(path, newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
@@ -49,6 +125,19 @@ def load_event_matches(path):
         for number, raw in enumerate(reader, 2):
             row = {"date": _date(raw["date"]), "competition": raw["competition"].strip(),
                    "home_team": raw["home_team"].strip(), "away_team": raw["away_team"].strip()}
+            # Training and holdout labels must be observed historical results.
+            # Future-dated rows can otherwise shift chronological split boundaries
+            # into the future and contaminate current deployment-readiness reports.
+            if row["date"].date() > datetime.now().date():
+                quarantined_future_rows.append({
+                    "csv_row": number,
+                    "date": row["date"].date().isoformat(),
+                    "competition": row["competition"],
+                    "home_team": row["home_team"],
+                    "away_team": row["away_team"],
+                    "reason": "Future-dated fixture is not an observed historical result.",
+                })
+                continue
             if not all(row[k] for k in ("competition", "home_team", "away_team")):
                 raise ValueError(f"Empty competition/team at CSV row {number}")
             identity = (row["date"].date(), " ".join(row["competition"].casefold().split()),
@@ -80,6 +169,19 @@ def load_event_matches(path):
             rows.append(row)
     rows.sort(key=lambda r: (r["date"], r["competition"].casefold(),
                              r["home_team"].casefold(), r["away_team"].casefold()))
+    if quarantined_future_rows and quarantine_path is None:
+        raise ValueError(
+            f"{len(quarantined_future_rows)} future-dated rows were quarantined; "
+            "a quarantine_path is required to preserve the audit record."
+        )
+    if quarantine_path is not None:
+        quarantine_file = Path(quarantine_path)
+        quarantine_file.parent.mkdir(parents=True, exist_ok=True)
+        quarantine_file.write_text(json.dumps({
+            "generated_at_utc": datetime.now().astimezone().isoformat(),
+            "quarantined_row_count": len(quarantined_future_rows),
+            "rows": quarantined_future_rows,
+        }, indent=2), encoding="utf-8")
     if len(rows) < 200: raise ValueError("At least 200 match rows are required.")
     return rows
 
@@ -176,28 +278,102 @@ class IndependentEventModel:
             "home_for": {f: [] for f in FEATURES}, "home_against": {f: [] for f in FEATURES},
             "away_for": {f: [] for f in FEATURES}, "away_against": {f: [] for f in FEATURES},
             "played": 0, "home_first5": [], "away_first5": []})
+    @staticmethod
+    def _sum_count(values):
+        """Return unweighted totals for either raw or compact event histories."""
+        if isinstance(values, dict) and values.get("_compact") is True:
+            return float(values["sum"]), int(values["count"])
+        return float(sum(values)), len(values)
+
     def _mean(self, values, prior):
+        if isinstance(values, dict) and values.get("_compact") is True:
+            if not values["count"]:
+                return prior
+            return (values["weighted_sum"] + prior*self.shrinkage) / (values["weight_sum"] + self.shrinkage)
         if not values: return prior
         weights = [self.decay ** (len(values)-1-i) for i in range(len(values))]
         return (sum(v*w for v,w in zip(values,weights))+prior*self.shrinkage)/(sum(weights)+self.shrinkage)
+
+    def _append_value(self, values, value):
+        """Append to raw training histories or update a compact loaded state."""
+        if isinstance(values, dict) and values.get("_compact") is True:
+            values["weighted_sum"] = self.decay * values["weighted_sum"] + float(value)
+            values["weight_sum"] = self.decay * values["weight_sum"] + 1.0
+            values["sum"] += float(value)
+            values["count"] += 1
+        else:
+            values.append(value)
+
+    def _compact_values(self, values):
+        if isinstance(values, dict) and values.get("_compact") is True:
+            return dict(values)
+        weights = [self.decay ** (len(values)-1-i) for i in range(len(values))]
+        return {
+            "_compact": True,
+            "weighted_sum": sum(v*w for v, w in zip(values, weights)),
+            "weight_sum": sum(weights),
+            "sum": sum(values),
+            "count": len(values),
+        }
+
+    def _compact_team_state(self, state):
+        return {
+            "home_for": {feature: self._compact_values(values) for feature, values in state["home_for"].items()},
+            "home_against": {feature: self._compact_values(values) for feature, values in state["home_against"].items()},
+            "away_for": {feature: self._compact_values(values) for feature, values in state["away_for"].items()},
+            "away_against": {feature: self._compact_values(values) for feature, values in state["away_against"].items()},
+            "played": state["played"],
+            "home_first5": self._compact_values(state["home_first5"]),
+            "away_first5": self._compact_values(state["away_first5"]),
+        }
     def predict(self, competition, home, away, country=None):
         raw_comp = str(competition).strip()
         comp = raw_comp if raw_comp in self.competitions else None
         if comp is None:
             def norm(value):
-                return "".join(ch for ch in str(value).casefold() if ch.isalnum())
+                normalized = unicodedata.normalize("NFKD", str(value).casefold())
+                return "".join(ch for ch in normalized
+                               if not unicodedata.combining(ch) and ch.isalnum())
             suffix = norm(raw_comp)
             country_codes = {
-                "italy": "ITA", "italia": "ITA", "england": "ENG", "spain": "ESP",
-                "france": "FRA", "germany": "GER", "netherlands": "NED",
-                "portugal": "POR", "scotland": "SCO", "brazil": "BRA",
-                "turkey": "TUR", "türkiye": "TUR", "belgium": "BEL",
-                "greece": "GRE", "switzerland": "SUI", "austria": "AUT",
-                "denmark": "DEN", "norway": "NOR", "sweden": "SWE",
-                "usa": "USA", "united states": "USA", "mexico": "MEX",
-                "argentina": "ARG", "japan": "JPN", "south korea": "KOR",
+                "algeria": "ALG", "argentina": "ARG", "australia": "AUS",
+                "austria": "AUT", "belgium": "BEL", "brazil": "BRA",
+                "bulgaria": "BUL", "canada": "CAN", "chile": "CHI",
+                "china": "CHN", "colombia": "COL", "croatia": "CRO",
+                "czech republic": "CZE", "czechia": "CZE", "denmark": "DEN",
+                "england": "ENG", "estonia": "EST", "finland": "FIN",
+                "france": "FRA", "germany": "GER", "greece": "GRE",
+                "hungary": "HUN", "iceland": "ISL", "india": "IND",
+                "indonesia": "IDN", "ireland": "IRL", "republic of ireland": "IRL",
+                "albania": "ALB", "algeria": "ALG", "andorra": "AND",
+                "armenia": "ARM", "azerbaijan": "AZE", "belarus": "BLR",
+                "bosnia and herzegovina": "BIH", "ghana": "GHA", "gibraltar": "GIB",
+                "kenya": "KEN", "kosovo": "KVX", "liechtenstein": "LIE",
+                "luxembourg": "LUX", "malawi": "MWI", "malta": "MLT",
+                "moldova": "MDA", "montenegro": "MNE", "north macedonia": "MKD",
+                "northern ireland": "NIR", "rwanda": "RWA", "san marino": "SMR",
+                "senegal": "SEN", "tanzania": "TAN", "uganda": "UGA",
+                "zambia": "ZAM", "zimbabwe": "ZIM", "wales": "WAL",
+                "israel": "ISR", "italy": "ITA", "italia": "ITA",
+                "japan": "JPN", "latvia": "LVA", "lithuania": "LTU",
+                "mexico": "MEX", "morocco": "MAR", "nigeria": "NGA",
+                "egypt": "EGY", "saudi arabia": "SAU", "costa rica": "CRC",
+                "cyprus": "CYP", "el salvador": "SLV", "united arab emirates": "UAE",
+                "uae": "UAE", "peru": "PER", "uruguay": "URU", "ecuador": "ECU",
+                "paraguay": "PAR", "bolivia": "BOL", "venezuela": "VEN",
+                "panama": "PAN", "honduras": "HON",
+                "netherlands": "NED", "portugal": "POR",
+                "new zealand": "NZL", "northern ireland": "NIR", "norway": "NOR",
+                "poland": "POL", "romania": "ROU", "russia": "RUS",
+                "scotland": "SCO", "serbia": "SRB", "slovakia": "SVK",
+                "slovenia": "SVN", "south africa": "RSA", "south korea": "KOR",
+                "korea republic": "KOR", "spain": "ESP", "sweden": "SWE",
+                "switzerland": "SUI", "turkey": "TUR", "turkiye": "TUR",
+                "ukraine": "UKR", "usa": "USA", "united states": "USA",
+                "united states of america": "USA", "wales": "WAL",
             }
-            code = country_codes.get(str(country or "").strip().casefold())
+            country_value = str(country or "").strip().casefold()
+            code = country_codes.get(country_value) or country_codes.get(norm(country_value))
             matches = []
             for key in self.competitions:
                 candidates = [norm(key)]
@@ -213,6 +389,9 @@ class IndependentEventModel:
                     matches.append(key)
             if code:
                 matches = [key for key in matches if key.startswith(code + "_")]
+                country_alias = COUNTRY_COMPETITION_ALIASES.get((code, suffix))
+                if country_alias in self.competitions:
+                    matches = [country_alias]
             if len(matches) == 1:
                 comp = matches[0]
             elif len(matches) > 1:
@@ -233,9 +412,16 @@ class IndependentEventModel:
         # League baseline is built only from the selected competition's history.
         baseline = {}
         for feature, (hk, ak, _) in FEATURES.items():
-            hf = [v for t in teams.values() for v in t["home_for"][feature]]
-            af = [v for t in teams.values() for v in t["away_for"][feature]]
-            baseline[feature] = (sum(hf)/len(hf) if hf else None, sum(af)/len(af) if af else None)
+            hf_sum = hf_count = af_sum = af_count = 0
+            for team_state in teams.values():
+                total, count = self._sum_count(team_state["home_for"][feature])
+                hf_sum += total; hf_count += count
+                total, count = self._sum_count(team_state["away_for"][feature])
+                af_sum += total; af_count += count
+            baseline[feature] = (
+                hf_sum / hf_count if hf_count else None,
+                af_sum / af_count if af_count else None,
+            )
         empty_state = {"home_for": {f: [] for f in FEATURES}, "home_against": {f: [] for f in FEATURES},
                        "away_for": {f: [] for f in FEATURES}, "away_against": {f: [] for f in FEATURES},
                        "played": 0, "home_first5": [], "away_first5": []}
@@ -244,11 +430,16 @@ class IndependentEventModel:
         output = {"competition": comp, "team_sample": {"home": h["played"], "away": a["played"]},
                   "market_gates": self.market_gates.get(comp, {})}
         available = 0
-        first5_home = [v for t in teams.values() for v in t["home_first5"]]
-        first5_away = [v for t in teams.values() for v in t["away_first5"]]
-        if (len(first5_home) >= MIN_FEATURE_HISTORY and len(first5_away) >= MIN_FEATURE_HISTORY
-                and len(h["home_first5"]) >= 5 and len(a["away_first5"]) >= 5):
-            prior5 = sum(first5_home + first5_away) / len(first5_home + first5_away)
+        first5_home_sum = first5_home_count = first5_away_sum = first5_away_count = 0
+        for team_state in teams.values():
+            total, count = self._sum_count(team_state["home_first5"])
+            first5_home_sum += total; first5_home_count += count
+            total, count = self._sum_count(team_state["away_first5"])
+            first5_away_sum += total; first5_away_count += count
+        if (first5_home_count >= MIN_FEATURE_HISTORY and first5_away_count >= MIN_FEATURE_HISTORY
+                and self._sum_count(h["home_first5"])[1] >= 5
+                and self._sum_count(a["away_first5"])[1] >= 5):
+            prior5 = (first5_home_sum + first5_away_sum) / (first5_home_count + first5_away_count)
             h5 = self._mean(h["home_first5"], prior5)
             a5 = self._mean(a["away_first5"], prior5)
             raw5 = max(.001, min(.999, (h5 + a5) / 2))
@@ -269,9 +460,9 @@ class IndependentEventModel:
                 continue
             # Do not publish a feature rate until its own competition history
             # has at least 100 labelled matches for this event type.
-            if len([v for t in teams.values() for v in t["home_for"][feature]]) < MIN_FEATURE_HISTORY:
-                continue
-            if len([v for t in teams.values() for v in t["away_for"][feature]]) < MIN_FEATURE_HISTORY:
+            home_feature_count = sum(self._sum_count(t["home_for"][feature])[1] for t in teams.values())
+            away_feature_count = sum(self._sum_count(t["away_for"][feature])[1] for t in teams.values())
+            if home_feature_count < MIN_FEATURE_HISTORY or away_feature_count < MIN_FEATURE_HISTORY:
                 continue
             available += 1
             ha = self._mean(h["home_for"][feature], lh)
@@ -294,15 +485,25 @@ class IndependentEventModel:
         h, a = self._state(comp, home), self._state(comp, away)
         h["played"] += 1; a["played"] += 1
         if row.get("first5_goal") is not None:
-            h["home_first5"].append(int(row["first5_goal"]))
-            a["away_first5"].append(int(row["first5_goal"]))
+            self._append_value(h["home_first5"], int(row["first5_goal"]))
+            self._append_value(a["away_first5"], int(row["first5_goal"]))
         for feature, (hk, ak, _) in FEATURES.items():
             if row.get(hk) is None or row.get(ak) is None: continue
-            h["home_for"][feature].append(row[hk]); h["home_against"][feature].append(row[ak])
-            a["away_for"][feature].append(row[ak]); a["away_against"][feature].append(row[hk])
+            self._append_value(h["home_for"][feature], row[hk])
+            self._append_value(h["home_against"][feature], row[ak])
+            self._append_value(a["away_for"][feature], row[ak])
+            self._append_value(a["away_against"][feature], row[hk])
     def to_dict(self):
+        compact_competitions = {
+            competition: {
+                team: self._compact_team_state(state)
+                for team, state in teams.items()
+            }
+            for competition, teams in self.competitions.items()
+        }
         return {"version":"independent-event-model-v1","decay":self.decay,
-                "shrinkage":self.shrinkage,"competitions":self.competitions,
+                "shrinkage":self.shrinkage,"competitions":compact_competitions,
+                "history_encoding":"decayed_sufficient_statistics_v1",
                 "calibrators":{c:{k:{"slope":v.slope,"intercept":v.intercept} for k,v in d.items()}
                                for c,d in self.calibrators.items()}, "market_gates":self.market_gates}
     @classmethod
@@ -463,7 +664,7 @@ def train_event_model(rows, decay=0.94, shrinkage=5.0):
                 elif market_age_days > 365:
                     reasons.append("historical data is older than 365 days")
                 gate={
-                    "passed":not reasons,"market_key":key,"test_matches":calibrated_metrics.get("count",0),
+                    "passed":not reasons,"sport_id":"sr:sport:1","market_key":key,"test_matches":calibrated_metrics.get("count",0),
                     "calibration_matches":len(cal_ps),"brier":calibrated_metrics.get("brier"),
                     "baseline_brier":baseline.get("brier"),"log_loss":calibrated_metrics.get("log_loss"),
                     "baseline_log_loss":baseline.get("log_loss"),"ece":calibrated_metrics.get("ece_10_bins"),
@@ -511,4 +712,4 @@ def train_event_model(rows, decay=0.94, shrinkage=5.0):
         model.market_gates.setdefault(comp, {"first5_goal": False, "reasons": ["No adequate first-five holdout report"]})
     return {"model":model,"sample":{"total":len(rows),"competition_splits":{comp:({"train_end_exclusive":v[0].isoformat(),"calibration_end_exclusive":v[1].isoformat(),"test_start":v[1].isoformat()} if v else None) for comp,v in splits.items()}},
             "competition_metrics":reports,
-            "method":"competition-specific event rates; same-date batch prediction; chronological 60/20/20; calibration fit only on middle slice"}
+            "method":"competition-specific event rates; chronological 60/20/20 prequential evaluation; same-date batches are predicted before updates; earlier settled test outcomes may update later test rows; calibration is fit only on the middle slice; final test is not used for hyperparameter selection"}

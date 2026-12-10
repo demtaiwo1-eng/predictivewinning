@@ -6,6 +6,7 @@ from scripts.selection_readiness_audit import (
     audit_csv,
     audit_live_scan,
     audit_model_report,
+    audit_model_artifact,
     audit_report_coverage,
     build_actions,
 )
@@ -70,6 +71,37 @@ def test_model_audit_preserves_gate_results_and_reasons():
     assert report["passed_count"] == 0
     assert market["test_matches"] == 31
     assert market["reasons"] == ["insufficient holdout", "poor calibration"]
+
+
+def test_compact_model_artifact_is_sufficient_for_readiness_audit():
+    report = audit_model_artifact({
+        "history_encoding": "decayed_sufficient_statistics_v1",
+        "market_gates": {
+            "ITA_1_serie-a": {
+                "first5_goal": False,
+                "test_matches": 70,
+                "data_age_days": 10,
+                "reasons": ["first-five holdout failed"],
+                "first_half_goals_over_1_5": {
+                    "passed": True,
+                    "test_matches": 70,
+                    "calibration_matches": 40,
+                    "brier": 0.20,
+                    "baseline_brier": 0.21,
+                    "log_loss": 0.59,
+                    "baseline_log_loss": 0.61,
+                    "ece": 0.02,
+                    "data_age_days": 10,
+                    "reasons": [],
+                },
+            }
+        },
+    })
+    assert report is not None
+    assert report["available"] is True
+    assert report["passed_count"] == 1
+    assert report["markets"]["ITA_1_serie-a:first_half_goals_over_1_5"]["passed"] is True
+    assert report["markets"]["ITA_1_serie-a:first5_goal_yes_no"]["passed"] is False
 
 
 def test_live_scan_audit_counts_blockers_and_never_claims_code():

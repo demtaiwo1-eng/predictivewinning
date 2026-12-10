@@ -1,4 +1,5 @@
-from scripts.audit_event_market_eligibility import build_report
+from scripts.audit_event_market_eligibility import build_report, main
+from predictivewinning.independent_event_model import write_model_artifact
 
 
 def test_audit_separates_model_gate_from_live_selection_qualification():
@@ -36,3 +37,24 @@ def test_audit_reports_the_unchanged_2_80_to_3_60_odds_band():
     requirements = report["selection_requirements"]
     assert "2.80 and 3.60 inclusive" in requirements[1]
     assert "5.00" not in requirements[1]
+
+
+def test_cli_audit_reads_the_compact_gzip_base64_model_artifact(tmp_path, monkeypatch):
+    model = {
+        "version": "compact-test-v1",
+        "competitions": {"AAA_1_league": {}},
+        "market_gates": {},
+    }
+    model_path = tmp_path / "independent-event-model.json.gz.b64"
+    output_path = tmp_path / "eligibility-audit.json"
+    write_model_artifact(model_path, model)
+    monkeypatch.setattr("sys.argv", [
+        "audit_event_market_eligibility",
+        "--input", str(model_path),
+        "--output", str(output_path),
+    ])
+    main()
+    import json
+    report = json.loads(output_path.read_text(encoding="utf-8"))
+    assert report["model_version"] == "compact-test-v1"
+    assert report["competition_count_in_model"] == 1

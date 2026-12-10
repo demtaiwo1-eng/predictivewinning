@@ -62,6 +62,7 @@ def test_supabase_history_reads_payload_rows(monkeypatch):
 
     def fake_urlopen(request, timeout):
         assert request.method == "GET"
+        assert "status=eq.PENDING" in request.full_url
         assert "order=recorded_at.desc" in request.full_url
         return FakeResponse(json.dumps([{"payload": expected[0]}]).encode("utf-8"))
 
@@ -79,3 +80,15 @@ def test_partial_supabase_configuration_is_rejected(monkeypatch):
         assert "Configure both" in str(exc)
     else:
         raise AssertionError("partial configuration should fail")
+
+
+def test_invalid_supabase_url_fails_with_actionable_error(monkeypatch):
+    monkeypatch.setenv("SUPABASE_URL", "example.supabase.co")
+    monkeypatch.setenv("SUPABASE_SERVICE_ROLE_KEY", "server-secret")
+
+    try:
+        audit.audit_storage_mode()
+    except audit.AuditStoreError as exc:
+        assert "HTTPS project URL" in str(exc)
+    else:
+        raise AssertionError("malformed Supabase URL should fail clearly")

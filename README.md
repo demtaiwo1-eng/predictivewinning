@@ -26,6 +26,16 @@ Set these environment variables on the web-service host (never in browser JavaSc
 
 When both are present, `POST /api/analyse` writes to Supabase and `GET /api/history` reads the latest 500 records. If Supabase is configured but unavailable, the API fails visibly instead of silently pretending the record was saved. Without these variables, local development uses the JSONL file fallback; that fallback is not durable on ephemeral hosts. `GET /api/status` reports the active audit-storage mode.
 
+## Historical SportyBet odds-to-result research ledger
+
+The scheduled live-feed job can append a complete timestamped SportyBet market snapshot to the existing private `pw_prediction_audit` Supabase table. The archive stores the raw fixture/market/outcome payload, capture timestamp, exact provider IDs, all active prices (not only the 1.50–6.00 discovery band), a SHA-256 snapshot fingerprint and coverage counts. Records are append-only and marked `training_eligible: false` until an independently sourced, correctly defined settlement label is joined and audited.
+
+Configure the GitHub Actions repository secrets `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to enable scheduled archival. The live scan still runs if these secrets are absent, but its output explicitly reports `odds_ledger.status=not_persisted`; do not treat the 3-day Actions artifact as a durable history. The dashboard's Historical odds archive panel reports only the latest 100 archived snapshots.
+
+`GET /api/odds-history` exposes snapshot metadata, not raw private odds payloads. Historical outcomes are not yet settled by this change: result labels must come from a rights-cleared independent source, match exact event/market/specifier/outcome identity, and be checked against market settlement rules before model training. No bookmaker-implied probability is treated as independent evidence. No odds snapshot alone can approve a selection or create a share code.
+
+The dashboard tracks at most 12 actual candidate rows and shows their current model/live-price gate state. It never fills missing slots. The 2.00–4.00 inclusive selection odds, positive-EV, independent validation, freshness, exact-market and maximum-12 approval requirements are unchanged.
+
 ## Expert selection-readiness audit
 
 Before retraining or changing any selection settings, run the read-only readiness audit:
@@ -133,7 +143,7 @@ Prepare a JSON file containing exact SportyBet event/market/specifier/outcome ID
 python scripts/sportybet_live_pipeline.py --selections data/model-approved-selections.json --book
 ```
 
-The pipeline re-fetches current fixtures and validates each event is upcoming, the exact market and outcome are still active, the current price is at least 2.80, the model probability is valid, expected value is positive, and the selection is not H/D/A or a duplicate. It stops without booking if any check fails. The only write operation is SportyBet's non-staking share-code reservation route; no login, stake, wallet, payment, or Place Bet operation exists. Booking POST is single-attempt and never auto-retried.
+The pipeline re-fetches current fixtures and validates each event is upcoming, the exact market and outcome are still active, the current price is between 2.00 and 4.00 inclusive, the model probability is valid, expected value is positive, and the selection is not H/D/A or a duplicate. It stops without booking if any check fails. The only write operation is SportyBet's non-staking share-code reservation route; no login, stake, wallet, payment, or Place Bet operation exists. Booking POST is single-attempt and never auto-retried.
 
 The GitHub Actions workflow `.github/workflows/sportybet-live-pipeline.yml` captures the public feed remotely every 30 minutes and on manual dispatch. The artifact is retained for 3 days.
 
@@ -159,6 +169,14 @@ python scripts/train_historical_model.py --input data/historical-results.csv --l
 
 This writes a backtest report and a reusable `data/historical-team-model.json` artifact. The Flask endpoint `POST /api/historical-model/predict` accepts `{"home_team":"Team A","away_team":"Team B"}` and uses that artifact (override its path with `HISTORICAL_MODEL_PATH`). Backtests use chronological 60/20/20 splits; matches on the same date are predicted as a batch before that date's results update ratings, preventing same-day leakage. The final 20% is held out from calibration fitting.
 
+## Chronological validation policy
+
+The production event-rate model uses a prequential chronological 60/20/20 evaluation: all fixtures on a date are predicted before that date's results update the rolling state, and previously settled holdout dates may inform later dates. The final holdout is not used to select hyperparameters. A separate research-only logistic experiment uses a strict frozen 60/20/20 split: only training labels update the feature model, calibration labels fit the calibrator, and calibration/test labels never update model features. That candidate is not promoted automatically and cannot change approval gates.
+
+## Generated research artifacts
+
+The inference model committed at `data/independent-event-model.json.gz.b64` uses compact decayed sufficient statistics rather than retaining every historical event in the runtime artifact. Full chronological model reports, source-row provenance, tuning experiments, data-gap reports and quarantines are uploaded as GitHub Actions artifacts with retention limits; they are not committed as application source. The readiness audit reads the compact model's market gates when the detailed report is absent. The artifact round-trip tests require identical predictions before and after compaction.
+
 ## Independent event models: corners, cards and first-half goals
 
 A separate competition-scoped model estimates corner rates, card rates and first-half goal rates from their own historical labels. It does not infer corners/cards from full-time xG. Training uses chronological 60/20/20 partitions, same-date batch predictions to prevent leakage, market-specific sigmoid calibration, and untouched final-test Brier/log-loss/ECE reports by competition.
@@ -169,7 +187,7 @@ Prepare a CSV containing `date,competition,home_team,away_team` plus the availab
 python scripts/train_independent_event_model.py --input data/licensed-event-results.csv --license-manifest data/data-license-manifest.json
 ```
 
-This creates `data/independent-event-model.json` and `data/independent-event-report.json`. The API endpoint `POST /api/independent-event-model/predict` accepts `competition`, `home_team` and `away_team`; its `model_inputs` can be passed to the market probability engine. Unknown or missing rates fail closed.
+This creates `data/independent-event-model.json.gz.b64` and `data/independent-event-report.json`. The API endpoint `POST /api/independent-event-model/predict` accepts `competition`, `home_team` and `away_team`; its `model_inputs` can be passed to the market probability engine. Unknown or missing rates fail closed.
 
 **Data gate:** no sufficiently large dataset has yet been verified as licensed for this product's intended deployment across all SportyBet competitions. Public datasets with CC-BY-NC or non-commercial restrictions must not be used for commercial training. See `docs/independent-event-model.md` for current licence findings and the required data contract. No real-world event-model backtest is claimed until a permitted dataset is imported and trained.
 
@@ -177,20 +195,23 @@ Choose `use_scope` as `private_noncommercial` or `commercial_public` in the lice
 
 ## First five minutes: Goal / No Goal
 
-A separate binary model estimates whether at least one goal (including an own goal) occurs in the first 300 seconds of the first half. It uses actual event timestamps rather than full-time or half-time goal averages. The non-commercial research workflow downloads the CC BY 4.0 Wyscout/Pappalardo event archive, extracts first-five-minute labels, trains/calibrates chronologically, reports untouched test metrics, and publishes model/report artifacts to the feature branch.
+A separate binary model estimates whether at least one goal (including an own goal) occurs in the first 300 seconds of the first half. Public model training derives this label only from complete goal-minute lists in the Football Charts CC BY 4.0 dataset; it does not infer labels from full-time or half-time scores. OpenFootball CC0 results and World Football Database CC BY 4.0 labels supplement the public historical corpus. Wyscout/Pappalardo remains a separate private non-commercial research source and is deliberately excluded from the public runtime model.
 
-- Collector: `scripts/collect_wyscout_first5.py`
+- Public collector: `scripts/collect_football_charts.py`
 - Workflow: `.github/workflows/first-five-minute-model.yml`
-- Manifest/attribution: `docs/wyscout-noncommercial-license-manifest.json`
+- Public attribution: `docs/football-charts-license-manifest.json`
+- Private Wyscout research manifest: `docs/wyscout-noncommercial-license-manifest.json`
 - Market: `first_5_minutes_goal`, selections `Yes` / `No`
 
-Coverage is a historical pilot across seven competitions (about 1,941 matches), not all SportyBet leagues. The model withholds a prediction unless the competition has 100 labelled matches and each named team has at least five relevant home/away observations. It does not guarantee a goal or no goal. The data is used for private non-commercial research with CC BY attribution.
+Football Charts covers 92 leagues across 42 countries, with completed-season labels through 5 July 2026. That is broad source coverage, not proof that every SportyBet competition has enough independent samples. The model withholds a live probability unless the competition passes the market-specific sample, baseline, calibration and freshness gates. It does not guarantee a goal or no goal.
 
-### Latest non-commercial collection result
+### Public model-data scope and validation
 
-The automated combined collector/trainer completed and published a model/report from 15,906 match rows: 2,996 first-five goal/no-goal labels, 2,466 corner-stat rows, 2,466 card-stat rows and 2,636 half-time score rows. Raw files are not committed.
+The public model refresh merges only World Football Database CC BY 4.0, Football Charts CC BY 4.0 and OpenFootball CC0-1.0. Open-matchday is downloaded only for rights auditing; unverified corner/card candidates are quarantined. Wyscout data is not included in the public model artifact because its project-specific manifest limits use to private non-commercial research. Raw source files are not committed.
 
-**Live first-five status: blocked by the quality gate.** The old Wyscout league holdouts are stale (latest May 2018); current open-matchday first-five test samples are only 17–23 matches in the top leagues. No competition currently passes the 50-match, baseline-improvement, calibration-error and 365-day freshness requirements. Research estimates are available through the model endpoint, but the Yes/No probability is withheld from the live booking-selection engine until fresh evidence passes.
+The production evaluation is chronological and prequential: same-date fixtures are predicted before same-day outcomes update the rolling state, and the final holdout is not used for hyperparameter selection. A separate strict frozen logistic/Poisson experiment keeps calibration and final-test labels out of feature updates. The latest successful historical-refresh artifact is the source of truth for current counts and per-competition metrics.
+
+**Live selection status:** the most recent completed SportyBet readiness audit found zero independently approved and zero live-eligible selections. No share code is issued unless both the independent model and exact live market/price gates pass.
 
 ## Production web deployment
 
@@ -211,7 +232,7 @@ The public Nigeria match-details page exposes a Sportradar-branded team-informat
 
 The recent-form cards do **not** expose match dates. Their provider IDs are captured as provenance, but they are not yet independently resolved to dated historical events with verified team identities and final results. Team-information coverage is fixture-dependent: some public match pages expose only the event header and markets, and the collector records those pages separately rather than reporting a missing panel as a successful team-information capture. Therefore all form cards and aggregate summaries remain context-only, are marked ineligible as training labels and model inputs, and cannot change model probabilities or pass a selection gate. The result letters and displayed scores are retained as page context only; they are not silently promoted to independent labels.
 
-The read-only collector opens each exact live-feed match route, verifies the \`sr:match\` ID and both team names against the fixture, and records capture time, source URL, visible provider match IDs, head-to-head text, lineup text and form/league-position context. It prioritizes up to eight fixtures with the most active outcomes priced 2.80–3.60. It uses ordinary headless Chrome and does not sign in, select odds, submit a betslip, request a share code, or place a wager. The optional context job cannot block or alter the core live-market selection pipeline.
+The read-only collector opens each exact live-feed match route, verifies the \`sr:match\` ID and both team names against the fixture, and records capture time, source URL, visible provider match IDs, head-to-head text, lineup text and form/league-position context. It prioritizes up to eight fixtures with the most active outcomes priced in the 1.50–6.00 discovery band. It uses ordinary headless Chrome and does not sign in, select odds, submit a betslip, request a share code, or place a wager. The optional context job cannot block or alter the core live-market selection pipeline.
 
 Run the collector manually against an existing snapshot:
 
@@ -228,19 +249,19 @@ Before any recent-form card can become a historical model row, the project must 
 
 SportyBet does not publish a fixed number of markets or priced outcomes for every fixture. The collector and research report therefore treat market/outcome counts as variable per event. They do not pad missing markets, infer unavailable prices, or reject a fixture merely because it has fewer markets than another.
 
-The deep-odds artifact now reports, for every fixture, the number of markets returned, active outcomes, active outcomes with valid prices, and outcomes within the configured 2.80–3.60 research band. It also reports per-market coverage and aggregate totals, distinguishing fixtures with no markets from markets with no active outcomes or partially missing prices. Market-normalized probabilities are calculated only when all observed active outcomes have valid prices; otherwise the report explicitly marks normalization unavailable.
+The deep-odds artifact now reports, for every fixture, the number of markets returned, active outcomes, active outcomes with valid prices, and outcomes within the configured 1.50–6.00 discovery band. It also reports per-market coverage and aggregate totals, distinguishing fixtures with no markets from markets with no active outcomes or partially missing prices. Market-normalized probabilities are calculated only when all observed active outcomes have valid prices; otherwise the report explicitly marks normalization unavailable.
 
 Research selection limits (including the maximum of 12 eventual share-code legs) are separate from feed coverage. A fixture can contribute any number of eligible candidate markets; final selection remains subject to the independent validation, exact live identity/price, freshness and positive-EV gates. The report does not fill a target count.
 
 ## Open-source dataset ingestion and rights registry
 
-The initial CC0 importer is scripts/import_openfootball_cc0.py. It normalizes OpenFootball football.json files into a provenance-bearing CSV and records competition/market coverage. The scheduled/manual workflow is .github/workflows/openfootball-cc0-refresh.yml; it keeps raw data and model outputs in a short-retention Actions artifact, not in Git. It runs importer and independent-model tests without changing any approval constants.
+The CC0 importer is scripts/import_openfootball_cc0.py. It normalizes OpenFootball football.json and Football.TXT snapshots from 11 pinned repositories (football.json, World, England, Europe, España, Italy, South America, Internationals, Champions League, Euro and Austria) into a provenance-bearing CSV, preserving a source ID and URL per row. The scheduled/manual workflow .github/workflows/openfootball-cc0-refresh.yml downloads pinned snapshots from OpenFootball football.json, World, England, Europe, España, Italy, South America, Internationals, Champions League, Euro and Austria repositories. It records each source commit and archive checksum, audits competition/market coverage, and keeps raw data and reports in a short-retention Actions artifact, not in Git. It runs importer and independent-model tests without changing any approval constants.
 
 ```bash
 python scripts/import_openfootball_cc0.py --input-dir /path/to/football.json --output /tmp/openfootball.csv --coverage /tmp/openfootball-coverage.json
 ```
 
-See docs/open-source-football-data-registry.json for the multi-sport discovery ledger and docs/openfootball-cc0-license-manifest.json for the CC0 use declaration. The first adapter imports only observed full-time results and explicitly present half-time scores. Missing corners, cards and first-five event labels stay blank; no labels are inferred. The OpenFootball World, Europe, England, Italy, Germany, Spain, Austria, South America and international-results Football.TXT repositories are catalogued for the next parser adapter. Nigeria's Premier Football League is listed in OpenFootball World coverage.
+See docs/open-source-football-data-registry.json for the multi-sport discovery ledger and docs/openfootball-cc0-license-manifest.json for the CC0 use declaration. The importer accepts only observed full-time results and explicitly present half-time scores. Missing corners, cards and first-five event labels stay blank; no labels are inferred. Future-dated fixtures are quarantined from the historical training CSV using the UTC run date, with counts and examples recorded in the provenance-stamp report. World, England, Europe, España, Italy, South America, Internationals, Champions League, Euro and Austria are included in the automated source snapshot. Each source is independently pinned and checked against the goal-results CC0 registry before its rows can enter the goal-results training CSV. Nigeria's Premier Football League is listed in OpenFootball World coverage.
 
 Other sport sources are catalogued separately: Cricsheet (cricket, CC BY-SA), nflverse (American football, attribution review), OpenPowerlifting (CC0), and tennis/baseball research sources with their own restrictions. They must use separate sport-specific schemas, models and validation. Non-commercial or unclear sources are quarantined from commercial/public training. Public access alone is never treated as a licence.
 

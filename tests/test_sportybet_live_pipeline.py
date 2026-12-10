@@ -10,8 +10,10 @@ def fixture():
          "outcomes":[{"outcome_id":"12","name":"Over 3.5","odds":2.9,"active":True}]}]}
 
 class FakeClient:
-    def __init__(self): self.calls=0
-    def get_fixtures(self,**kwargs): return {"fixtures":[fixture()]}
+    def __init__(self): self.calls=0; self.fetch_kwargs=None
+    def get_fixtures(self,**kwargs):
+        self.fetch_kwargs=kwargs
+        return {"fixtures":[fixture()]}
     def create_share_code(self,selections):
         self.calls+=1
         return {"booking_code":"ABC123","returned_outcomes":[1],"unavailable_outcomes":[],
@@ -19,7 +21,7 @@ class FakeClient:
 
 def leg(**kwargs):
     value={"sport_id":"sr:sport:1","event_id":"sr:match:123","market_id":"18","specifier":"total=2.5",
-           "outcome_id":"12","model_probability":0.4,"model_market_key":"corners_over_8_5",
+           "outcome_id":"12","source_provider":"sportybet","booking_compatible":True,"model_probability":0.4,"model_market_key":"corners_over_8_5",
            "model_validation":{"passed":True,"sport_id":"sr:sport:1","market_key":"corners_over_8_5","test_matches":80,
              "calibration_matches":40,"brier":0.12,"baseline_brier":0.18,
              "log_loss":0.38,"baseline_log_loss":0.52,"ece":0.03,"data_age_days":2}}
@@ -29,6 +31,7 @@ def leg(**kwargs):
 def test_creates_non_staking_share_code_after_validation():
     c=FakeClient(); r=validate_and_book(c,[leg()])
     assert r["booking_code"]=="ABC123" and r["wager_placed"] is False and c.calls==1
+    assert c.fetch_kwargs == {"timeline_hours":168,"max_pages":100}
 
 def test_missing_model_probability_fails_closed():
     c=FakeClient(); r=validate_and_book(c,[leg(model_probability=None)])

@@ -48,9 +48,11 @@ def selection():
         "sport_id": "sr:sport:1",
         "event_id": "event-1",
         "market_id": "18",
+        "source_provider": "sportybet",
+        "booking_compatible": True,
         "specifier": "total=4.5",
         "outcome_id": "over",
-        "model_probability": 0.5,
+        "model_probability": 0.6,
         "model_market_key": "cards_over_4_5",
         "model_validation": {
             "passed": True,
@@ -68,6 +70,20 @@ def selection():
     }
 
 
+def test_missing_sportybet_provenance_or_exact_specifier_fails_closed():
+    for overrides in (
+        {"booking_compatible": False},
+        {"booking_compatible": None},
+        {"source_provider": "api-football"},
+        {"specifier": None},
+    ):
+        client = FakeClient()
+        row = selection()
+        row.update(overrides)
+        result = validate_and_book(client, [row])
+        assert result["status"] == "validation_failed_no_booking_created"
+        assert client.share_called is False
+
 @pytest.mark.parametrize(
     ("fixture_status", "market_status", "expected_fragment"),
     [
@@ -76,6 +92,7 @@ def selection():
         ("", None, "fixture is not confirmed upcoming"),
     ],
 )
+
 def test_share_request_is_blocked_when_live_fixture_or_market_not_active(
     fixture_status, market_status, expected_fragment
 ):
@@ -89,16 +106,16 @@ def test_share_request_is_blocked_when_live_fixture_or_market_not_active(
 
 
 def test_live_odds_above_requested_ceiling_block_share_request():
-    client = FakeClient(odds=3.61)
+    client = FakeClient(odds=4.01)
     result = validate_and_book(client, [selection()])
 
     assert result["status"] == "validation_failed_no_booking_created"
-    assert any("outside the 2.80–3.60 booking range" in error for error in result["errors"])
+    assert any("outside the 2.00–4.00 booking range" in error for error in result["errors"])
     assert client.share_called is False
 
 
-def test_upper_odds_boundary_3_60_is_accepted_by_final_share_validation():
-    client = FakeClient(odds=3.60)
+def test_upper_odds_boundary_4_00_is_accepted_by_final_share_validation():
+    client = FakeClient(odds=4.00)
     result = validate_and_book(client, [selection()])
     assert result["status"] == "sportybet_share_code_created"
     assert client.share_called is True
@@ -121,4 +138,19 @@ def test_more_than_twelve_distinct_legs_are_rejected_before_live_fetch():
     result = validate_and_book(client, rows)
     assert result["status"] == "validation_failed_no_booking_created"
     assert "1–12 selections" in result["errors"][0]
+    assert client.share_called is False
+
+
+def test_lower_odds_boundary_2_00_is_accepted_by_final_share_validation():
+    client = FakeClient(odds=2.00)
+    result = validate_and_book(client, [selection()])
+    assert result["status"] == "sportybet_share_code_created"
+    assert client.share_called is True
+
+
+def test_odds_below_2_00_are_blocked_by_final_share_validation():
+    client = FakeClient(odds=1.99)
+    result = validate_and_book(client, [selection()])
+    assert result["status"] == "validation_failed_no_booking_created"
+    assert any("outside the 2.00–4.00 booking range" in error for error in result["errors"])
     assert client.share_called is False

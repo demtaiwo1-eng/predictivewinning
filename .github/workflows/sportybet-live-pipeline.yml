@@ -2,53 +2,6 @@
 name: SportyBet live market feed
 
 on:
-  push:
-    branches: [feat/prediction-research-engine]
-    paths:
-      - "app.py"
-      - "templates/index.html"
-      - "templates/dashboard.html"
-      - "predictivewinning/audit.py"
-      - "predictivewinning/independent_event_model.py"
-      - "data/independent-event-model.json"
-      - "predictivewinning/sportybet.py"
-      - "predictivewinning/sportybet_team_info.py"
-      - "scripts/collect_sportybet_team_info.py"
-      - "tests/test_sportybet_team_info.py"
-      - "predictivewinning/open_matchday_fixtures.py"
-      - "scripts/audit_event_market_eligibility.py"
-      - "scripts/sportybet_live_pipeline.py"
-      - "scripts/build_deep_odds_research.py"
-      - "tests/test_deep_odds_research.py"
-      - "scripts/scan_non_result_markets.py"
-      - "scripts/validate_market_prices.py"
-      - "scripts/publish_prediction_research.py"
-      - "predictivewinning/espn_fixtures.py"
-      - "scripts/refresh_fixture_predictions.py"
-      - "tests/test_publish_prediction_research.py"
-      - "scripts/diagnose_service.py"
-      - "scripts/request_share_code.py"
-      - "scripts/selection_readiness_audit.py"
-      - "scripts/complete_betting_code_pipeline.py"
-      - "tests/test_complete_betting_code_pipeline.py"
-      - "tests/test_sportybet_share_validation.py"
-      - "tests/test_audit.py"
-      - "tests/test_app.py"
-      - "tests/test_sportybet_live_pipeline.py"
-      - "tests/test_sportybet_live_pipeline_script.py"
-      - "tests/test_sportybet_catalog_pagination.py"
-      - "tests/test_sportybet_upstream_diagnostics.py"
-      - "tests/test_open_matchday_fixtures.py"
-      - "scripts/import_manual_odds.py"
-      - "scripts/run_keyless_research.py"
-      - "scripts/audit_market_snapshot.py"
-      - "tests/test_import_manual_odds.py"
-      - "tests/test_event_market_eligibility_audit.py"
-      - "tests/test_non_result_scanner.py"
-      - "tests/test_market_price_validation.py"
-      - "tests/test_espn_fixtures.py"
-      - "tests/test_selection_readiness_audit.py"
-      - ".github/workflows/sportybet-live-pipeline.yml"
   workflow_dispatch:
     inputs:
       request_share_code:
@@ -56,16 +9,16 @@ on:
         required: false
         type: boolean
         default: false
-  schedule:
-    - cron: "*/30 * * * *"
+  # All automatic feed triggers are intentionally disabled after SportyBet bizCode=19411.
+  # Resume only after the provider's cooldown is confirmed; dispatch manually then.
 
 permissions:
   actions: read
   contents: write
 
 concurrency:
-  # A unique group prevents newer pending refreshes from replacing an older live run.
-  group: sportybet-live-feed-${{ github.ref }}-${{ github.run_id }}
+  # Serialize public-feed requests so overlapping refreshes do not trigger provider rate limits.
+  group: sportybet-live-feed-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -78,13 +31,34 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - run: pip install -r requirements.txt
-      - name: Run tests
+      - name: Run Python tests
         run: pytest -q
+      - name: Run independent Node.js contract tests
+        run: node --test tests/js/scanner-contract.test.mjs
       - name: Capture public fixtures and non-result markets
-        run: python scripts/sportybet_live_pipeline.py --hours 720 --pages 100 --output data/sportybet-live-snapshot.json
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          ODDS_LEDGER_REQUIRED: "true"
+        run: python scripts/sportybet_live_pipeline.py --hours 168 --pages 100 --page-size 50 --output data/sportybet-live-snapshot.json
+      - name: Verify durable Supabase odds archive read-back
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python -c 'import json; from pathlib import Path; from predictivewinning.audit import read_odds_snapshots; live=json.loads(Path("data/sportybet-live-snapshot.json").read_text()); rows=read_odds_snapshots(limit=5); assert rows and rows[0].get("captured_at")==live.get("captured_at"), "Latest live snapshot was not found in durable Supabase odds history"; print("Verified durable Supabase archive read-back:", rows[0].get("captured_at"))'
+      - name: Capture one discovered non-football sport per serialized run as research-only fixtures
+        run: |
+          SPORT_OFFSET=$(( (GITHUB_RUN_NUMBER - 1) % 26 ))
+          python scripts/collect_multisport_fixtures.py --snapshot data/sportybet-live-snapshot.json --hours 168 --pages 100 --max-sports 1 --sport-offset "$SPORT_OFFSET" --pause-seconds 5
       - name: Run independent non-result market scanner
         run: python scripts/scan_non_result_markets.py --output data/non-result-market-scan.json --approved-output data/model-approved-selections.json --snapshot data/sportybet-live-snapshot.json
+      - name: Independently verify scanner output in Node.js
+        run: node scripts/verify_scanner_contract.mjs --scan data/non-result-market-scan.json
       - name: Build 1.50–6.00 deep-odds discovery with market consensus and opposing model analysis
         run: python scripts/build_deep_odds_research.py --snapshot data/sportybet-live-snapshot.json --model-scan data/non-result-market-scan.json --output data/deep-odds-research.json
       - name: Reconcile exact SportyBet market IDs, outcomes and live prices
@@ -100,15 +74,27 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/predictions.json
-          if git diff --cached --quiet; then
-            echo "Prediction feed unchanged"
-          else
-            git commit -m "Refresh prediction research feed [skip ci]"
+          cp data/predictions.json /tmp/predictions.json
+          # Rebase is fragile when training and live-refresh jobs publish to the
+          # same branch concurrently. Rebuild this single-file commit on the
+          # newest remote head instead, retrying bounded non-fast-forward races.
+          for attempt in 1 2 3; do
             git fetch origin "${GITHUB_REF_NAME}"
-            git rebase "origin/${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            cp /tmp/predictions.json data/predictions.json
+            git add data/predictions.json
+            if git diff --cached --quiet; then
+              echo "Prediction feed unchanged"
+              exit 0
+            fi
+            git commit -m "Refresh prediction research feed [skip ci]"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            echo "Branch advanced during publish attempt ${attempt}; retrying from latest remote head."
+          done
+          echo "Could not publish prediction feed after three bounded attempts."
+          exit 1
       - name: Audit selection readiness and blockers
         if: always()
         run: python scripts/selection_readiness_audit.py --live-scan data/non-result-market-scan.json --license-manifest docs/combined-noncommercial-license-manifest.json --output data/selection-readiness-audit.json
@@ -134,8 +120,7 @@ jobs:
             data/fixture-predictions.json
             data/selection-readiness-audit.json
           if-no-files-found: ignore
-          retention-days: 3
-
+          retention-days: 90
 
   team-info-context:
     needs: test-and-capture

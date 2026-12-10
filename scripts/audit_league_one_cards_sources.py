@@ -65,6 +65,16 @@ def source_is_eligible(source_id: str, row: dict, registry: dict[str, dict]) -> 
     source = registry.get(source_id)
     if source is None:
         return False, "source_id_not_registered"
+    # Project-wide zero-cost policy: free access must cover the required scope.
+    access_cost = source.get("access_cost_usd")
+    if isinstance(access_cost, bool) or not isinstance(access_cost, (int, float)) or not math.isfinite(access_cost) or access_cost != 0:
+        return False, "source_cost_not_verified_zero"
+    if source.get("subscription_required") is not False:
+        return False, "source_requires_subscription_or_unverified"
+    if source.get("payment_card_required") is not False:
+        return False, "source_requires_payment_card_or_unverified"
+    if source.get("paid_upgrade_required_for_scope") is not False:
+        return False, "source_scope_requires_paid_upgrade_or_unverified"
     if source.get("machine_learning_training") is not True:
         return False, "source_does_not_permit_ml_training"
     if COMPETITION not in source.get("competition_coverage", []):
@@ -73,6 +83,20 @@ def source_is_eligible(source_id: str, row: dict, registry: dict[str, dict]) -> 
         return False, "source_does_not_cover_aggregate_cards"
     if not str(source.get("license", "")).strip() or not str(source.get("license_evidence_url", "")).strip():
         return False, "source_license_evidence_missing"
+    admission = source.get("admission_record") or {}
+    if admission.get("permission_status") != "verified":
+        return False, "permission_not_verified"
+    if admission.get("permission_basis") not in {"written_permission", "explicit_compatible_license"}:
+        return False, "permission_basis_not_accepted"
+    if not str(admission.get("permission_evidence_url") or "").strip():
+        return False, "permission_evidence_missing"
+    required_scope = {"ENG_3_league-one", "cards", "machine_learning_training", "derived_model_deployment"}
+    if not required_scope.issubset(set(admission.get("permission_scope") or [])):
+        return False, "permission_scope_incomplete"
+    if admission.get("upstream_provenance_verified") is not True or not admission.get("upstream_providers"):
+        return False, "upstream_provenance_unverified"
+    if admission.get("zero_cost_verified") is not True:
+        return False, "zero_cost_not_independently_verified"
     supplied_url = str(row.get("cards_source_url", "")).strip()
     registered_url = str(source.get("source_url", "")).strip()
     if not supplied_url or (registered_url and supplied_url != registered_url):
@@ -110,7 +134,11 @@ def audit(input_path: Path, registry_path: Path, today: date | None = None) -> t
     eligible_rows: list[dict] = []
     rejection_reasons: Counter = Counter()
     invalid_date = invalid_label = duplicate_rows = wrong_competition = 0
-    seen = set()
+    seen_admitted = set()
+    candidate_sources_by_fixture: dict[tuple, set[str]] = {}
+    permitted_sources_by_fixture: dict[tuple, set[str]] = {}
+    candidate_observations_by_source: Counter = Counter()
+    admitted_observations_by_source: Counter = Counter()
     with input_path.open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
         required = set(FIELDS)
@@ -134,18 +162,22 @@ def audit(input_path: Path, registry_path: Path, today: date | None = None) -> t
                 invalid_label += 1
                 rejection_reasons["missing_or_invalid_card_count"] += 1
                 continue
-            source_id = str(row.get("cards_source_id", "")).strip()
+            source_id = str(row.get("cards_source_id", "")).strip() or "unknown_source"
+            candidate_observations_by_source[source_id] += 1
+            key = (match_date.isoformat(), row["home_team"].strip().casefold(),
+                   row["away_team"].strip().casefold())
+            candidate_sources_by_fixture.setdefault(key, set()).add(source_id)
             permitted, reason = source_is_eligible(source_id, row, registry)
             if not permitted:
                 rejection_reasons[reason] += 1
                 continue
-            key = (match_date.isoformat(), row["home_team"].strip().casefold(),
-                   row["away_team"].strip().casefold())
-            if key in seen:
+            permitted_sources_by_fixture.setdefault(key, set()).add(source_id)
+            if key in seen_admitted:
                 duplicate_rows += 1
                 rejection_reasons["duplicate_fixture"] += 1
                 continue
-            seen.add(key)
+            seen_admitted.add(key)
+            admitted_observations_by_source[source_id] += 1
             eligible_rows.append({
                 "date": match_date.isoformat(),
                 "competition": COMPETITION,
@@ -157,6 +189,11 @@ def audit(input_path: Path, registry_path: Path, today: date | None = None) -> t
                 "cards_source_url": row["cards_source_url"].strip(),
                 "cards_definition": CARD_DEFINITION,
             })
+    non_overlapping_candidate_observations_by_source: Counter = Counter()
+    for fixture_key, source_ids in candidate_sources_by_fixture.items():
+        admitted_sources = permitted_sources_by_fixture.get(fixture_key) or set()
+        attribution_source = sorted(admitted_sources or source_ids)[0]
+        non_overlapping_candidate_observations_by_source[attribution_source] += 1
     eligible_rows.sort(key=lambda r: (r["date"], r["home_team"], r["away_team"]))
     for row in eligible_rows:
         row["_date"] = date.fromisoformat(row["date"])
@@ -170,6 +207,10 @@ def audit(input_path: Path, registry_path: Path, today: date | None = None) -> t
         "market": MARKET,
         "card_definition": CARD_DEFINITION,
         "eligible_matches": len(eligible_rows),
+        "unique_candidate_fixtures": len(candidate_sources_by_fixture),
+        "candidate_observations_by_source": dict(sorted(candidate_observations_by_source.items())),
+        "non_overlapping_candidate_observations_by_source": dict(sorted(non_overlapping_candidate_observations_by_source.items())),
+        "admitted_observations_by_source": dict(sorted(admitted_observations_by_source.items())),
         "latest_eligible_label_date": latest.isoformat() if latest else None,
         "data_age_days": age,
         "fresh_within_365_days": freshness_pass,
@@ -188,7 +229,10 @@ def audit(input_path: Path, registry_path: Path, today: date | None = None) -> t
         "duplicate_rows": duplicate_rows,
         "source_registry": str(registry_path),
         "guardrails": [
-            "Only source-specific ML permission for this exact competition and market admits a row.",
+            "Only verified written permission or an explicit compatible licence for this exact competition, card market, ML training and derived-model deployment admits a row.",
+            "Every candidate source must identify its upstream providers and verify the complete rights chain.",
+            "Raw candidate counts may include duplicate rows. Non-overlapping counts attribute each complete fixture exactly once, preferring an admitted source and otherwise the lexicographically first candidate source.",
+            "Every admitted source must have verified zero access cost, no required subscription, no payment card, and no paid upgrade for the required scope.",
             "The chronological sample count is an acquisition audit, not a deployment approval.",
             "Brier, log loss, ECE and live market checks remain mandatory and unchanged.",
             "No missing or invalid card label is imputed.",

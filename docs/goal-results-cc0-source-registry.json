@@ -1,0 +1,277 @@
+{
+  "registry_version": 1,
+  "purpose": "Goal-results label ingestion only. This registry is intentionally independent of event-statistics and other restricted-source registries.",
+  "sources": {
+    "openfootball/football.json": {
+      "repository": "https://github.com/openfootball/football.json",
+      "license": "CC0-1.0",
+      "license_evidence_url": "https://github.com/openfootball/football.json",
+      "allowed_fields": [
+        "date",
+        "competition",
+        "home_team",
+        "away_team",
+        "home_goals",
+        "away_goals",
+        "half_time_home_goals",
+        "half_time_away_goals"
+      ],
+      "allowed_use": "goal-results research and model training from explicitly observed score fields",
+      "excluded_fields": [
+        "home_corners",
+        "away_corners",
+        "home_cards",
+        "away_cards",
+        "first5_goal"
+      ],
+      "requires_per_fixture_provenance": true
+    },
+    "openfootball/world": {
+      "repository": "https://github.com/openfootball/world",
+      "license": "CC0-1.0",
+      "license_evidence_url": "https://github.com/openfootball/world",
+      "allowed_fields": [
+        "date",
+        "competition",
+        "home_team",
+        "away_team",
+        "home_goals",
+        "away_goals",
+        "half_time_home_goals",
+        "half_time_away_goals"
+      ],
+      "allowed_use": "goal-results research and model training from explicitly observed score fields",
+      "excluded_fields": [
+        "home_corners",
+        "away_corners",
+        "home_cards",
+        "away_cards",
+        "first5_goal"
+      ],
+      "requires_per_fixture_provenance": true
+    },
+    "openfootball/england": {
+      "repository": "https://github.com/openfootball/england",
+      "license": "CC0-1.0",
+      "license_evidence_url": "https://github.com/openfootball/england",
+      "allowed_fields": [
+        "date",
+        "competition",
+        "home_team",
+        "away_team",
+        "home_goals",
+        "away_goals",
+        "half_time_home_goals",
+        "half_time_away_goals"
+      ],
+      "allowed_use": "goal-results research and model training from explicitly observed score fields",
+      "excluded_fields": [
+        "home_corners",
+        "away_corners",
+        "home_cards",
+        "away_cards",
+        "first5_goal"
+      ],
+      "requires_per_fixture_provenance": true
+    },
+    "openfootball/europe": {
+      "repository": "https://github.com/openfootball/europe",
+      "license": "CC0-1.0",
+      "license_evidence_url": "https://github.com/openfootball/europe",
+      "allowed_fields": [
+        "date",
+        "competition",
+        "home_team",
+        "away_team",
+        "home_goals",
+        "away_goals",
+        "half_time_home_goals",
+        "half_time_away_goals"
+      ],
+      "allowed_use": "goal-results research and model training from explicitly observed score fields",
+      "excluded_fields": [
+        "home_corners",
+        "away_corners",
+        "home_cards",
+        "away_cards",
+        "first5_goal"
+      ],
+      "requires_per_fixture_provenance": true
+    },
+    "openfootball/espana": {
+      "repository": "https://github.com/openfootball/espana",
+      "license": "CC0-1.0",
+      "license_evidence_url": "https://github.com/openfootball/espana",
+      "allowed_fields": [
+        "date",
+        "competition",
+        "home_team",
+        "away_team",
+        "home_goals",
+        "away_goals",
+        "half_time_home_goals",
+        "half_time_away_goals"
+      ],
+      "allowed_use": "goal-results research and model training from explicitly observed score fields",
+      "excluded_fields": [
+        "home_corners",
+        "away_corners",
+        "home_cards",
+        "away_cards",
+        "first5_goal"
+      ],
+      "requires_per_fixture_provenance": true
+    },
+    "openfootball/italy": {
+      "repository": "https://github.com/openfootball/italy",
+      "license": "CC0-1.0",
+      "license_evidence_url": "https://github.com/openfootball/italy",
+      "allowed_fields": [
+        "date",
+        "competition",
+        "home_team",
+        "away_team",
+        "home_goals",
+        "away_goals",
+        "half_time_home_goals",
+        "half_time_away_goals"
+      ],
+      "allowed_use": "goal-results research and model training from explicitly observed score fields",
+      "excluded_fields": [
+        "home_corners",
+        "away_corners",
+        "home_cards",
+        "away_cards",
+        "first5_goal"
+      ],
+      "requires_per_fixture_provenance": true
+    },
+    "openfootball/south-america": {
+      "repository": "https://github.com/openfootball/south-america",
+      "license": "CC0-1.0",
+      "license_evidence_url": "https://github.com/openfootball/south-america",
+      "allowed_fields": [
+        "date",
+        "competition",
+        "home_team",
+        "away_team",
+        "home_goals",
+        "away_goals",
+        "half_time_home_goals",
+        "half_time_away_goals"
+      ],
+      "allowed_use": "goal-results research and model training from explicitly observed score fields",
+      "excluded_fields": [
+        "home_corners",
+        "away_corners",
+        "home_cards",
+        "away_cards",
+        "first5_goal"
+      ],
+      "requires_per_fixture_provenance": true
+    },
+    "openfootball/internationals": {
+      "repository": "https://github.com/openfootball/internationals",
+      "license": "CC0-1.0",
+      "license_evidence_url": "https://github.com/openfootball/internationals",
+      "allowed_fields": [
+        "date",
+        "competition",
+        "home_team",
+        "away_team",
+        "home_goals",
+        "away_goals",
+        "half_time_home_goals",
+        "half_time_away_goals"
+      ],
+      "allowed_use": "goal-results research and model training from explicitly observed score fields",
+      "excluded_fields": [
+        "home_corners",
+        "away_corners",
+        "home_cards",
+        "away_cards",
+        "first5_goal"
+      ],
+      "requires_per_fixture_provenance": true
+    },
+    "openfootball/champions-league": {
+      "repository": "https://github.com/openfootball/champions-league",
+      "license": "CC0-1.0",
+      "license_evidence_url": "https://github.com/openfootball/champions-league",
+      "allowed_fields": [
+        "date",
+        "competition",
+        "home_team",
+        "away_team",
+        "home_goals",
+        "away_goals",
+        "half_time_home_goals",
+        "half_time_away_goals"
+      ],
+      "allowed_use": "goal-results research and model training from explicitly observed score fields",
+      "excluded_fields": [
+        "home_corners",
+        "away_corners",
+        "home_cards",
+        "away_cards",
+        "first5_goal"
+      ],
+      "requires_per_fixture_provenance": true
+    },
+    "openfootball/euro": {
+      "repository": "https://github.com/openfootball/euro",
+      "license": "CC0-1.0",
+      "license_evidence_url": "https://github.com/openfootball/euro",
+      "allowed_fields": [
+        "date",
+        "competition",
+        "home_team",
+        "away_team",
+        "home_goals",
+        "away_goals",
+        "half_time_home_goals",
+        "half_time_away_goals"
+      ],
+      "allowed_use": "goal-results research and model training from explicitly observed score fields",
+      "excluded_fields": [
+        "home_corners",
+        "away_corners",
+        "home_cards",
+        "away_cards",
+        "first5_goal"
+      ],
+      "requires_per_fixture_provenance": true
+    },
+    "openfootball/austria": {
+      "repository": "https://github.com/openfootball/austria",
+      "license": "CC0-1.0",
+      "license_evidence_url": "https://github.com/openfootball/austria",
+      "allowed_fields": [
+        "date",
+        "competition",
+        "home_team",
+        "away_team",
+        "home_goals",
+        "away_goals",
+        "half_time_home_goals",
+        "half_time_away_goals"
+      ],
+      "allowed_use": "goal-results research and model training from explicitly observed score fields",
+      "excluded_fields": [
+        "home_corners",
+        "away_corners",
+        "home_cards",
+        "away_cards",
+        "first5_goal"
+      ],
+      "requires_per_fixture_provenance": true
+    }
+  },
+  "admission_rules": [
+    "Only sources explicitly listed here may enter this CC0 goal-results pipeline.",
+    "A source license does not transfer to any unrelated source or dataset.",
+    "Every imported fixture must carry its exact source repository, immutable 40-character commit SHA, archive SHA-256, source file, and source match identifier.",
+    "No cards, corners, first-five-minute, or other event labels may be inferred from goal-result data.",
+    "This registry does not grant permission for restricted datasets, nor does it override upstream rights or separate source terms."
+  ]
+}

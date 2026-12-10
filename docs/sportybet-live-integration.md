@@ -46,7 +46,7 @@ Run:
 python scripts/sportybet_live_pipeline.py --selections data/model-approved-selections.json --book
 \`\`\`
 
-Before requesting a code, the server refreshes the live feed and validates event status, exact market/specifier/outcome, active state, minimum live odds of 2.80, independent model probability, positive expected value, no duplicate legs and no result-market selections. Any validation failure prevents the booking request.
+Before requesting a code, the server refreshes the live feed and validates event status, exact market/specifier/outcome, active state, live odds from 2.00 through 4.00 inclusive, independent model probability, positive expected value, no duplicate legs and no result-market selections. Any validation failure prevents the booking request.
 
 A code is accepted only when SportyBet itself returns data.shareCode. The response includes the returned code and share URL, expiry where supplied, and wager_placed=false. No login, stake, wallet, payment or Place Bet operation is implemented.
 

@@ -127,13 +127,13 @@
       "license": "CC0-1.0",
       "license_evidence": "https://github.com/openfootball/world",
       "rights_status": "approved_cc0",
-      "importer": "football.txt adapter pending",
+      "importer": "scripts/import_openfootball_cc0.py (Football.TXT adapter)",
       "coverage": "Football.TXT fixtures/results; includes Nigeria, Egypt, Morocco and Algeria.",
       "not_provided": [
         "guaranteed detailed event statistics",
         "live odds"
       ],
-      "import_status": "catalogued_not_yet_ingested"
+      "import_status": "adapter_implemented_pending_ci_and_coverage_audit"
     },
     {
       "id": "openfootball-europe",
@@ -153,9 +153,9 @@
       "license": "CC0-1.0",
       "license_evidence": "https://github.com/openfootball/england",
       "rights_status": "approved_cc0",
-      "importer": "football.txt adapter pending",
+      "importer": "scripts/import_openfootball_cc0.py (Football.TXT adapter)",
       "coverage": "Premier League and English divisions including Championship, League One and League Two.",
-      "import_status": "catalogued_not_yet_ingested"
+      "import_status": "adapter_implemented_pending_ci_and_coverage_audit"
     },
     {
       "id": "openfootball-italy",

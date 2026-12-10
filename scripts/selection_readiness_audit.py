@@ -14,6 +14,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
+from predictivewinning.independent_event_model import load_model_artifact
 
 FEATURES = {
     "corners": ("home_corners", "away_corners"),
@@ -162,6 +163,47 @@ def audit_model_report(report: dict[str, Any] | None) -> dict[str, Any]:
     }
 
 
+def _model_artifact_report(model: dict[str, Any] | None) -> dict[str, Any] | None:
+    """Adapt compact runtime model gates to the same source shape as a full report."""
+    if not model or not isinstance(model.get("market_gates"), dict):
+        return None
+    competition_metrics: dict[str, Any] = {}
+    for competition, gates in model["market_gates"].items():
+        if competition == "*" or not isinstance(gates, dict):
+            continue
+        metrics: dict[str, Any] = {}
+        if "first5_goal" in gates:
+            metrics["first5_goal_yes_no"] = {
+                "deployment_gate": {
+                    "first5_goal": gates.get("first5_goal") is True,
+                    "test_matches": gates.get("test_matches", 0),
+                    "data_age_days": gates.get("first5_data_age_days", gates.get("data_age_days")),
+                    "latest_data_date": gates.get("latest_first5_label_date", gates.get("latest_data_date")),
+                    "reasons": gates.get("reasons", []),
+                }
+            }
+        for market_key, gate in gates.items():
+            if isinstance(gate, dict) and "passed" in gate:
+                metrics[market_key] = {"deployment_gate": gate}
+        if metrics:
+            competition_metrics[competition] = metrics
+    if not competition_metrics:
+        return None
+    return {
+        "sample": {"total": None, "competition_splits": {}},
+        "competition_metrics": competition_metrics,
+        "source": "compact_runtime_model_market_gates",
+    }
+
+
+def audit_model_artifact(model: dict[str, Any] | None) -> dict[str, Any]:
+    """Audit compact runtime gates using the same summary as a full model report."""
+    adapted = _model_artifact_report(model)
+    if adapted is None:
+        return {"available": False, "reason": "No compact model market gates found."}
+    return audit_model_report(adapted)
+
+
 def audit_report_coverage(report: dict[str, Any]) -> dict[str, Any]:
     """Use published training summaries when raw licensed CSV is ephemeral."""
     sample = report.get("sample", {})
@@ -293,6 +335,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=Path("data/licensed-event-results.csv"))
     parser.add_argument("--model-report", type=Path, default=Path("data/independent-event-report.json"))
+    parser.add_argument("--model-artifact", type=Path, default=Path("data/independent-event-model.json.gz.b64"))
     parser.add_argument("--live-scan", type=Path, default=Path("data/non-result-market-scan.json"))
     parser.add_argument("--license-manifest", type=Path, default=Path("docs/combined-noncommercial-license-manifest.json"))
     parser.add_argument("--output", type=Path, default=Path("data/selection-readiness-audit.json"))
@@ -300,9 +343,17 @@ def main() -> int:
 
     raw_model_report = read_json(args.model_report)
     csv_report = audit_csv(args.input)
-    if not csv_report.get("available") and raw_model_report:
-        csv_report = audit_report_coverage(raw_model_report)
-    model_report = audit_model_report(raw_model_report)
+    if raw_model_report:
+        model_report = audit_model_report(raw_model_report)
+    else:
+        try:
+            model_artifact = load_model_artifact(args.model_artifact)
+        except (OSError, ValueError, json.JSONDecodeError):
+            model_artifact = None
+        artifact_report = _model_artifact_report(model_artifact)
+        model_report = audit_model_artifact(model_artifact)
+        if not csv_report.get("available") and artifact_report:
+            csv_report = audit_report_coverage(artifact_report)
     live_report = audit_live_scan(read_json(args.live_scan))
     actions = build_actions(csv_report, model_report, live_report, args.license_manifest)
     result = {

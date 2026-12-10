@@ -5,3 +5,9 @@ __pycache__/
 .env
 data/*.jsonl
 data/*.csv
+data/independent-event-report.json
+data/selection-readiness-audit.json
+data/market-data-gap-report.json
+data/market-model-experiment.json
+data/future-dated-event-rows-quarantine.json
+data/independent-event-model.json

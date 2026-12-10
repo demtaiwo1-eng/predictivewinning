@@ -13,6 +13,10 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - run: pip install -r requirements.txt
       - run: pytest -q
+      - run: node --test tests/js/scanner-contract.test.mjs
       - run: python -m compileall -q app.py predictivewinning scripts

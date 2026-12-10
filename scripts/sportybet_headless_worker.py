@@ -15,7 +15,6 @@ import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
 
 from selenium import webdriver
 from selenium.common.exceptions import TimeoutException, WebDriverException
@@ -24,24 +23,21 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
 
-def extract_code(response: dict | None = None, request_path: str = "", http_status: int | None = None) -> str | None:
-    """Accept only a successful response from SportyBet's actual share endpoint.
+CODE_RE = re.compile(
+    r"(?:sharing\s+code|share\s+code|booking\s+code|booking\s+(?:id|number))"
+    r"\s*[:#]?\s*([A-Z0-9]{6,12})\b",
+    re.IGNORECASE,
+)
 
-    Visible homepage copy such as "a booking code enables..." is explanatory
-    text, not a generated code. The observer does not generate a betslip, so
-    normal page text and URL parameters are never treated as booking codes.
+
+def extract_code(text: str, url: str = "") -> str | None:
+    """Passive DOM text and URL parameters are not proof of a generated share code.
+
+    A code is accepted only by the dedicated share-request adapter after it
+    validates SportyBet's successful /orders/share response. This observer
+    never has that response object, so it must never claim code creation.
     """
-    if request_path.split("?", 1)[0].rstrip("/") != "/orders/share":
-        return None
-    if http_status != 200 or not isinstance(response, dict):
-        return None
-    if str(response.get("bizCode")) != "10000":
-        return None
-    data = response.get("data")
-    if not isinstance(data, dict):
-        return None
-    code = str(data.get("shareCode") or "").strip().upper()
-    return code if re.fullmatch(r"[A-Z0-9]{6,12}", code) else None
+    return None
 
 
 def build_driver() -> webdriver.Chrome:
@@ -93,9 +89,7 @@ def run(url: str, output: Path, wait_seconds: int = 180) -> dict:
             "This worker does not log in or place wagers.",
             "It does not bypass anti-bot controls or access restrictions.",
             "Automatic market selection is disabled until SportyBet's live public DOM and permitted interaction flow are verified.",
-            "This passive observer does not create a betslip or call the share endpoint.",
-            "A code is accepted only from a successful /orders/share response with bizCode 10000 and data.shareCode.",
-            "Generic page copy and URL query parameters are never treated as generated booking codes.",
+            "A booking code exists only after SportyBet generates one from a betslip.",
         ],
     }
     driver = None
@@ -111,8 +105,13 @@ def run(url: str, output: Path, wait_seconds: int = 180) -> dict:
         page = None
         while time.monotonic() < deadline:
             page = read_page(driver)
-            # Passive homepage observation cannot create a share code.
-            # Never infer one from generic page text or URL parameters.
+            code = extract_code(page["body_text"], page["url"])
+            if code:
+                payload.update({
+                    "booking_code": code,
+                    "status": "booking_code_detected",
+                })
+                break
             time.sleep(2)
         if page is None:
             page = read_page(driver)
@@ -121,7 +120,7 @@ def run(url: str, output: Path, wait_seconds: int = 180) -> dict:
             if "enable javascript" in body or len(body.strip()) < 80:
                 payload["status"] = "site_content_not_available_to_headless_worker"
             else:
-                payload["status"] = "passive_observer_no_share_request_made"
+                payload["status"] = "no_booking_code_present"
         payload.update({
             "source_url": page["url"],
             "page_title": page["title"],

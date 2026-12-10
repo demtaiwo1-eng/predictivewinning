@@ -1,4 +1,4 @@
-name: Non-commercial first-five-minute model refresh
+name: Public first-five-minute model refresh
 
 on:
   workflow_dispatch:
@@ -9,16 +9,32 @@ on:
     branches: [feat/prediction-research-engine]
     paths:
       - "predictivewinning/independent_event_model.py"
-      - "scripts/collect_wyscout_first5.py"
       - "scripts/collect_open_matchday.py"
+      - "scripts/audit_la_liga_cards_candidates.py"
+      - "scripts/quarantine_unverified_la_liga_cards.py"
+      - "tests/test_quarantine_unverified_la_liga_cards.py"
+      - "tests/test_la_liga_cards_candidates.py"
+      - "docs/la-liga-cards-acquisition.md"
+      - "docs/la-liga-cards-source-registry.json"
+      - "docs/la-liga-cards-provider-permission-request.md"
       - "scripts/collect_wfd_half_time.py"
+      - "scripts/collect_football_charts.py"
+      - "scripts/import_openfootball_cc0.py"
       - "tests/test_collect_wfd_half_time.py"
+      - "tests/test_collect_football_charts.py"
+      - "tests/test_openfootball_import.py"
+      - "tests/test_openfootball_coverage_audit.py"
+      - "scripts/audit_openfootball_coverage.py"
       - "scripts/merge_event_csv.py"
       - "scripts/train_independent_event_model.py"
       - "scripts/market_data_gap_report.py"
       - "scripts/optimise_market_model.py"
+      - "scripts/experiment_first_half_logistic.py"
+      - "tests/test_collect_open_matchday.py"
+      - "tests/test_first_half_logistic_experiment.py"
       - "docs/combined-noncommercial-license-manifest.json"
-      - "docs/wyscout-noncommercial-license-manifest.json"
+      - "docs/openfootball-cc0-license-manifest.json"
+      - "docs/football-charts-license-manifest.json"
       - ".github/workflows/first-five-minute-model.yml"
 
 permissions:
@@ -41,45 +57,138 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Download Wyscout first-five-minute event labels
-        run: python scripts/collect_wyscout_first5.py --download --data-dir /tmp/wyscout --output /tmp/wyscout-first5.csv
-      - name: Download current open-matchday match statistics
-        run: python scripts/collect_open_matchday.py --output /tmp/open-matchday.csv
+      - name: Download open-matchday candidate snapshot for rights audit
+        run: python scripts/collect_open_matchday.py --output /tmp/open-matchday.csv --archive-output /tmp/open-matchday-source.zip --archive-commit-output /tmp/open-matchday-source-commit.txt --metadata-output /tmp/open-matchday-source-metadata.json
+      - name: Audit La Liga card-label candidates without admitting unverified data
+        run: python scripts/audit_la_liga_cards_candidates.py --archive /tmp/open-matchday-source.zip --source-commit "$(cat /tmp/open-matchday-source-commit.txt)" --output /tmp/la-liga-cards-candidate-audit.json --training-output /tmp/la-liga-cards-training.csv
+      - name: Quarantine La Liga card labels until field-level ML rights are verified
+        run: python scripts/quarantine_unverified_la_liga_cards.py --input /tmp/open-matchday.csv --output /tmp/open-matchday-training.csv --report /tmp/la-liga-card-label-quarantine.json
       - name: Download CC-BY-4.0 World Football Database half-time labels
         run: python scripts/collect_wfd_half_time.py --output /tmp/wfd-half-time.csv
-      - name: Merge independent historical labels
-        run: python scripts/merge_event_csv.py --input /tmp/wyscout-first5.csv --input /tmp/open-matchday.csv --input /tmp/wfd-half-time.csv --conflict-policy exclude --conflict-report /tmp/event-label-conflicts.json --output /tmp/combined-event-history.csv
-      - name: Train competition-specific models and inspect chronological holdouts
+      - name: Download and import OpenFootball CC0 results with pinned provenance
         run: |
-          python scripts/train_independent_event_model.py \
+          mkdir -p /tmp/openfootball/source /tmp/openfootball/world
+          curl --fail --location --retry 3 https://codeload.github.com/openfootball/football.json/zip/refs/heads/master --output /tmp/openfootball/source.zip
+          unzip -q /tmp/openfootball/source.zip -d /tmp/openfootball/source
+          curl --fail --location --retry 3 https://codeload.github.com/openfootball/world/zip/refs/heads/master --output /tmp/openfootball/world.zip
+          unzip -q /tmp/openfootball/world.zip -d /tmp/openfootball/world
+          git ls-remote https://github.com/openfootball/football.json.git HEAD | awk '{print $1}' > /tmp/openfootball/source-commit.txt
+          git ls-remote https://github.com/openfootball/world.git HEAD | awk '{print $1}' > /tmp/openfootball/world-commit.txt
+          ROOT="$(find /tmp/openfootball/source -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          WORLD_ROOT="$(find /tmp/openfootball/world -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          mkdir -p /tmp/openfootball/combined
+          cp -a "$ROOT"/. /tmp/openfootball/combined/
+          cp -a "$WORLD_ROOT"/. /tmp/openfootball/combined/
+          python scripts/import_openfootball_cc0.py \
+            --input-dir /tmp/openfootball/combined \
+            --output /tmp/openfootball/openfootball-cc0.csv \
+            --coverage /tmp/openfootball/openfootball-cc0-coverage.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("/tmp/openfootball/openfootball-cc0-coverage.json")
+          report = json.loads(p.read_text())
+          report["football_json_source_commit"] = Path("/tmp/openfootball/source-commit.txt").read_text().strip()
+          report["football_txt_world_source_commit"] = Path("/tmp/openfootball/world-commit.txt").read_text().strip()
+          report["source_urls"] = [
+              "https://github.com/openfootball/football.json",
+              "https://github.com/openfootball/world"
+          ]
+          p.write_text(json.dumps(report, indent=2))
+          PY
+      - name: Download recent CC-BY-4.0 Football Charts half-time and goal-minute labels
+        run: python scripts/collect_football_charts.py --output /tmp/football-charts-half-time.csv --report /tmp/football-charts-coverage.json
+      - name: Verify all declared dataset permissions
+        run: |
+          python - <<'PY'
+          from predictivewinning.data_licensing import validate_license_manifest
+          for path in (
+              "docs/combined-noncommercial-license-manifest.json",
+              "docs/openfootball-cc0-license-manifest.json",
+              "docs/football-charts-license-manifest.json",
+          ):
+              manifest = validate_license_manifest(path)
+              print(path, manifest["license"], manifest["use_scope"])
+          PY
+      - name: Test importers and independent model without relaxing gates
+        run: |
+          pytest -q tests/test_openfootball_import.py tests/test_openfootball_coverage_audit.py tests/test_independent_event_model.py tests/test_data_licensing.py tests/test_merge_event_csv.py tests/test_la_liga_cards_candidates.py tests/test_quarantine_unverified_la_liga_cards.py tests/test_collect_football_charts.py tests/test_collect_open_matchday.py tests/test_first_half_logistic_experiment.py
+      - name: Merge independently observed historical labels with row-level provenance
+        run: |
+          python scripts/merge_event_csv.py \
+            --input /tmp/wfd-half-time.csv \
+            --input /tmp/football-charts-half-time.csv \
+            --input /tmp/openfootball/openfootball-cc0.csv \
+            --conflict-policy exclude \
+            --conflict-report /tmp/event-label-conflicts.json \
+            --provenance-report /tmp/event-label-provenance.json \
+            --output /tmp/combined-event-history.csv
+      - name: Tune and train the production model with a prequential final holdout not used for tuning
+        run: |
+          python scripts/optimise_market_model.py \
             --input /tmp/combined-event-history.csv \
+            --decays 0.90,0.94 \
+            --shrinkages 3,5 \
             --license-manifest docs/combined-noncommercial-license-manifest.json \
-            --model data/independent-event-model.json \
-            --report data/independent-event-report.json
+            --report data/independent-event-report.json \
+            --model data/independent-event-model.json.gz.b64 \
+            --experiment-report /tmp/market-model-experiment.json \
+            --future-quarantine-report /tmp/future-dated-event-rows-quarantine.json
+      - name: Verify promoted model matches the selected research candidate
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from predictivewinning.independent_event_model import load_model_artifact
+          model = load_model_artifact(Path("data/independent-event-model.json.gz.b64"))
+          experiment = json.loads(Path("/tmp/market-model-experiment.json").read_text())
+          selected = experiment["selected"]
+          assert model["decay"] == selected["decay"]
+          assert model["shrinkage"] == selected["shrinkage"]
+          assert experiment["final_test_is_untouched_by_tuning"] is True
+          assert experiment["approval_gates_changed"] is False
+          print(json.dumps({
+              "production_model_decay": model["decay"],
+              "production_model_shrinkage": model["shrinkage"],
+              "selection_reason": experiment["selection_reason"],
+              "qualified_candidates": experiment["qualified_candidate_count"],
+              "approval_gates_changed": False
+          }, indent=2))
+          PY
+      - name: Run strict frozen first-half logistic research experiment (non-production)
+        run: |
+          python scripts/experiment_first_half_logistic.py \
+            --input /tmp/combined-event-history.csv \
+            --output /tmp/first-half-logistic-experiment.json
       - name: Audit market-specific historical label coverage
         run: |
           python scripts/market_data_gap_report.py \
             --input /tmp/combined-event-history.csv \
             --license-manifest docs/combined-noncommercial-license-manifest.json \
             --output /tmp/market-data-gap-report.json
-      - name: Tune model parameters without touching the final chronological holdout
-        run: |
-          python scripts/optimise_market_model.py \
-            --input /tmp/combined-event-history.csv \
-            --license-manifest docs/combined-noncommercial-license-manifest.json \
-            --report /tmp/independent-event-report-tuned.json \
-            --model /tmp/independent-event-model-tuned.json \
-            --experiment-report /tmp/market-model-experiment.json
-      - name: Upload research outputs (never raw source data)
+          python scripts/audit_openfootball_coverage.py \
+            --input /tmp/openfootball/openfootball-cc0.csv \
+            --output /tmp/openfootball/competition-market-coverage.json
+      - name: Upload research outputs and provenance (never raw source data)
         uses: actions/upload-artifact@v4
         with:
           name: historical-market-experiment
           path: |
             /tmp/event-label-conflicts.json
+            /tmp/la-liga-cards-candidate-audit.json
+            /tmp/la-liga-card-label-quarantine.json
+            /tmp/open-matchday-source-commit.txt
+            /tmp/open-matchday-source-metadata.json
+            /tmp/football-charts-coverage.json
+            /tmp/event-label-provenance.json
             /tmp/market-data-gap-report.json
             /tmp/market-model-experiment.json
-            /tmp/independent-event-report-tuned.json
-            /tmp/independent-event-model-tuned.json
+            /tmp/first-half-logistic-experiment.json
+            /tmp/future-dated-event-rows-quarantine.json
+            data/independent-event-report.json
+            data/independent-event-model.json.gz.b64
+            /tmp/openfootball/openfootball-cc0-coverage.json
+            /tmp/openfootball/competition-market-coverage.json
             data/independent-event-report.json
           if-no-files-found: error
           retention-days: 14
@@ -87,11 +196,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/independent-event-model.json data/independent-event-report.json
+          # Keep only the compact runtime model in Git; full training reports and
+          # raw-source provenance remain in the short-retention Actions artifact.
+          git add -f data/independent-event-model.json.gz.b64
           if git diff --cached --quiet; then
             echo "Baseline model artifact unchanged"
           else
-            git commit -m "Refresh non-commercial first-five-minute model"
+            git commit -m "Refresh non-commercial independent event model"
             git fetch origin "${GITHUB_REF_NAME}"
             git rebase -X theirs "origin/${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"

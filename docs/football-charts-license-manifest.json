@@ -1,0 +1,23 @@
+{
+  "source_name": "Football Charts Football Match Results and Goal Timing, 92 Leagues (2023-2026), version 2026.10",
+  "source_url": "https://doi.org/10.5281/zenodo.23348754",
+  "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "license_evidence_url": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003372451 ; https://www.football-charts.com/zh-cn/dataset",
+  "permission_verified_by": "Zenodo record 23348754 metadata and version 2026.10 dataset documentation reviewed 2026-12-08; automated collector verifies the record's CC BY 4.0 metadata and archive checksum.",
+  "accessed_on": "2026-12-08",
+  "use_scope": "commercial_public",
+  "commercial_use": true,
+  "noncommercial_use": true,
+  "machine_learning_training": true,
+  "derived_model_deployment": true,
+  "redistribute_raw_data": true,
+  "attribution_text": "Devetak, D. (2026). Football Match Results and Goal Timing, 92 Leagues (2023-2026), version 2026.10. Zenodo. https://doi.org/10.5281/zenodo.23348754. CC BY 4.0.",
+  "competitions": [
+    "England Premier League",
+    "Spain LaLiga",
+    "Italy Serie A",
+    "France Ligue 1",
+    "Germany Bundesliga"
+  ],
+  "notes": "This source contributes only explicitly observed half-time scores and first-five-minute goal/no-goal labels derived from complete recorded goal-minute lists. A 0-0 match is a verified first-five negative. Rows with missing or incomplete goal-minute coverage do not receive first-five labels. No corners, cards, odds, or other market labels are inferred. Match dates are derived from kickoff_utc converted to UTC when present; source match_date is used only when kickoff_utc is absent. The 2026.10 dataset covers completed seasons from February 2023 through July 2026 and is not a live fixture or odds feed."
+}

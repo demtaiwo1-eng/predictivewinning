@@ -1,8 +1,8 @@
 {
   "source_name": "OpenFootball football.json and associated OpenFootball CC0 football datasets",
-  "source_url": "https://github.com/openfootball/football.json ; https://github.com/openfootball/world ; https://github.com/openfootball/europe",
+  "source_url": "https://github.com/openfootball/football.json ; https://github.com/openfootball/world ; https://github.com/openfootball/europe ; https://github.com/openfootball/england",
   "license": "CC0-1.0",
-  "license_evidence_url": "https://github.com/openfootball/football.json ; https://github.com/openfootball/world ; https://github.com/openfootball/europe",
+  "license_evidence_url": "https://github.com/openfootball/football.json ; https://github.com/openfootball/world ; https://github.com/openfootball/europe ; https://github.com/openfootball/england",
   "permission_verified_by": "Repository LICENSE/README evidence reviewed 2026-12-08; automated workflow records pinned source commit SHA for each downloaded snapshot.",
   "accessed_on": "2026-12-08",
   "use_scope": "commercial_public",
@@ -15,5 +15,5 @@
   "competitions": [
     "Competition names are taken from source dataset names and must be reconciled against the reviewed competition alias map."
   ],
-  "notes": "This manifest applies only to repositories/files whose own current licence evidence is CC0-1.0. It does not extend to other providers, scraped feeds, or upstream data with separate restrictions. The initial importer handles football.json JSON; Football.TXT repositories are inventoried pending a tested parser. Only observed full-time and explicit half-time score pairs are imported. No corner/card/first-five labels are synthesized."
+  "notes": "This manifest applies only to repositories/files whose own current licence evidence is CC0-1.0, including the reviewed OpenFootball England repository for English divisions. It does not extend to other providers, scraped feeds, or upstream data with separate restrictions. The importer handles football.json JSON and Football.TXT from World and England repositories, retaining source_id and source URL per row. Only observed full-time and explicit half-time score pairs are imported. No corner/card/first-five labels are synthesized. Competition names remain source text and require reviewed alias reconciliation before a model can use a competition-specific slice."
 }

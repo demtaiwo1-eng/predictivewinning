@@ -10,13 +10,14 @@ That POST is single-attempt and is never retried.
 from __future__ import annotations
 import json, math, os, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 
 BASE_URL = os.getenv("SPORTYBET_API_BASE_URL", "https://www.sportybet.com").rstrip("/")
 REGION = os.getenv("SPORTYBET_REGION", "ng").lower()
 TIMEOUT = float(os.getenv("SPORTYBET_TIMEOUT_SECONDS", "15"))
 # Enables only a non-staking share-code reservation after every live/model gate.
 # SportyBet's actual Place Bet / stake submission is deliberately not implemented.
-SHARE_CODE_ENABLED = os.getenv("SPORTYBET_SHARE_CODE_ENABLED", "true").strip().lower() in {"1", "true", "yes", "on"}
+SHARE_CODE_ENABLED = os.getenv("SPORTYBET_SHARE_CODE_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"}
 MIN_INTERVAL = float(os.getenv("SPORTYBET_MIN_INTERVAL_SECONDS", "0.5"))
 SPORT_ID = "sr:sport:1"
 NON_RESULT_MARKET_IDS = ["18","23","24","26","27","28","29","30","31","32","33","34","36","45","55","56","57","58","59","68","71","74","75","76","77","90","93","95","98","166","172"]
@@ -36,9 +37,31 @@ class SportyBetClient:
         self.api = f"{base_url.rstrip('/')}/api/{region.lower()}"
         self.region = region.upper()
         self.last_request = 0.0
+        self.cooldown_until = 0.0
+
+    @staticmethod
+    def _retry_after_seconds(value):
+        if not value:
+            return None
+        try:
+            return max(0.0, float(value))
+        except (TypeError, ValueError):
+            try:
+                parsed = parsedate_to_datetime(str(value))
+                if parsed.tzinfo is None:
+                    parsed = parsed.replace(tzinfo=timezone.utc)
+                return max(0.0, (parsed - datetime.now(timezone.utc)).total_seconds())
+            except (TypeError, ValueError, OverflowError):
+                return None
 
     def _request(self, path, method="GET", payload=None, retries=2):
-        delay = MIN_INTERVAL - (time.monotonic() - self.last_request)
+        now = time.monotonic()
+        if now < self.cooldown_until:
+            remaining = int(self.cooldown_until - now + 0.999)
+            raise SportyBetError("RATE_LIMITED",
+                f"SportyBet cooldown active; refusing another request for {remaining}s.",
+                status=429, request_path=path.split("?", 1)[0])
+        delay = MIN_INTERVAL - (now - self.last_request)
         if delay > 0: time.sleep(delay)
         data = None if payload is None else json.dumps(payload).encode()
         req = urllib.request.Request(self.api + path, data=data, method=method, headers={
@@ -65,14 +88,30 @@ class SportyBetClient:
                     detail = f"SportyBet rejected {path} (bizCode={biz})"
                     if upstream_message:
                         detail += f": {upstream_message[:240]}"
+                    if str(biz) == "19411":
+                        # SportyBet's explicit rate-limit business code. Stop this
+                        # client instance from immediately re-requesting the feed.
+                        self.cooldown_until = time.monotonic() + 900
+                        raise SportyBetError("UPSTREAM_REJECTED", detail,
+                            upstream_code=biz, upstream_message=upstream_message,
+                            request_path=path.split("?", 1)[0])
                     raise SportyBetError("UPSTREAM_REJECTED", detail,
                         upstream_code=biz, upstream_message=upstream_message,
                         request_path=path.split("?", 1)[0])
                 return result
             except urllib.error.HTTPError as exc:
-                if method == "GET" and attempt + 1 < attempts and (exc.code == 429 or exc.code >= 500):
+                if exc.code == 429:
+                    retry_after = self._retry_after_seconds(exc.headers.get("Retry-After") if exc.headers else None)
+                    # Never retry a 429 in the same run. Honor Retry-After as a
+                    # cooldown for later calls made by this client instance.
+                    self.cooldown_until = time.monotonic() + (retry_after if retry_after is not None else 900)
+                    wait = int(self.cooldown_until - time.monotonic() + 0.999)
+                    raise SportyBetError("RATE_LIMITED",
+                        f"SportyBet returned HTTP 429; automatic retries stopped. Cooldown: {wait}s.",
+                        exc.code, request_path=path.split("?", 1)[0]) from exc
+                if method == "GET" and attempt + 1 < attempts and exc.code >= 500:
                     time.sleep(min(2 ** attempt, 4)); continue
-                code = "RATE_LIMITED" if exc.code == 429 else "FORBIDDEN" if exc.code == 403 else "HTTP_ERROR"
+                code = "FORBIDDEN" if exc.code == 403 else "HTTP_ERROR"
                 raise SportyBetError(code, f"SportyBet returned HTTP {exc.code}.", exc.code) from exc
             except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
                 if method == "GET" and attempt + 1 < attempts:
@@ -80,9 +119,9 @@ class SportyBetClient:
                 raise SportyBetError("NETWORK_OR_PARSE_ERROR", str(exc)) from exc
         raise SportyBetError("NETWORK_ERROR", "SportyBet request failed.")
 
-    def get_fixtures(self, timeline_hours=720, max_pages=100, market_ids=None, page_size=100):
+    def get_fixtures(self, timeline_hours=168, max_pages=100, market_ids=None, page_size=100):
         market_ids = market_ids or NON_RESULT_MARKET_IDS
-        timeline_hours = max(12, min(int(timeline_hours), 720))
+        timeline_hours = max(12, min(int(timeline_hours), 168))
         fixtures, captured = [], datetime.now(timezone.utc).isoformat()
         page_size = max(20, min(int(page_size), 100))
         max_pages = max(1, min(int(max_pages), 100))
@@ -167,20 +206,20 @@ def validate_and_book(client, selections):
         return {"status": "validation_failed_no_booking_created",
                 "errors": ["A share slip must contain 1–12 selections."],
                 "wager_placed": False, "booking_code": None}
-    live = client.get_fixtures(timeline_hours=720, max_pages=100)
+    live = client.get_fixtures(timeline_hours=168, max_pages=100)
     now = int(time.time()*1000)
     by_id = {f["event_id"]:f for f in live["fixtures"]}
     errors, resolved, seen = [], [], set()
     for i, s in enumerate(selections, 1):
-        if s.get("booking_compatible") is False or (
-            s.get("source_provider") and str(s.get("source_provider")).lower() != "sportybet"
-        ):
-            errors.append(f"Leg {i}: external odds-provider IDs cannot be used to create a SportyBet share code.")
+        if s.get("booking_compatible") is not True or str(s.get("source_provider") or "").strip().lower() != "sportybet":
+            errors.append(f"Leg {i}: external odds-provider IDs cannot be used; exact SportyBet provider provenance is required.")
             continue
-        event_id, market_id, outcome_id = (str(s.get(k) or "") for k in ("event_id","market_id","outcome_id"))
-        key = (event_id, market_id, outcome_id, s.get("specifier"))
-        if not all((event_id,market_id,outcome_id)):
-            errors.append(f"Leg {i}: event_id, market_id and outcome_id are required."); continue
+        event_id, market_id, specifier, outcome_id = (
+            str(s.get(k) or "").strip() for k in ("event_id", "market_id", "specifier", "outcome_id")
+        )
+        key = (event_id, market_id, outcome_id, specifier)
+        if not all((event_id, market_id, specifier, outcome_id)):
+            errors.append(f"Leg {i}: exact event_id, market_id, specifier and outcome_id are required."); continue
         if key in seen:
             errors.append(f"Leg {i}: duplicate selection."); continue
         seen.add(key)
@@ -197,11 +236,9 @@ def validate_and_book(client, selections):
         if fixture_status not in ("not start", "not_started", "not started", "0"):
             errors.append(f"Leg {i}: fixture is not confirmed upcoming."); continue
         markets = [m for m in fixture["markets"] if m["market_id"] == market_id and
-                   (s.get("specifier") is None or m["specifier"] == s.get("specifier"))]
+                   m.get("specifier") == specifier]
         if not markets:
             errors.append(f"Leg {i}: exact market/specifier is no longer available."); continue
-        if s.get("specifier") is None and len(markets) != 1:
-            errors.append(f"Leg {i}: exact market specifier is required because this market has multiple lines."); continue
         market = markets[0]
         if market.get("status") not in (0, "0"):
             errors.append(f"Leg {i}: exact market is not confirmed active."); continue
@@ -211,9 +248,9 @@ def validate_and_book(client, selections):
         if not outcome or not outcome["active"]:
             errors.append(f"Leg {i}: exact outcome is unavailable."); continue
         odds = outcome["odds"]
-        if odds < 2.80 or odds > 3.60:
+        if odds < 2.00 or odds > 4.00:
             errors.append(
-                f"Leg {i}: live odds {odds:.2f} are outside the 2.80–3.60 booking range."
+                f"Leg {i}: live odds {odds:.2f} are outside the 2.00–4.00 booking range."
             ); continue
         try: probability = float(s["model_probability"])
         except (KeyError,TypeError,ValueError): probability = 0

@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from predictivewinning.data_licensing import validate_license_manifest
-from predictivewinning.independent_event_model import load_event_matches, train_event_model
+from predictivewinning.independent_event_model import load_event_matches, train_event_model, write_model_artifact
 
 DEFAULT_DECAY = 0.94
 DEFAULT_SHRINKAGE = 5.0
@@ -110,15 +110,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--license-manifest", type=Path, default=Path("docs/combined-noncommercial-license-manifest.json"))
-    parser.add_argument("--decays", default="0.88,0.94,0.97")
-    parser.add_argument("--shrinkages", default="2,5,10")
+    parser.add_argument("--decays", default="0.86,0.90,0.94,0.98")
+    parser.add_argument("--shrinkages", default="1,3,7,15")
     parser.add_argument("--report", type=Path, default=Path("data/independent-event-report-tuned.json"))
-    parser.add_argument("--model", type=Path, default=Path("data/independent-event-model-tuned.json"))
+    parser.add_argument("--model", type=Path, default=Path("data/independent-event-model.json.gz.b64"))
     parser.add_argument("--experiment-report", type=Path, default=Path("data/market-model-experiment.json"))
+    parser.add_argument("--future-quarantine-report", type=Path, default=Path("data/future-dated-training-rows-quarantine.json"))
     args = parser.parse_args()
 
     licence = validate_license_manifest(args.license_manifest)
-    rows = load_event_matches(args.input)
+    rows = load_event_matches(args.input, quarantine_path=args.future_quarantine_report)
     unique_dates = sorted({row["date"].date() for row in rows})
     cutoff_index = int(len(unique_dates) * 0.60)
     if cutoff_index < 1 or cutoff_index >= len(unique_dates):
@@ -188,8 +189,9 @@ def main() -> int:
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.model.parent.mkdir(parents=True, exist_ok=True)
     args.experiment_report.parent.mkdir(parents=True, exist_ok=True)
+    args.future_quarantine_report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(final, indent=2, default=str), encoding="utf-8")
-    args.model.write_text(json.dumps(model.to_dict(), indent=2), encoding="utf-8")
+    write_model_artifact(args.model, model)
     args.experiment_report.write_text(json.dumps(experiment, indent=2), encoding="utf-8")
     print(json.dumps({
         "experiment_report": str(args.experiment_report),
