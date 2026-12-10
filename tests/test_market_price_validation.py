@@ -129,3 +129,12 @@ def test_missing_event_market_or_outcome_identifier_fails_market_integrity():
     assert report["eligible_selection_count"] == 0
     assert report["selections"][0]["market_integrity_passed"] is False
     assert any("identifier is missing" in x for x in report["selections"][0]["blockers"])
+
+
+def test_lower_odds_boundary_is_inclusive():
+    now, snapshot, scan = sample()
+    snapshot["fixtures"][0]["markets"][0]["outcomes"][0]["odds"] = 2.00
+    scan["research_only"][0]["odds"] = 2.00
+    report = validate(snapshot, scan, now)
+    assert report["eligible_selection_count"] == 1
+    assert report["selections"][0]["market_integrity_passed"] is True
