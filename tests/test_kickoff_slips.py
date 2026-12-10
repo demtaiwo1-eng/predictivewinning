@@ -52,7 +52,7 @@ def test_same_fixture_cannot_fill_both_legs():
     assert make_pair_tickets(rows) == []
 
 
-def test_selection_odds_floor_is_2_80_and_hda_is_not_used():
+def test_selection_odds_range_is_2_00_to_4_00_and_hda_is_not_used():
     data = snapshot()
     data["fixtures"][0]["markets"].append(
         {"market_type": "match_result", "selection": "Home", "odds": 5.0, "line": None}
@@ -61,7 +61,7 @@ def test_selection_odds_floor_is_2_80_and_hda_is_not_used():
         {"market_type": "total_goals", "selection": "Under", "line": 3.5, "odds": 1.8}
     )
     rows = candidate_rows(data, datetime.fromisoformat("2026-12-06T17:15:00+01:00"))
-    assert all(row["odds"] >= 2.8 for row in rows)
+    assert all(2.0 <= row["odds"] <= 4.0 for row in rows)
     assert all(row["market"].lower() != "match result" for row in rows)
 
 
