@@ -110540,8 +110540,9 @@
             1
           ]
         },
-        "played": 38,
+        "played": 39,
         "home_first5": [
+          0,
           0
         ],
         "away_first5": [
@@ -111147,7 +111148,7 @@
             0
           ]
         },
-        "played": 22,
+        "played": 23,
         "home_first5": [
           0,
           0
@@ -112378,7 +112379,7 @@
             1
           ]
         },
-        "played": 22,
+        "played": 23,
         "home_first5": [
           0,
           0
@@ -113028,7 +113029,7 @@
             0
           ]
         },
-        "played": 13,
+        "played": 14,
         "home_first5": [
           0,
           1,
@@ -113036,7 +113037,8 @@
         ],
         "away_first5": [
           0,
-          0
+          0,
+          1
         ]
       },
       "Stade Rennais": {
@@ -114384,8 +114386,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -114416,8 +114419,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
+          0,
           0
         ],
         "away_first5": [
@@ -114446,8 +114450,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -114478,7 +114483,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           0,
           0,
@@ -114510,9 +114515,10 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
-          0
+          0,
+          1
         ],
         "away_first5": [
           0,
@@ -114541,13 +114547,15 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           0,
           0,
           0
         ],
-        "away_first5": []
+        "away_first5": [
+          0
+        ]
       },
       "Leverkusen": {
         "home_for": {
@@ -114570,8 +114578,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -114602,8 +114611,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -114633,8 +114643,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -114665,9 +114676,10 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           1,
+          0,
           0
         ],
         "away_first5": [
@@ -114697,13 +114709,15 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           0,
           0,
           0
         ],
-        "away_first5": []
+        "away_first5": [
+          0
+        ]
       },
       "Jagiellonia": {
         "home_for": {
@@ -114726,8 +114740,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -114757,8 +114772,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -114789,13 +114805,14 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           0,
           0,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -114821,8 +114838,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
+          0,
           0
         ],
         "away_first5": [
@@ -114851,12 +114869,13 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           0,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -114882,13 +114901,14 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           0,
           0,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -114914,8 +114934,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
+          0,
           0
         ],
         "away_first5": [
@@ -114945,7 +114966,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           0,
           0,
@@ -114953,6 +114974,7 @@
         ],
         "away_first5": [
           1,
+          0,
           0
         ]
       },
@@ -114977,14 +114999,15 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           0,
           0
         ],
         "away_first5": [
           0,
-          0
+          0,
+          1
         ]
       },
       "Crystal Palace": {
@@ -115008,13 +115031,14 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           0,
           0,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -115040,10 +115064,11 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           0,
-          0
+          0,
+          1
         ],
         "away_first5": [
           0,
@@ -115072,13 +115097,14 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           0,
           0,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -115104,8 +115130,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
+          0,
           0
         ],
         "away_first5": [
@@ -115135,7 +115162,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           0,
           0
@@ -115167,13 +115194,14 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           0,
           0,
           0
         ],
         "away_first5": [
+          0,
           0
         ]
       },
@@ -115198,13 +115226,14 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           0,
           0,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -115230,13 +115259,14 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           0,
           0,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -115262,13 +115292,14 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           0,
           0,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -115294,8 +115325,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -115326,13 +115358,14 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           0,
           0,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -115358,13 +115391,14 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [
           0,
           0,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -132030,12 +132064,13 @@
             1
           ]
         },
-        "played": 9,
+        "played": 10,
         "home_first5": [
           1,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -132830,8 +132865,9 @@
             1
           ]
         },
-        "played": 6,
+        "played": 7,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -135570,12 +135606,13 @@
             1
           ]
         },
-        "played": 14,
+        "played": 15,
         "home_first5": [
           0,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -136166,12 +136203,13 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           1,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -136197,13 +136235,14 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           0,
           0
         ],
         "away_first5": [
           1,
+          0,
           0
         ]
       },
@@ -136228,8 +136267,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -136259,8 +136299,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -136290,10 +136331,11 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           0,
-          1
+          1,
+          0
         ],
         "away_first5": []
       },
@@ -136318,12 +136360,13 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           0,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -136349,10 +136392,11 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           0,
-          0
+          0,
+          1
         ],
         "away_first5": [
           0,
@@ -136380,12 +136424,13 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           1,
           0
         ],
         "away_first5": [
+          0,
           0
         ]
       },
@@ -136410,13 +136455,14 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           0,
           0
         ],
         "away_first5": [
           1,
+          0,
           0
         ]
       },
@@ -136441,8 +136487,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
+          0,
           0
         ],
         "away_first5": [
@@ -136471,11 +136518,12 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           0
         ],
         "away_first5": [
+          0,
           0
         ]
       },
@@ -136500,8 +136548,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -136531,11 +136580,12 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -136561,12 +136611,13 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           0
         ],
         "away_first5": [
-          1
+          1,
+          0
         ]
       },
       "Aarhus": {
@@ -136590,8 +136641,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
+          0,
           0
         ],
         "away_first5": [
@@ -136619,8 +136671,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -136650,12 +136703,13 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           0,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -136681,8 +136735,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -136712,12 +136767,13 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           0,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -136743,9 +136799,10 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
-          1
+          1,
+          0
         ],
         "away_first5": [
           0,
@@ -136773,14 +136830,15 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           0,
           0
         ],
         "away_first5": [
           1,
-          0
+          0,
+          1
         ]
       },
       "Crvena Zvezda": {
@@ -136804,12 +136862,13 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           0,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -136835,8 +136894,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -136866,12 +136926,13 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           1,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -136897,12 +136958,13 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           0,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -136928,9 +136990,10 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           1,
+          0,
           0
         ],
         "away_first5": [
@@ -136959,8 +137022,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -136990,8 +137054,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -137020,8 +137085,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -137051,12 +137117,13 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           0,
           0
         ],
         "away_first5": [
+          0,
           0,
           0
         ]
@@ -137082,8 +137149,9 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
+          0,
           0,
           0
         ],
@@ -137113,14 +137181,15 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
           0,
           0
         ],
         "away_first5": [
           1,
-          1
+          1,
+          0
         ]
       },
       "Getafe": {
@@ -137144,9 +137213,10 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 4,
+        "played": 5,
         "home_first5": [
-          1
+          1,
+          0
         ],
         "away_first5": [
           0,
@@ -156438,7 +156508,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 21,
+        "played": 22,
         "home_first5": [],
         "away_first5": []
       },
@@ -156613,7 +156683,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 21,
+        "played": 22,
         "home_first5": [],
         "away_first5": []
       },
@@ -159298,7 +159368,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 17,
+        "played": 18,
         "home_first5": [],
         "away_first5": []
       },
@@ -159373,7 +159443,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 17,
+        "played": 18,
         "home_first5": [],
         "away_first5": []
       },
@@ -176575,7 +176645,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 14,
+        "played": 15,
         "home_first5": [],
         "away_first5": []
       },
@@ -176625,7 +176695,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 14,
+        "played": 15,
         "home_first5": [],
         "away_first5": []
       },
@@ -176700,7 +176770,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 14,
+        "played": 15,
         "home_first5": [],
         "away_first5": []
       },
@@ -176750,7 +176820,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 13,
+        "played": 14,
         "home_first5": [],
         "away_first5": []
       },
@@ -176800,7 +176870,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 14,
+        "played": 15,
         "home_first5": [],
         "away_first5": []
       },
@@ -176850,7 +176920,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 14,
+        "played": 15,
         "home_first5": [],
         "away_first5": []
       },
@@ -176950,7 +177020,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 14,
+        "played": 15,
         "home_first5": [],
         "away_first5": []
       },
@@ -177000,7 +177070,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 14,
+        "played": 15,
         "home_first5": [],
         "away_first5": []
       }
@@ -184344,7 +184414,7 @@
             1
           ]
         },
-        "played": 18,
+        "played": 19,
         "home_first5": [],
         "away_first5": []
       },
@@ -184876,7 +184946,7 @@
             2
           ]
         },
-        "played": 17,
+        "played": 18,
         "home_first5": [],
         "away_first5": []
       },
@@ -192513,7 +192583,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 9,
+        "played": 10,
         "home_first5": [],
         "away_first5": []
       },
@@ -192588,7 +192658,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 9,
+        "played": 10,
         "home_first5": [],
         "away_first5": []
       },
@@ -192688,7 +192758,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 9,
+        "played": 10,
         "home_first5": [],
         "away_first5": []
       },
@@ -192713,7 +192783,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 9,
+        "played": 10,
         "home_first5": [],
         "away_first5": []
       },
@@ -192738,7 +192808,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 9,
+        "played": 10,
         "home_first5": [],
         "away_first5": []
       },
@@ -192813,7 +192883,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 9,
+        "played": 10,
         "home_first5": [],
         "away_first5": []
       },
@@ -192838,7 +192908,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 9,
+        "played": 10,
         "home_first5": [],
         "away_first5": []
       },
@@ -192863,7 +192933,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 9,
+        "played": 10,
         "home_first5": [],
         "away_first5": []
       },
@@ -200075,7 +200145,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 13,
+        "played": 14,
         "home_first5": [],
         "away_first5": []
       },
@@ -200100,7 +200170,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 11,
+        "played": 12,
         "home_first5": [],
         "away_first5": []
       },
@@ -212244,7 +212314,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 14,
+        "played": 13,
         "home_first5": [],
         "away_first5": []
       },
@@ -212444,7 +212514,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 14,
+        "played": 13,
         "home_first5": [],
         "away_first5": []
       },
@@ -216827,7 +216897,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 11,
+        "played": 12,
         "home_first5": [],
         "away_first5": []
       },
@@ -216877,7 +216947,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 10,
+        "played": 11,
         "home_first5": [],
         "away_first5": []
       },
@@ -216903,458 +216973,6 @@
           "first_half_goals": []
         },
         "played": 11,
-        "home_first5": [],
-        "away_first5": []
-      }
-    },
-    "IDN_1_liga-1": {
-      "Dewa United": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 12,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "FC Bhayangkara": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 12,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Garudayaksa": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 12,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Persik Kediri": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 12,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Bali United": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 12,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Isenmulang Kalteng": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 12,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Persija Jakarta": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 12,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Persib Bandung": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 11,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Persijap Jepara": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 11,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Borneo": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 11,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "PSS Sleman": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 12,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Madura United": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 12,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Persebaya": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 12,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "PSIM Yogyakarta": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 12,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Persita": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 11,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Java United": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 12,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "PSM Makassar": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 12,
-        "home_first5": [],
-        "away_first5": []
-      },
-      "Arema FC": {
-        "home_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "home_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_for": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "away_against": {
-          "corners": [],
-          "cards": [],
-          "first_half_goals": []
-        },
-        "played": 12,
         "home_first5": [],
         "away_first5": []
       }
@@ -217757,6 +217375,458 @@
           "first_half_goals": []
         },
         "played": 13,
+        "home_first5": [],
+        "away_first5": []
+      }
+    },
+    "IDN_1_liga-1": {
+      "Bali United": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 12,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Isenmulang Kalteng": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 12,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Persija Jakarta": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 12,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Persib Bandung": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 11,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Persijap Jepara": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 12,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Borneo": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 11,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "PSS Sleman": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 12,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Madura United": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 12,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Persebaya": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 12,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "PSIM Yogyakarta": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 12,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Persita": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 12,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Java United": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 12,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "PSM Makassar": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 12,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Arema FC": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 12,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Dewa United": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 11,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Persik Kediri": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 11,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "FC Bhayangkara": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 11,
+        "home_first5": [],
+        "away_first5": []
+      },
+      "Garudayaksa": {
+        "home_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "home_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_for": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "away_against": {
+          "corners": [],
+          "cards": [],
+          "first_half_goals": []
+        },
+        "played": 11,
         "home_first5": [],
         "away_first5": []
       }
@@ -227720,7 +227790,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 8,
+        "played": 9,
         "home_first5": [],
         "away_first5": []
       },
@@ -227745,7 +227815,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 7,
+        "played": 8,
         "home_first5": [],
         "away_first5": []
       },
@@ -228047,7 +228117,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [],
         "away_first5": []
       },
@@ -228122,7 +228192,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 6,
+        "played": 7,
         "home_first5": [],
         "away_first5": []
       },
@@ -228147,7 +228217,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 6,
+        "played": 7,
         "home_first5": [],
         "away_first5": []
       },
@@ -228247,7 +228317,7 @@
           "cards": [],
           "first_half_goals": []
         },
-        "played": 5,
+        "played": 6,
         "home_first5": [],
         "away_first5": []
       }
@@ -229511,12 +229581,12 @@
     },
     "UEFA_1_europa-league": {
       "first_half_goals_over_0_5": {
-        "slope": -0.03652698601526185,
-        "intercept": 1.3144431225765465
+        "slope": -0.06301408348036981,
+        "intercept": 1.3081877651200995
       },
       "first_half_goals_over_1_5": {
-        "slope": -0.017200033315405417,
-        "intercept": -0.38188876561986373
+        "slope": 0.0207474238876979,
+        "intercept": -0.38535794337452484
       }
     },
     "POR_1_primeira-liga": {
@@ -229531,12 +229601,12 @@
     },
     "UEFA_1_conference-league": {
       "first_half_goals_over_0_5": {
-        "slope": 0.21673920980313752,
-        "intercept": 0.533641859009953
+        "slope": 0.16632892248049577,
+        "intercept": 0.5985427130236519
       },
       "first_half_goals_over_1_5": {
-        "slope": 0.1864235903883042,
-        "intercept": -0.6452830147632218
+        "slope": 0.1965592939684919,
+        "intercept": -0.6166689374958282
       }
     },
     "NED_1_eredivisie": {
@@ -229590,48 +229660,7 @@
       }
     },
     "GER_3_3-liga": {},
-    "ENG_3_league-one": {
-      "corners_over_7_5": {
-        "slope": 1.9553395078537161,
-        "intercept": -0.1402000349760372
-      },
-      "corners_over_8_5": {
-        "slope": 1.9876610533700307,
-        "intercept": 0.9599091800208311
-      },
-      "corners_over_9_5": {
-        "slope": 1.1075563862964988,
-        "intercept": 1.2318211476443888
-      },
-      "corners_over_10_5": {
-        "slope": 0.3785031481235007,
-        "intercept": 0.42352556758029763
-      },
-      "cards_over_2_5": {
-        "slope": 0.5447229348778293,
-        "intercept": 0.31404876902052126
-      },
-      "cards_over_3_5": {
-        "slope": 0.89140754164816,
-        "intercept": 0.17517978651255536
-      },
-      "cards_over_4_5": {
-        "slope": 0.30472861206818574,
-        "intercept": -0.4085635777261853
-      },
-      "cards_over_5_5": {
-        "slope": 0.8898369478663278,
-        "intercept": 0.11005417957337761
-      },
-      "first_half_goals_over_0_5": {
-        "slope": 0.03910860330171445,
-        "intercept": 1.4282241244384153
-      },
-      "first_half_goals_over_1_5": {
-        "slope": 0.2676192984163158,
-        "intercept": -1.0617037632678088
-      }
-    },
+    "ENG_3_league-one": {},
     "ESP_1_la-liga": {},
     "ITA_1_serie-a": {}
   },
@@ -229640,8 +229669,8 @@
       "first5_goal": false,
       "latest_data_date": "2018-05-13",
       "latest_first5_label_date": "2018-05-13",
-      "first5_data_age_days": 3133,
-      "data_age_days": 3133,
+      "first5_data_age_days": 3134,
+      "data_age_days": 3134,
       "test_matches": 66,
       "reasons": [
         "Brier score does not beat training-rate baseline",
@@ -229873,8 +229902,8 @@
       "first5_goal": false,
       "latest_data_date": "2018-05-19",
       "latest_first5_label_date": "2018-05-19",
-      "first5_data_age_days": 3127,
-      "data_age_days": 3127,
+      "first5_data_age_days": 3128,
+      "data_age_days": 3128,
       "test_matches": 83,
       "reasons": [
         "historical data is older than 365 days"
@@ -230104,8 +230133,8 @@
       "first5_goal": false,
       "latest_data_date": "2018-05-12",
       "latest_first5_label_date": "2018-05-12",
-      "first5_data_age_days": 3134,
-      "data_age_days": 3134,
+      "first5_data_age_days": 3135,
+      "data_age_days": 3135,
       "test_matches": 71,
       "reasons": [
         "Brier score does not beat training-rate baseline",
@@ -230337,8 +230366,8 @@
       "first5_goal": false,
       "latest_data_date": "2018-05-20",
       "latest_first5_label_date": "2018-05-20",
-      "first5_data_age_days": 3126,
-      "data_age_days": 3126,
+      "first5_data_age_days": 3127,
+      "data_age_days": 3127,
       "test_matches": 87,
       "reasons": [
         "historical data is older than 365 days"
@@ -230568,8 +230597,8 @@
       "first5_goal": false,
       "latest_data_date": "2018-05-20",
       "latest_first5_label_date": "2018-05-20",
-      "first5_data_age_days": 3126,
-      "data_age_days": 3126,
+      "first5_data_age_days": 3127,
+      "data_age_days": 3127,
       "test_matches": 81,
       "reasons": [
         "calibration worsens out-of-sample log loss versus raw model",
@@ -230801,7 +230830,7 @@
       "latest_data_date": "2026-12-09",
       "latest_first5_label_date": null,
       "first5_data_age_days": null,
-      "data_age_days": 1,
+      "data_age_days": 2,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -230996,7 +231025,7 @@
         "log_loss": 0.5334706253158561,
         "baseline_log_loss": 0.5363999215668249,
         "ece": 0.018561020085844038,
-        "data_age_days": 334,
+        "data_age_days": 335,
         "latest_label_date": "2026-01-10",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": []
@@ -231011,7 +231040,7 @@
         "log_loss": 0.655210990887812,
         "baseline_log_loss": 0.6584685870843097,
         "ece": 0.028092701972425915,
-        "data_age_days": 334,
+        "data_age_days": 335,
         "latest_label_date": "2026-01-10",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": []
@@ -231022,7 +231051,7 @@
       "latest_data_date": "2026-12-06",
       "latest_first5_label_date": null,
       "first5_data_age_days": null,
-      "data_age_days": 4,
+      "data_age_days": 5,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -231217,7 +231246,7 @@
         "log_loss": 0.5493399664835577,
         "baseline_log_loss": 0.5522102519882175,
         "ece": 0.0020846766027671267,
-        "data_age_days": 307,
+        "data_age_days": 308,
         "latest_label_date": "2026-02-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": []
@@ -231232,7 +231261,7 @@
         "log_loss": 0.6568802473462736,
         "baseline_log_loss": 0.6534763133564135,
         "ece": 0.0429675322164485,
-        "data_age_days": 307,
+        "data_age_days": 308,
         "latest_label_date": "2026-02-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -231245,8 +231274,8 @@
       "first5_goal": false,
       "latest_data_date": "2026-12-09",
       "latest_first5_label_date": "2026-12-09",
-      "first5_data_age_days": 1,
-      "data_age_days": 1,
+      "first5_data_age_days": 2,
+      "data_age_days": 2,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -231440,7 +231469,7 @@
         "log_loss": 0.5141398073319351,
         "baseline_log_loss": 0.5131044282307266,
         "ece": 0.030539602960843702,
-        "data_age_days": 324,
+        "data_age_days": 325,
         "latest_label_date": "2026-01-20",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -231458,7 +231487,7 @@
         "log_loss": 0.6889665147885123,
         "baseline_log_loss": 0.6870247961179073,
         "ece": 0.01901523853400035,
-        "data_age_days": 324,
+        "data_age_days": 325,
         "latest_label_date": "2026-01-20",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -231472,7 +231501,7 @@
       "latest_data_date": "2026-12-09",
       "latest_first5_label_date": null,
       "first5_data_age_days": null,
-      "data_age_days": 1,
+      "data_age_days": 2,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -231491,7 +231520,7 @@
         "log_loss": 0.5636866775924025,
         "baseline_log_loss": null,
         "ece": 0.0761474059812832,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -231511,7 +231540,7 @@
         "log_loss": 0.6668809219712748,
         "baseline_log_loss": null,
         "ece": 0.07468715936206513,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -231531,7 +231560,7 @@
         "log_loss": 0.7221004560887729,
         "baseline_log_loss": null,
         "ece": 0.11652067332207652,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -231551,7 +231580,7 @@
         "log_loss": 0.6987595217034978,
         "baseline_log_loss": null,
         "ece": 0.09173806002705852,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -231571,7 +231600,7 @@
         "log_loss": 0.5556925405212249,
         "baseline_log_loss": null,
         "ece": 0.06433154234968252,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -231591,7 +231620,7 @@
         "log_loss": 0.6936809694978611,
         "baseline_log_loss": null,
         "ece": 0.10524653293579343,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -231611,7 +231640,7 @@
         "log_loss": 0.705435076674062,
         "baseline_log_loss": null,
         "ece": 0.07806577024267243,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -231631,7 +231660,7 @@
         "log_loss": 0.6159746103932016,
         "baseline_log_loss": null,
         "ece": 0.06426466526431339,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -231651,7 +231680,7 @@
         "log_loss": 0.5618727096512814,
         "baseline_log_loss": 0.5616433200351891,
         "ece": 0.020805270160903166,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -231669,7 +231698,7 @@
         "log_loss": 0.6398635194130265,
         "baseline_log_loss": 0.6452887183038222,
         "ece": 0.009037921020898905,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": []
@@ -231677,10 +231706,10 @@
     },
     "UEFA_1_europa-league": {
       "first5_goal": false,
-      "latest_data_date": "2026-11-26",
-      "latest_first5_label_date": "2026-11-26",
-      "first5_data_age_days": 14,
-      "data_age_days": 14,
+      "latest_data_date": "2026-12-10",
+      "latest_first5_label_date": "2026-12-10",
+      "first5_data_age_days": 1,
+      "data_age_days": 1,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -231700,7 +231729,7 @@
         "ece": null,
         "data_age_days": null,
         "latest_label_date": null,
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
@@ -231722,7 +231751,7 @@
         "ece": null,
         "data_age_days": null,
         "latest_label_date": null,
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
@@ -231744,7 +231773,7 @@
         "ece": null,
         "data_age_days": null,
         "latest_label_date": null,
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
@@ -231766,7 +231795,7 @@
         "ece": null,
         "data_age_days": null,
         "latest_label_date": null,
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
@@ -231788,7 +231817,7 @@
         "ece": null,
         "data_age_days": null,
         "latest_label_date": null,
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
@@ -231810,7 +231839,7 @@
         "ece": null,
         "data_age_days": null,
         "latest_label_date": null,
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
@@ -231832,7 +231861,7 @@
         "ece": null,
         "data_age_days": null,
         "latest_label_date": null,
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
@@ -231854,7 +231883,7 @@
         "ece": null,
         "data_age_days": null,
         "latest_label_date": null,
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
@@ -231867,16 +231896,16 @@
       "first_half_goals_over_0_5": {
         "passed": false,
         "market_key": "first_half_goals_over_0_5",
-        "test_matches": 106,
+        "test_matches": 104,
         "calibration_matches": 179,
-        "brier": 0.18060143244466437,
-        "baseline_brier": 0.18089558826813262,
-        "log_loss": 0.5473330336235956,
-        "baseline_log_loss": 0.548024081711157,
-        "ece": 0.018237106011902093,
-        "data_age_days": 688,
+        "brier": 0.17768041780003813,
+        "baseline_brier": 0.17841019280784343,
+        "log_loss": 0.5406692063193733,
+        "baseline_log_loss": 0.5425888097631848,
+        "ece": 0.007716897557509039,
+        "data_age_days": 689,
         "latest_label_date": "2025-01-21",
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "historical data is older than 365 days"
         ]
@@ -231884,16 +231913,16 @@
       "first_half_goals_over_1_5": {
         "passed": false,
         "market_key": "first_half_goals_over_1_5",
-        "test_matches": 106,
+        "test_matches": 104,
         "calibration_matches": 179,
-        "brier": 0.23403903030123155,
-        "baseline_brier": 0.23282942803173823,
-        "log_loss": 0.6609500616517521,
-        "baseline_log_loss": 0.6584226376961676,
-        "ece": 0.04010724382746289,
-        "data_age_days": 688,
+        "brier": 0.2352726089470922,
+        "baseline_brier": 0.23447357941936525,
+        "log_loss": 0.6634425820459402,
+        "baseline_log_loss": 0.6617721112878615,
+        "ece": 0.03135696367261188,
+        "data_age_days": 689,
         "latest_label_date": "2025-01-21",
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "Brier score does not beat training-rate baseline",
           "log loss does not beat training-rate baseline",
@@ -231906,7 +231935,7 @@
       "latest_data_date": "2026-12-07",
       "latest_first5_label_date": null,
       "first5_data_age_days": null,
-      "data_age_days": 3,
+      "data_age_days": 4,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -231925,7 +231954,7 @@
         "log_loss": 0.6941640975464227,
         "baseline_log_loss": null,
         "ece": 0.09806262824358122,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -231946,7 +231975,7 @@
         "log_loss": 0.7393102239729946,
         "baseline_log_loss": null,
         "ece": 0.197093701203704,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -231967,7 +231996,7 @@
         "log_loss": 0.6912006083486303,
         "baseline_log_loss": null,
         "ece": 0.21308115811447084,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -231988,7 +232017,7 @@
         "log_loss": 0.6203203862583135,
         "baseline_log_loss": null,
         "ece": 0.23002202498056148,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -232009,7 +232038,7 @@
         "log_loss": 0.3634658415092526,
         "baseline_log_loss": null,
         "ece": 0.14375121408553035,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -232030,7 +232059,7 @@
         "log_loss": 0.534922829080916,
         "baseline_log_loss": null,
         "ece": 0.2061323899236266,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -232051,7 +232080,7 @@
         "log_loss": 0.7121360057759806,
         "baseline_log_loss": null,
         "ece": 0.21722692269345323,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -232072,7 +232101,7 @@
         "log_loss": 0.8972834646481361,
         "baseline_log_loss": null,
         "ece": 0.30427614764074506,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -232093,7 +232122,7 @@
         "log_loss": 0.596110870100759,
         "baseline_log_loss": 0.5919765383600955,
         "ece": 0.03316092558665836,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -232111,7 +232140,7 @@
         "log_loss": 0.6469942725872962,
         "baseline_log_loss": 0.6487476943463727,
         "ece": 0.03344443948401228,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": []
@@ -232119,10 +232148,10 @@
     },
     "UEFA_1_conference-league": {
       "first5_goal": false,
-      "latest_data_date": "2026-11-26",
-      "latest_first5_label_date": "2026-11-26",
-      "first5_data_age_days": 14,
-      "data_age_days": 14,
+      "latest_data_date": "2026-12-10",
+      "latest_first5_label_date": "2026-12-10",
+      "first5_data_age_days": 1,
+      "data_age_days": 1,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -232142,7 +232171,7 @@
         "ece": null,
         "data_age_days": null,
         "latest_label_date": null,
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
@@ -232164,7 +232193,7 @@
         "ece": null,
         "data_age_days": null,
         "latest_label_date": null,
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
@@ -232186,7 +232215,7 @@
         "ece": null,
         "data_age_days": null,
         "latest_label_date": null,
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
@@ -232208,7 +232237,7 @@
         "ece": null,
         "data_age_days": null,
         "latest_label_date": null,
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
@@ -232230,7 +232259,7 @@
         "ece": null,
         "data_age_days": null,
         "latest_label_date": null,
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
@@ -232252,7 +232281,7 @@
         "ece": null,
         "data_age_days": null,
         "latest_label_date": null,
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
@@ -232274,7 +232303,7 @@
         "ece": null,
         "data_age_days": null,
         "latest_label_date": null,
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
@@ -232296,7 +232325,7 @@
         "ece": null,
         "data_age_days": null,
         "latest_label_date": null,
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
@@ -232309,19 +232338,17 @@
       "first_half_goals_over_0_5": {
         "passed": false,
         "market_key": "first_half_goals_over_0_5",
-        "test_matches": 115,
-        "calibration_matches": 132,
-        "brier": 0.19605699125891063,
-        "baseline_brier": 0.19660445183726633,
-        "log_loss": 0.5816117911444124,
-        "baseline_log_loss": 0.5850443646400795,
-        "ece": 0.06102772163527116,
-        "data_age_days": 665,
+        "test_matches": 113,
+        "calibration_matches": 133,
+        "brier": 0.19733417767799302,
+        "baseline_brier": 0.19947024449274076,
+        "log_loss": 0.5842423966823617,
+        "baseline_log_loss": 0.5917446234761166,
+        "ece": 0.05289491392275039,
+        "data_age_days": 666,
         "latest_label_date": "2025-02-13",
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
-          "calibration worsens out-of-sample Brier score versus raw model",
-          "calibration worsens out-of-sample log loss versus raw model",
           "ECE exceeds 0.05",
           "historical data is older than 365 days"
         ]
@@ -232329,16 +232356,16 @@
       "first_half_goals_over_1_5": {
         "passed": false,
         "market_key": "first_half_goals_over_1_5",
-        "test_matches": 115,
-        "calibration_matches": 132,
-        "brier": 0.2111537094204443,
-        "baseline_brier": 0.21998711769936755,
-        "log_loss": 0.6132755114230067,
-        "baseline_log_loss": 0.6323859570616092,
-        "ece": 0.061541720442201256,
-        "data_age_days": 665,
+        "test_matches": 113,
+        "calibration_matches": 133,
+        "brier": 0.2100519458041352,
+        "baseline_brier": 0.2190123276205334,
+        "log_loss": 0.6110118010115667,
+        "baseline_log_loss": 0.6303913865597764,
+        "ece": 0.06331483838512135,
+        "data_age_days": 666,
         "latest_label_date": "2025-02-13",
-        "latest_competition_fixture_date": "2026-11-26",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "ECE exceeds 0.05",
           "historical data is older than 365 days"
@@ -232350,7 +232377,7 @@
       "latest_data_date": "2026-12-06",
       "latest_first5_label_date": null,
       "first5_data_age_days": null,
-      "data_age_days": 4,
+      "data_age_days": 5,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -232369,7 +232396,7 @@
         "log_loss": 0.5798865078573646,
         "baseline_log_loss": null,
         "ece": 0.10635566333515094,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232390,7 +232417,7 @@
         "log_loss": 0.726441108016977,
         "baseline_log_loss": null,
         "ece": 0.17040740723979708,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232411,7 +232438,7 @@
         "log_loss": 0.7284014499450332,
         "baseline_log_loss": null,
         "ece": 0.2086313221474772,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232432,7 +232459,7 @@
         "log_loss": 0.7378109675670578,
         "baseline_log_loss": null,
         "ece": 0.1573943905230322,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232453,7 +232480,7 @@
         "log_loss": 0.5744666295795857,
         "baseline_log_loss": null,
         "ece": 0.1162806823202954,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232474,7 +232501,7 @@
         "log_loss": 0.6976466733060214,
         "baseline_log_loss": null,
         "ece": 0.14944330388104485,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232495,7 +232522,7 @@
         "log_loss": 0.7452614178242439,
         "baseline_log_loss": null,
         "ece": 0.18942700746582128,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232516,7 +232543,7 @@
         "log_loss": 0.6212620470420788,
         "baseline_log_loss": null,
         "ece": 0.12121034762733522,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232537,7 +232564,7 @@
         "log_loss": 0.47579486617001165,
         "baseline_log_loss": 0.4753628442791642,
         "ece": 0.03153614453687356,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -232555,7 +232582,7 @@
         "log_loss": 0.6900837165331292,
         "baseline_log_loss": 0.691933901707903,
         "ece": 0.04567305231373409,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": []
@@ -232566,7 +232593,7 @@
       "latest_data_date": "2026-12-07",
       "latest_first5_label_date": null,
       "first5_data_age_days": null,
-      "data_age_days": 3,
+      "data_age_days": 4,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -232585,7 +232612,7 @@
         "log_loss": 0.09986415740974015,
         "baseline_log_loss": null,
         "ece": 0.09503965815645521,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -232606,7 +232633,7 @@
         "log_loss": 0.178274680008534,
         "baseline_log_loss": null,
         "ece": 0.16328743629286968,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -232627,7 +232654,7 @@
         "log_loss": 0.29215603942891244,
         "baseline_log_loss": null,
         "ece": 0.25334798027172534,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -232648,7 +232675,7 @@
         "log_loss": 0.44676910358475247,
         "baseline_log_loss": null,
         "ece": 0.36030840628002125,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -232669,7 +232696,7 @@
         "log_loss": 0.22014742935495812,
         "baseline_log_loss": null,
         "ece": 0.19759950814513605,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -232690,7 +232717,7 @@
         "log_loss": 0.47401928591627196,
         "baseline_log_loss": null,
         "ece": 0.377504752939296,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -232711,7 +232738,7 @@
         "log_loss": 0.845867587919233,
         "baseline_log_loss": null,
         "ece": 0.5708151589448038,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -232732,7 +232759,7 @@
         "log_loss": 1.335550649942478,
         "baseline_log_loss": null,
         "ece": 0.7369866926886706,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -232753,7 +232780,7 @@
         "log_loss": 0.46577876952964464,
         "baseline_log_loss": 0.48809620229288825,
         "ece": 0.03759570669802407,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": []
@@ -232768,7 +232795,7 @@
         "log_loss": 0.6938272157179212,
         "baseline_log_loss": 0.6856902629748519,
         "ece": 0.05308424772908559,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -232783,7 +232810,7 @@
       "latest_data_date": "2026-12-09",
       "latest_first5_label_date": null,
       "first5_data_age_days": null,
-      "data_age_days": 1,
+      "data_age_days": 2,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -232802,7 +232829,7 @@
         "log_loss": 0.5600835942273154,
         "baseline_log_loss": null,
         "ece": 0.07538212773143364,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -232822,7 +232849,7 @@
         "log_loss": 0.6587108875998678,
         "baseline_log_loss": null,
         "ece": 0.07891812959314817,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -232842,7 +232869,7 @@
         "log_loss": 0.691704383620531,
         "baseline_log_loss": null,
         "ece": 0.0831312607643051,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -232862,7 +232889,7 @@
         "log_loss": 0.7279728802849654,
         "baseline_log_loss": null,
         "ece": 0.1103001312004194,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -232882,7 +232909,7 @@
         "log_loss": 0.5640251812705369,
         "baseline_log_loss": null,
         "ece": 0.04497060792433029,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -232901,7 +232928,7 @@
         "log_loss": 0.7067329735433505,
         "baseline_log_loss": null,
         "ece": 0.10016032623194628,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -232921,7 +232948,7 @@
         "log_loss": 0.6849172996190478,
         "baseline_log_loss": null,
         "ece": 0.0690427300393797,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -232941,7 +232968,7 @@
         "log_loss": 0.5665587238554722,
         "baseline_log_loss": null,
         "ece": 0.032886531108607744,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -232960,7 +232987,7 @@
         "log_loss": 0.541692315809979,
         "baseline_log_loss": 0.5459253981154906,
         "ece": 0.03153897633913027,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": []
@@ -232975,7 +233002,7 @@
         "log_loss": 0.6568947473116409,
         "baseline_log_loss": 0.6555478323640946,
         "ece": 0.029086342202707546,
-        "data_age_days": 1,
+        "data_age_days": 2,
         "latest_label_date": "2026-12-09",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -232989,7 +233016,7 @@
       "latest_data_date": "2026-12-09",
       "latest_first5_label_date": null,
       "first5_data_age_days": null,
-      "data_age_days": 1,
+      "data_age_days": 2,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -233184,7 +233211,7 @@
         "log_loss": 0.5352132868096605,
         "baseline_log_loss": 0.5309244109968864,
         "ece": 0.08140457392386412,
-        "data_age_days": 402,
+        "data_age_days": 403,
         "latest_label_date": "2025-11-03",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -233205,7 +233232,7 @@
         "log_loss": 0.6848653356273743,
         "baseline_log_loss": 0.6857570070689384,
         "ece": 0.16379636514718074,
-        "data_age_days": 402,
+        "data_age_days": 403,
         "latest_label_date": "2025-11-03",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -233219,8 +233246,8 @@
       "first5_goal": false,
       "latest_data_date": "2026-12-06",
       "latest_first5_label_date": "2026-12-06",
-      "first5_data_age_days": 4,
-      "data_age_days": 4,
+      "first5_data_age_days": 5,
+      "data_age_days": 5,
       "test_matches": 21,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -233238,7 +233265,7 @@
         "log_loss": 0.638428761654361,
         "baseline_log_loss": null,
         "ece": 0.17699670489400232,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -233259,7 +233286,7 @@
         "log_loss": 0.7018221006679635,
         "baseline_log_loss": null,
         "ece": 0.2000142635657182,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -233280,7 +233307,7 @@
         "log_loss": 0.7715327850504046,
         "baseline_log_loss": null,
         "ece": 0.1700437897068366,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -233301,7 +233328,7 @@
         "log_loss": 0.7102455223130261,
         "baseline_log_loss": null,
         "ece": 0.09508803313423878,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -233322,7 +233349,7 @@
         "log_loss": 0.46978961339731545,
         "baseline_log_loss": null,
         "ece": 0.06875660505559601,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -233343,7 +233370,7 @@
         "log_loss": 0.6269617434469251,
         "baseline_log_loss": null,
         "ece": 0.14628943182313697,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -233364,7 +233391,7 @@
         "log_loss": 0.643536749809076,
         "baseline_log_loss": null,
         "ece": 0.21826202823356622,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -233385,7 +233412,7 @@
         "log_loss": 0.5481989634608552,
         "baseline_log_loss": null,
         "ece": 0.1013951415761204,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -233406,7 +233433,7 @@
         "log_loss": 0.6789071414259005,
         "baseline_log_loss": 0.6186151820582731,
         "ece": 0.13649114024913392,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -233427,7 +233454,7 @@
         "log_loss": 0.6654138899633529,
         "baseline_log_loss": 0.6418871845756751,
         "ece": 0.0926973955112994,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -233443,8 +233470,8 @@
       "first5_goal": false,
       "latest_data_date": "2026-12-06",
       "latest_first5_label_date": "2026-12-06",
-      "first5_data_age_days": 4,
-      "data_age_days": 4,
+      "first5_data_age_days": 5,
+      "data_age_days": 5,
       "test_matches": 25,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -233638,7 +233665,7 @@
         "log_loss": 0.697544005888207,
         "baseline_log_loss": 0.6184775253771139,
         "ece": 0.13279229763903042,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -233659,7 +233686,7 @@
         "log_loss": 0.7478574172848057,
         "baseline_log_loss": 0.6654372721614945,
         "ece": 0.23116529462519925,
-        "data_age_days": 4,
+        "data_age_days": 5,
         "latest_label_date": "2026-12-06",
         "latest_competition_fixture_date": "2026-12-06",
         "reasons": [
@@ -233673,10 +233700,10 @@
     },
     "ENG_3_league-one": {
       "first5_goal": false,
-      "latest_data_date": "2026-12-05",
+      "latest_data_date": "2026-12-10",
       "latest_first5_label_date": null,
       "first5_data_age_days": null,
-      "data_age_days": 5,
+      "data_age_days": 1,
       "test_matches": 0,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -233688,209 +233715,203 @@
       "corners_over_7_5": {
         "passed": false,
         "market_key": "corners_over_7_5",
-        "test_matches": 41,
-        "calibration_matches": 37,
-        "brier": 0.2782553248533628,
-        "baseline_brier": 0.2416102845835715,
-        "log_loss": 1.0701830916083064,
-        "baseline_log_loss": 0.7016279022846543,
-        "ece": 0.2805200126579058,
-        "data_age_days": 5,
+        "test_matches": 40,
+        "calibration_matches": 26,
+        "brier": 0.2167651668637188,
+        "baseline_brier": 0.2340474690191136,
+        "log_loss": 0.6388875646579667,
+        "baseline_log_loss": 0.6890547659650419,
+        "ece": 0.1497582836570238,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-05",
-        "latest_competition_fixture_date": "2026-12-05",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
-          "calibration worsens out-of-sample Brier score versus raw model",
-          "calibration worsens out-of-sample log loss versus raw model",
-          "Brier score does not beat training-rate baseline",
-          "log loss does not beat training-rate baseline",
-          "ECE exceeds 0.05"
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
         ]
       },
       "corners_over_8_5": {
         "passed": false,
         "market_key": "corners_over_8_5",
-        "test_matches": 41,
-        "calibration_matches": 37,
-        "brier": 0.34789298742252595,
-        "baseline_brier": 0.2565246514143145,
-        "log_loss": 1.344167771972133,
-        "baseline_log_loss": 0.7134979069137776,
-        "ece": 0.3534121845059579,
-        "data_age_days": 5,
+        "test_matches": 40,
+        "calibration_matches": 26,
+        "brier": 0.24145730090009548,
+        "baseline_brier": 0.25485717286284404,
+        "log_loss": 0.684960727144818,
+        "baseline_log_loss": 0.7129532877872654,
+        "ece": 0.14492221505977235,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-05",
-        "latest_competition_fixture_date": "2026-12-05",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
-          "calibration worsens out-of-sample Brier score versus raw model",
-          "calibration worsens out-of-sample log loss versus raw model",
-          "Brier score does not beat training-rate baseline",
-          "log loss does not beat training-rate baseline",
-          "ECE exceeds 0.05"
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
         ]
       },
       "corners_over_9_5": {
         "passed": false,
         "market_key": "corners_over_9_5",
-        "test_matches": 41,
-        "calibration_matches": 37,
-        "brier": 0.35319732988715496,
-        "baseline_brier": 0.25421559771153257,
-        "log_loss": 1.0374793842172616,
-        "baseline_log_loss": 0.7019330058567715,
-        "ece": 0.34980178234657433,
-        "data_age_days": 5,
+        "test_matches": 40,
+        "calibration_matches": 26,
+        "brier": 0.24516461209011703,
+        "baseline_brier": 0.2565112371350558,
+        "log_loss": 0.6825752113224488,
+        "baseline_log_loss": 0.7071845476547457,
+        "ece": 0.16643572881649546,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-05",
-        "latest_competition_fixture_date": "2026-12-05",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
-          "calibration worsens out-of-sample Brier score versus raw model",
-          "calibration worsens out-of-sample log loss versus raw model",
-          "Brier score does not beat training-rate baseline",
-          "log loss does not beat training-rate baseline",
-          "ECE exceeds 0.05"
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
         ]
       },
       "corners_over_10_5": {
         "passed": false,
         "market_key": "corners_over_10_5",
-        "test_matches": 41,
-        "calibration_matches": 37,
-        "brier": 0.3023087417920693,
-        "baseline_brier": 0.24301753221613842,
-        "log_loss": 0.8012564180187655,
-        "baseline_log_loss": 0.6791721043704317,
-        "ece": 0.28166154077513866,
-        "data_age_days": 5,
+        "test_matches": 40,
+        "calibration_matches": 26,
+        "brier": 0.2643288621423048,
+        "baseline_brier": 0.254557865994539,
+        "log_loss": 0.721907652361105,
+        "baseline_log_loss": 0.7022655255886168,
+        "ece": 0.25210066734305675,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-05",
-        "latest_competition_fixture_date": "2026-12-05",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
-          "calibration worsens out-of-sample Brier score versus raw model",
-          "calibration worsens out-of-sample log loss versus raw model",
           "Brier score does not beat training-rate baseline",
           "log loss does not beat training-rate baseline",
-          "ECE exceeds 0.05"
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
         ]
       },
       "cards_over_2_5": {
         "passed": false,
         "market_key": "cards_over_2_5",
-        "test_matches": 41,
-        "calibration_matches": 37,
-        "brier": 0.22483976030222688,
-        "baseline_brier": 0.23555113102151415,
-        "log_loss": 0.6414870429717683,
-        "baseline_log_loss": 0.6691071627343619,
-        "ece": 0.06969720908749656,
-        "data_age_days": 5,
+        "test_matches": 40,
+        "calibration_matches": 26,
+        "brier": 0.23572412522982572,
+        "baseline_brier": 0.2367884898130645,
+        "log_loss": 0.6695730657341313,
+        "baseline_log_loss": 0.6703080212866461,
+        "ece": 0.0944619372210958,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-05",
-        "latest_competition_fixture_date": "2026-12-05",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
-          "ECE exceeds 0.05"
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
         ]
       },
       "cards_over_3_5": {
         "passed": false,
         "market_key": "cards_over_3_5",
-        "test_matches": 41,
-        "calibration_matches": 37,
-        "brier": 0.2638222661587752,
-        "baseline_brier": 0.24986480590429472,
-        "log_loss": 0.7211907348894827,
-        "baseline_log_loss": 0.6928767861886829,
-        "ece": 0.16207549099021332,
-        "data_age_days": 5,
+        "test_matches": 40,
+        "calibration_matches": 26,
+        "brier": 0.2696679839154252,
+        "baseline_brier": 0.2500525099768957,
+        "log_loss": 0.7342093620212136,
+        "baseline_log_loss": 0.6932522115444718,
+        "ece": 0.17877064890216343,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-05",
-        "latest_competition_fixture_date": "2026-12-05",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
           "log loss does not beat training-rate baseline",
-          "ECE exceeds 0.05"
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
         ]
       },
       "cards_over_4_5": {
         "passed": false,
         "market_key": "cards_over_4_5",
-        "test_matches": 41,
-        "calibration_matches": 37,
-        "brier": 0.2388333101858815,
-        "baseline_brier": 0.24581359192276733,
-        "log_loss": 0.6708758138051071,
-        "baseline_log_loss": 0.6866526650593475,
-        "ece": 0.05524028361256724,
-        "data_age_days": 5,
+        "test_matches": 40,
+        "calibration_matches": 26,
+        "brier": 0.25001974997180676,
+        "baseline_brier": 0.24044318420499872,
+        "log_loss": 0.6986402274549834,
+        "baseline_log_loss": 0.6754697985784747,
+        "ece": 0.14123067124198688,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-05",
-        "latest_competition_fixture_date": "2026-12-05",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
-          "ECE exceeds 0.05"
+          "Brier score does not beat training-rate baseline",
+          "log loss does not beat training-rate baseline",
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
         ]
       },
       "cards_over_5_5": {
         "passed": false,
         "market_key": "cards_over_5_5",
-        "test_matches": 41,
-        "calibration_matches": 37,
-        "brier": 0.20351954276663906,
-        "baseline_brier": 0.18921642731166555,
-        "log_loss": 0.6085408601036832,
-        "baseline_log_loss": 0.5707564823913389,
-        "ece": 0.15035557525708648,
-        "data_age_days": 5,
+        "test_matches": 40,
+        "calibration_matches": 26,
+        "brier": 0.20584772551069963,
+        "baseline_brier": 0.1932892249527411,
+        "log_loss": 0.6270019752657354,
+        "baseline_log_loss": 0.5805913912743462,
+        "ece": 0.13270159109327984,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-05",
-        "latest_competition_fixture_date": "2026-12-05",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
           "Brier score does not beat training-rate baseline",
           "log loss does not beat training-rate baseline",
-          "ECE exceeds 0.05"
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
         ]
       },
       "first_half_goals_over_0_5": {
         "passed": false,
         "market_key": "first_half_goals_over_0_5",
-        "test_matches": 41,
-        "calibration_matches": 37,
-        "brier": 0.24831984939836724,
-        "baseline_brier": 0.2249322493224931,
-        "log_loss": 0.7075425787022303,
-        "baseline_log_loss": 0.6421495112261942,
-        "ece": 0.1522496053216671,
-        "data_age_days": 5,
+        "test_matches": 40,
+        "calibration_matches": 26,
+        "brier": 0.2462134641977895,
+        "baseline_brier": 0.22847090947279985,
+        "log_loss": 0.6957410667515509,
+        "baseline_log_loss": 0.6496457048103111,
+        "ece": 0.12689519323082388,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-05",
-        "latest_competition_fixture_date": "2026-12-05",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
-          "calibration worsens out-of-sample Brier score versus raw model",
-          "calibration worsens out-of-sample log loss versus raw model",
           "Brier score does not beat training-rate baseline",
           "log loss does not beat training-rate baseline",
-          "ECE exceeds 0.05"
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
         ]
       },
       "first_half_goals_over_1_5": {
         "passed": false,
         "market_key": "first_half_goals_over_1_5",
-        "test_matches": 41,
-        "calibration_matches": 37,
-        "brier": 0.24067109079408944,
-        "baseline_brier": 0.22512428639025617,
-        "log_loss": 0.6848388465777351,
-        "baseline_log_loss": 0.6425845201441893,
-        "ece": 0.12544870581699533,
-        "data_age_days": 5,
+        "test_matches": 40,
+        "calibration_matches": 26,
+        "brier": 0.22960455068899271,
+        "baseline_brier": 0.21955471539592514,
+        "log_loss": 0.660946923466369,
+        "baseline_log_loss": 0.6309967457264317,
+        "ece": 0.09302080156519199,
+        "data_age_days": 6,
         "latest_label_date": "2026-12-05",
-        "latest_competition_fixture_date": "2026-12-05",
+        "latest_competition_fixture_date": "2026-12-10",
         "reasons": [
           "fewer than 50 out-of-sample matches",
-          "calibration worsens out-of-sample Brier score versus raw model",
-          "calibration worsens out-of-sample log loss versus raw model",
           "Brier score does not beat training-rate baseline",
           "log loss does not beat training-rate baseline",
-          "ECE exceeds 0.05"
+          "ECE exceeds 0.05",
+          "insufficient calibration sample"
         ]
       }
     },
@@ -233898,8 +233919,8 @@
       "first5_goal": false,
       "latest_data_date": "2026-12-09",
       "latest_first5_label_date": "2026-12-09",
-      "first5_data_age_days": 1,
-      "data_age_days": 1,
+      "first5_data_age_days": 2,
+      "data_age_days": 2,
       "test_matches": 21,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -233917,7 +233938,7 @@
         "log_loss": 0.5543933386549885,
         "baseline_log_loss": 0.5727205142862433,
         "ece": 0.09933269056523088,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -233936,7 +233957,7 @@
         "log_loss": 0.5755350835683969,
         "baseline_log_loss": 0.6624345121244705,
         "ece": 0.09327210931333035,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -233955,7 +233976,7 @@
         "log_loss": 0.6630922698068314,
         "baseline_log_loss": 0.6868061348641553,
         "ece": 0.14638251900698457,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -233974,7 +233995,7 @@
         "log_loss": 0.7758409167692247,
         "baseline_log_loss": 0.7396107101630927,
         "ece": 0.24188002888910465,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -233995,7 +234016,7 @@
         "log_loss": 0.3796680126837746,
         "baseline_log_loss": 0.3991042320156135,
         "ece": 0.03159355996741849,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -234013,7 +234034,7 @@
         "log_loss": 0.5673713868912759,
         "baseline_log_loss": 0.5796735560101435,
         "ece": 0.05876063939939418,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -234032,7 +234053,7 @@
         "log_loss": 0.7064741508848117,
         "baseline_log_loss": 0.6868448733657064,
         "ece": 0.09936026709650808,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -234053,7 +234074,7 @@
         "log_loss": 0.6796349954816209,
         "baseline_log_loss": 0.6525095015084235,
         "ece": 0.14543695514495897,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -234074,7 +234095,7 @@
         "log_loss": 0.6019785139129125,
         "baseline_log_loss": 0.6082876961885089,
         "ece": 0.08275541963467914,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -234093,7 +234114,7 @@
         "log_loss": 0.7387888055002649,
         "baseline_log_loss": 0.6825932306129415,
         "ece": 0.20212325928584723,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-09",
         "reasons": [
@@ -234109,8 +234130,8 @@
       "first5_goal": false,
       "latest_data_date": "2026-12-07",
       "latest_first5_label_date": "2026-12-07",
-      "first5_data_age_days": 3,
-      "data_age_days": 3,
+      "first5_data_age_days": 4,
+      "data_age_days": 4,
       "test_matches": 18,
       "reasons": [
         "fewer than 50 out-of-sample matches",
@@ -234126,7 +234147,7 @@
         "log_loss": 0.531575553192231,
         "baseline_log_loss": 0.5335978782139902,
         "ece": 0.0864474024785379,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -234146,7 +234167,7 @@
         "log_loss": 0.5864621026910946,
         "baseline_log_loss": 0.6441456227853475,
         "ece": 0.14571714285484322,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -234165,7 +234186,7 @@
         "log_loss": 0.6760899638536298,
         "baseline_log_loss": 0.7626566110198942,
         "ece": 0.22174602410175506,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -234184,7 +234205,7 @@
         "log_loss": 0.7295472801777915,
         "baseline_log_loss": 0.8267839811511707,
         "ece": 0.27863999748631507,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -234203,7 +234224,7 @@
         "log_loss": 0.6425624033170487,
         "baseline_log_loss": 0.5933187723846273,
         "ece": 0.17346966556863036,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -234224,7 +234245,7 @@
         "log_loss": 0.6796303947422871,
         "baseline_log_loss": 0.6672999338002111,
         "ece": 0.15561509218698066,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -234245,7 +234266,7 @@
         "log_loss": 0.48211954988784245,
         "baseline_log_loss": 0.5135055691288317,
         "ece": 0.05853851706354109,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -234264,7 +234285,7 @@
         "log_loss": 0.40502798567471643,
         "baseline_log_loss": 0.4304141657379898,
         "ece": 0.06937949662652326,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -234283,7 +234304,7 @@
         "log_loss": 0.472861674459204,
         "baseline_log_loss": 0.5335978782139902,
         "ece": 0.1190251136019488,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -234302,7 +234323,7 @@
         "log_loss": 0.5771373027639324,
         "baseline_log_loss": 0.6890405338771081,
         "ece": 0.19918355072934008,
-        "data_age_days": 3,
+        "data_age_days": 4,
         "latest_label_date": "2026-12-07",
         "latest_competition_fixture_date": "2026-12-07",
         "reasons": [
@@ -234762,13 +234783,13 @@
         "No adequate first-five holdout report"
       ]
     },
-    "IDN_1_liga-1": {
+    "GRE_2_super-league-2": {
       "first5_goal": false,
       "reasons": [
         "No adequate first-five holdout report"
       ]
     },
-    "GRE_2_super-league-2": {
+    "IDN_1_liga-1": {
       "first5_goal": false,
       "reasons": [
         "No adequate first-five holdout report"

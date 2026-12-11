@@ -1,439 +1,439 @@
 {
   "sample": {
-    "total": 40035,
+    "total": 40085,
     "competition_splits": {
-      "ITA_2_serie-b": {
-        "train_end_exclusive": "2018-09-21",
-        "calibration_end_exclusive": "2024-03-07",
-        "test_start": "2024-03-07"
-      },
-      "IRE_2_first-division": {
-        "train_end_exclusive": "2026-09-04",
-        "calibration_end_exclusive": "2026-09-26",
-        "test_start": "2026-09-26"
-      },
-      "FRA_1_ligue-1": {
-        "train_end_exclusive": "2026-10-26",
+      "ENG_6_national-league-south": null,
+      "SAU_1_pro-league": {
+        "train_end_exclusive": "2026-10-18",
         "calibration_end_exclusive": "2026-11-20",
         "test_start": "2026-11-20"
       },
-      "CYP_1_first-division": {
-        "train_end_exclusive": "2026-11-01",
-        "calibration_end_exclusive": "2026-11-29",
-        "test_start": "2026-11-29"
-      },
-      "ARG_1_liga-profesional": {
-        "train_end_exclusive": "2026-08-11",
-        "calibration_end_exclusive": "2026-10-05",
-        "test_start": "2026-10-05"
-      },
-      "GER_CUP_dfb-pokal": null,
-      "RUS_1_premier-liga": {
-        "train_end_exclusive": "2026-10-25",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "SCO_3_league-one": null,
-      "GRE_1_super-league": {
-        "train_end_exclusive": "2026-10-25",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "IND_1_super-league": {
-        "train_end_exclusive": "2026-11-20",
-        "calibration_end_exclusive": "2026-11-29",
-        "test_start": "2026-11-29"
-      },
-      "ENG_U21_professional-development-league": {
-        "train_end_exclusive": "2026-10-20",
-        "calibration_end_exclusive": "2026-11-17",
-        "test_start": "2026-11-17"
-      },
-      "ARG_2_primera-nacional": {
-        "train_end_exclusive": "2026-08-21",
-        "calibration_end_exclusive": "2026-09-28",
-        "test_start": "2026-09-28"
-      },
-      "WAL_2_cymru-north": null,
-      "SCO_CUP_scottish-cup": null,
-      "ENG_7_northern-premier-league": null,
-      "IDN_1_liga-1": {
-        "train_end_exclusive": "2026-11-01",
-        "calibration_end_exclusive": "2026-11-26",
-        "test_start": "2026-11-26"
-      },
-      "USA_2_usl-championship": {
-        "train_end_exclusive": "2026-08-20",
-        "calibration_end_exclusive": "2026-09-27",
-        "test_start": "2026-09-27"
-      },
-      "ENG_1_premier-league": {
-        "train_end_exclusive": "2025-12-27",
-        "calibration_end_exclusive": "2026-05-04",
-        "test_start": "2026-05-04"
-      },
-      "BUL_1_efbet-liga": {
-        "train_end_exclusive": "2026-10-12",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "GER_1_bundesliga": {
-        "train_end_exclusive": "2026-10-30",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
+      "ENG_CUP_efl-cup": null,
+      "ENG_6_national-league-north": null,
+      "MEX_2_liga-expansion": {
+        "train_end_exclusive": "2026-10-04",
+        "calibration_end_exclusive": "2026-10-31",
+        "test_start": "2026-10-31"
       },
       "SCO_4_league-two": null,
-      "NOR_1_eliteserien": {
-        "train_end_exclusive": "2026-10-30",
+      "WAL_2_cymru-north": null,
+      "ENG_3_league-one": {
+        "train_end_exclusive": "2026-10-27",
         "calibration_end_exclusive": "2026-11-21",
         "test_start": "2026-11-21"
       },
-      "TUR_1_super-lig": {
-        "train_end_exclusive": "2026-10-23",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "IRE_3_national-league": null,
-      "IRE_1_premier-division": {
-        "train_end_exclusive": "2026-09-04",
-        "calibration_end_exclusive": "2026-10-09",
-        "test_start": "2026-10-09"
-      },
-      "ENG_CUP_fa-cup": null,
-      "SAU_1_pro-league": {
-        "train_end_exclusive": "2026-10-17",
-        "calibration_end_exclusive": "2026-10-30",
-        "test_start": "2026-10-30"
-      },
-      "NED_CUP_knvb-beker": null,
-      "WAL_1_cymru-premier": null,
-      "USA_1_mls": {
-        "train_end_exclusive": "2026-09-10",
-        "calibration_end_exclusive": "2026-10-24",
-        "test_start": "2026-10-24"
-      },
-      "ITA_CUP_coppa-italia": null,
-      "ENG_5_national-league": {
-        "train_end_exclusive": "2021-10-23",
-        "calibration_end_exclusive": "2023-10-28",
-        "test_start": "2023-10-28"
-      },
-      "NED_1_eredivisie": {
-        "train_end_exclusive": "2023-10-08",
-        "calibration_end_exclusive": "2025-04-04",
-        "test_start": "2025-04-04"
-      },
-      "SUI_CUP_swiss-cup": null,
-      "CHI_1_primera-division": {
-        "train_end_exclusive": "2026-08-14",
-        "calibration_end_exclusive": "2026-10-02",
-        "test_start": "2026-10-02"
-      },
-      "UEFA_1_europa-league": {
-        "train_end_exclusive": "2023-05-02",
-        "calibration_end_exclusive": "2024-05-08",
-        "test_start": "2024-05-08"
-      },
-      "SCO_CUP_league-cup": null,
-      "MEX_1_liga-mx": {
-        "train_end_exclusive": "2026-10-18",
-        "calibration_end_exclusive": "2026-11-09",
-        "test_start": "2026-11-09"
-      },
-      "BRA_1_serie-a": {
-        "train_end_exclusive": "2026-09-06",
-        "calibration_end_exclusive": "2026-10-25",
-        "test_start": "2026-10-25"
-      },
-      "NED_2_eerste-divisie": {
-        "train_end_exclusive": "2026-10-17",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
+      "European_Championship": null,
+      "USA_3_usl-league-two": null,
+      "France": {
+        "train_end_exclusive": "2018-02-02",
+        "calibration_end_exclusive": "2018-03-18",
+        "test_start": "2018-03-18"
       },
       "TUR_2_1-lig": {
         "train_end_exclusive": "2026-11-02",
         "calibration_end_exclusive": "2026-11-23",
         "test_start": "2026-11-23"
       },
-      "ENG_2_championship": {
-        "train_end_exclusive": "2024-03-09",
-        "calibration_end_exclusive": "2025-03-16",
-        "test_start": "2025-03-16"
-      },
-      "POR_CUP_taca-de-portugal": null,
-      "AUT_CUP_ofb-cup": null,
-      "CZE_1_chance-liga": {
-        "train_end_exclusive": "2026-10-31",
-        "calibration_end_exclusive": "2026-11-27",
-        "test_start": "2026-11-27"
-      },
-      "HUN_1_nb-i": {
-        "train_end_exclusive": "2026-10-10",
-        "calibration_end_exclusive": "2026-11-07",
-        "test_start": "2026-11-07"
-      },
-      "England": {
-        "train_end_exclusive": "2018-01-22",
-        "calibration_end_exclusive": "2018-04-07",
-        "test_start": "2018-04-07"
-      },
-      "MAR_1_botola-pro": {
-        "train_end_exclusive": "2026-10-31",
-        "calibration_end_exclusive": "2026-11-27",
-        "test_start": "2026-11-27"
-      },
-      "BEL_1_pro-league": {
-        "train_end_exclusive": "2026-10-10",
-        "calibration_end_exclusive": "2026-11-06",
-        "test_start": "2026-11-06"
-      },
-      "POL_3_division-2": {
-        "train_end_exclusive": "2026-11-06",
-        "calibration_end_exclusive": "2026-11-22",
-        "test_start": "2026-11-22"
-      },
-      "BRA_2_serie-b": {
-        "train_end_exclusive": "2026-08-24",
-        "calibration_end_exclusive": "2026-10-03",
-        "test_start": "2026-10-03"
-      },
-      "USA_3_usl-league-two": null,
-      "DEN_1_superliga": {
-        "train_end_exclusive": "2026-10-12",
-        "calibration_end_exclusive": "2026-11-07",
-        "test_start": "2026-11-07"
-      },
-      "AUS_1_a-league": null,
-      "ISL_1_besta-deild-karla": {
-        "train_end_exclusive": "2026-08-17",
-        "calibration_end_exclusive": "2026-09-14",
-        "test_start": "2026-09-14"
-      },
-      "HKG_1_premier-league": null,
-      "Italy": {
-        "train_end_exclusive": "2018-02-05",
-        "calibration_end_exclusive": "2018-04-03",
-        "test_start": "2018-04-03"
-      },
-      "ENG_CUP_efl-cup": null,
-      "GER_3_3-liga": {
-        "train_end_exclusive": "2026-10-18",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "World_Cup": null,
-      "BEL_2_challenger-pro-league": {
-        "train_end_exclusive": "2026-10-30",
-        "calibration_end_exclusive": "2026-11-21",
-        "test_start": "2026-11-21"
-      },
-      "POL_1_ekstraklasa": {
-        "train_end_exclusive": "2026-10-31",
-        "calibration_end_exclusive": "2026-11-23",
-        "test_start": "2026-11-23"
-      },
-      "ENG_U21_premier-league-2": {
-        "train_end_exclusive": "2026-10-19",
-        "calibration_end_exclusive": "2026-11-07",
-        "test_start": "2026-11-07"
-      },
-      "European_Championship": null,
-      "THA_1_thai-league-1": {
-        "train_end_exclusive": "2026-11-01",
-        "calibration_end_exclusive": "2026-11-27",
-        "test_start": "2026-11-27"
-      },
       "GRE_2_super-league-2": {
         "train_end_exclusive": "2026-11-02",
         "calibration_end_exclusive": "2026-11-22",
         "test_start": "2026-11-22"
       },
-      "GER_2_2-bundesliga": {
-        "train_end_exclusive": "2026-10-24",
-        "calibration_end_exclusive": "2026-11-20",
-        "test_start": "2026-11-20"
-      },
-      "SCO_1_premiership": {
-        "train_end_exclusive": "2024-02-11",
-        "calibration_end_exclusive": "2025-02-16",
-        "test_start": "2025-02-16"
-      },
-      "FRA_2_ligue-2": {
-        "train_end_exclusive": "2026-10-19",
-        "calibration_end_exclusive": "2026-11-06",
-        "test_start": "2026-11-06"
-      },
-      "ENG_4_league-two": null,
-      "JPN_1_j1-league": {
-        "train_end_exclusive": "2026-08-15",
-        "calibration_end_exclusive": "2026-10-17",
-        "test_start": "2026-10-17"
-      },
-      "COL_1_primera-a": {
-        "train_end_exclusive": "2026-08-31",
-        "calibration_end_exclusive": "2026-10-19",
-        "test_start": "2026-10-19"
-      },
-      "ROU_1_liga-1": {
-        "train_end_exclusive": "2026-10-26",
+      "POR_CUP_taca-de-portugal": null,
+      "BEL_2_challenger-pro-league": {
+        "train_end_exclusive": "2026-10-30",
         "calibration_end_exclusive": "2026-11-21",
         "test_start": "2026-11-21"
       },
-      "POR_2_liga-portugal-2": {
-        "train_end_exclusive": "2026-11-01",
-        "calibration_end_exclusive": "2026-11-28",
-        "test_start": "2026-11-28"
-      },
-      "MKD_1_1-mfl": {
-        "train_end_exclusive": "2026-10-18",
-        "calibration_end_exclusive": "2026-11-20",
-        "test_start": "2026-11-20"
-      },
-      "MEX_2_liga-expansion": {
-        "train_end_exclusive": "2026-10-04",
-        "calibration_end_exclusive": "2026-10-31",
-        "test_start": "2026-10-31"
-      },
-      "ENG_6_national-league-north": null,
-      "SVK_1_nike-liga": {
-        "train_end_exclusive": "2026-10-18",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "ENG_3_league-one": {
-        "train_end_exclusive": "2026-10-24",
-        "calibration_end_exclusive": "2026-11-20",
-        "test_start": "2026-11-20"
-      },
-      "RSA_1_premiership": {
-        "train_end_exclusive": "2026-09-20",
-        "calibration_end_exclusive": "2026-11-27",
-        "test_start": "2026-11-27"
-      },
-      "SWE_1_allsvenskan": {
-        "train_end_exclusive": "2026-10-24",
-        "calibration_end_exclusive": "2026-11-07",
-        "test_start": "2026-11-07"
-      },
-      "POL_2_division-1": {
-        "train_end_exclusive": "2026-10-31",
+      "WAL_1_cymru-premier": null,
+      "UKR_1_premier-league": {
+        "train_end_exclusive": "2026-10-30",
         "calibration_end_exclusive": "2026-11-23",
         "test_start": "2026-11-23"
       },
-      "ESP_CUP_copa-del-rey": null,
-      "KAZ_1_premier-league": {
-        "train_end_exclusive": "2026-09-12",
-        "calibration_end_exclusive": "2026-10-14",
-        "test_start": "2026-10-14"
-      },
-      "POR_1_primeira-liga": {
-        "train_end_exclusive": "2023-08-27",
-        "calibration_end_exclusive": "2025-03-02",
-        "test_start": "2025-03-02"
+      "World_Cup": null,
+      "ARG_1_liga-profesional": {
+        "train_end_exclusive": "2026-08-11",
+        "calibration_end_exclusive": "2026-10-05",
+        "test_start": "2026-10-05"
       },
       "UEFA_1_champions-league": {
         "train_end_exclusive": "2020-05-05",
         "calibration_end_exclusive": "2023-10-03",
         "test_start": "2023-10-03"
       },
-      "EGY_1_premier-league": {
-        "train_end_exclusive": "2026-10-13",
-        "calibration_end_exclusive": "2026-10-30",
-        "test_start": "2026-10-30"
+      "POR_1_primeira-liga": {
+        "train_end_exclusive": "2023-08-27",
+        "calibration_end_exclusive": "2025-03-02",
+        "test_start": "2025-03-02"
       },
-      "FIN_1_veikkausliiga": {
-        "train_end_exclusive": "2026-09-13",
-        "calibration_end_exclusive": "2026-10-17",
-        "test_start": "2026-10-17"
-      },
-      "BEL_U21_pro-league": null,
-      "France": {
-        "train_end_exclusive": "2018-02-02",
-        "calibration_end_exclusive": "2018-03-18",
-        "test_start": "2018-03-18"
-      },
-      "Germany": {
-        "train_end_exclusive": "2018-02-04",
-        "calibration_end_exclusive": "2018-03-17",
-        "test_start": "2018-03-17"
-      },
-      "SVN_1_prva-liga": {
-        "train_end_exclusive": "2026-10-17",
-        "calibration_end_exclusive": "2026-11-08",
-        "test_start": "2026-11-08"
-      },
-      "SCO_2_championship": {
-        "train_end_exclusive": "2026-10-17",
-        "calibration_end_exclusive": "2026-11-07",
-        "test_start": "2026-11-07"
-      },
-      "UKR_1_premier-league": {
-        "train_end_exclusive": "2026-10-30",
-        "calibration_end_exclusive": "2026-11-23",
-        "test_start": "2026-11-23"
-      },
-      "UEFA_1_conference-league": {
-        "train_end_exclusive": "2023-09-20",
-        "calibration_end_exclusive": "2024-05-08",
-        "test_start": "2024-05-08"
-      },
-      "CRO_1_hnl": {
+      "SVK_1_nike-liga": {
         "train_end_exclusive": "2026-10-18",
         "calibration_end_exclusive": "2026-11-08",
         "test_start": "2026-11-08"
       },
-      "AUT_1_bundesliga": {
-        "train_end_exclusive": "2020-02-20",
-        "calibration_end_exclusive": "2023-05-12",
-        "test_start": "2023-05-12"
-      },
-      "BOL_1_division-profesional": {
-        "train_end_exclusive": "2026-08-28",
-        "calibration_end_exclusive": "2026-10-26",
-        "test_start": "2026-10-26"
-      },
-      "WAL_3_cymru-south": null,
-      "ISR_1_premier-league": {
-        "train_end_exclusive": "2026-10-26",
-        "calibration_end_exclusive": "2026-11-28",
-        "test_start": "2026-11-28"
+      "ENG_U21_professional-development-league": {
+        "train_end_exclusive": "2026-10-20",
+        "calibration_end_exclusive": "2026-11-17",
+        "test_start": "2026-11-17"
       },
       "SUI_1_super-league": {
         "train_end_exclusive": "2026-10-10",
         "calibration_end_exclusive": "2026-11-08",
         "test_start": "2026-11-08"
       },
+      "GER_2_2-bundesliga": {
+        "train_end_exclusive": "2026-10-24",
+        "calibration_end_exclusive": "2026-11-20",
+        "test_start": "2026-11-20"
+      },
+      "ITA_CUP_coppa-italia": null,
+      "ENG_1_premier-league": {
+        "train_end_exclusive": "2025-12-27",
+        "calibration_end_exclusive": "2026-05-04",
+        "test_start": "2026-05-04"
+      },
+      "Italy": {
+        "train_end_exclusive": "2018-02-05",
+        "calibration_end_exclusive": "2018-04-03",
+        "test_start": "2018-04-03"
+      },
+      "BEL_1_pro-league": {
+        "train_end_exclusive": "2026-10-10",
+        "calibration_end_exclusive": "2026-11-06",
+        "test_start": "2026-11-06"
+      },
+      "GRE_1_super-league": {
+        "train_end_exclusive": "2026-10-25",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "AUT_CUP_ofb-cup": null,
+      "GER_3_3-liga": {
+        "train_end_exclusive": "2026-10-18",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "IRE_1_premier-division": {
+        "train_end_exclusive": "2026-09-04",
+        "calibration_end_exclusive": "2026-10-09",
+        "test_start": "2026-10-09"
+      },
+      "HUN_1_nb-i": {
+        "train_end_exclusive": "2026-10-10",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
       "Spain": {
         "train_end_exclusive": "2018-02-10",
         "calibration_end_exclusive": "2018-04-02",
         "test_start": "2018-04-02"
       },
-      "ENG_6_national-league-south": null,
-      "CHN_1_super-league": {
-        "train_end_exclusive": "2026-07-17",
-        "calibration_end_exclusive": "2026-08-23",
-        "test_start": "2026-08-23"
+      "ENG_7_northern-premier-league": null,
+      "EGY_1_premier-league": {
+        "train_end_exclusive": "2026-10-13",
+        "calibration_end_exclusive": "2026-10-31",
+        "test_start": "2026-10-31"
       },
-      "ESP_2_segunda-division": {
-        "train_end_exclusive": "2025-03-07",
-        "calibration_end_exclusive": "2025-10-11",
-        "test_start": "2025-10-11"
+      "POL_2_division-1": {
+        "train_end_exclusive": "2026-10-31",
+        "calibration_end_exclusive": "2026-11-23",
+        "test_start": "2026-11-23"
+      },
+      "NOR_1_eliteserien": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
       },
       "ESP_1_la-liga": {
         "train_end_exclusive": "2026-10-21",
         "calibration_end_exclusive": "2026-11-21",
         "test_start": "2026-11-21"
       },
-      "KOR_1_k-league-1": {
-        "train_end_exclusive": "2026-10-11",
+      "ISR_1_premier-league": {
+        "train_end_exclusive": "2026-10-31",
+        "calibration_end_exclusive": "2026-11-30",
+        "test_start": "2026-11-30"
+      },
+      "AUS_1_a-league": null,
+      "TUR_1_super-lig": {
+        "train_end_exclusive": "2026-10-23",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "MEX_1_liga-mx": {
+        "train_end_exclusive": "2026-10-19",
+        "calibration_end_exclusive": "2026-11-14",
+        "test_start": "2026-11-14"
+      },
+      "IDN_1_liga-1": {
+        "train_end_exclusive": "2026-11-06",
+        "calibration_end_exclusive": "2026-11-28",
+        "test_start": "2026-11-28"
+      },
+      "ISL_1_besta-deild-karla": {
+        "train_end_exclusive": "2026-08-17",
+        "calibration_end_exclusive": "2026-09-14",
+        "test_start": "2026-09-14"
+      },
+      "UEFA_1_europa-league": {
+        "train_end_exclusive": "2023-05-09",
+        "calibration_end_exclusive": "2024-05-21",
+        "test_start": "2024-05-21"
+      },
+      "BEL_U21_pro-league": null,
+      "ARG_2_primera-nacional": {
+        "train_end_exclusive": "2026-08-21",
+        "calibration_end_exclusive": "2026-09-28",
+        "test_start": "2026-09-28"
+      },
+      "BOL_1_division-profesional": {
+        "train_end_exclusive": "2026-08-28",
+        "calibration_end_exclusive": "2026-10-26",
+        "test_start": "2026-10-26"
+      },
+      "ENG_U21_premier-league-2": {
+        "train_end_exclusive": "2026-10-19",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "ENG_5_national-league": {
+        "train_end_exclusive": "2021-10-23",
+        "calibration_end_exclusive": "2023-10-28",
+        "test_start": "2023-10-28"
+      },
+      "KAZ_1_premier-league": {
+        "train_end_exclusive": "2026-09-12",
+        "calibration_end_exclusive": "2026-10-14",
+        "test_start": "2026-10-14"
+      },
+      "FRA_1_ligue-1": {
+        "train_end_exclusive": "2026-10-26",
+        "calibration_end_exclusive": "2026-11-20",
+        "test_start": "2026-11-20"
+      },
+      "SVN_1_prva-liga": {
+        "train_end_exclusive": "2026-10-17",
         "calibration_end_exclusive": "2026-11-08",
         "test_start": "2026-11-08"
+      },
+      "NED_1_eredivisie": {
+        "train_end_exclusive": "2023-10-08",
+        "calibration_end_exclusive": "2025-04-04",
+        "test_start": "2025-04-04"
+      },
+      "CHN_1_super-league": {
+        "train_end_exclusive": "2026-07-17",
+        "calibration_end_exclusive": "2026-08-23",
+        "test_start": "2026-08-23"
+      },
+      "ENG_2_championship": {
+        "train_end_exclusive": "2024-03-09",
+        "calibration_end_exclusive": "2025-03-16",
+        "test_start": "2025-03-16"
+      },
+      "WAL_3_cymru-south": null,
+      "BRA_1_serie-a": {
+        "train_end_exclusive": "2026-09-06",
+        "calibration_end_exclusive": "2026-10-25",
+        "test_start": "2026-10-25"
+      },
+      "CRO_1_hnl": {
+        "train_end_exclusive": "2026-10-18",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "RSA_1_premiership": {
+        "train_end_exclusive": "2026-09-20",
+        "calibration_end_exclusive": "2026-11-27",
+        "test_start": "2026-11-27"
+      },
+      "CYP_1_first-division": {
+        "train_end_exclusive": "2026-11-01",
+        "calibration_end_exclusive": "2026-11-29",
+        "test_start": "2026-11-29"
+      },
+      "USA_2_usl-championship": {
+        "train_end_exclusive": "2026-08-20",
+        "calibration_end_exclusive": "2026-09-27",
+        "test_start": "2026-09-27"
+      },
+      "NED_CUP_knvb-beker": null,
+      "MKD_1_1-mfl": {
+        "train_end_exclusive": "2026-10-18",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "DEN_1_superliga": {
+        "train_end_exclusive": "2026-10-12",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "CHI_1_primera-division": {
+        "train_end_exclusive": "2026-08-14",
+        "calibration_end_exclusive": "2026-10-02",
+        "test_start": "2026-10-02"
+      },
+      "SCO_CUP_scottish-cup": null,
+      "IRE_3_national-league": null,
+      "IRE_2_first-division": {
+        "train_end_exclusive": "2026-09-04",
+        "calibration_end_exclusive": "2026-09-26",
+        "test_start": "2026-09-26"
+      },
+      "NED_2_eerste-divisie": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "POR_2_liga-portugal-2": {
+        "train_end_exclusive": "2026-11-01",
+        "calibration_end_exclusive": "2026-11-28",
+        "test_start": "2026-11-28"
+      },
+      "SCO_2_championship": {
+        "train_end_exclusive": "2026-10-17",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "CZE_1_chance-liga": {
+        "train_end_exclusive": "2026-10-31",
+        "calibration_end_exclusive": "2026-11-27",
+        "test_start": "2026-11-27"
+      },
+      "GER_1_bundesliga": {
+        "train_end_exclusive": "2026-10-30",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
       },
       "ITA_1_serie-a": {
         "train_end_exclusive": "2026-10-27",
         "calibration_end_exclusive": "2026-11-22",
         "test_start": "2026-11-22"
-      }
+      },
+      "SCO_3_league-one": null,
+      "FRA_2_ligue-2": {
+        "train_end_exclusive": "2026-10-19",
+        "calibration_end_exclusive": "2026-11-06",
+        "test_start": "2026-11-06"
+      },
+      "ENG_4_league-two": null,
+      "SCO_CUP_league-cup": null,
+      "SCO_1_premiership": {
+        "train_end_exclusive": "2024-02-11",
+        "calibration_end_exclusive": "2025-02-16",
+        "test_start": "2025-02-16"
+      },
+      "IND_1_super-league": {
+        "train_end_exclusive": "2026-11-20",
+        "calibration_end_exclusive": "2026-11-29",
+        "test_start": "2026-11-29"
+      },
+      "POL_1_ekstraklasa": {
+        "train_end_exclusive": "2026-10-31",
+        "calibration_end_exclusive": "2026-11-23",
+        "test_start": "2026-11-23"
+      },
+      "UEFA_1_conference-league": {
+        "train_end_exclusive": "2023-09-21",
+        "calibration_end_exclusive": "2024-05-28",
+        "test_start": "2024-05-28"
+      },
+      "FIN_1_veikkausliiga": {
+        "train_end_exclusive": "2026-09-13",
+        "calibration_end_exclusive": "2026-10-17",
+        "test_start": "2026-10-17"
+      },
+      "POL_3_division-2": {
+        "train_end_exclusive": "2026-11-07",
+        "calibration_end_exclusive": "2026-11-25",
+        "test_start": "2026-11-25"
+      },
+      "AUT_1_bundesliga": {
+        "train_end_exclusive": "2020-02-20",
+        "calibration_end_exclusive": "2023-05-12",
+        "test_start": "2023-05-12"
+      },
+      "ITA_2_serie-b": {
+        "train_end_exclusive": "2018-09-21",
+        "calibration_end_exclusive": "2024-03-07",
+        "test_start": "2024-03-07"
+      },
+      "ESP_CUP_copa-del-rey": null,
+      "KOR_1_k-league-1": {
+        "train_end_exclusive": "2026-10-11",
+        "calibration_end_exclusive": "2026-11-08",
+        "test_start": "2026-11-08"
+      },
+      "BRA_2_serie-b": {
+        "train_end_exclusive": "2026-08-24",
+        "calibration_end_exclusive": "2026-10-03",
+        "test_start": "2026-10-03"
+      },
+      "RUS_1_premier-liga": {
+        "train_end_exclusive": "2026-10-25",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "COL_1_primera-a": {
+        "train_end_exclusive": "2026-08-31",
+        "calibration_end_exclusive": "2026-10-19",
+        "test_start": "2026-10-19"
+      },
+      "BUL_1_efbet-liga": {
+        "train_end_exclusive": "2026-10-12",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "SWE_1_allsvenskan": {
+        "train_end_exclusive": "2026-10-24",
+        "calibration_end_exclusive": "2026-11-07",
+        "test_start": "2026-11-07"
+      },
+      "SUI_CUP_swiss-cup": null,
+      "USA_1_mls": {
+        "train_end_exclusive": "2026-09-10",
+        "calibration_end_exclusive": "2026-10-24",
+        "test_start": "2026-10-24"
+      },
+      "JPN_1_j1-league": {
+        "train_end_exclusive": "2026-08-15",
+        "calibration_end_exclusive": "2026-10-17",
+        "test_start": "2026-10-17"
+      },
+      "Germany": {
+        "train_end_exclusive": "2018-02-04",
+        "calibration_end_exclusive": "2018-03-17",
+        "test_start": "2018-03-17"
+      },
+      "ESP_2_segunda-division": {
+        "train_end_exclusive": "2025-03-07",
+        "calibration_end_exclusive": "2025-10-11",
+        "test_start": "2025-10-11"
+      },
+      "England": {
+        "train_end_exclusive": "2018-01-22",
+        "calibration_end_exclusive": "2018-04-07",
+        "test_start": "2018-04-07"
+      },
+      "ENG_CUP_fa-cup": null,
+      "ROU_1_liga-1": {
+        "train_end_exclusive": "2026-10-26",
+        "calibration_end_exclusive": "2026-11-21",
+        "test_start": "2026-11-21"
+      },
+      "THA_1_thai-league-1": {
+        "train_end_exclusive": "2026-11-01",
+        "calibration_end_exclusive": "2026-11-27",
+        "test_start": "2026-11-27"
+      },
+      "MAR_1_botola-pro": {
+        "train_end_exclusive": "2026-10-31",
+        "calibration_end_exclusive": "2026-11-27",
+        "test_start": "2026-11-27"
+      },
+      "HKG_1_premier-league": null,
+      "GER_CUP_dfb-pokal": null
     }
   },
   "competition_metrics": {
@@ -468,8 +468,8 @@
           "first5_goal": false,
           "latest_data_date": "2018-05-13",
           "latest_first5_label_date": "2018-05-13",
-          "first5_data_age_days": 3133,
-          "data_age_days": 3133,
+          "first5_data_age_days": 3134,
+          "data_age_days": 3134,
           "test_matches": 66,
           "reasons": [
             "Brier score does not beat training-rate baseline",
@@ -1073,8 +1073,8 @@
           "first5_goal": false,
           "latest_data_date": "2018-05-19",
           "latest_first5_label_date": "2018-05-19",
-          "first5_data_age_days": 3127,
-          "data_age_days": 3127,
+          "first5_data_age_days": 3128,
+          "data_age_days": 3128,
           "test_matches": 83,
           "reasons": [
             "historical data is older than 365 days"
@@ -1676,8 +1676,8 @@
           "first5_goal": false,
           "latest_data_date": "2018-05-12",
           "latest_first5_label_date": "2018-05-12",
-          "first5_data_age_days": 3134,
-          "data_age_days": 3134,
+          "first5_data_age_days": 3135,
+          "data_age_days": 3135,
           "test_matches": 71,
           "reasons": [
             "Brier score does not beat training-rate baseline",
@@ -2281,8 +2281,8 @@
           "first5_goal": false,
           "latest_data_date": "2018-05-20",
           "latest_first5_label_date": "2018-05-20",
-          "first5_data_age_days": 3126,
-          "data_age_days": 3126,
+          "first5_data_age_days": 3127,
+          "data_age_days": 3127,
           "test_matches": 87,
           "reasons": [
             "historical data is older than 365 days"
@@ -2884,8 +2884,8 @@
           "first5_goal": false,
           "latest_data_date": "2018-05-20",
           "latest_first5_label_date": "2018-05-20",
-          "first5_data_age_days": 3126,
-          "data_age_days": 3126,
+          "first5_data_age_days": 3127,
+          "data_age_days": 3127,
           "test_matches": 81,
           "reasons": [
             "calibration worsens out-of-sample log loss versus raw model",
@@ -3477,7 +3477,7 @@
           "latest_data_date": "2026-12-09",
           "latest_first5_label_date": null,
           "first5_data_age_days": null,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "test_matches": 0,
           "reasons": [
             "fewer than 50 out-of-sample matches",
@@ -3672,7 +3672,7 @@
             "log_loss": 0.5334706253158561,
             "baseline_log_loss": 0.5363999215668249,
             "ece": 0.018561020085844038,
-            "data_age_days": 334,
+            "data_age_days": 335,
             "latest_label_date": "2026-01-10",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": []
@@ -3687,7 +3687,7 @@
             "log_loss": 0.655210990887812,
             "baseline_log_loss": 0.6584685870843097,
             "ece": 0.028092701972425915,
-            "data_age_days": 334,
+            "data_age_days": 335,
             "latest_label_date": "2026-01-10",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": []
@@ -4002,7 +4002,7 @@
           "log_loss": 0.5334706253158561,
           "baseline_log_loss": 0.5363999215668249,
           "ece": 0.018561020085844038,
-          "data_age_days": 334,
+          "data_age_days": 335,
           "latest_label_date": "2026-01-10",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": []
@@ -4041,7 +4041,7 @@
           "log_loss": 0.655210990887812,
           "baseline_log_loss": 0.6584685870843097,
           "ece": 0.028092701972425915,
-          "data_age_days": 334,
+          "data_age_days": 335,
           "latest_label_date": "2026-01-10",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": []
@@ -4068,7 +4068,7 @@
           "latest_data_date": "2026-12-06",
           "latest_first5_label_date": null,
           "first5_data_age_days": null,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "test_matches": 0,
           "reasons": [
             "fewer than 50 out-of-sample matches",
@@ -4263,7 +4263,7 @@
             "log_loss": 0.5493399664835577,
             "baseline_log_loss": 0.5522102519882175,
             "ece": 0.0020846766027671267,
-            "data_age_days": 307,
+            "data_age_days": 308,
             "latest_label_date": "2026-02-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": []
@@ -4278,7 +4278,7 @@
             "log_loss": 0.6568802473462736,
             "baseline_log_loss": 0.6534763133564135,
             "ece": 0.0429675322164485,
-            "data_age_days": 307,
+            "data_age_days": 308,
             "latest_label_date": "2026-02-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -4596,7 +4596,7 @@
           "log_loss": 0.5493399664835577,
           "baseline_log_loss": 0.5522102519882175,
           "ece": 0.0020846766027671267,
-          "data_age_days": 307,
+          "data_age_days": 308,
           "latest_label_date": "2026-02-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": []
@@ -4635,7 +4635,7 @@
           "log_loss": 0.6568802473462736,
           "baseline_log_loss": 0.6534763133564135,
           "ece": 0.0429675322164485,
-          "data_age_days": 307,
+          "data_age_days": 308,
           "latest_label_date": "2026-02-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -4664,8 +4664,8 @@
           "first5_goal": false,
           "latest_data_date": "2026-12-09",
           "latest_first5_label_date": "2026-12-09",
-          "first5_data_age_days": 1,
-          "data_age_days": 1,
+          "first5_data_age_days": 2,
+          "data_age_days": 2,
           "test_matches": 0,
           "reasons": [
             "fewer than 50 out-of-sample matches",
@@ -4859,7 +4859,7 @@
             "log_loss": 0.5141398073319351,
             "baseline_log_loss": 0.5131044282307266,
             "ece": 0.030539602960843702,
-            "data_age_days": 324,
+            "data_age_days": 325,
             "latest_label_date": "2026-01-20",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -4877,7 +4877,7 @@
             "log_loss": 0.6889665147885123,
             "baseline_log_loss": 0.6870247961179073,
             "ece": 0.01901523853400035,
-            "data_age_days": 324,
+            "data_age_days": 325,
             "latest_label_date": "2026-01-20",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -5195,7 +5195,7 @@
           "log_loss": 0.5141398073319351,
           "baseline_log_loss": 0.5131044282307266,
           "ece": 0.030539602960843702,
-          "data_age_days": 324,
+          "data_age_days": 325,
           "latest_label_date": "2026-01-20",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -5237,7 +5237,7 @@
           "log_loss": 0.6889665147885123,
           "baseline_log_loss": 0.6870247961179073,
           "ece": 0.01901523853400035,
-          "data_age_days": 324,
+          "data_age_days": 325,
           "latest_label_date": "2026-01-20",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -5267,7 +5267,7 @@
           "latest_data_date": "2026-12-09",
           "latest_first5_label_date": null,
           "first5_data_age_days": null,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "test_matches": 0,
           "reasons": [
             "fewer than 50 out-of-sample matches",
@@ -5286,7 +5286,7 @@
             "log_loss": 0.5636866775924025,
             "baseline_log_loss": null,
             "ece": 0.0761474059812832,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -5306,7 +5306,7 @@
             "log_loss": 0.6668809219712748,
             "baseline_log_loss": null,
             "ece": 0.07468715936206513,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -5326,7 +5326,7 @@
             "log_loss": 0.7221004560887729,
             "baseline_log_loss": null,
             "ece": 0.11652067332207652,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -5346,7 +5346,7 @@
             "log_loss": 0.6987595217034978,
             "baseline_log_loss": null,
             "ece": 0.09173806002705852,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -5366,7 +5366,7 @@
             "log_loss": 0.5556925405212249,
             "baseline_log_loss": null,
             "ece": 0.06433154234968252,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -5386,7 +5386,7 @@
             "log_loss": 0.6936809694978611,
             "baseline_log_loss": null,
             "ece": 0.10524653293579343,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -5406,7 +5406,7 @@
             "log_loss": 0.705435076674062,
             "baseline_log_loss": null,
             "ece": 0.07806577024267243,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -5426,7 +5426,7 @@
             "log_loss": 0.6159746103932016,
             "baseline_log_loss": null,
             "ece": 0.06426466526431339,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -5446,7 +5446,7 @@
             "log_loss": 0.5618727096512814,
             "baseline_log_loss": 0.5616433200351891,
             "ece": 0.020805270160903166,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -5464,7 +5464,7 @@
             "log_loss": 0.6398635194130265,
             "baseline_log_loss": 0.6452887183038222,
             "ece": 0.009037921020898905,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": []
@@ -5501,7 +5501,7 @@
           "log_loss": 0.5636866775924025,
           "baseline_log_loss": null,
           "ece": 0.0761474059812832,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -5541,7 +5541,7 @@
           "log_loss": 0.6668809219712748,
           "baseline_log_loss": null,
           "ece": 0.07468715936206513,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -5581,7 +5581,7 @@
           "log_loss": 0.7221004560887729,
           "baseline_log_loss": null,
           "ece": 0.11652067332207652,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -5621,7 +5621,7 @@
           "log_loss": 0.6987595217034978,
           "baseline_log_loss": null,
           "ece": 0.09173806002705852,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -5662,7 +5662,7 @@
           "log_loss": 0.5556925405212249,
           "baseline_log_loss": null,
           "ece": 0.06433154234968252,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -5702,7 +5702,7 @@
           "log_loss": 0.6936809694978611,
           "baseline_log_loss": null,
           "ece": 0.10524653293579343,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -5742,7 +5742,7 @@
           "log_loss": 0.705435076674062,
           "baseline_log_loss": null,
           "ece": 0.07806577024267243,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -5782,7 +5782,7 @@
           "log_loss": 0.6159746103932016,
           "baseline_log_loss": null,
           "ece": 0.06426466526431339,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -5827,7 +5827,7 @@
           "log_loss": 0.5618727096512814,
           "baseline_log_loss": 0.5616433200351891,
           "ece": 0.020805270160903166,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -5869,7 +5869,7 @@
           "log_loss": 0.6398635194130265,
           "baseline_log_loss": 0.6452887183038222,
           "ece": 0.009037921020898905,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": []
@@ -5893,10 +5893,10 @@
         "calibration_source": "pooled_competitions",
         "deployment_gate": {
           "first5_goal": false,
-          "latest_data_date": "2026-11-26",
-          "latest_first5_label_date": "2026-11-26",
-          "first5_data_age_days": 14,
-          "data_age_days": 14,
+          "latest_data_date": "2026-12-10",
+          "latest_first5_label_date": "2026-12-10",
+          "first5_data_age_days": 1,
+          "data_age_days": 1,
           "test_matches": 0,
           "reasons": [
             "fewer than 50 out-of-sample matches",
@@ -5916,7 +5916,7 @@
             "ece": null,
             "data_age_days": null,
             "latest_label_date": null,
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
               "Brier score does not beat training-rate baseline",
@@ -5938,7 +5938,7 @@
             "ece": null,
             "data_age_days": null,
             "latest_label_date": null,
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
               "Brier score does not beat training-rate baseline",
@@ -5960,7 +5960,7 @@
             "ece": null,
             "data_age_days": null,
             "latest_label_date": null,
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
               "Brier score does not beat training-rate baseline",
@@ -5982,7 +5982,7 @@
             "ece": null,
             "data_age_days": null,
             "latest_label_date": null,
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
               "Brier score does not beat training-rate baseline",
@@ -6004,7 +6004,7 @@
             "ece": null,
             "data_age_days": null,
             "latest_label_date": null,
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
               "Brier score does not beat training-rate baseline",
@@ -6026,7 +6026,7 @@
             "ece": null,
             "data_age_days": null,
             "latest_label_date": null,
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
               "Brier score does not beat training-rate baseline",
@@ -6048,7 +6048,7 @@
             "ece": null,
             "data_age_days": null,
             "latest_label_date": null,
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
               "Brier score does not beat training-rate baseline",
@@ -6070,7 +6070,7 @@
             "ece": null,
             "data_age_days": null,
             "latest_label_date": null,
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
               "Brier score does not beat training-rate baseline",
@@ -6083,16 +6083,16 @@
           "first_half_goals_over_0_5": {
             "passed": false,
             "market_key": "first_half_goals_over_0_5",
-            "test_matches": 106,
+            "test_matches": 104,
             "calibration_matches": 179,
-            "brier": 0.18060143244466437,
-            "baseline_brier": 0.18089558826813262,
-            "log_loss": 0.5473330336235956,
-            "baseline_log_loss": 0.548024081711157,
-            "ece": 0.018237106011902093,
-            "data_age_days": 688,
+            "brier": 0.17768041780003813,
+            "baseline_brier": 0.17841019280784343,
+            "log_loss": 0.5406692063193733,
+            "baseline_log_loss": 0.5425888097631848,
+            "ece": 0.007716897557509039,
+            "data_age_days": 689,
             "latest_label_date": "2025-01-21",
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "historical data is older than 365 days"
             ]
@@ -6100,16 +6100,16 @@
           "first_half_goals_over_1_5": {
             "passed": false,
             "market_key": "first_half_goals_over_1_5",
-            "test_matches": 106,
+            "test_matches": 104,
             "calibration_matches": 179,
-            "brier": 0.23403903030123155,
-            "baseline_brier": 0.23282942803173823,
-            "log_loss": 0.6609500616517521,
-            "baseline_log_loss": 0.6584226376961676,
-            "ece": 0.04010724382746289,
-            "data_age_days": 688,
+            "brier": 0.2352726089470922,
+            "baseline_brier": 0.23447357941936525,
+            "log_loss": 0.6634425820459402,
+            "baseline_log_loss": 0.6617721112878615,
+            "ece": 0.03135696367261188,
+            "data_age_days": 689,
             "latest_label_date": "2025-01-21",
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "Brier score does not beat training-rate baseline",
               "log loss does not beat training-rate baseline",
@@ -6142,7 +6142,7 @@
           "ece": null,
           "data_age_days": null,
           "latest_label_date": null,
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
             "Brier score does not beat training-rate baseline",
@@ -6176,7 +6176,7 @@
           "ece": null,
           "data_age_days": null,
           "latest_label_date": null,
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
             "Brier score does not beat training-rate baseline",
@@ -6210,7 +6210,7 @@
           "ece": null,
           "data_age_days": null,
           "latest_label_date": null,
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
             "Brier score does not beat training-rate baseline",
@@ -6244,7 +6244,7 @@
           "ece": null,
           "data_age_days": null,
           "latest_label_date": null,
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
             "Brier score does not beat training-rate baseline",
@@ -6279,7 +6279,7 @@
           "ece": null,
           "data_age_days": null,
           "latest_label_date": null,
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
             "Brier score does not beat training-rate baseline",
@@ -6313,7 +6313,7 @@
           "ece": null,
           "data_age_days": null,
           "latest_label_date": null,
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
             "Brier score does not beat training-rate baseline",
@@ -6347,7 +6347,7 @@
           "ece": null,
           "data_age_days": null,
           "latest_label_date": null,
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
             "Brier score does not beat training-rate baseline",
@@ -6381,7 +6381,7 @@
           "ece": null,
           "data_age_days": null,
           "latest_label_date": null,
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
             "Brier score does not beat training-rate baseline",
@@ -6395,40 +6395,40 @@
       "first_half_goals": {},
       "first_half_goals_over_0_5": {
         "raw": {
-          "count": 106,
-          "positive_rate": 0.7641509433962265,
-          "brier": 0.1889795075929519,
-          "log_loss": 0.5642384726534034,
-          "ece_10_bins": 0.06860486878800814
+          "count": 104,
+          "positive_rate": 0.7692307692307693,
+          "brier": 0.18650702585776813,
+          "log_loss": 0.558798477061271,
+          "ece_10_bins": 0.05982078241928306
         },
         "calibrated": {
-          "count": 106,
-          "positive_rate": 0.7641509433962265,
-          "brier": 0.18060143244466437,
-          "log_loss": 0.5473330336235956,
-          "ece_10_bins": 0.018237106011902093
+          "count": 104,
+          "positive_rate": 0.7692307692307693,
+          "brier": 0.17768041780003813,
+          "log_loss": 0.5406692063193733,
+          "ece_10_bins": 0.007716897557509039
         },
         "training_base_rate_baseline": {
-          "count": 106,
-          "positive_rate": 0.7641509433962265,
-          "brier": 0.18089558826813262,
-          "log_loss": 0.548024081711157,
-          "ece_10_bins": 0.02590963460276985
+          "count": 104,
+          "positive_rate": 0.7692307692307693,
+          "brier": 0.17841019280784343,
+          "log_loss": 0.5425888097631848,
+          "ece_10_bins": 0.029923233589221
         },
         "calibration_matches": 179,
         "deployment_gate": {
           "passed": false,
           "market_key": "first_half_goals_over_0_5",
-          "test_matches": 106,
+          "test_matches": 104,
           "calibration_matches": 179,
-          "brier": 0.18060143244466437,
-          "baseline_brier": 0.18089558826813262,
-          "log_loss": 0.5473330336235956,
-          "baseline_log_loss": 0.548024081711157,
-          "ece": 0.018237106011902093,
-          "data_age_days": 688,
+          "brier": 0.17768041780003813,
+          "baseline_brier": 0.17841019280784343,
+          "log_loss": 0.5406692063193733,
+          "baseline_log_loss": 0.5425888097631848,
+          "ece": 0.007716897557509039,
+          "data_age_days": 689,
           "latest_label_date": "2025-01-21",
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "historical data is older than 365 days"
           ]
@@ -6436,40 +6436,40 @@
       },
       "first_half_goals_over_1_5": {
         "raw": {
-          "count": 106,
-          "positive_rate": 0.36792452830188677,
-          "brier": 0.24834820535666646,
-          "log_loss": 0.6962733944038932,
-          "ece_10_bins": 0.10579976471522723
+          "count": 104,
+          "positive_rate": 0.375,
+          "brier": 0.2508237924614923,
+          "log_loss": 0.7015203776337574,
+          "ece_10_bins": 0.11445887872265886
         },
         "calibrated": {
-          "count": 106,
-          "positive_rate": 0.36792452830188677,
-          "brier": 0.23403903030123155,
-          "log_loss": 0.6609500616517521,
-          "ece_10_bins": 0.04010724382746289
+          "count": 104,
+          "positive_rate": 0.375,
+          "brier": 0.2352726089470922,
+          "log_loss": 0.6634425820459402,
+          "ece_10_bins": 0.03135696367261188
         },
         "training_base_rate_baseline": {
-          "count": 106,
-          "positive_rate": 0.36792452830188677,
-          "brier": 0.23282942803173823,
-          "log_loss": 0.6584226376961676,
-          "ece_10_bins": 0.016533549407723724
+          "count": 104,
+          "positive_rate": 0.375,
+          "brier": 0.23447357941936525,
+          "log_loss": 0.6617721112878615,
+          "ece_10_bins": 0.009928716904276824
         },
         "calibration_matches": 179,
         "deployment_gate": {
           "passed": false,
           "market_key": "first_half_goals_over_1_5",
-          "test_matches": 106,
+          "test_matches": 104,
           "calibration_matches": 179,
-          "brier": 0.23403903030123155,
-          "baseline_brier": 0.23282942803173823,
-          "log_loss": 0.6609500616517521,
-          "baseline_log_loss": 0.6584226376961676,
-          "ece": 0.04010724382746289,
-          "data_age_days": 688,
+          "brier": 0.2352726089470922,
+          "baseline_brier": 0.23447357941936525,
+          "log_loss": 0.6634425820459402,
+          "baseline_log_loss": 0.6617721112878615,
+          "ece": 0.03135696367261188,
+          "data_age_days": 689,
           "latest_label_date": "2025-01-21",
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "Brier score does not beat training-rate baseline",
             "log loss does not beat training-rate baseline",
@@ -6498,7 +6498,7 @@
           "latest_data_date": "2026-12-07",
           "latest_first5_label_date": null,
           "first5_data_age_days": null,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "test_matches": 0,
           "reasons": [
             "fewer than 50 out-of-sample matches",
@@ -6517,7 +6517,7 @@
             "log_loss": 0.6941640975464227,
             "baseline_log_loss": null,
             "ece": 0.09806262824358122,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -6538,7 +6538,7 @@
             "log_loss": 0.7393102239729946,
             "baseline_log_loss": null,
             "ece": 0.197093701203704,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -6559,7 +6559,7 @@
             "log_loss": 0.6912006083486303,
             "baseline_log_loss": null,
             "ece": 0.21308115811447084,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -6580,7 +6580,7 @@
             "log_loss": 0.6203203862583135,
             "baseline_log_loss": null,
             "ece": 0.23002202498056148,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -6601,7 +6601,7 @@
             "log_loss": 0.3634658415092526,
             "baseline_log_loss": null,
             "ece": 0.14375121408553035,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -6622,7 +6622,7 @@
             "log_loss": 0.534922829080916,
             "baseline_log_loss": null,
             "ece": 0.2061323899236266,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -6643,7 +6643,7 @@
             "log_loss": 0.7121360057759806,
             "baseline_log_loss": null,
             "ece": 0.21722692269345323,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -6664,7 +6664,7 @@
             "log_loss": 0.8972834646481361,
             "baseline_log_loss": null,
             "ece": 0.30427614764074506,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -6685,7 +6685,7 @@
             "log_loss": 0.596110870100759,
             "baseline_log_loss": 0.5919765383600955,
             "ece": 0.03316092558665836,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -6703,7 +6703,7 @@
             "log_loss": 0.6469942725872962,
             "baseline_log_loss": 0.6487476943463727,
             "ece": 0.03344443948401228,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": []
@@ -6740,7 +6740,7 @@
           "log_loss": 0.6941640975464227,
           "baseline_log_loss": null,
           "ece": 0.09806262824358122,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -6781,7 +6781,7 @@
           "log_loss": 0.7393102239729946,
           "baseline_log_loss": null,
           "ece": 0.197093701203704,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -6822,7 +6822,7 @@
           "log_loss": 0.6912006083486303,
           "baseline_log_loss": null,
           "ece": 0.21308115811447084,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -6863,7 +6863,7 @@
           "log_loss": 0.6203203862583135,
           "baseline_log_loss": null,
           "ece": 0.23002202498056148,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -6905,7 +6905,7 @@
           "log_loss": 0.3634658415092526,
           "baseline_log_loss": null,
           "ece": 0.14375121408553035,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -6946,7 +6946,7 @@
           "log_loss": 0.534922829080916,
           "baseline_log_loss": null,
           "ece": 0.2061323899236266,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -6987,7 +6987,7 @@
           "log_loss": 0.7121360057759806,
           "baseline_log_loss": null,
           "ece": 0.21722692269345323,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -7028,7 +7028,7 @@
           "log_loss": 0.8972834646481361,
           "baseline_log_loss": null,
           "ece": 0.30427614764074506,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -7074,7 +7074,7 @@
           "log_loss": 0.596110870100759,
           "baseline_log_loss": 0.5919765383600955,
           "ece": 0.03316092558665836,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -7116,7 +7116,7 @@
           "log_loss": 0.6469942725872962,
           "baseline_log_loss": 0.6487476943463727,
           "ece": 0.03344443948401228,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": []
@@ -7140,10 +7140,10 @@
         "calibration_source": "pooled_competitions",
         "deployment_gate": {
           "first5_goal": false,
-          "latest_data_date": "2026-11-26",
-          "latest_first5_label_date": "2026-11-26",
-          "first5_data_age_days": 14,
-          "data_age_days": 14,
+          "latest_data_date": "2026-12-10",
+          "latest_first5_label_date": "2026-12-10",
+          "first5_data_age_days": 1,
+          "data_age_days": 1,
           "test_matches": 0,
           "reasons": [
             "fewer than 50 out-of-sample matches",
@@ -7163,7 +7163,7 @@
             "ece": null,
             "data_age_days": null,
             "latest_label_date": null,
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
               "Brier score does not beat training-rate baseline",
@@ -7185,7 +7185,7 @@
             "ece": null,
             "data_age_days": null,
             "latest_label_date": null,
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
               "Brier score does not beat training-rate baseline",
@@ -7207,7 +7207,7 @@
             "ece": null,
             "data_age_days": null,
             "latest_label_date": null,
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
               "Brier score does not beat training-rate baseline",
@@ -7229,7 +7229,7 @@
             "ece": null,
             "data_age_days": null,
             "latest_label_date": null,
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
               "Brier score does not beat training-rate baseline",
@@ -7251,7 +7251,7 @@
             "ece": null,
             "data_age_days": null,
             "latest_label_date": null,
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
               "Brier score does not beat training-rate baseline",
@@ -7273,7 +7273,7 @@
             "ece": null,
             "data_age_days": null,
             "latest_label_date": null,
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
               "Brier score does not beat training-rate baseline",
@@ -7295,7 +7295,7 @@
             "ece": null,
             "data_age_days": null,
             "latest_label_date": null,
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
               "Brier score does not beat training-rate baseline",
@@ -7317,7 +7317,7 @@
             "ece": null,
             "data_age_days": null,
             "latest_label_date": null,
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
               "Brier score does not beat training-rate baseline",
@@ -7330,19 +7330,17 @@
           "first_half_goals_over_0_5": {
             "passed": false,
             "market_key": "first_half_goals_over_0_5",
-            "test_matches": 115,
-            "calibration_matches": 132,
-            "brier": 0.19605699125891063,
-            "baseline_brier": 0.19660445183726633,
-            "log_loss": 0.5816117911444124,
-            "baseline_log_loss": 0.5850443646400795,
-            "ece": 0.06102772163527116,
-            "data_age_days": 665,
+            "test_matches": 113,
+            "calibration_matches": 133,
+            "brier": 0.19733417767799302,
+            "baseline_brier": 0.19947024449274076,
+            "log_loss": 0.5842423966823617,
+            "baseline_log_loss": 0.5917446234761166,
+            "ece": 0.05289491392275039,
+            "data_age_days": 666,
             "latest_label_date": "2025-02-13",
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
-              "calibration worsens out-of-sample Brier score versus raw model",
-              "calibration worsens out-of-sample log loss versus raw model",
               "ECE exceeds 0.05",
               "historical data is older than 365 days"
             ]
@@ -7350,16 +7348,16 @@
           "first_half_goals_over_1_5": {
             "passed": false,
             "market_key": "first_half_goals_over_1_5",
-            "test_matches": 115,
-            "calibration_matches": 132,
-            "brier": 0.2111537094204443,
-            "baseline_brier": 0.21998711769936755,
-            "log_loss": 0.6132755114230067,
-            "baseline_log_loss": 0.6323859570616092,
-            "ece": 0.061541720442201256,
-            "data_age_days": 665,
+            "test_matches": 113,
+            "calibration_matches": 133,
+            "brier": 0.2100519458041352,
+            "baseline_brier": 0.2190123276205334,
+            "log_loss": 0.6110118010115667,
+            "baseline_log_loss": 0.6303913865597764,
+            "ece": 0.06331483838512135,
+            "data_age_days": 666,
             "latest_label_date": "2025-02-13",
-            "latest_competition_fixture_date": "2026-11-26",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "ECE exceeds 0.05",
               "historical data is older than 365 days"
@@ -7391,7 +7389,7 @@
           "ece": null,
           "data_age_days": null,
           "latest_label_date": null,
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
             "Brier score does not beat training-rate baseline",
@@ -7425,7 +7423,7 @@
           "ece": null,
           "data_age_days": null,
           "latest_label_date": null,
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
             "Brier score does not beat training-rate baseline",
@@ -7459,7 +7457,7 @@
           "ece": null,
           "data_age_days": null,
           "latest_label_date": null,
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
             "Brier score does not beat training-rate baseline",
@@ -7493,7 +7491,7 @@
           "ece": null,
           "data_age_days": null,
           "latest_label_date": null,
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
             "Brier score does not beat training-rate baseline",
@@ -7528,7 +7526,7 @@
           "ece": null,
           "data_age_days": null,
           "latest_label_date": null,
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
             "Brier score does not beat training-rate baseline",
@@ -7562,7 +7560,7 @@
           "ece": null,
           "data_age_days": null,
           "latest_label_date": null,
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
             "Brier score does not beat training-rate baseline",
@@ -7596,7 +7594,7 @@
           "ece": null,
           "data_age_days": null,
           "latest_label_date": null,
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
             "Brier score does not beat training-rate baseline",
@@ -7630,7 +7628,7 @@
           "ece": null,
           "data_age_days": null,
           "latest_label_date": null,
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
             "Brier score does not beat training-rate baseline",
@@ -7644,43 +7642,41 @@
       "first_half_goals": {},
       "first_half_goals_over_0_5": {
         "raw": {
-          "count": 115,
-          "positive_rate": 0.7391304347826086,
-          "brier": 0.19592525504135266,
-          "log_loss": 0.5815248971446239,
-          "ece_10_bins": 0.04399002717587871
+          "count": 113,
+          "positive_rate": 0.7345132743362832,
+          "brier": 0.1979401358620944,
+          "log_loss": 0.5858457545162074,
+          "ece_10_bins": 0.039701582445993595
         },
         "calibrated": {
-          "count": 115,
-          "positive_rate": 0.7391304347826086,
-          "brier": 0.19605699125891063,
-          "log_loss": 0.5816117911444124,
-          "ece_10_bins": 0.06102772163527116
+          "count": 113,
+          "positive_rate": 0.7345132743362832,
+          "brier": 0.19733417767799302,
+          "log_loss": 0.5842423966823617,
+          "ece_10_bins": 0.05289491392275039
         },
         "training_base_rate_baseline": {
-          "count": 115,
-          "positive_rate": 0.7391304347826086,
-          "brier": 0.19660445183726633,
-          "log_loss": 0.5850443646400795,
-          "ece_10_bins": 0.06154524089306823
+          "count": 113,
+          "positive_rate": 0.7345132743362832,
+          "brier": 0.19947024449274076,
+          "log_loss": 0.5917446234761166,
+          "ece_10_bins": 0.06683352701051715
         },
-        "calibration_matches": 132,
+        "calibration_matches": 133,
         "deployment_gate": {
           "passed": false,
           "market_key": "first_half_goals_over_0_5",
-          "test_matches": 115,
-          "calibration_matches": 132,
-          "brier": 0.19605699125891063,
-          "baseline_brier": 0.19660445183726633,
-          "log_loss": 0.5816117911444124,
-          "baseline_log_loss": 0.5850443646400795,
-          "ece": 0.06102772163527116,
-          "data_age_days": 665,
+          "test_matches": 113,
+          "calibration_matches": 133,
+          "brier": 0.19733417767799302,
+          "baseline_brier": 0.19947024449274076,
+          "log_loss": 0.5842423966823617,
+          "baseline_log_loss": 0.5917446234761166,
+          "ece": 0.05289491392275039,
+          "data_age_days": 666,
           "latest_label_date": "2025-02-13",
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
-            "calibration worsens out-of-sample Brier score versus raw model",
-            "calibration worsens out-of-sample log loss versus raw model",
             "ECE exceeds 0.05",
             "historical data is older than 365 days"
           ]
@@ -7688,40 +7684,40 @@
       },
       "first_half_goals_over_1_5": {
         "raw": {
-          "count": 115,
-          "positive_rate": 0.30434782608695654,
-          "brier": 0.21960625410258172,
-          "log_loss": 0.6328141744653772,
-          "ece_10_bins": 0.11827686486284426
+          "count": 113,
+          "positive_rate": 0.3008849557522124,
+          "brier": 0.2184504015588025,
+          "log_loss": 0.6304312168727892,
+          "ece_10_bins": 0.12292153092899884
         },
         "calibrated": {
-          "count": 115,
-          "positive_rate": 0.30434782608695654,
-          "brier": 0.2111537094204443,
-          "log_loss": 0.6132755114230067,
-          "ece_10_bins": 0.061541720442201256
+          "count": 113,
+          "positive_rate": 0.3008849557522124,
+          "brier": 0.2100519458041352,
+          "log_loss": 0.6110118010115667,
+          "ece_10_bins": 0.06331483838512135
         },
         "training_base_rate_baseline": {
-          "count": 115,
-          "positive_rate": 0.30434782608695654,
-          "brier": 0.21998711769936755,
-          "log_loss": 0.6323859570616092,
-          "ece_10_bins": 0.09092244418331469
+          "count": 113,
+          "positive_rate": 0.3008849557522124,
+          "brier": 0.2190123276205334,
+          "log_loss": 0.6303913865597764,
+          "ece_10_bins": 0.09305443818718095
         },
-        "calibration_matches": 132,
+        "calibration_matches": 133,
         "deployment_gate": {
           "passed": false,
           "market_key": "first_half_goals_over_1_5",
-          "test_matches": 115,
-          "calibration_matches": 132,
-          "brier": 0.2111537094204443,
-          "baseline_brier": 0.21998711769936755,
-          "log_loss": 0.6132755114230067,
-          "baseline_log_loss": 0.6323859570616092,
-          "ece": 0.061541720442201256,
-          "data_age_days": 665,
+          "test_matches": 113,
+          "calibration_matches": 133,
+          "brier": 0.2100519458041352,
+          "baseline_brier": 0.2190123276205334,
+          "log_loss": 0.6110118010115667,
+          "baseline_log_loss": 0.6303913865597764,
+          "ece": 0.06331483838512135,
+          "data_age_days": 666,
           "latest_label_date": "2025-02-13",
-          "latest_competition_fixture_date": "2026-11-26",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "ECE exceeds 0.05",
             "historical data is older than 365 days"
@@ -7749,7 +7745,7 @@
           "latest_data_date": "2026-12-06",
           "latest_first5_label_date": null,
           "first5_data_age_days": null,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "test_matches": 0,
           "reasons": [
             "fewer than 50 out-of-sample matches",
@@ -7768,7 +7764,7 @@
             "log_loss": 0.5798865078573646,
             "baseline_log_loss": null,
             "ece": 0.10635566333515094,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -7789,7 +7785,7 @@
             "log_loss": 0.726441108016977,
             "baseline_log_loss": null,
             "ece": 0.17040740723979708,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -7810,7 +7806,7 @@
             "log_loss": 0.7284014499450332,
             "baseline_log_loss": null,
             "ece": 0.2086313221474772,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -7831,7 +7827,7 @@
             "log_loss": 0.7378109675670578,
             "baseline_log_loss": null,
             "ece": 0.1573943905230322,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -7852,7 +7848,7 @@
             "log_loss": 0.5744666295795857,
             "baseline_log_loss": null,
             "ece": 0.1162806823202954,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -7873,7 +7869,7 @@
             "log_loss": 0.6976466733060214,
             "baseline_log_loss": null,
             "ece": 0.14944330388104485,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -7894,7 +7890,7 @@
             "log_loss": 0.7452614178242439,
             "baseline_log_loss": null,
             "ece": 0.18942700746582128,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -7915,7 +7911,7 @@
             "log_loss": 0.6212620470420788,
             "baseline_log_loss": null,
             "ece": 0.12121034762733522,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -7936,7 +7932,7 @@
             "log_loss": 0.47579486617001165,
             "baseline_log_loss": 0.4753628442791642,
             "ece": 0.03153614453687356,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -7954,7 +7950,7 @@
             "log_loss": 0.6900837165331292,
             "baseline_log_loss": 0.691933901707903,
             "ece": 0.04567305231373409,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": []
@@ -7991,7 +7987,7 @@
           "log_loss": 0.5798865078573646,
           "baseline_log_loss": null,
           "ece": 0.10635566333515094,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -8032,7 +8028,7 @@
           "log_loss": 0.726441108016977,
           "baseline_log_loss": null,
           "ece": 0.17040740723979708,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -8073,7 +8069,7 @@
           "log_loss": 0.7284014499450332,
           "baseline_log_loss": null,
           "ece": 0.2086313221474772,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -8114,7 +8110,7 @@
           "log_loss": 0.7378109675670578,
           "baseline_log_loss": null,
           "ece": 0.1573943905230322,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -8156,7 +8152,7 @@
           "log_loss": 0.5744666295795857,
           "baseline_log_loss": null,
           "ece": 0.1162806823202954,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -8197,7 +8193,7 @@
           "log_loss": 0.6976466733060214,
           "baseline_log_loss": null,
           "ece": 0.14944330388104485,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -8238,7 +8234,7 @@
           "log_loss": 0.7452614178242439,
           "baseline_log_loss": null,
           "ece": 0.18942700746582128,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -8279,7 +8275,7 @@
           "log_loss": 0.6212620470420788,
           "baseline_log_loss": null,
           "ece": 0.12121034762733522,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -8325,7 +8321,7 @@
           "log_loss": 0.47579486617001165,
           "baseline_log_loss": 0.4753628442791642,
           "ece": 0.03153614453687356,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -8367,7 +8363,7 @@
           "log_loss": 0.6900837165331292,
           "baseline_log_loss": 0.691933901707903,
           "ece": 0.04567305231373409,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": []
@@ -8394,7 +8390,7 @@
           "latest_data_date": "2026-12-07",
           "latest_first5_label_date": null,
           "first5_data_age_days": null,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "test_matches": 0,
           "reasons": [
             "fewer than 50 out-of-sample matches",
@@ -8413,7 +8409,7 @@
             "log_loss": 0.09986415740974015,
             "baseline_log_loss": null,
             "ece": 0.09503965815645521,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -8434,7 +8430,7 @@
             "log_loss": 0.178274680008534,
             "baseline_log_loss": null,
             "ece": 0.16328743629286968,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -8455,7 +8451,7 @@
             "log_loss": 0.29215603942891244,
             "baseline_log_loss": null,
             "ece": 0.25334798027172534,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -8476,7 +8472,7 @@
             "log_loss": 0.44676910358475247,
             "baseline_log_loss": null,
             "ece": 0.36030840628002125,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -8497,7 +8493,7 @@
             "log_loss": 0.22014742935495812,
             "baseline_log_loss": null,
             "ece": 0.19759950814513605,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -8518,7 +8514,7 @@
             "log_loss": 0.47401928591627196,
             "baseline_log_loss": null,
             "ece": 0.377504752939296,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -8539,7 +8535,7 @@
             "log_loss": 0.845867587919233,
             "baseline_log_loss": null,
             "ece": 0.5708151589448038,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -8560,7 +8556,7 @@
             "log_loss": 1.335550649942478,
             "baseline_log_loss": null,
             "ece": 0.7369866926886706,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -8581,7 +8577,7 @@
             "log_loss": 0.46577876952964464,
             "baseline_log_loss": 0.48809620229288825,
             "ece": 0.03759570669802407,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": []
@@ -8596,7 +8592,7 @@
             "log_loss": 0.6938272157179212,
             "baseline_log_loss": 0.6856902629748519,
             "ece": 0.05308424772908559,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -8637,7 +8633,7 @@
           "log_loss": 0.09986415740974015,
           "baseline_log_loss": null,
           "ece": 0.09503965815645521,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -8678,7 +8674,7 @@
           "log_loss": 0.178274680008534,
           "baseline_log_loss": null,
           "ece": 0.16328743629286968,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -8719,7 +8715,7 @@
           "log_loss": 0.29215603942891244,
           "baseline_log_loss": null,
           "ece": 0.25334798027172534,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -8760,7 +8756,7 @@
           "log_loss": 0.44676910358475247,
           "baseline_log_loss": null,
           "ece": 0.36030840628002125,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -8802,7 +8798,7 @@
           "log_loss": 0.22014742935495812,
           "baseline_log_loss": null,
           "ece": 0.19759950814513605,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -8843,7 +8839,7 @@
           "log_loss": 0.47401928591627196,
           "baseline_log_loss": null,
           "ece": 0.377504752939296,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -8884,7 +8880,7 @@
           "log_loss": 0.845867587919233,
           "baseline_log_loss": null,
           "ece": 0.5708151589448038,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -8925,7 +8921,7 @@
           "log_loss": 1.335550649942478,
           "baseline_log_loss": null,
           "ece": 0.7369866926886706,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -8971,7 +8967,7 @@
           "log_loss": 0.46577876952964464,
           "baseline_log_loss": 0.48809620229288825,
           "ece": 0.03759570669802407,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": []
@@ -9010,7 +9006,7 @@
           "log_loss": 0.6938272157179212,
           "baseline_log_loss": 0.6856902629748519,
           "ece": 0.05308424772908559,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -9041,7 +9037,7 @@
           "latest_data_date": "2026-12-09",
           "latest_first5_label_date": null,
           "first5_data_age_days": null,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "test_matches": 0,
           "reasons": [
             "fewer than 50 out-of-sample matches",
@@ -9060,7 +9056,7 @@
             "log_loss": 0.5600835942273154,
             "baseline_log_loss": null,
             "ece": 0.07538212773143364,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -9080,7 +9076,7 @@
             "log_loss": 0.6587108875998678,
             "baseline_log_loss": null,
             "ece": 0.07891812959314817,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -9100,7 +9096,7 @@
             "log_loss": 0.691704383620531,
             "baseline_log_loss": null,
             "ece": 0.0831312607643051,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -9120,7 +9116,7 @@
             "log_loss": 0.7279728802849654,
             "baseline_log_loss": null,
             "ece": 0.1103001312004194,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -9140,7 +9136,7 @@
             "log_loss": 0.5640251812705369,
             "baseline_log_loss": null,
             "ece": 0.04497060792433029,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -9159,7 +9155,7 @@
             "log_loss": 0.7067329735433505,
             "baseline_log_loss": null,
             "ece": 0.10016032623194628,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -9179,7 +9175,7 @@
             "log_loss": 0.6849172996190478,
             "baseline_log_loss": null,
             "ece": 0.0690427300393797,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -9199,7 +9195,7 @@
             "log_loss": 0.5665587238554722,
             "baseline_log_loss": null,
             "ece": 0.032886531108607744,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -9218,7 +9214,7 @@
             "log_loss": 0.541692315809979,
             "baseline_log_loss": 0.5459253981154906,
             "ece": 0.03153897633913027,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": []
@@ -9233,7 +9229,7 @@
             "log_loss": 0.6568947473116409,
             "baseline_log_loss": 0.6555478323640946,
             "ece": 0.029086342202707546,
-            "data_age_days": 1,
+            "data_age_days": 2,
             "latest_label_date": "2026-12-09",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -9273,7 +9269,7 @@
           "log_loss": 0.5600835942273154,
           "baseline_log_loss": null,
           "ece": 0.07538212773143364,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -9313,7 +9309,7 @@
           "log_loss": 0.6587108875998678,
           "baseline_log_loss": null,
           "ece": 0.07891812959314817,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -9353,7 +9349,7 @@
           "log_loss": 0.691704383620531,
           "baseline_log_loss": null,
           "ece": 0.0831312607643051,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -9393,7 +9389,7 @@
           "log_loss": 0.7279728802849654,
           "baseline_log_loss": null,
           "ece": 0.1103001312004194,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -9434,7 +9430,7 @@
           "log_loss": 0.5640251812705369,
           "baseline_log_loss": null,
           "ece": 0.04497060792433029,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -9473,7 +9469,7 @@
           "log_loss": 0.7067329735433505,
           "baseline_log_loss": null,
           "ece": 0.10016032623194628,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -9513,7 +9509,7 @@
           "log_loss": 0.6849172996190478,
           "baseline_log_loss": null,
           "ece": 0.0690427300393797,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -9553,7 +9549,7 @@
           "log_loss": 0.5665587238554722,
           "baseline_log_loss": null,
           "ece": 0.032886531108607744,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -9597,7 +9593,7 @@
           "log_loss": 0.541692315809979,
           "baseline_log_loss": 0.5459253981154906,
           "ece": 0.03153897633913027,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": []
@@ -9636,7 +9632,7 @@
           "log_loss": 0.6568947473116409,
           "baseline_log_loss": 0.6555478323640946,
           "ece": 0.029086342202707546,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "latest_label_date": "2026-12-09",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -9666,7 +9662,7 @@
           "latest_data_date": "2026-12-09",
           "latest_first5_label_date": null,
           "first5_data_age_days": null,
-          "data_age_days": 1,
+          "data_age_days": 2,
           "test_matches": 0,
           "reasons": [
             "fewer than 50 out-of-sample matches",
@@ -9861,7 +9857,7 @@
             "log_loss": 0.5352132868096605,
             "baseline_log_loss": 0.5309244109968864,
             "ece": 0.08140457392386412,
-            "data_age_days": 402,
+            "data_age_days": 403,
             "latest_label_date": "2025-11-03",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -9882,7 +9878,7 @@
             "log_loss": 0.6848653356273743,
             "baseline_log_loss": 0.6857570070689384,
             "ece": 0.16379636514718074,
-            "data_age_days": 402,
+            "data_age_days": 403,
             "latest_label_date": "2025-11-03",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -10201,7 +10197,7 @@
           "log_loss": 0.5352132868096605,
           "baseline_log_loss": 0.5309244109968864,
           "ece": 0.08140457392386412,
-          "data_age_days": 402,
+          "data_age_days": 403,
           "latest_label_date": "2025-11-03",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -10246,7 +10242,7 @@
           "log_loss": 0.6848653356273743,
           "baseline_log_loss": 0.6857570070689384,
           "ece": 0.16379636514718074,
-          "data_age_days": 402,
+          "data_age_days": 403,
           "latest_label_date": "2025-11-03",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -10284,8 +10280,8 @@
           "first5_goal": false,
           "latest_data_date": "2026-12-06",
           "latest_first5_label_date": "2026-12-06",
-          "first5_data_age_days": 4,
-          "data_age_days": 4,
+          "first5_data_age_days": 5,
+          "data_age_days": 5,
           "test_matches": 21,
           "reasons": [
             "fewer than 50 out-of-sample matches",
@@ -10303,7 +10299,7 @@
             "log_loss": 0.638428761654361,
             "baseline_log_loss": null,
             "ece": 0.17699670489400232,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -10324,7 +10320,7 @@
             "log_loss": 0.7018221006679635,
             "baseline_log_loss": null,
             "ece": 0.2000142635657182,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -10345,7 +10341,7 @@
             "log_loss": 0.7715327850504046,
             "baseline_log_loss": null,
             "ece": 0.1700437897068366,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -10366,7 +10362,7 @@
             "log_loss": 0.7102455223130261,
             "baseline_log_loss": null,
             "ece": 0.09508803313423878,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -10387,7 +10383,7 @@
             "log_loss": 0.46978961339731545,
             "baseline_log_loss": null,
             "ece": 0.06875660505559601,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -10408,7 +10404,7 @@
             "log_loss": 0.6269617434469251,
             "baseline_log_loss": null,
             "ece": 0.14628943182313697,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -10429,7 +10425,7 @@
             "log_loss": 0.643536749809076,
             "baseline_log_loss": null,
             "ece": 0.21826202823356622,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -10450,7 +10446,7 @@
             "log_loss": 0.5481989634608552,
             "baseline_log_loss": null,
             "ece": 0.1013951415761204,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -10471,7 +10467,7 @@
             "log_loss": 0.6789071414259005,
             "baseline_log_loss": 0.6186151820582731,
             "ece": 0.13649114024913392,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -10492,7 +10488,7 @@
             "log_loss": 0.6654138899633529,
             "baseline_log_loss": 0.6418871845756751,
             "ece": 0.0926973955112994,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -10535,7 +10531,7 @@
           "log_loss": 0.638428761654361,
           "baseline_log_loss": null,
           "ece": 0.17699670489400232,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -10576,7 +10572,7 @@
           "log_loss": 0.7018221006679635,
           "baseline_log_loss": null,
           "ece": 0.2000142635657182,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -10617,7 +10613,7 @@
           "log_loss": 0.7715327850504046,
           "baseline_log_loss": null,
           "ece": 0.1700437897068366,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -10658,7 +10654,7 @@
           "log_loss": 0.7102455223130261,
           "baseline_log_loss": null,
           "ece": 0.09508803313423878,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -10700,7 +10696,7 @@
           "log_loss": 0.46978961339731545,
           "baseline_log_loss": null,
           "ece": 0.06875660505559601,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -10741,7 +10737,7 @@
           "log_loss": 0.6269617434469251,
           "baseline_log_loss": null,
           "ece": 0.14628943182313697,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -10782,7 +10778,7 @@
           "log_loss": 0.643536749809076,
           "baseline_log_loss": null,
           "ece": 0.21826202823356622,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -10823,7 +10819,7 @@
           "log_loss": 0.5481989634608552,
           "baseline_log_loss": null,
           "ece": 0.1013951415761204,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -10869,7 +10865,7 @@
           "log_loss": 0.6789071414259005,
           "baseline_log_loss": 0.6186151820582731,
           "ece": 0.13649114024913392,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -10914,7 +10910,7 @@
           "log_loss": 0.6654138899633529,
           "baseline_log_loss": 0.6418871845756751,
           "ece": 0.0926973955112994,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -10958,8 +10954,8 @@
           "first5_goal": false,
           "latest_data_date": "2026-12-06",
           "latest_first5_label_date": "2026-12-06",
-          "first5_data_age_days": 4,
-          "data_age_days": 4,
+          "first5_data_age_days": 5,
+          "data_age_days": 5,
           "test_matches": 25,
           "reasons": [
             "fewer than 50 out-of-sample matches",
@@ -11153,7 +11149,7 @@
             "log_loss": 0.697544005888207,
             "baseline_log_loss": 0.6184775253771139,
             "ece": 0.13279229763903042,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -11174,7 +11170,7 @@
             "log_loss": 0.7478574172848057,
             "baseline_log_loss": 0.6654372721614945,
             "ece": 0.23116529462519925,
-            "data_age_days": 4,
+            "data_age_days": 5,
             "latest_label_date": "2026-12-06",
             "latest_competition_fixture_date": "2026-12-06",
             "reasons": [
@@ -11495,7 +11491,7 @@
           "log_loss": 0.697544005888207,
           "baseline_log_loss": 0.6184775253771139,
           "ece": 0.13279229763903042,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -11540,7 +11536,7 @@
           "log_loss": 0.7478574172848057,
           "baseline_log_loss": 0.6654372721614945,
           "ece": 0.23116529462519925,
-          "data_age_days": 4,
+          "data_age_days": 5,
           "latest_label_date": "2026-12-06",
           "latest_competition_fixture_date": "2026-12-06",
           "reasons": [
@@ -11570,10 +11566,10 @@
         "calibration_source": "pooled_competitions",
         "deployment_gate": {
           "first5_goal": false,
-          "latest_data_date": "2026-12-05",
+          "latest_data_date": "2026-12-10",
           "latest_first5_label_date": null,
           "first5_data_age_days": null,
-          "data_age_days": 5,
+          "data_age_days": 1,
           "test_matches": 0,
           "reasons": [
             "fewer than 50 out-of-sample matches",
@@ -11585,209 +11581,203 @@
           "corners_over_7_5": {
             "passed": false,
             "market_key": "corners_over_7_5",
-            "test_matches": 41,
-            "calibration_matches": 37,
-            "brier": 0.2782553248533628,
-            "baseline_brier": 0.2416102845835715,
-            "log_loss": 1.0701830916083064,
-            "baseline_log_loss": 0.7016279022846543,
-            "ece": 0.2805200126579058,
-            "data_age_days": 5,
+            "test_matches": 40,
+            "calibration_matches": 26,
+            "brier": 0.2167651668637188,
+            "baseline_brier": 0.2340474690191136,
+            "log_loss": 0.6388875646579667,
+            "baseline_log_loss": 0.6890547659650419,
+            "ece": 0.1497582836570238,
+            "data_age_days": 6,
             "latest_label_date": "2026-12-05",
-            "latest_competition_fixture_date": "2026-12-05",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
-              "calibration worsens out-of-sample Brier score versus raw model",
-              "calibration worsens out-of-sample log loss versus raw model",
-              "Brier score does not beat training-rate baseline",
-              "log loss does not beat training-rate baseline",
-              "ECE exceeds 0.05"
+              "ECE exceeds 0.05",
+              "insufficient calibration sample"
             ]
           },
           "corners_over_8_5": {
             "passed": false,
             "market_key": "corners_over_8_5",
-            "test_matches": 41,
-            "calibration_matches": 37,
-            "brier": 0.34789298742252595,
-            "baseline_brier": 0.2565246514143145,
-            "log_loss": 1.344167771972133,
-            "baseline_log_loss": 0.7134979069137776,
-            "ece": 0.3534121845059579,
-            "data_age_days": 5,
+            "test_matches": 40,
+            "calibration_matches": 26,
+            "brier": 0.24145730090009548,
+            "baseline_brier": 0.25485717286284404,
+            "log_loss": 0.684960727144818,
+            "baseline_log_loss": 0.7129532877872654,
+            "ece": 0.14492221505977235,
+            "data_age_days": 6,
             "latest_label_date": "2026-12-05",
-            "latest_competition_fixture_date": "2026-12-05",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
-              "calibration worsens out-of-sample Brier score versus raw model",
-              "calibration worsens out-of-sample log loss versus raw model",
-              "Brier score does not beat training-rate baseline",
-              "log loss does not beat training-rate baseline",
-              "ECE exceeds 0.05"
+              "ECE exceeds 0.05",
+              "insufficient calibration sample"
             ]
           },
           "corners_over_9_5": {
             "passed": false,
             "market_key": "corners_over_9_5",
-            "test_matches": 41,
-            "calibration_matches": 37,
-            "brier": 0.35319732988715496,
-            "baseline_brier": 0.25421559771153257,
-            "log_loss": 1.0374793842172616,
-            "baseline_log_loss": 0.7019330058567715,
-            "ece": 0.34980178234657433,
-            "data_age_days": 5,
+            "test_matches": 40,
+            "calibration_matches": 26,
+            "brier": 0.24516461209011703,
+            "baseline_brier": 0.2565112371350558,
+            "log_loss": 0.6825752113224488,
+            "baseline_log_loss": 0.7071845476547457,
+            "ece": 0.16643572881649546,
+            "data_age_days": 6,
             "latest_label_date": "2026-12-05",
-            "latest_competition_fixture_date": "2026-12-05",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
-              "calibration worsens out-of-sample Brier score versus raw model",
-              "calibration worsens out-of-sample log loss versus raw model",
-              "Brier score does not beat training-rate baseline",
-              "log loss does not beat training-rate baseline",
-              "ECE exceeds 0.05"
+              "ECE exceeds 0.05",
+              "insufficient calibration sample"
             ]
           },
           "corners_over_10_5": {
             "passed": false,
             "market_key": "corners_over_10_5",
-            "test_matches": 41,
-            "calibration_matches": 37,
-            "brier": 0.3023087417920693,
-            "baseline_brier": 0.24301753221613842,
-            "log_loss": 0.8012564180187655,
-            "baseline_log_loss": 0.6791721043704317,
-            "ece": 0.28166154077513866,
-            "data_age_days": 5,
+            "test_matches": 40,
+            "calibration_matches": 26,
+            "brier": 0.2643288621423048,
+            "baseline_brier": 0.254557865994539,
+            "log_loss": 0.721907652361105,
+            "baseline_log_loss": 0.7022655255886168,
+            "ece": 0.25210066734305675,
+            "data_age_days": 6,
             "latest_label_date": "2026-12-05",
-            "latest_competition_fixture_date": "2026-12-05",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
-              "calibration worsens out-of-sample Brier score versus raw model",
-              "calibration worsens out-of-sample log loss versus raw model",
               "Brier score does not beat training-rate baseline",
               "log loss does not beat training-rate baseline",
-              "ECE exceeds 0.05"
+              "ECE exceeds 0.05",
+              "insufficient calibration sample"
             ]
           },
           "cards_over_2_5": {
             "passed": false,
             "market_key": "cards_over_2_5",
-            "test_matches": 41,
-            "calibration_matches": 37,
-            "brier": 0.22483976030222688,
-            "baseline_brier": 0.23555113102151415,
-            "log_loss": 0.6414870429717683,
-            "baseline_log_loss": 0.6691071627343619,
-            "ece": 0.06969720908749656,
-            "data_age_days": 5,
+            "test_matches": 40,
+            "calibration_matches": 26,
+            "brier": 0.23572412522982572,
+            "baseline_brier": 0.2367884898130645,
+            "log_loss": 0.6695730657341313,
+            "baseline_log_loss": 0.6703080212866461,
+            "ece": 0.0944619372210958,
+            "data_age_days": 6,
             "latest_label_date": "2026-12-05",
-            "latest_competition_fixture_date": "2026-12-05",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
-              "ECE exceeds 0.05"
+              "ECE exceeds 0.05",
+              "insufficient calibration sample"
             ]
           },
           "cards_over_3_5": {
             "passed": false,
             "market_key": "cards_over_3_5",
-            "test_matches": 41,
-            "calibration_matches": 37,
-            "brier": 0.2638222661587752,
-            "baseline_brier": 0.24986480590429472,
-            "log_loss": 0.7211907348894827,
-            "baseline_log_loss": 0.6928767861886829,
-            "ece": 0.16207549099021332,
-            "data_age_days": 5,
+            "test_matches": 40,
+            "calibration_matches": 26,
+            "brier": 0.2696679839154252,
+            "baseline_brier": 0.2500525099768957,
+            "log_loss": 0.7342093620212136,
+            "baseline_log_loss": 0.6932522115444718,
+            "ece": 0.17877064890216343,
+            "data_age_days": 6,
             "latest_label_date": "2026-12-05",
-            "latest_competition_fixture_date": "2026-12-05",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
               "Brier score does not beat training-rate baseline",
               "log loss does not beat training-rate baseline",
-              "ECE exceeds 0.05"
+              "ECE exceeds 0.05",
+              "insufficient calibration sample"
             ]
           },
           "cards_over_4_5": {
             "passed": false,
             "market_key": "cards_over_4_5",
-            "test_matches": 41,
-            "calibration_matches": 37,
-            "brier": 0.2388333101858815,
-            "baseline_brier": 0.24581359192276733,
-            "log_loss": 0.6708758138051071,
-            "baseline_log_loss": 0.6866526650593475,
-            "ece": 0.05524028361256724,
-            "data_age_days": 5,
+            "test_matches": 40,
+            "calibration_matches": 26,
+            "brier": 0.25001974997180676,
+            "baseline_brier": 0.24044318420499872,
+            "log_loss": 0.6986402274549834,
+            "baseline_log_loss": 0.6754697985784747,
+            "ece": 0.14123067124198688,
+            "data_age_days": 6,
             "latest_label_date": "2026-12-05",
-            "latest_competition_fixture_date": "2026-12-05",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
-              "ECE exceeds 0.05"
+              "Brier score does not beat training-rate baseline",
+              "log loss does not beat training-rate baseline",
+              "ECE exceeds 0.05",
+              "insufficient calibration sample"
             ]
           },
           "cards_over_5_5": {
             "passed": false,
             "market_key": "cards_over_5_5",
-            "test_matches": 41,
-            "calibration_matches": 37,
-            "brier": 0.20351954276663906,
-            "baseline_brier": 0.18921642731166555,
-            "log_loss": 0.6085408601036832,
-            "baseline_log_loss": 0.5707564823913389,
-            "ece": 0.15035557525708648,
-            "data_age_days": 5,
+            "test_matches": 40,
+            "calibration_matches": 26,
+            "brier": 0.20584772551069963,
+            "baseline_brier": 0.1932892249527411,
+            "log_loss": 0.6270019752657354,
+            "baseline_log_loss": 0.5805913912743462,
+            "ece": 0.13270159109327984,
+            "data_age_days": 6,
             "latest_label_date": "2026-12-05",
-            "latest_competition_fixture_date": "2026-12-05",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
               "Brier score does not beat training-rate baseline",
               "log loss does not beat training-rate baseline",
-              "ECE exceeds 0.05"
+              "ECE exceeds 0.05",
+              "insufficient calibration sample"
             ]
           },
           "first_half_goals_over_0_5": {
             "passed": false,
             "market_key": "first_half_goals_over_0_5",
-            "test_matches": 41,
-            "calibration_matches": 37,
-            "brier": 0.24831984939836724,
-            "baseline_brier": 0.2249322493224931,
-            "log_loss": 0.7075425787022303,
-            "baseline_log_loss": 0.6421495112261942,
-            "ece": 0.1522496053216671,
-            "data_age_days": 5,
+            "test_matches": 40,
+            "calibration_matches": 26,
+            "brier": 0.2462134641977895,
+            "baseline_brier": 0.22847090947279985,
+            "log_loss": 0.6957410667515509,
+            "baseline_log_loss": 0.6496457048103111,
+            "ece": 0.12689519323082388,
+            "data_age_days": 6,
             "latest_label_date": "2026-12-05",
-            "latest_competition_fixture_date": "2026-12-05",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
-              "calibration worsens out-of-sample Brier score versus raw model",
-              "calibration worsens out-of-sample log loss versus raw model",
               "Brier score does not beat training-rate baseline",
               "log loss does not beat training-rate baseline",
-              "ECE exceeds 0.05"
+              "ECE exceeds 0.05",
+              "insufficient calibration sample"
             ]
           },
           "first_half_goals_over_1_5": {
             "passed": false,
             "market_key": "first_half_goals_over_1_5",
-            "test_matches": 41,
-            "calibration_matches": 37,
-            "brier": 0.24067109079408944,
-            "baseline_brier": 0.22512428639025617,
-            "log_loss": 0.6848388465777351,
-            "baseline_log_loss": 0.6425845201441893,
-            "ece": 0.12544870581699533,
-            "data_age_days": 5,
+            "test_matches": 40,
+            "calibration_matches": 26,
+            "brier": 0.22960455068899271,
+            "baseline_brier": 0.21955471539592514,
+            "log_loss": 0.660946923466369,
+            "baseline_log_loss": 0.6309967457264317,
+            "ece": 0.09302080156519199,
+            "data_age_days": 6,
             "latest_label_date": "2026-12-05",
-            "latest_competition_fixture_date": "2026-12-05",
+            "latest_competition_fixture_date": "2026-12-10",
             "reasons": [
               "fewer than 50 out-of-sample matches",
-              "calibration worsens out-of-sample Brier score versus raw model",
-              "calibration worsens out-of-sample log loss versus raw model",
               "Brier score does not beat training-rate baseline",
               "log loss does not beat training-rate baseline",
-              "ECE exceeds 0.05"
+              "ECE exceeds 0.05",
+              "insufficient calibration sample"
             ]
           }
         }
@@ -11795,451 +11785,445 @@
       "corners": {},
       "corners_over_7_5": {
         "raw": {
-          "count": 41,
-          "positive_rate": 0.6829268292682927,
-          "brier": 0.2343172364421699,
-          "log_loss": 0.7070121631325432,
-          "ece_10_bins": 0.16970753630903176
+          "count": 40,
+          "positive_rate": 0.7,
+          "brier": 0.21676516686371886,
+          "log_loss": 0.6388875646579667,
+          "ece_10_bins": 0.1497582836570238
         },
         "calibrated": {
-          "count": 41,
-          "positive_rate": 0.6829268292682927,
-          "brier": 0.2782553248533628,
-          "log_loss": 1.0701830916083064,
-          "ece_10_bins": 0.2805200126579058
+          "count": 40,
+          "positive_rate": 0.7,
+          "brier": 0.2167651668637188,
+          "log_loss": 0.6388875646579667,
+          "ece_10_bins": 0.1497582836570238
         },
         "training_base_rate_baseline": {
-          "count": 41,
-          "positive_rate": 0.6829268292682927,
-          "brier": 0.2416102845835715,
-          "log_loss": 0.7016279022846543,
-          "ece_10_bins": 0.15834301200154888
+          "count": 40,
+          "positive_rate": 0.7,
+          "brier": 0.2340474690191136,
+          "log_loss": 0.6890547659650419,
+          "ece_10_bins": 0.15507246376811645
         },
-        "calibration_matches": 37,
+        "calibration_matches": 26,
         "deployment_gate": {
           "passed": false,
           "market_key": "corners_over_7_5",
-          "test_matches": 41,
-          "calibration_matches": 37,
-          "brier": 0.2782553248533628,
-          "baseline_brier": 0.2416102845835715,
-          "log_loss": 1.0701830916083064,
-          "baseline_log_loss": 0.7016279022846543,
-          "ece": 0.2805200126579058,
-          "data_age_days": 5,
+          "test_matches": 40,
+          "calibration_matches": 26,
+          "brier": 0.2167651668637188,
+          "baseline_brier": 0.2340474690191136,
+          "log_loss": 0.6388875646579667,
+          "baseline_log_loss": 0.6890547659650419,
+          "ece": 0.1497582836570238,
+          "data_age_days": 6,
           "latest_label_date": "2026-12-05",
-          "latest_competition_fixture_date": "2026-12-05",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
-            "calibration worsens out-of-sample Brier score versus raw model",
-            "calibration worsens out-of-sample log loss versus raw model",
-            "Brier score does not beat training-rate baseline",
-            "log loss does not beat training-rate baseline",
-            "ECE exceeds 0.05"
+            "ECE exceeds 0.05",
+            "insufficient calibration sample"
           ]
         }
       },
       "corners_over_8_5": {
         "raw": {
-          "count": 41,
-          "positive_rate": 0.6097560975609756,
-          "brier": 0.2569690358836652,
-          "log_loss": 0.7355747580369464,
-          "ece_10_bins": 0.15723875841678173
+          "count": 40,
+          "positive_rate": 0.625,
+          "brier": 0.24145730090009548,
+          "log_loss": 0.684960727144818,
+          "ece_10_bins": 0.14492221505977235
         },
         "calibrated": {
-          "count": 41,
-          "positive_rate": 0.6097560975609756,
-          "brier": 0.34789298742252595,
-          "log_loss": 1.344167771972133,
-          "ece_10_bins": 0.3534121845059579
+          "count": 40,
+          "positive_rate": 0.625,
+          "brier": 0.24145730090009548,
+          "log_loss": 0.684960727144818,
+          "ece_10_bins": 0.14492221505977235
         },
         "training_base_rate_baseline": {
-          "count": 41,
-          "positive_rate": 0.6097560975609756,
-          "brier": 0.2565246514143145,
-          "log_loss": 0.7134979069137776,
-          "ece_10_bins": 0.13627564847077112
+          "count": 40,
+          "positive_rate": 0.625,
+          "brier": 0.25485717286284404,
+          "log_loss": 0.7129532877872654,
+          "ece_10_bins": 0.14311594202898514
         },
-        "calibration_matches": 37,
+        "calibration_matches": 26,
         "deployment_gate": {
           "passed": false,
           "market_key": "corners_over_8_5",
-          "test_matches": 41,
-          "calibration_matches": 37,
-          "brier": 0.34789298742252595,
-          "baseline_brier": 0.2565246514143145,
-          "log_loss": 1.344167771972133,
-          "baseline_log_loss": 0.7134979069137776,
-          "ece": 0.3534121845059579,
-          "data_age_days": 5,
+          "test_matches": 40,
+          "calibration_matches": 26,
+          "brier": 0.24145730090009548,
+          "baseline_brier": 0.25485717286284404,
+          "log_loss": 0.684960727144818,
+          "baseline_log_loss": 0.7129532877872654,
+          "ece": 0.14492221505977235,
+          "data_age_days": 6,
           "latest_label_date": "2026-12-05",
-          "latest_competition_fixture_date": "2026-12-05",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
-            "calibration worsens out-of-sample Brier score versus raw model",
-            "calibration worsens out-of-sample log loss versus raw model",
-            "Brier score does not beat training-rate baseline",
-            "log loss does not beat training-rate baseline",
-            "ECE exceeds 0.05"
+            "ECE exceeds 0.05",
+            "insufficient calibration sample"
           ]
         }
       },
       "corners_over_9_5": {
         "raw": {
-          "count": 41,
-          "positive_rate": 0.5365853658536586,
-          "brier": 0.25844780692693864,
-          "log_loss": 0.7194749600613203,
-          "ece_10_bins": 0.16258814899763202
+          "count": 40,
+          "positive_rate": 0.55,
+          "brier": 0.24516461209011706,
+          "log_loss": 0.6825752113224488,
+          "ece_10_bins": 0.16643572881649546
         },
         "calibrated": {
-          "count": 41,
-          "positive_rate": 0.5365853658536586,
-          "brier": 0.35319732988715496,
-          "log_loss": 1.0374793842172616,
-          "ece_10_bins": 0.34980178234657433
+          "count": 40,
+          "positive_rate": 0.55,
+          "brier": 0.24516461209011703,
+          "log_loss": 0.6825752113224488,
+          "ece_10_bins": 0.16643572881649546
         },
         "training_base_rate_baseline": {
-          "count": 41,
-          "positive_rate": 0.5365853658536586,
-          "brier": 0.25421559771153257,
-          "log_loss": 0.7019330058567715,
-          "ece_10_bins": 0.07452574525745226
+          "count": 40,
+          "positive_rate": 0.55,
+          "brier": 0.2565112371350558,
+          "log_loss": 0.7071845476547457,
+          "ece_10_bins": 0.09492753623188366
         },
-        "calibration_matches": 37,
+        "calibration_matches": 26,
         "deployment_gate": {
           "passed": false,
           "market_key": "corners_over_9_5",
-          "test_matches": 41,
-          "calibration_matches": 37,
-          "brier": 0.35319732988715496,
-          "baseline_brier": 0.25421559771153257,
-          "log_loss": 1.0374793842172616,
-          "baseline_log_loss": 0.7019330058567715,
-          "ece": 0.34980178234657433,
-          "data_age_days": 5,
+          "test_matches": 40,
+          "calibration_matches": 26,
+          "brier": 0.24516461209011703,
+          "baseline_brier": 0.2565112371350558,
+          "log_loss": 0.6825752113224488,
+          "baseline_log_loss": 0.7071845476547457,
+          "ece": 0.16643572881649546,
+          "data_age_days": 6,
           "latest_label_date": "2026-12-05",
-          "latest_competition_fixture_date": "2026-12-05",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
-            "calibration worsens out-of-sample Brier score versus raw model",
-            "calibration worsens out-of-sample log loss versus raw model",
-            "Brier score does not beat training-rate baseline",
-            "log loss does not beat training-rate baseline",
-            "ECE exceeds 0.05"
+            "ECE exceeds 0.05",
+            "insufficient calibration sample"
           ]
         }
       },
       "corners_over_10_5": {
         "raw": {
-          "count": 41,
-          "positive_rate": 0.34146341463414637,
-          "brier": 0.2743479715489457,
-          "log_loss": 0.7463494105191079,
-          "ece_10_bins": 0.25727532782650386
+          "count": 40,
+          "positive_rate": 0.35,
+          "brier": 0.2643288621423048,
+          "log_loss": 0.721907652361105,
+          "ece_10_bins": 0.25210066734305675
         },
         "calibrated": {
-          "count": 41,
-          "positive_rate": 0.34146341463414637,
-          "brier": 0.3023087417920693,
-          "log_loss": 0.8012564180187655,
-          "ece_10_bins": 0.28166154077513866
+          "count": 40,
+          "positive_rate": 0.35,
+          "brier": 0.2643288621423048,
+          "log_loss": 0.721907652361105,
+          "ece_10_bins": 0.25210066734305675
         },
         "training_base_rate_baseline": {
-          "count": 41,
-          "positive_rate": 0.34146341463414637,
-          "brier": 0.24301753221613842,
-          "log_loss": 0.6791721043704317,
-          "ece_10_bins": 0.13472706155632952
+          "count": 40,
+          "positive_rate": 0.35,
+          "brier": 0.254557865994539,
+          "log_loss": 0.7022655255886168,
+          "ece_10_bins": 0.16449275362318794
         },
-        "calibration_matches": 37,
+        "calibration_matches": 26,
         "deployment_gate": {
           "passed": false,
           "market_key": "corners_over_10_5",
-          "test_matches": 41,
-          "calibration_matches": 37,
-          "brier": 0.3023087417920693,
-          "baseline_brier": 0.24301753221613842,
-          "log_loss": 0.8012564180187655,
-          "baseline_log_loss": 0.6791721043704317,
-          "ece": 0.28166154077513866,
-          "data_age_days": 5,
+          "test_matches": 40,
+          "calibration_matches": 26,
+          "brier": 0.2643288621423048,
+          "baseline_brier": 0.254557865994539,
+          "log_loss": 0.721907652361105,
+          "baseline_log_loss": 0.7022655255886168,
+          "ece": 0.25210066734305675,
+          "data_age_days": 6,
           "latest_label_date": "2026-12-05",
-          "latest_competition_fixture_date": "2026-12-05",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
-            "calibration worsens out-of-sample Brier score versus raw model",
-            "calibration worsens out-of-sample log loss versus raw model",
             "Brier score does not beat training-rate baseline",
             "log loss does not beat training-rate baseline",
-            "ECE exceeds 0.05"
+            "ECE exceeds 0.05",
+            "insufficient calibration sample"
           ]
         }
       },
       "cards": {},
       "cards_over_2_5": {
         "raw": {
-          "count": 41,
-          "positive_rate": 0.6585365853658537,
-          "brier": 0.2302140652140135,
-          "log_loss": 0.6557861564874793,
-          "ece_10_bins": 0.09457393501762967
+          "count": 40,
+          "positive_rate": 0.65,
+          "brier": 0.23572412522982567,
+          "log_loss": 0.6695730657341313,
+          "ece_10_bins": 0.0944619372210958
         },
         "calibrated": {
-          "count": 41,
-          "positive_rate": 0.6585365853658537,
-          "brier": 0.22483976030222688,
-          "log_loss": 0.6414870429717683,
-          "ece_10_bins": 0.06969720908749656
+          "count": 40,
+          "positive_rate": 0.65,
+          "brier": 0.23572412522982572,
+          "log_loss": 0.6695730657341313,
+          "ece_10_bins": 0.0944619372210958
         },
         "training_base_rate_baseline": {
-          "count": 41,
-          "positive_rate": 0.6585365853658537,
-          "brier": 0.23555113102151415,
-          "log_loss": 0.6691071627343619,
-          "ece_10_bins": 0.10336817653890884
+          "count": 40,
+          "positive_rate": 0.65,
+          "brier": 0.2367884898130645,
+          "log_loss": 0.6703080212866461,
+          "ece_10_bins": 0.09637681159420297
         },
-        "calibration_matches": 37,
+        "calibration_matches": 26,
         "deployment_gate": {
           "passed": false,
           "market_key": "cards_over_2_5",
-          "test_matches": 41,
-          "calibration_matches": 37,
-          "brier": 0.22483976030222688,
-          "baseline_brier": 0.23555113102151415,
-          "log_loss": 0.6414870429717683,
-          "baseline_log_loss": 0.6691071627343619,
-          "ece": 0.06969720908749656,
-          "data_age_days": 5,
+          "test_matches": 40,
+          "calibration_matches": 26,
+          "brier": 0.23572412522982572,
+          "baseline_brier": 0.2367884898130645,
+          "log_loss": 0.6695730657341313,
+          "baseline_log_loss": 0.6703080212866461,
+          "ece": 0.0944619372210958,
+          "data_age_days": 6,
           "latest_label_date": "2026-12-05",
-          "latest_competition_fixture_date": "2026-12-05",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
-            "ECE exceeds 0.05"
+            "ECE exceeds 0.05",
+            "insufficient calibration sample"
           ]
         }
       },
       "cards_over_3_5": {
         "raw": {
-          "count": 41,
-          "positive_rate": 0.5121951219512195,
-          "brier": 0.2642817194836453,
-          "log_loss": 0.722392441049558,
-          "ece_10_bins": 0.1690206892658238
+          "count": 40,
+          "positive_rate": 0.5,
+          "brier": 0.2696679839154252,
+          "log_loss": 0.7342093620212136,
+          "ece_10_bins": 0.17877064890216343
         },
         "calibrated": {
-          "count": 41,
-          "positive_rate": 0.5121951219512195,
-          "brier": 0.2638222661587752,
-          "log_loss": 0.7211907348894827,
-          "ece_10_bins": 0.16207549099021332
+          "count": 40,
+          "positive_rate": 0.5,
+          "brier": 0.2696679839154252,
+          "log_loss": 0.7342093620212136,
+          "ece_10_bins": 0.17877064890216343
         },
         "training_base_rate_baseline": {
-          "count": 41,
-          "positive_rate": 0.5121951219512195,
-          "brier": 0.24986480590429472,
-          "log_loss": 0.6928767861886829,
-          "ece_10_bins": 0.0036778939217964046
+          "count": 40,
+          "positive_rate": 0.5,
+          "brier": 0.2500525099768957,
+          "log_loss": 0.6932522115444718,
+          "ece_10_bins": 0.007246376811593902
         },
-        "calibration_matches": 37,
+        "calibration_matches": 26,
         "deployment_gate": {
           "passed": false,
           "market_key": "cards_over_3_5",
-          "test_matches": 41,
-          "calibration_matches": 37,
-          "brier": 0.2638222661587752,
-          "baseline_brier": 0.24986480590429472,
-          "log_loss": 0.7211907348894827,
-          "baseline_log_loss": 0.6928767861886829,
-          "ece": 0.16207549099021332,
-          "data_age_days": 5,
+          "test_matches": 40,
+          "calibration_matches": 26,
+          "brier": 0.2696679839154252,
+          "baseline_brier": 0.2500525099768957,
+          "log_loss": 0.7342093620212136,
+          "baseline_log_loss": 0.6932522115444718,
+          "ece": 0.17877064890216343,
+          "data_age_days": 6,
           "latest_label_date": "2026-12-05",
-          "latest_competition_fixture_date": "2026-12-05",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
             "Brier score does not beat training-rate baseline",
             "log loss does not beat training-rate baseline",
-            "ECE exceeds 0.05"
+            "ECE exceeds 0.05",
+            "insufficient calibration sample"
           ]
         }
       },
       "cards_over_4_5": {
         "raw": {
-          "count": 41,
-          "positive_rate": 0.3902439024390244,
-          "brier": 0.24751119407651576,
-          "log_loss": 0.693402696623834,
-          "ece_10_bins": 0.128429287414756
+          "count": 40,
+          "positive_rate": 0.375,
+          "brier": 0.25001974997180676,
+          "log_loss": 0.6986402274549836,
+          "ece_10_bins": 0.14123067124198685
         },
         "calibrated": {
-          "count": 41,
-          "positive_rate": 0.3902439024390244,
-          "brier": 0.2388333101858815,
-          "log_loss": 0.6708758138051071,
-          "ece_10_bins": 0.05524028361256724
+          "count": 40,
+          "positive_rate": 0.375,
+          "brier": 0.25001974997180676,
+          "log_loss": 0.6986402274549834,
+          "ece_10_bins": 0.14123067124198688
         },
         "training_base_rate_baseline": {
-          "count": 41,
-          "positive_rate": 0.3902439024390244,
-          "brier": 0.24581359192276733,
-          "log_loss": 0.6866526650593475,
-          "ece_10_bins": 0.08865660085172261
+          "count": 40,
+          "positive_rate": 0.375,
+          "brier": 0.24044318420499872,
+          "log_loss": 0.6754697985784747,
+          "ece_10_bins": 0.07789855072463742
         },
-        "calibration_matches": 37,
+        "calibration_matches": 26,
         "deployment_gate": {
           "passed": false,
           "market_key": "cards_over_4_5",
-          "test_matches": 41,
-          "calibration_matches": 37,
-          "brier": 0.2388333101858815,
-          "baseline_brier": 0.24581359192276733,
-          "log_loss": 0.6708758138051071,
-          "baseline_log_loss": 0.6866526650593475,
-          "ece": 0.05524028361256724,
-          "data_age_days": 5,
+          "test_matches": 40,
+          "calibration_matches": 26,
+          "brier": 0.25001974997180676,
+          "baseline_brier": 0.24044318420499872,
+          "log_loss": 0.6986402274549834,
+          "baseline_log_loss": 0.6754697985784747,
+          "ece": 0.14123067124198688,
+          "data_age_days": 6,
           "latest_label_date": "2026-12-05",
-          "latest_competition_fixture_date": "2026-12-05",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
-            "ECE exceeds 0.05"
+            "Brier score does not beat training-rate baseline",
+            "log loss does not beat training-rate baseline",
+            "ECE exceeds 0.05",
+            "insufficient calibration sample"
           ]
         }
       },
       "cards_over_5_5": {
         "raw": {
-          "count": 41,
-          "positive_rate": 0.24390243902439024,
-          "brier": 0.20560914906405964,
-          "log_loss": 0.6259731316491857,
-          "ece_10_bins": 0.14026480859179571
+          "count": 40,
+          "positive_rate": 0.25,
+          "brier": 0.20584772551069963,
+          "log_loss": 0.6270019752657354,
+          "ece_10_bins": 0.13270159109327984
         },
         "calibrated": {
-          "count": 41,
-          "positive_rate": 0.24390243902439024,
-          "brier": 0.20351954276663906,
-          "log_loss": 0.6085408601036832,
-          "ece_10_bins": 0.15035557525708648
+          "count": 40,
+          "positive_rate": 0.25,
+          "brier": 0.20584772551069963,
+          "log_loss": 0.6270019752657354,
+          "ece_10_bins": 0.13270159109327984
         },
         "training_base_rate_baseline": {
-          "count": 41,
-          "positive_rate": 0.24390243902439024,
-          "brier": 0.18921642731166555,
-          "log_loss": 0.5707564823913389,
-          "ece_10_bins": 0.06929926442121556
+          "count": 40,
+          "positive_rate": 0.25,
+          "brier": 0.1932892249527411,
+          "log_loss": 0.5805913912743462,
+          "ece_10_bins": 0.07608695652173922
         },
-        "calibration_matches": 37,
+        "calibration_matches": 26,
         "deployment_gate": {
           "passed": false,
           "market_key": "cards_over_5_5",
-          "test_matches": 41,
-          "calibration_matches": 37,
-          "brier": 0.20351954276663906,
-          "baseline_brier": 0.18921642731166555,
-          "log_loss": 0.6085408601036832,
-          "baseline_log_loss": 0.5707564823913389,
-          "ece": 0.15035557525708648,
-          "data_age_days": 5,
+          "test_matches": 40,
+          "calibration_matches": 26,
+          "brier": 0.20584772551069963,
+          "baseline_brier": 0.1932892249527411,
+          "log_loss": 0.6270019752657354,
+          "baseline_log_loss": 0.5805913912743462,
+          "ece": 0.13270159109327984,
+          "data_age_days": 6,
           "latest_label_date": "2026-12-05",
-          "latest_competition_fixture_date": "2026-12-05",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
             "Brier score does not beat training-rate baseline",
             "log loss does not beat training-rate baseline",
-            "ECE exceeds 0.05"
+            "ECE exceeds 0.05",
+            "insufficient calibration sample"
           ]
         }
       },
       "first_half_goals": {},
       "first_half_goals_over_0_5": {
         "raw": {
-          "count": 41,
-          "positive_rate": 0.6585365853658537,
-          "brier": 0.24265775550435967,
-          "log_loss": 0.6880674502225465,
-          "ece_10_bins": 0.1315296029569653
+          "count": 40,
+          "positive_rate": 0.65,
+          "brier": 0.2462134641977895,
+          "log_loss": 0.6957410667515509,
+          "ece_10_bins": 0.12689519323082388
         },
         "calibrated": {
-          "count": 41,
-          "positive_rate": 0.6585365853658537,
-          "brier": 0.24831984939836724,
-          "log_loss": 0.7075425787022303,
-          "ece_10_bins": 0.1522496053216671
+          "count": 40,
+          "positive_rate": 0.65,
+          "brier": 0.2462134641977895,
+          "log_loss": 0.6957410667515509,
+          "ece_10_bins": 0.12689519323082388
         },
         "training_base_rate_baseline": {
-          "count": 41,
-          "positive_rate": 0.6585365853658537,
-          "brier": 0.2249322493224931,
-          "log_loss": 0.6421495112261942,
-          "ece_10_bins": 0.008130081300813274
+          "count": 40,
+          "positive_rate": 0.65,
+          "brier": 0.22847090947279985,
+          "log_loss": 0.6496457048103111,
+          "ece_10_bins": 0.0311594202898553
         },
-        "calibration_matches": 37,
+        "calibration_matches": 26,
         "deployment_gate": {
           "passed": false,
           "market_key": "first_half_goals_over_0_5",
-          "test_matches": 41,
-          "calibration_matches": 37,
-          "brier": 0.24831984939836724,
-          "baseline_brier": 0.2249322493224931,
-          "log_loss": 0.7075425787022303,
-          "baseline_log_loss": 0.6421495112261942,
-          "ece": 0.1522496053216671,
-          "data_age_days": 5,
+          "test_matches": 40,
+          "calibration_matches": 26,
+          "brier": 0.2462134641977895,
+          "baseline_brier": 0.22847090947279985,
+          "log_loss": 0.6957410667515509,
+          "baseline_log_loss": 0.6496457048103111,
+          "ece": 0.12689519323082388,
+          "data_age_days": 6,
           "latest_label_date": "2026-12-05",
-          "latest_competition_fixture_date": "2026-12-05",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
-            "calibration worsens out-of-sample Brier score versus raw model",
-            "calibration worsens out-of-sample log loss versus raw model",
             "Brier score does not beat training-rate baseline",
             "log loss does not beat training-rate baseline",
-            "ECE exceeds 0.05"
+            "ECE exceeds 0.05",
+            "insufficient calibration sample"
           ]
         }
       },
       "first_half_goals_over_1_5": {
         "raw": {
-          "count": 41,
-          "positive_rate": 0.34146341463414637,
-          "brier": 0.2353182930013331,
-          "log_loss": 0.6726996919542503,
-          "ece_10_bins": 0.07414032967920468
+          "count": 40,
+          "positive_rate": 0.325,
+          "brier": 0.22960455068899271,
+          "log_loss": 0.660946923466369,
+          "ece_10_bins": 0.09302080156519195
         },
         "calibrated": {
-          "count": 41,
-          "positive_rate": 0.34146341463414637,
-          "brier": 0.24067109079408944,
-          "log_loss": 0.6848388465777351,
-          "ece_10_bins": 0.12544870581699533
+          "count": 40,
+          "positive_rate": 0.325,
+          "brier": 0.22960455068899271,
+          "log_loss": 0.660946923466369,
+          "ece_10_bins": 0.09302080156519199
         },
         "training_base_rate_baseline": {
-          "count": 41,
-          "positive_rate": 0.34146341463414637,
-          "brier": 0.22512428639025617,
-          "log_loss": 0.6425845201441893,
-          "ece_10_bins": 0.016066589237320794
+          "count": 40,
+          "positive_rate": 0.325,
+          "brier": 0.21955471539592514,
+          "log_loss": 0.6309967457264317,
+          "ece_10_bins": 0.01340579710144929
         },
-        "calibration_matches": 37,
+        "calibration_matches": 26,
         "deployment_gate": {
           "passed": false,
           "market_key": "first_half_goals_over_1_5",
-          "test_matches": 41,
-          "calibration_matches": 37,
-          "brier": 0.24067109079408944,
-          "baseline_brier": 0.22512428639025617,
-          "log_loss": 0.6848388465777351,
-          "baseline_log_loss": 0.6425845201441893,
-          "ece": 0.12544870581699533,
-          "data_age_days": 5,
+          "test_matches": 40,
+          "calibration_matches": 26,
+          "brier": 0.22960455068899271,
+          "baseline_brier": 0.21955471539592514,
+          "log_loss": 0.660946923466369,
+          "baseline_log_loss": 0.6309967457264317,
+          "ece": 0.09302080156519199,
+          "data_age_days": 6,
           "latest_label_date": "2026-12-05",
-          "latest_competition_fixture_date": "2026-12-05",
+          "latest_competition_fixture_date": "2026-12-10",
           "reasons": [
             "fewer than 50 out-of-sample matches",
-            "calibration worsens out-of-sample Brier score versus raw model",
-            "calibration worsens out-of-sample log loss versus raw model",
             "Brier score does not beat training-rate baseline",
             "log loss does not beat training-rate baseline",
-            "ECE exceeds 0.05"
+            "ECE exceeds 0.05",
+            "insufficient calibration sample"
           ]
         }
       }
@@ -12275,8 +12259,8 @@
           "first5_goal": false,
           "latest_data_date": "2026-12-09",
           "latest_first5_label_date": "2026-12-09",
-          "first5_data_age_days": 1,
-          "data_age_days": 1,
+          "first5_data_age_days": 2,
+          "data_age_days": 2,
           "test_matches": 21,
           "reasons": [
             "fewer than 50 out-of-sample matches",
@@ -12294,7 +12278,7 @@
             "log_loss": 0.5543933386549885,
             "baseline_log_loss": 0.5727205142862433,
             "ece": 0.09933269056523088,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -12313,7 +12297,7 @@
             "log_loss": 0.5755350835683969,
             "baseline_log_loss": 0.6624345121244705,
             "ece": 0.09327210931333035,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -12332,7 +12316,7 @@
             "log_loss": 0.6630922698068314,
             "baseline_log_loss": 0.6868061348641553,
             "ece": 0.14638251900698457,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -12351,7 +12335,7 @@
             "log_loss": 0.7758409167692247,
             "baseline_log_loss": 0.7396107101630927,
             "ece": 0.24188002888910465,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -12372,7 +12356,7 @@
             "log_loss": 0.3796680126837746,
             "baseline_log_loss": 0.3991042320156135,
             "ece": 0.03159355996741849,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -12390,7 +12374,7 @@
             "log_loss": 0.5673713868912759,
             "baseline_log_loss": 0.5796735560101435,
             "ece": 0.05876063939939418,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -12409,7 +12393,7 @@
             "log_loss": 0.7064741508848117,
             "baseline_log_loss": 0.6868448733657064,
             "ece": 0.09936026709650808,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -12430,7 +12414,7 @@
             "log_loss": 0.6796349954816209,
             "baseline_log_loss": 0.6525095015084235,
             "ece": 0.14543695514495897,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -12451,7 +12435,7 @@
             "log_loss": 0.6019785139129125,
             "baseline_log_loss": 0.6082876961885089,
             "ece": 0.08275541963467914,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -12470,7 +12454,7 @@
             "log_loss": 0.7387888055002649,
             "baseline_log_loss": 0.6825932306129415,
             "ece": 0.20212325928584723,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-09",
             "reasons": [
@@ -12517,7 +12501,7 @@
           "log_loss": 0.5543933386549885,
           "baseline_log_loss": 0.5727205142862433,
           "ece": 0.09933269056523088,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -12560,7 +12544,7 @@
           "log_loss": 0.5755350835683969,
           "baseline_log_loss": 0.6624345121244705,
           "ece": 0.09327210931333035,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -12603,7 +12587,7 @@
           "log_loss": 0.6630922698068314,
           "baseline_log_loss": 0.6868061348641553,
           "ece": 0.14638251900698457,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -12646,7 +12630,7 @@
           "log_loss": 0.7758409167692247,
           "baseline_log_loss": 0.7396107101630927,
           "ece": 0.24188002888910465,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -12692,7 +12676,7 @@
           "log_loss": 0.3796680126837746,
           "baseline_log_loss": 0.3991042320156135,
           "ece": 0.03159355996741849,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -12734,7 +12718,7 @@
           "log_loss": 0.5673713868912759,
           "baseline_log_loss": 0.5796735560101435,
           "ece": 0.05876063939939418,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -12777,7 +12761,7 @@
           "log_loss": 0.7064741508848117,
           "baseline_log_loss": 0.6868448733657064,
           "ece": 0.09936026709650808,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -12822,7 +12806,7 @@
           "log_loss": 0.6796349954816209,
           "baseline_log_loss": 0.6525095015084235,
           "ece": 0.14543695514495897,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -12868,7 +12852,7 @@
           "log_loss": 0.6019785139129125,
           "baseline_log_loss": 0.6082876961885089,
           "ece": 0.08275541963467914,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -12911,7 +12895,7 @@
           "log_loss": 0.7387888055002649,
           "baseline_log_loss": 0.6825932306129415,
           "ece": 0.20212325928584723,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-09",
           "reasons": [
@@ -12955,8 +12939,8 @@
           "first5_goal": false,
           "latest_data_date": "2026-12-07",
           "latest_first5_label_date": "2026-12-07",
-          "first5_data_age_days": 3,
-          "data_age_days": 3,
+          "first5_data_age_days": 4,
+          "data_age_days": 4,
           "test_matches": 18,
           "reasons": [
             "fewer than 50 out-of-sample matches",
@@ -12972,7 +12956,7 @@
             "log_loss": 0.531575553192231,
             "baseline_log_loss": 0.5335978782139902,
             "ece": 0.0864474024785379,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -12992,7 +12976,7 @@
             "log_loss": 0.5864621026910946,
             "baseline_log_loss": 0.6441456227853475,
             "ece": 0.14571714285484322,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -13011,7 +12995,7 @@
             "log_loss": 0.6760899638536298,
             "baseline_log_loss": 0.7626566110198942,
             "ece": 0.22174602410175506,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -13030,7 +13014,7 @@
             "log_loss": 0.7295472801777915,
             "baseline_log_loss": 0.8267839811511707,
             "ece": 0.27863999748631507,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -13049,7 +13033,7 @@
             "log_loss": 0.6425624033170487,
             "baseline_log_loss": 0.5933187723846273,
             "ece": 0.17346966556863036,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -13070,7 +13054,7 @@
             "log_loss": 0.6796303947422871,
             "baseline_log_loss": 0.6672999338002111,
             "ece": 0.15561509218698066,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -13091,7 +13075,7 @@
             "log_loss": 0.48211954988784245,
             "baseline_log_loss": 0.5135055691288317,
             "ece": 0.05853851706354109,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -13110,7 +13094,7 @@
             "log_loss": 0.40502798567471643,
             "baseline_log_loss": 0.4304141657379898,
             "ece": 0.06937949662652326,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -13129,7 +13113,7 @@
             "log_loss": 0.472861674459204,
             "baseline_log_loss": 0.5335978782139902,
             "ece": 0.1190251136019488,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -13148,7 +13132,7 @@
             "log_loss": 0.5771373027639324,
             "baseline_log_loss": 0.6890405338771081,
             "ece": 0.19918355072934008,
-            "data_age_days": 3,
+            "data_age_days": 4,
             "latest_label_date": "2026-12-07",
             "latest_competition_fixture_date": "2026-12-07",
             "reasons": [
@@ -13193,7 +13177,7 @@
           "log_loss": 0.531575553192231,
           "baseline_log_loss": 0.5335978782139902,
           "ece": 0.0864474024785379,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -13237,7 +13221,7 @@
           "log_loss": 0.5864621026910946,
           "baseline_log_loss": 0.6441456227853475,
           "ece": 0.14571714285484322,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -13280,7 +13264,7 @@
           "log_loss": 0.6760899638536298,
           "baseline_log_loss": 0.7626566110198942,
           "ece": 0.22174602410175506,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -13323,7 +13307,7 @@
           "log_loss": 0.7295472801777915,
           "baseline_log_loss": 0.8267839811511707,
           "ece": 0.27863999748631507,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -13367,7 +13351,7 @@
           "log_loss": 0.6425624033170487,
           "baseline_log_loss": 0.5933187723846273,
           "ece": 0.17346966556863036,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -13412,7 +13396,7 @@
           "log_loss": 0.6796303947422871,
           "baseline_log_loss": 0.6672999338002111,
           "ece": 0.15561509218698066,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -13457,7 +13441,7 @@
           "log_loss": 0.48211954988784245,
           "baseline_log_loss": 0.5135055691288317,
           "ece": 0.05853851706354109,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -13500,7 +13484,7 @@
           "log_loss": 0.40502798567471643,
           "baseline_log_loss": 0.4304141657379898,
           "ece": 0.06937949662652326,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -13544,7 +13528,7 @@
           "log_loss": 0.472861674459204,
           "baseline_log_loss": 0.5335978782139902,
           "ece": 0.1190251136019488,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -13587,7 +13571,7 @@
           "log_loss": 0.5771373027639324,
           "baseline_log_loss": 0.6890405338771081,
           "ece": 0.19918355072934008,
-          "data_age_days": 3,
+          "data_age_days": 4,
           "latest_label_date": "2026-12-07",
           "latest_competition_fixture_date": "2026-12-07",
           "reasons": [
@@ -13625,6 +13609,6 @@
     "corners": 2623,
     "cards": 2623,
     "first_half_goals": 26732,
-    "first5_goal_labelled": 3037
+    "first5_goal_labelled": 3071
   }
 }
