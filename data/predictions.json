@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-11T01:22:10.716766+00:00",
+  "generated_at": "2026-12-11T17:01:20.544240+00:00",
   "source": "SportyBet Nigeria public web feed (undocumented; unsupported)",
   "source_error": null,
-  "captured_at": "2026-12-11T01:21:23.611910+00:00",
+  "captured_at": "2026-12-11T17:00:23.918819+00:00",
   "fixture_count": 233,
   "fixtures": [
     {
@@ -3295,11 +3295,11 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 2.6,
+      "odds": 2.5,
       "model_probability": 0.336882,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": null,
-      "expected_value": -0.124106,
+      "expected_value": -0.157794,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -3327,11 +3327,11 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.52,
+      "odds": 1.57,
       "model_probability": 0.663118,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": null,
-      "expected_value": 0.007939,
+      "expected_value": 0.041095,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -3359,11 +3359,11 @@
       "specifier": "total=10.5",
       "outcome_id": "12",
       "selection": "Over 10.5",
-      "odds": 2.35,
+      "odds": 2.55,
       "model_probability": 0.405169,
       "model_market_key": "corners_over_10_5",
       "model_validation": null,
-      "expected_value": -0.047854,
+      "expected_value": 0.03318,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -3374,7 +3374,7 @@
         "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
-      "positive_expected_value": false,
+      "positive_expected_value": true,
       "eligible_for_share_code": false,
       "display_note": "Live market integrity check failed; do not use this price."
     },
@@ -3391,11 +3391,11 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.57,
+      "odds": 1.5,
       "model_probability": 0.594831,
       "model_market_key": "corners_over_10_5",
       "model_validation": null,
-      "expected_value": -0.066115,
+      "expected_value": -0.107753,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -4608,7 +4608,7 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 2.2,
+      "odds": 2.4,
       "model_probability": 0.548535,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -4630,7 +4630,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": 0.206776,
+      "expected_value": 0.316483,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -4658,7 +4658,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.7,
+      "odds": 1.6,
       "model_probability": 0.451465,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -4680,7 +4680,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.232509,
+      "expected_value": -0.277655,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -4708,7 +4708,7 @@
       "specifier": "total=10.5",
       "outcome_id": "12",
       "selection": "Over 10.5",
-      "odds": 1.92,
+      "odds": 1.83,
       "model_probability": 0.647313,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -4730,7 +4730,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": 0.242841,
+      "expected_value": 0.184582,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -4758,7 +4758,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.85,
+      "odds": 1.94,
       "model_probability": 0.352687,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -4780,7 +4780,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.347529,
+      "expected_value": -0.315787,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -5756,7 +5756,7 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 2.85,
+      "odds": 2.9,
       "model_probability": 0.39637,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -5780,13 +5780,13 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": 0.129654,
+      "expected_value": 0.149472,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "live_price_research_only",
       "availability_tier": "live_market_research",
       "is_bet": false,
       "market_integrity_passed": true,
-      "exact_live_price": 2.85,
+      "exact_live_price": 2.9,
       "market_blockers": [],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -5806,7 +5806,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.45,
+      "odds": 1.44,
       "model_probability": 0.60363,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -5830,7 +5830,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.124736,
+      "expected_value": -0.130773,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -9502,7 +9502,7 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 2.8,
+      "odds": 2.85,
       "model_probability": 0.367771,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -9526,13 +9526,13 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": 0.029759,
+      "expected_value": 0.048147,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "live_price_research_only",
       "availability_tier": "live_market_research",
       "is_bet": false,
       "market_integrity_passed": true,
-      "exact_live_price": 2.8,
+      "exact_live_price": 2.85,
       "market_blockers": [],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -9552,7 +9552,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.46,
+      "odds": 1.45,
       "model_probability": 0.632229,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -9576,7 +9576,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.076946,
+      "expected_value": -0.083268,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -9656,7 +9656,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.48,
+      "odds": 1.51,
       "model_probability": 0.583868,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -9680,7 +9680,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.135875,
+      "expected_value": -0.118359,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -10475,7 +10475,7 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 2.95,
+      "odds": 3.1,
       "model_probability": 0.307121,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -10497,13 +10497,13 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.093993,
+      "expected_value": -0.047924,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "live_price_research_only",
       "availability_tier": "live_market_research",
       "is_bet": false,
       "market_integrity_passed": true,
-      "exact_live_price": 2.95,
+      "exact_live_price": 3.1,
       "market_blockers": [],
       "model_validation_passed": false,
       "positive_expected_value": false,
@@ -10523,7 +10523,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.43,
+      "odds": 1.4,
       "model_probability": 0.692879,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -10545,7 +10545,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.009183,
+      "expected_value": -0.02997,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -10573,7 +10573,7 @@
       "specifier": "total=10.5",
       "outcome_id": "12",
       "selection": "Over 10.5",
-      "odds": 2.45,
+      "odds": 2.5,
       "model_probability": 0.4902,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -10595,7 +10595,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": 0.200991,
+      "expected_value": 0.225501,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -10623,7 +10623,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.49,
+      "odds": 1.51,
       "model_probability": 0.5098,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -10645,7 +10645,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.240398,
+      "expected_value": -0.230202,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -10673,11 +10673,11 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 2.0,
+      "odds": 1.97,
       "model_probability": 0.268465,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": null,
-      "expected_value": -0.46307,
+      "expected_value": -0.471124,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -10705,11 +10705,11 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.83,
+      "odds": 1.88,
       "model_probability": 0.731535,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": null,
-      "expected_value": 0.338709,
+      "expected_value": 0.375286,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -10737,11 +10737,11 @@
       "specifier": "total=10.5",
       "outcome_id": "12",
       "selection": "Over 10.5",
-      "odds": 2.0,
+      "odds": 2.05,
       "model_probability": 0.436272,
       "model_market_key": "corners_over_10_5",
       "model_validation": null,
-      "expected_value": -0.127455,
+      "expected_value": -0.105642,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -10769,11 +10769,11 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.71,
+      "odds": 1.74,
       "model_probability": 0.563728,
       "model_market_key": "corners_over_10_5",
       "model_validation": null,
-      "expected_value": -0.036026,
+      "expected_value": -0.019114,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -10865,11 +10865,11 @@
       "specifier": "total=10.5",
       "outcome_id": "12",
       "selection": "Over 10.5",
-      "odds": 1.98,
+      "odds": 2.0,
       "model_probability": 0.517644,
       "model_market_key": "corners_over_10_5",
       "model_validation": null,
-      "expected_value": 0.024936,
+      "expected_value": 0.035288,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -10897,11 +10897,11 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.74,
+      "odds": 1.77,
       "model_probability": 0.482356,
       "model_market_key": "corners_over_10_5",
       "model_validation": null,
-      "expected_value": -0.160701,
+      "expected_value": -0.14623,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -11025,11 +11025,11 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.7,
+      "odds": 1.75,
       "model_probability": 0.434501,
       "model_market_key": "corners_over_10_5",
       "model_validation": null,
-      "expected_value": -0.261349,
+      "expected_value": -0.239623,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -11121,11 +11121,11 @@
       "specifier": "total=10.5",
       "outcome_id": "12",
       "selection": "Over 10.5",
-      "odds": 1.85,
+      "odds": 1.9,
       "model_probability": 0.464344,
       "model_market_key": "corners_over_10_5",
       "model_validation": null,
-      "expected_value": -0.140964,
+      "expected_value": -0.117746,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -11153,11 +11153,11 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.86,
+      "odds": 1.88,
       "model_probability": 0.535656,
       "model_market_key": "corners_over_10_5",
       "model_validation": null,
-      "expected_value": -0.00368,
+      "expected_value": 0.007033,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -11168,7 +11168,7 @@
         "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
-      "positive_expected_value": false,
+      "positive_expected_value": true,
       "eligible_for_share_code": false,
       "display_note": "Live market integrity check failed; do not use this price."
     },
@@ -24610,7 +24610,7 @@
       "specifier": "total=10.5",
       "outcome_id": "12",
       "selection": "Over 10.5",
-      "odds": 2.0,
+      "odds": 2.05,
       "model_probability": 0.270249,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -24634,7 +24634,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.459503,
+      "expected_value": -0.44599,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -24662,7 +24662,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.71,
+      "odds": 1.76,
       "model_probability": 0.729751,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -24686,7 +24686,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": 0.247875,
+      "expected_value": 0.284362,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -24714,7 +24714,7 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 2.45,
+      "odds": 2.5,
       "model_probability": 0.423164,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -24738,7 +24738,7 @@
           "ECE exceeds 0.05"
         ]
       },
-      "expected_value": 0.036751,
+      "expected_value": 0.057909,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -24766,7 +24766,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.59,
+      "odds": 1.56,
       "model_probability": 0.576836,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -24790,7 +24790,7 @@
           "ECE exceeds 0.05"
         ]
       },
-      "expected_value": -0.08283,
+      "expected_value": -0.100135,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -24818,7 +24818,7 @@
       "specifier": "total=10.5",
       "outcome_id": "12",
       "selection": "Over 10.5",
-      "odds": 2.3,
+      "odds": 2.35,
       "model_probability": 0.368855,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -24842,7 +24842,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.151634,
+      "expected_value": -0.133192,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -24870,7 +24870,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.55,
+      "odds": 1.59,
       "model_probability": 0.631145,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -24894,7 +24894,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.021725,
+      "expected_value": 0.003521,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -24905,7 +24905,7 @@
         "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
-      "positive_expected_value": false,
+      "positive_expected_value": true,
       "eligible_for_share_code": false,
       "display_note": "Live market integrity check failed; do not use this price."
     },
@@ -24974,7 +24974,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.55,
+      "odds": 1.54,
       "model_probability": 0.621349,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -24998,7 +24998,7 @@
           "ECE exceeds 0.05"
         ]
       },
-      "expected_value": -0.036909,
+      "expected_value": -0.043123,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -25026,7 +25026,7 @@
       "specifier": "total=10.5",
       "outcome_id": "12",
       "selection": "Over 10.5",
-      "odds": 2.1,
+      "odds": 2.15,
       "model_probability": 0.517051,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -25050,7 +25050,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": 0.085807,
+      "expected_value": 0.11166,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -25078,7 +25078,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.65,
+      "odds": 1.69,
       "model_probability": 0.482949,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -25102,7 +25102,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.203134,
+      "expected_value": -0.183816,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -27253,7 +27253,7 @@
       "specifier": "total=10.5",
       "outcome_id": "12",
       "selection": "Over 10.5",
-      "odds": 1.82,
+      "odds": 1.85,
       "model_probability": 0.533053,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -27277,7 +27277,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.029844,
+      "expected_value": -0.013853,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -27305,7 +27305,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.88,
+      "odds": 1.92,
       "model_probability": 0.466947,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -27329,7 +27329,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.122139,
+      "expected_value": -0.103461,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -28392,7 +28392,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.52,
+      "odds": 1.53,
       "model_probability": 0.498728,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -28414,7 +28414,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.241933,
+      "expected_value": -0.236946,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -28442,11 +28442,11 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 2.0,
+      "odds": 2.05,
       "model_probability": 0.528289,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": null,
-      "expected_value": 0.056577,
+      "expected_value": 0.082992,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -28474,11 +28474,11 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.83,
+      "odds": 1.81,
       "model_probability": 0.471711,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": null,
-      "expected_value": -0.136768,
+      "expected_value": -0.146202,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -28506,11 +28506,11 @@
       "specifier": "total=10.5",
       "outcome_id": "12",
       "selection": "Over 10.5",
-      "odds": 2.0,
+      "odds": 1.99,
       "model_probability": 0.462867,
       "model_market_key": "corners_over_10_5",
       "model_validation": null,
-      "expected_value": -0.074266,
+      "expected_value": -0.078895,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -28538,11 +28538,11 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.71,
+      "odds": 1.73,
       "model_probability": 0.537133,
       "model_market_key": "corners_over_10_5",
       "model_validation": null,
-      "expected_value": -0.081502,
+      "expected_value": -0.07076,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -30079,7 +30079,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.64,
+      "odds": 1.66,
       "model_probability": 0.583868,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -30103,7 +30103,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.042456,
+      "expected_value": -0.030779,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -30183,7 +30183,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.78,
+      "odds": 1.76,
       "model_probability": 0.670204,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -30207,7 +30207,7 @@
           "ECE exceeds 0.05"
         ]
       },
-      "expected_value": 0.192963,
+      "expected_value": 0.179559,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -30235,7 +30235,7 @@
       "specifier": "total=10.5",
       "outcome_id": "12",
       "selection": "Over 10.5",
-      "odds": 1.99,
+      "odds": 2.0,
       "model_probability": 0.326021,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -30259,7 +30259,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.351218,
+      "expected_value": -0.347958,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -30287,7 +30287,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.73,
+      "odds": 1.72,
       "model_probability": 0.673979,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -30311,7 +30311,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": 0.165983,
+      "expected_value": 0.159244,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -32210,7 +32210,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.48,
+      "odds": 1.5,
       "model_probability": 0.643363,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -32232,7 +32232,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.047823,
+      "expected_value": -0.034956,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -32833,7 +32833,7 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 1.82,
+      "odds": 1.83,
       "model_probability": 0.367771,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -32857,7 +32857,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.330657,
+      "expected_value": -0.326979,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -32937,7 +32937,7 @@
       "specifier": "total=10.5",
       "outcome_id": "12",
       "selection": "Over 10.5",
-      "odds": 1.78,
+      "odds": 1.76,
       "model_probability": 0.416132,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -32961,7 +32961,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.259286,
+      "expected_value": -0.267608,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -32989,7 +32989,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.93,
+      "odds": 1.95,
       "model_probability": 0.583868,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -33013,7 +33013,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": 0.126866,
+      "expected_value": 0.138543,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -33566,7 +33566,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.64,
+      "odds": 1.63,
       "model_probability": 0.557706,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -33588,7 +33588,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.085362,
+      "expected_value": -0.090939,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -33666,7 +33666,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.56,
+      "odds": 1.55,
       "model_probability": 0.655275,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -33688,7 +33688,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": 0.022229,
+      "expected_value": 0.015676,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -34341,7 +34341,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.58,
+      "odds": 1.59,
       "model_probability": 0.632229,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -34365,7 +34365,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.001078,
+      "expected_value": 0.005244,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -34376,7 +34376,7 @@
         "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
-      "positive_expected_value": false,
+      "positive_expected_value": true,
       "eligible_for_share_code": false,
       "display_note": "Live market integrity check failed; do not use this price."
     },
@@ -37547,7 +37547,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.52,
+      "odds": 1.53,
       "model_probability": 0.651197,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -37571,7 +37571,7 @@
           "ECE exceeds 0.05"
         ]
       },
-      "expected_value": -0.010181,
+      "expected_value": -0.003669,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -37755,7 +37755,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.56,
+      "odds": 1.55,
       "model_probability": 0.645135,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -37779,7 +37779,7 @@
           "ECE exceeds 0.05"
         ]
       },
-      "expected_value": 0.00641,
+      "expected_value": -4.2e-05,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -37790,7 +37790,7 @@
         "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
-      "positive_expected_value": true,
+      "positive_expected_value": false,
       "eligible_for_share_code": false,
       "display_note": "Live market integrity check failed; do not use this price."
     },
@@ -37859,7 +37859,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.72,
+      "odds": 1.71,
       "model_probability": 0.38596,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -37883,7 +37883,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.336149,
+      "expected_value": -0.340009,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -37911,7 +37911,7 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 3.4,
+      "odds": 3.5,
       "model_probability": 0.410173,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -37935,13 +37935,13 @@
           "ECE exceeds 0.05"
         ]
       },
-      "expected_value": 0.394589,
+      "expected_value": 0.435606,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "live_price_research_only",
       "availability_tier": "live_market_research",
       "is_bet": false,
       "market_integrity_passed": true,
-      "exact_live_price": 3.4,
+      "exact_live_price": 3.5,
       "market_blockers": [],
       "model_validation_passed": false,
       "positive_expected_value": true,
@@ -37961,7 +37961,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.34,
+      "odds": 1.33,
       "model_probability": 0.589827,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -37985,7 +37985,7 @@
           "ECE exceeds 0.05"
         ]
       },
-      "expected_value": -0.209632,
+      "expected_value": -0.21553,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -38013,7 +38013,7 @@
       "specifier": "total=10.5",
       "outcome_id": "12",
       "selection": "Over 10.5",
-      "odds": 2.65,
+      "odds": 2.55,
       "model_probability": 0.372375,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -38037,7 +38037,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.013207,
+      "expected_value": -0.050445,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -38065,7 +38065,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.43,
+      "odds": 1.45,
       "model_probability": 0.627625,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -38089,7 +38089,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.102496,
+      "expected_value": -0.089943,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -38217,7 +38217,7 @@
       "specifier": "total=10.5",
       "outcome_id": "12",
       "selection": "Over 10.5",
-      "odds": 2.3,
+      "odds": 2.25,
       "model_probability": 0.363136,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -38239,7 +38239,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.164788,
+      "expected_value": -0.182945,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -38267,7 +38267,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.56,
+      "odds": 1.57,
       "model_probability": 0.636864,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -38289,7 +38289,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.006492,
+      "expected_value": -0.000123,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -40372,11 +40372,11 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 1.85,
+      "odds": 1.9,
       "model_probability": 0.410722,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": null,
-      "expected_value": -0.240165,
+      "expected_value": -0.219628,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -40404,11 +40404,11 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 2.0,
+      "odds": 1.94,
       "model_probability": 0.589278,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": null,
-      "expected_value": 0.178556,
+      "expected_value": 0.1432,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -40468,11 +40468,11 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.96,
+      "odds": 1.95,
       "model_probability": 0.535656,
       "model_market_key": "corners_over_10_5",
       "model_validation": null,
-      "expected_value": 0.049886,
+      "expected_value": 0.044529,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -41280,7 +41280,7 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 2.35,
+      "odds": 2.4,
       "model_probability": 0.294553,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -41304,7 +41304,7 @@
           "ECE exceeds 0.05"
         ]
       },
-      "expected_value": -0.307801,
+      "expected_value": -0.293073,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -41332,7 +41332,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.62,
+      "odds": 1.61,
       "model_probability": 0.705447,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -41356,7 +41356,7 @@
           "ECE exceeds 0.05"
         ]
       },
-      "expected_value": 0.142824,
+      "expected_value": 0.13577,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -43022,7 +43022,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.61,
+      "odds": 1.62,
       "model_probability": 0.481318,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -43046,7 +43046,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.225077,
+      "expected_value": -0.220264,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -44120,7 +44120,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.65,
+      "odds": 1.66,
       "model_probability": 0.576466,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -44144,7 +44144,7 @@
           "ECE exceeds 0.05"
         ]
       },
-      "expected_value": -0.048832,
+      "expected_value": -0.043067,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -45141,7 +45141,7 @@
       "specifier": "total=9.5",
       "outcome_id": "12",
       "selection": "Over 9.5",
-      "odds": 2.2,
+      "odds": 2.1,
       "model_probability": 0.659793,
       "model_market_key": "corners_over_9_5",
       "model_validation": {
@@ -45163,7 +45163,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": 0.451544,
+      "expected_value": 0.385565,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -45191,7 +45191,7 @@
       "specifier": "total=9.5",
       "outcome_id": "13",
       "selection": "Under 9.5",
-      "odds": 1.59,
+      "odds": 1.66,
       "model_probability": 0.340207,
       "model_market_key": "corners_over_9_5",
       "model_validation": {
@@ -45213,7 +45213,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.459071,
+      "expected_value": -0.435256,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -45814,7 +45814,7 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 1.85,
+      "odds": 1.82,
       "model_probability": 0.434957,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -45838,7 +45838,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.195329,
+      "expected_value": -0.208377,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -45866,7 +45866,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 2.0,
+      "odds": 2.05,
       "model_probability": 0.565043,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -45890,7 +45890,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": 0.130085,
+      "expected_value": 0.158337,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -45918,7 +45918,7 @@
       "specifier": "total=10.5",
       "outcome_id": "12",
       "selection": "Over 10.5",
-      "odds": 1.91,
+      "odds": 1.89,
       "model_probability": 0.524278,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -45942,7 +45942,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": 0.00137,
+      "expected_value": -0.009115,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -45953,7 +45953,7 @@
         "live odds are outside the required 2.80\u20133.60 selection range"
       ],
       "model_validation_passed": false,
-      "positive_expected_value": true,
+      "positive_expected_value": false,
       "eligible_for_share_code": false,
       "display_note": "Live market integrity check failed; do not use this price."
     },
@@ -45970,7 +45970,7 @@
       "specifier": "total=10.5",
       "outcome_id": "13",
       "selection": "Under 10.5",
-      "odds": 1.8,
+      "odds": 1.81,
       "model_probability": 0.475722,
       "model_market_key": "corners_over_10_5",
       "model_validation": {
@@ -45994,7 +45994,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.1437,
+      "expected_value": -0.138943,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -46531,7 +46531,7 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 2.45,
+      "odds": 2.5,
       "model_probability": 0.637045,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -46553,7 +46553,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": 0.56076,
+      "expected_value": 0.592613,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -46631,7 +46631,7 @@
       "specifier": "total=9.5",
       "outcome_id": "12",
       "selection": "Over 9.5",
-      "odds": 1.85,
+      "odds": 1.84,
       "model_probability": 0.462688,
       "model_market_key": "corners_over_9_5",
       "model_validation": {
@@ -46653,7 +46653,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.144028,
+      "expected_value": -0.148654,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -46681,7 +46681,7 @@
       "specifier": "total=9.5",
       "outcome_id": "13",
       "selection": "Under 9.5",
-      "odds": 1.85,
+      "odds": 1.86,
       "model_probability": 0.537312,
       "model_market_key": "corners_over_9_5",
       "model_validation": {
@@ -46703,7 +46703,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.005972,
+      "expected_value": -0.000599,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -47386,7 +47386,7 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 1.57,
+      "odds": 1.56,
       "model_probability": 0.675523,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": {
@@ -47408,7 +47408,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": 0.060572,
+      "expected_value": 0.053816,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -48605,7 +48605,7 @@
       "specifier": "total=8.5",
       "outcome_id": "12",
       "selection": "Over 8.5",
-      "odds": 1.81,
+      "odds": 1.82,
       "model_probability": 0.52192,
       "model_market_key": "corners_over_8_5",
       "model_validation": {
@@ -48627,7 +48627,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.055324,
+      "expected_value": -0.050105,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -48655,7 +48655,7 @@
       "specifier": "total=8.5",
       "outcome_id": "13",
       "selection": "Under 8.5",
-      "odds": 1.9,
+      "odds": 1.89,
       "model_probability": 0.47808,
       "model_market_key": "corners_over_8_5",
       "model_validation": {
@@ -48677,7 +48677,7 @@
           "insufficient calibration sample"
         ]
       },
-      "expected_value": -0.091649,
+      "expected_value": -0.09643,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -53156,11 +53156,11 @@
       "specifier": "total=1.5",
       "outcome_id": "12",
       "selection": "Over 1.5",
-      "odds": 1.71,
+      "odds": 1.72,
       "model_probability": 0.410722,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": null,
-      "expected_value": -0.297666,
+      "expected_value": -0.293558,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
@@ -53188,11 +53188,11 @@
       "specifier": "total=1.5",
       "outcome_id": "13",
       "selection": "Under 1.5",
-      "odds": 2.2,
+      "odds": 2.15,
       "model_probability": 0.589278,
       "model_market_key": "first_half_goals_over_1_5",
       "model_validation": null,
-      "expected_value": 0.296412,
+      "expected_value": 0.266948,
       "blocked_reason": "Market-specific out-of-sample validation gate has not passed.",
       "validation_status": "blocked_live_market",
       "availability_tier": "live_market_research",
