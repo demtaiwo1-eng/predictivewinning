@@ -47,15 +47,36 @@ def test_loader_requires_explicit_score_labels(tmp_path):
         load_1x2_matches(path)
 
 
-def test_loader_rejects_duplicate_historical_fixtures(tmp_path):
+def test_loader_consolidates_identical_duplicate_historical_fixtures(tmp_path):
     path = tmp_path / "duplicates.csv"
+    quarantine = tmp_path / "duplicates.json"
     path.write_text(
-        "date,competition,home_team,away_team,home_goals,away_goals\n"
-        "2025-01-01,League,A,B,1,0\n2025-01-01,League,A,B,1,0\n",
+        "date,competition,home_team,away_team,home_goals,away_goals\\n"
+        "2025-01-01,League,A,B,1,0\\n2025-01-01,League,A,B,1,0\\n",
         encoding="utf-8",
     )
-    with pytest.raises(ValueError, match="duplicate match identity"):
-        load_1x2_matches(path)
+    rows = load_1x2_matches(path, quarantine_path=quarantine)
+    audit = __import__("json").loads(quarantine.read_text(encoding="utf-8"))
+    assert len(rows) == 1
+    assert audit["consolidated_identical_duplicates"] == 1
+    assert audit["quarantined_conflicting_fixtures"] == 0
+
+
+def test_loader_excludes_all_copies_of_conflicting_scoreline_fixture(tmp_path):
+    path = tmp_path / "conflicts.csv"
+    quarantine = tmp_path / "conflicts.json"
+    path.write_text(
+        "date,competition,home_team,away_team,home_goals,away_goals\\n"
+        "2025-01-01,League,A,B,1,0\\n"
+        "2025-01-01,League,A,B,0,1\\n"
+        "2025-01-02,League,C,D,2,0\\n",
+        encoding="utf-8",
+    )
+    rows = load_1x2_matches(path, quarantine_path=quarantine)
+    audit = __import__("json").loads(quarantine.read_text(encoding="utf-8"))
+    assert len(rows) == 1
+    assert rows[0]["home_team"] == "C"
+    assert audit["quarantined_conflicting_fixtures"] == 1
 
 
 def test_competition_without_enough_history_stays_blocked():
