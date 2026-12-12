@@ -1,0 +1,89 @@
+name: Jackpot 12 final approval scan
+
+on:
+  push:
+    branches: [feat/jackpot-12-independent-model]
+    paths:
+      - "data/predictions.json"
+      - "data/jackpot-1x2-model.json"
+      - "data/sportybet-1x2-snapshot.json"
+      - "data/sportybet-competition-aliases.json"
+      - "predictivewinning/jackpot_1x2.py"
+      - "predictivewinning/jackpot_approval.py"
+      - "predictivewinning/jackpot_pipeline.py"
+      - "scripts/scan_jackpot_1x2.py"
+      - ".github/workflows/jackpot-12-final-scan.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: predictivewinning-data-publish-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/jackpot-12-independent-model
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Scan saved sources through every final approval gate
+        run: |
+          python scripts/scan_jackpot_1x2.py
+          python - <<'PY'
+          import json
+          report = json.load(open("reports/jackpot-12-approval-report.json", encoding="utf-8"))
+          approved = report["approved_selections"]
+          line = report["jackpot_12_line"]
+          assert report["approved_count"] == len(approved)
+          assert all(item["approved"] is True for item in approved)
+          if report["jackpot_12_ready"]:
+              assert len(line) == 12
+              assert len({item["fixture_event_id"] for item in line}) == 12
+              assert all(item["approved"] is True for item in line)
+          else:
+              assert line == []
+          assert report["wager_placed"] is False
+          assert report["booking_code_created"] is False
+          print(json.dumps({
+              "status": report["status"],
+              "fixture_count": report.get("fixture_count", 0),
+              "provider_event_count": report.get("provider_event_count", 0),
+              "approved_count": report["approved_count"],
+              "jackpot_12_ready": report["jackpot_12_ready"],
+              "wager_placed": False,
+              "booking_code_created": False,
+          }, indent=2))
+          PY
+      - name: Publish fresh approval report to the development branch
+        env:
+          BRANCH_NAME: feat/jackpot-12-independent-model
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/jackpot-12-approval-report.json
+          if git diff --cached --quiet; then
+            echo "Approval report is unchanged."
+          else
+            git commit -m "Refresh final Jackpot 12 approval report"
+            git fetch origin "$BRANCH_NAME"
+            git rebase "origin/$BRANCH_NAME"
+            git push origin "HEAD:$BRANCH_NAME"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jackpot-12-final-approval-report
+          path: reports/jackpot-12-approval-report.json
+          if-no-files-found: ignore
+          retention-days: 7
