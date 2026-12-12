@@ -301,6 +301,8 @@ def predict_1x2(artifact: dict, competition: str, home_team: str, away_team: str
     entry = artifact.get("models", {}).get(competition)
     if not entry:
         return {"eligible": False, "reason": "No independently validated model for this exact competition."}
+    if not isinstance(entry.get("validation"), dict) or entry["validation"].get("eligible") is not True:
+        return {"eligible": False, "reason": "Stored competition model has no explicit passing calibration/holdout validation record."}
     model = HistoricalTeamModel.from_dict(entry["model"])
     home_state = model.teams.get(home_team)
     away_state = model.teams.get(away_team)
