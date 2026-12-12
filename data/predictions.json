@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T03:47:24.647393+00:00",
+  "generated_at": "2026-12-12T03:51:03.905262+00:00",
   "source": "ESPN public soccer scoreboard (fixture data only)",
   "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer",
   "league_catalogue_url": "https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000",
@@ -80,16 +80,11 @@
     },
     {
       "league_slug": "eng.league_cup",
-      "competition": "ESPN_ENG_LEAGUE_CUP",
+      "competition": "ESPN_eng_league_cup",
       "country": "England",
-      "fixture_count": 0,
-      "status": "error",
-      "errors": [
-        {
-          "competition": "eng.league_cup",
-          "message": "ESPN HTTP 400 for eng.league_cup"
-        }
-      ]
+      "fixture_count": 4,
+      "status": "captured",
+      "errors": []
     },
     {
       "league_slug": "concacaf.nations.league",
@@ -106,16 +101,11 @@
     },
     {
       "league_slug": "uefa.nations",
-      "competition": "ESPN_UEFA_NATIONS",
+      "competition": "ESPN_uefa_nations",
       "country": "Europe",
       "fixture_count": 0,
-      "status": "error",
-      "errors": [
-        {
-          "competition": "uefa.nations",
-          "message": "ESPN HTTP 400 for uefa.nations"
-        }
-      ]
+      "status": "no_upcoming_fixtures",
+      "errors": []
     },
     {
       "league_slug": "ger.1",
@@ -245,68 +235,43 @@
     },
     {
       "league_slug": "eng.fa",
-      "competition": "ESPN_ENG_FA",
+      "competition": "ESPN_eng_fa",
       "country": "England",
       "fixture_count": 0,
-      "status": "error",
-      "errors": [
-        {
-          "competition": "eng.fa",
-          "message": "ESPN HTTP 400 for eng.fa"
-        }
-      ]
+      "status": "no_upcoming_fixtures",
+      "errors": []
     },
     {
       "league_slug": "esp.copa_del_rey",
-      "competition": "ESPN_ESP_COPA_DEL_REY",
+      "competition": "ESPN_esp_copa_del_rey",
       "country": "Spain",
-      "fixture_count": 0,
-      "status": "error",
-      "errors": [
-        {
-          "competition": "esp.copa_del_rey",
-          "message": "ESPN HTTP 400 for esp.copa_del_rey"
-        }
-      ]
+      "fixture_count": 16,
+      "status": "captured",
+      "errors": []
     },
     {
       "league_slug": "ger.dfb_pokal",
-      "competition": "ESPN_GER_DFB_POKAL",
+      "competition": "ESPN_ger_dfb_pokal",
       "country": "Germany",
       "fixture_count": 0,
-      "status": "error",
-      "errors": [
-        {
-          "competition": "ger.dfb_pokal",
-          "message": "ESPN HTTP 400 for ger.dfb_pokal"
-        }
-      ]
+      "status": "no_upcoming_fixtures",
+      "errors": []
     },
     {
       "league_slug": "ita.coppa_italia",
-      "competition": "ESPN_ITA_COPPA_ITALIA",
+      "competition": "ESPN_ita_coppa_italia",
       "country": "Italy",
-      "fixture_count": 0,
-      "status": "error",
-      "errors": [
-        {
-          "competition": "ita.coppa_italia",
-          "message": "ESPN HTTP 400 for ita.coppa_italia"
-        }
-      ]
+      "fixture_count": 2,
+      "status": "captured",
+      "errors": []
     },
     {
       "league_slug": "fra.coupe_de_france",
-      "competition": "ESPN_FRA_COUPE_DE_FRANCE",
+      "competition": "ESPN_fra_coupe_de_france",
       "country": "France",
-      "fixture_count": 0,
-      "status": "error",
-      "errors": [
-        {
-          "competition": "fra.coupe_de_france",
-          "message": "ESPN HTTP 400 for fra.coupe_de_france"
-        }
-      ]
+      "fixture_count": 32,
+      "status": "captured",
+      "errors": []
     },
     {
       "league_slug": "ned.1",
@@ -469,42 +434,27 @@
     },
     {
       "league_slug": "conmebol.libertadores",
-      "competition": "ESPN_CONMEBOL_LIBERTADORES",
+      "competition": "ESPN_conmebol_libertadores",
       "country": "South America",
       "fixture_count": 0,
-      "status": "error",
-      "errors": [
-        {
-          "competition": "conmebol.libertadores",
-          "message": "ESPN HTTP 400 for conmebol.libertadores"
-        }
-      ]
+      "status": "no_upcoming_fixtures",
+      "errors": []
     },
     {
       "league_slug": "concacaf.champions",
-      "competition": "ESPN_CONCACAF_CHAMPIONS",
+      "competition": "ESPN_concacaf_champions",
       "country": "North/Central America",
       "fixture_count": 0,
-      "status": "error",
-      "errors": [
-        {
-          "competition": "concacaf.champions",
-          "message": "ESPN HTTP 400 for concacaf.champions"
-        }
-      ]
+      "status": "no_upcoming_fixtures",
+      "errors": []
     },
     {
       "league_slug": "fifa.worldq.uefa",
-      "competition": "ESPN_FIFA_WORLDQ_UEFA",
-      "country": "International",
+      "competition": "ESPN_fifa_worldq_uefa",
+      "country": "Europe",
       "fixture_count": 0,
-      "status": "error",
-      "errors": [
-        {
-          "competition": "fifa.worldq.uefa",
-          "message": "ESPN HTTP 400 for fifa.worldq.uefa"
-        }
-      ]
+      "status": "no_upcoming_fixtures",
+      "errors": []
     },
     {
       "league_slug": "fifa.wcq.ply",
@@ -521,55 +471,35 @@
     },
     {
       "league_slug": "fifa.worldq.concacaf",
-      "competition": "ESPN_FIFA_WORLDQ_CONCACAF",
-      "country": "International",
+      "competition": "ESPN_fifa_worldq_concacaf",
+      "country": "North/Central America",
       "fixture_count": 0,
-      "status": "error",
-      "errors": [
-        {
-          "competition": "fifa.worldq.concacaf",
-          "message": "ESPN HTTP 400 for fifa.worldq.concacaf"
-        }
-      ]
+      "status": "no_upcoming_fixtures",
+      "errors": []
     },
     {
       "league_slug": "fifa.worldq.afc",
-      "competition": "ESPN_FIFA_WORLDQ_AFC",
-      "country": "International",
+      "competition": "ESPN_fifa_worldq_afc",
+      "country": "Asia",
       "fixture_count": 0,
-      "status": "error",
-      "errors": [
-        {
-          "competition": "fifa.worldq.afc",
-          "message": "ESPN HTTP 400 for fifa.worldq.afc"
-        }
-      ]
+      "status": "no_upcoming_fixtures",
+      "errors": []
     },
     {
       "league_slug": "fifa.worldq.caf",
-      "competition": "ESPN_FIFA_WORLDQ_CAF",
-      "country": "International",
+      "competition": "ESPN_fifa_worldq_caf",
+      "country": "Africa",
       "fixture_count": 0,
-      "status": "error",
-      "errors": [
-        {
-          "competition": "fifa.worldq.caf",
-          "message": "ESPN HTTP 400 for fifa.worldq.caf"
-        }
-      ]
+      "status": "no_upcoming_fixtures",
+      "errors": []
     },
     {
       "league_slug": "fifa.worldq.conmebol",
-      "competition": "ESPN_FIFA_WORLDQ_CONMEBOL",
-      "country": "International",
+      "competition": "ESPN_fifa_worldq_conmebol",
+      "country": "South America",
       "fixture_count": 0,
-      "status": "error",
-      "errors": [
-        {
-          "competition": "fifa.worldq.conmebol",
-          "message": "ESPN HTTP 400 for fifa.worldq.conmebol"
-        }
-      ]
+      "status": "no_upcoming_fixtures",
+      "errors": []
     },
     {
       "league_slug": "fifa.worldq.ofc",
@@ -2652,8 +2582,8 @@
       ]
     }
   ],
-  "captured_at": "2026-12-12T03:47:24.360937+00:00",
-  "fixture_count": 535,
+  "captured_at": "2026-12-12T03:51:03.558327+00:00",
+  "fixture_count": 589,
   "fixtures": [
     {
       "event_id": "401877495",
@@ -5498,6 +5428,34 @@
       "market_data_available": false
     },
     {
+      "event_id": "401938086",
+      "home": "CE Europa",
+      "away": "Málaga",
+      "kickoff": "2026-12-15T18:00:00+00:00",
+      "kickoff_ms": 1797357600000,
+      "league": "ESPN_esp_copa_del_rey",
+      "country": "Spain",
+      "source_competition": "esp.copa_del_rey",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401938071",
+      "home": "Zamora CF",
+      "away": "Real Betis",
+      "kickoff": "2026-12-15T18:00:00+00:00",
+      "kickoff_ms": 1797357600000,
+      "league": "ESPN_esp_copa_del_rey",
+      "country": "Spain",
+      "source_competition": "esp.copa_del_rey",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
       "event_id": "401880825",
       "home": "Barnsley",
       "away": "Milton Keynes Dons",
@@ -5562,6 +5520,76 @@
       "league": "ENG_5_national-league",
       "country": "England",
       "source_competition": "eng.5",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401932185",
+      "home": "Manchester City",
+      "away": "Bradford City",
+      "kickoff": "2026-12-15T20:00:00+00:00",
+      "kickoff_ms": 1797364800000,
+      "league": "ESPN_eng_league_cup",
+      "country": "England",
+      "source_competition": "eng.league_cup",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401938087",
+      "home": "Antequera CF",
+      "away": "Villarreal",
+      "kickoff": "2026-12-15T20:00:00+00:00",
+      "kickoff_ms": 1797364800000,
+      "league": "ESPN_esp_copa_del_rey",
+      "country": "Spain",
+      "source_competition": "esp.copa_del_rey",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401938072",
+      "home": "FC Cartagena",
+      "away": "Sevilla",
+      "kickoff": "2026-12-15T20:00:00+00:00",
+      "kickoff_ms": 1797364800000,
+      "league": "ESPN_esp_copa_del_rey",
+      "country": "Spain",
+      "source_competition": "esp.copa_del_rey",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401938080",
+      "home": "Real Zaragoza",
+      "away": "Barcelona",
+      "kickoff": "2026-12-15T20:00:00+00:00",
+      "kickoff_ms": 1797364800000,
+      "league": "ESPN_esp_copa_del_rey",
+      "country": "Spain",
+      "source_competition": "esp.copa_del_rey",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401912258",
+      "home": "Bologna",
+      "away": "Palermo",
+      "kickoff": "2026-12-15T20:00:00+00:00",
+      "kickoff_ms": 1797364800000,
+      "league": "ESPN_ita_coppa_italia",
+      "country": "Italy",
+      "source_competition": "ita.coppa_italia",
       "status": "STATUS_SCHEDULED",
       "markets": [],
       "source": "ESPN public scoreboard",
@@ -5708,6 +5736,48 @@
       "market_data_available": false
     },
     {
+      "event_id": "401938088",
+      "home": "Castellón",
+      "away": "Albacete",
+      "kickoff": "2026-12-16T18:00:00+00:00",
+      "kickoff_ms": 1797444000000,
+      "league": "ESPN_esp_copa_del_rey",
+      "country": "Spain",
+      "source_competition": "esp.copa_del_rey",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401938085",
+      "home": "Girona",
+      "away": "Alavés",
+      "kickoff": "2026-12-16T18:00:00+00:00",
+      "kickoff_ms": 1797444000000,
+      "league": "ESPN_esp_copa_del_rey",
+      "country": "Spain",
+      "source_competition": "esp.copa_del_rey",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401938082",
+      "home": "Reus FC Reddis",
+      "away": "Real Sociedad",
+      "kickoff": "2026-12-16T18:00:00+00:00",
+      "kickoff_ms": 1797444000000,
+      "league": "ESPN_esp_copa_del_rey",
+      "country": "Spain",
+      "source_competition": "esp.copa_del_rey",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
       "event_id": "401882466",
       "home": "Tenerife",
       "away": "Alavés",
@@ -5716,6 +5786,34 @@
       "league": "ESPN_esp_w_1",
       "country": "Spain",
       "source_competition": "esp.w.1",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401932163",
+      "home": "Crystal Palace",
+      "away": "Sunderland",
+      "kickoff": "2026-12-16T19:30:00+00:00",
+      "kickoff_ms": 1797449400000,
+      "league": "ESPN_eng_league_cup",
+      "country": "England",
+      "source_competition": "eng.league_cup",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401932187",
+      "home": "Liverpool",
+      "away": "AFC Bournemouth",
+      "kickoff": "2026-12-16T20:00:00+00:00",
+      "kickoff_ms": 1797451200000,
+      "league": "ESPN_eng_league_cup",
+      "country": "England",
+      "source_competition": "eng.league_cup",
       "status": "STATUS_SCHEDULED",
       "markets": [],
       "source": "ESPN public scoreboard",
@@ -5848,6 +5946,76 @@
       "market_data_available": false
     },
     {
+      "event_id": "401938081",
+      "home": "Arosa",
+      "away": "Atlético Madrid",
+      "kickoff": "2026-12-16T20:00:00+00:00",
+      "kickoff_ms": 1797451200000,
+      "league": "ESPN_esp_copa_del_rey",
+      "country": "Spain",
+      "source_competition": "esp.copa_del_rey",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401938084",
+      "home": "Mirandés",
+      "away": "Deportivo",
+      "kickoff": "2026-12-16T20:00:00+00:00",
+      "kickoff_ms": 1797451200000,
+      "league": "ESPN_esp_copa_del_rey",
+      "country": "Spain",
+      "source_competition": "esp.copa_del_rey",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401938067",
+      "home": "Rayo Majadahonda",
+      "away": "Osasuna",
+      "kickoff": "2026-12-16T20:00:00+00:00",
+      "kickoff_ms": 1797451200000,
+      "league": "ESPN_esp_copa_del_rey",
+      "country": "Spain",
+      "source_competition": "esp.copa_del_rey",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401938069",
+      "home": "Sant Andreu",
+      "away": "Valencia",
+      "kickoff": "2026-12-16T20:00:00+00:00",
+      "kickoff_ms": 1797451200000,
+      "league": "ESPN_esp_copa_del_rey",
+      "country": "Spain",
+      "source_competition": "esp.copa_del_rey",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401912251",
+      "home": "Napoli",
+      "away": "Fiorentina",
+      "kickoff": "2026-12-16T20:00:00+00:00",
+      "kickoff_ms": 1797451200000,
+      "league": "ESPN_ita_coppa_italia",
+      "country": "Italy",
+      "source_competition": "ita.coppa_italia",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
       "event_id": "401940757",
       "home": "Atlético Bucaramanga",
       "away": "Independiente Santa Fe",
@@ -5912,6 +6080,34 @@
       "league": "SAU_1_pro-league",
       "country": "Saudi Arabia",
       "source_competition": "ksa.1",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401938068",
+      "home": "Cádiz",
+      "away": "Sporting Gijón",
+      "kickoff": "2026-12-17T18:00:00+00:00",
+      "kickoff_ms": 1797530400000,
+      "league": "ESPN_esp_copa_del_rey",
+      "country": "Spain",
+      "source_competition": "esp.copa_del_rey",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401938073",
+      "home": "FC Andorra",
+      "away": "Tenerife",
+      "kickoff": "2026-12-17T18:00:00+00:00",
+      "kickoff_ms": 1797530400000,
+      "league": "ESPN_esp_copa_del_rey",
+      "country": "Spain",
+      "source_competition": "esp.copa_del_rey",
       "status": "STATUS_SCHEDULED",
       "markets": [],
       "source": "ESPN public scoreboard",
@@ -6170,6 +6366,48 @@
       "market_data_available": false
     },
     {
+      "event_id": "401932186",
+      "home": "Fleetwood Town",
+      "away": "Everton",
+      "kickoff": "2026-12-17T20:00:00+00:00",
+      "kickoff_ms": 1797537600000,
+      "league": "ESPN_eng_league_cup",
+      "country": "England",
+      "source_competition": "eng.league_cup",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401938070",
+      "home": "Granada",
+      "away": "Athletic Club",
+      "kickoff": "2026-12-17T20:00:00+00:00",
+      "kickoff_ms": 1797537600000,
+      "league": "ESPN_esp_copa_del_rey",
+      "country": "Spain",
+      "source_competition": "esp.copa_del_rey",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401938083",
+      "home": "Real Ávila",
+      "away": "Real Madrid",
+      "kickoff": "2026-12-17T20:00:00+00:00",
+      "kickoff_ms": 1797537600000,
+      "league": "ESPN_esp_copa_del_rey",
+      "country": "Spain",
+      "source_competition": "esp.copa_del_rey",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
       "event_id": "401881214",
       "home": "Crewe Alexandra",
       "away": "Salford City",
@@ -6220,6 +6458,34 @@
       "league": "ESPN_caf_champions",
       "country": "Africa",
       "source_competition": "caf.champions",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937565",
+      "home": "Nice",
+      "away": "Toulouse",
+      "kickoff": "2026-12-18T17:00:00+00:00",
+      "kickoff_ms": 1797613200000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937562",
+      "home": "Nimes",
+      "away": "AS Cannes",
+      "kickoff": "2026-12-18T17:00:00+00:00",
+      "kickoff_ms": 1797613200000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
       "status": "STATUS_SCHEDULED",
       "markets": [],
       "source": "ESPN public scoreboard",
@@ -6380,6 +6646,76 @@
       "market_data_available": false
     },
     {
+      "event_id": "401937569",
+      "home": "Bayonne",
+      "away": "Angers",
+      "kickoff": "2026-12-18T19:45:00+00:00",
+      "kickoff_ms": 1797623100000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937571",
+      "home": "Clermont Foot",
+      "away": "Red Star FC 93",
+      "kickoff": "2026-12-18T19:45:00+00:00",
+      "kickoff_ms": 1797623100000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937581",
+      "home": "Oberlauterbach",
+      "away": "Strasbourg",
+      "kickoff": "2026-12-18T19:45:00+00:00",
+      "kickoff_ms": 1797623100000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937579",
+      "home": "Stade Bordelais",
+      "away": "Lorient",
+      "kickoff": "2026-12-18T19:45:00+00:00",
+      "kickoff_ms": 1797623100000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937593",
+      "home": "Versailles 78",
+      "away": "Nantes",
+      "kickoff": "2026-12-18T19:45:00+00:00",
+      "kickoff_ms": 1797623100000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
       "event_id": "401878914",
       "home": "Antwerp",
       "away": "OH Leuven",
@@ -6430,6 +6766,20 @@
       "league": "USA_1_mls",
       "country": "United States",
       "source_competition": "usa.1",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937563",
+      "home": "Pontarlier",
+      "away": "Saint-Étienne",
+      "kickoff": "2026-12-18T20:00:00+00:00",
+      "kickoff_ms": 1797624000000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
       "status": "STATUS_SCHEDULED",
       "markets": [],
       "source": "ESPN public scoreboard",
@@ -6640,6 +6990,34 @@
       "league": "TUR_1_super-lig",
       "country": "Turkey",
       "source_competition": "tur.1",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937594",
+      "home": "ES Thaon",
+      "away": "US Quevilly",
+      "kickoff": "2026-12-19T12:00:00+00:00",
+      "kickoff_ms": 1797681600000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937598",
+      "home": "Les Ulis",
+      "away": "St-Ouen L'Aumone",
+      "kickoff": "2026-12-19T12:00:00+00:00",
+      "kickoff_ms": 1797681600000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
       "status": "STATUS_SCHEDULED",
       "markets": [],
       "source": "ESPN public scoreboard",
@@ -7102,6 +7480,76 @@
       "league": "GER_1_bundesliga",
       "country": "Germany",
       "source_competition": "ger.1",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937595",
+      "home": "FC Chambly",
+      "away": "Epinal",
+      "kickoff": "2026-12-19T14:30:00+00:00",
+      "kickoff_ms": 1797690600000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937575",
+      "home": "FC Limonest",
+      "away": "Annecy",
+      "kickoff": "2026-12-19T14:30:00+00:00",
+      "kickoff_ms": 1797690600000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937561",
+      "home": "Montpellier",
+      "away": "La Tamponnaise",
+      "kickoff": "2026-12-19T14:30:00+00:00",
+      "kickoff_ms": 1797690600000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937567",
+      "home": "Saint-Pryvé Saint Hilaire",
+      "away": "Orléans",
+      "kickoff": "2026-12-19T14:30:00+00:00",
+      "kickoff_ms": 1797690600000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937597",
+      "home": "Stade de Reims",
+      "away": "Rouen",
+      "kickoff": "2026-12-19T14:30:00+00:00",
+      "kickoff_ms": 1797690600000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
       "status": "STATUS_SCHEDULED",
       "markets": [],
       "source": "ESPN public scoreboard",
@@ -7696,6 +8144,76 @@
       "market_data_available": false
     },
     {
+      "event_id": "401937572",
+      "home": "Chateaubriant",
+      "away": "Brest",
+      "kickoff": "2026-12-19T17:00:00+00:00",
+      "kickoff_ms": 1797699600000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937576",
+      "home": "Lannion",
+      "away": "Le Mans",
+      "kickoff": "2026-12-19T17:00:00+00:00",
+      "kickoff_ms": 1797699600000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937582",
+      "home": "Racing Club de France",
+      "away": "Le Havre AC",
+      "kickoff": "2026-12-19T17:00:00+00:00",
+      "kickoff_ms": 1797699600000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937560",
+      "home": "St Paul en Jarez",
+      "away": "Troyes",
+      "kickoff": "2026-12-19T17:00:00+00:00",
+      "kickoff_ms": 1797699600000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937564",
+      "home": "Union Cosnoise",
+      "away": "AJ Auxerre",
+      "kickoff": "2026-12-19T17:00:00+00:00",
+      "kickoff_ms": 1797699600000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
       "event_id": "401878913",
       "home": "Cercle Brugge KSV",
       "away": "Zulte-Waregem",
@@ -7998,6 +8516,20 @@
       "league": "ESP_1_la-liga",
       "country": "Spain",
       "source_competition": "esp.1",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937577",
+      "home": "Saint-Pierre Milizac",
+      "away": "Paris Saint-Germain",
+      "kickoff": "2026-12-19T20:00:00+00:00",
+      "kickoff_ms": 1797710400000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
       "status": "STATUS_SCHEDULED",
       "markets": [],
       "source": "ESPN public scoreboard",
@@ -8348,6 +8880,76 @@
       "league": "RSA_1_premier-league",
       "country": "South Africa",
       "source_competition": "rsa.1",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937566",
+      "home": "Castanet",
+      "away": "Marseille",
+      "kickoff": "2026-12-20T13:45:00+00:00",
+      "kickoff_ms": 1797774300000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937584",
+      "home": "Lyon",
+      "away": "AS Nancy Lorraine",
+      "kickoff": "2026-12-20T13:45:00+00:00",
+      "kickoff_ms": 1797774300000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937599",
+      "home": "Paris FC",
+      "away": "Sochaux",
+      "kickoff": "2026-12-20T13:45:00+00:00",
+      "kickoff_ms": 1797774300000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937568",
+      "home": "Sablé FC",
+      "away": "Stade Rennais",
+      "kickoff": "2026-12-20T13:45:00+00:00",
+      "kickoff_ms": 1797774300000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937596",
+      "home": "Valenciennes",
+      "away": "Lille",
+      "kickoff": "2026-12-20T13:45:00+00:00",
+      "kickoff_ms": 1797774300000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
       "status": "STATUS_SCHEDULED",
       "markets": [],
       "source": "ESPN public scoreboard",
@@ -8746,6 +9348,76 @@
       "market_data_available": false
     },
     {
+      "event_id": "401937570",
+      "home": "Bressuire",
+      "away": "Anglet Genets",
+      "kickoff": "2026-12-20T16:30:00+00:00",
+      "kickoff_ms": 1797784200000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937578",
+      "home": "FC Fleury 91",
+      "away": "Concarneau",
+      "kickoff": "2026-12-20T16:30:00+00:00",
+      "kickoff_ms": 1797784200000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937583",
+      "home": "Pays de Saint-Omer",
+      "away": "Racing Besancon",
+      "kickoff": "2026-12-20T16:30:00+00:00",
+      "kickoff_ms": 1797784200000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937573",
+      "home": "Riviera",
+      "away": "AS Monaco",
+      "kickoff": "2026-12-20T16:30:00+00:00",
+      "kickoff_ms": 1797784200000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937574",
+      "home": "US Marseille Endoume",
+      "away": "Bourg-Peronnas",
+      "kickoff": "2026-12-20T16:30:00+00:00",
+      "kickoff_ms": 1797784200000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
       "event_id": "401896802",
       "home": "OFI Crete",
       "away": "Kalamata",
@@ -8936,6 +9608,20 @@
       "league": "ESP_1_la-liga",
       "country": "Spain",
       "source_competition": "esp.1",
+      "status": "STATUS_SCHEDULED",
+      "markets": [],
+      "source": "ESPN public scoreboard",
+      "market_data_available": false
+    },
+    {
+      "event_id": "401937580",
+      "home": "Lens",
+      "away": "Reipertswiller",
+      "kickoff": "2026-12-20T20:00:00+00:00",
+      "kickoff_ms": 1797796800000,
+      "league": "ESPN_fra_coupe_de_france",
+      "country": "France",
+      "source_competition": "fra.coupe_de_france",
       "status": "STATUS_SCHEDULED",
       "markets": [],
       "source": "ESPN public scoreboard",
@@ -51230,16 +51916,8 @@
   },
   "fixture_errors": [
     {
-      "competition": "eng.league_cup",
-      "message": "ESPN HTTP 400 for eng.league_cup"
-    },
-    {
       "competition": "concacaf.nations.league",
       "message": "ESPN HTTP 400 for concacaf.nations.league"
-    },
-    {
-      "competition": "uefa.nations",
-      "message": "ESPN HTTP 400 for uefa.nations"
     },
     {
       "competition": "fifa.friendly",
@@ -51264,26 +51942,6 @@
     {
       "competition": "fifa.w.champions_cup",
       "message": "ESPN HTTP 400 for fifa.w.champions_cup"
-    },
-    {
-      "competition": "eng.fa",
-      "message": "ESPN HTTP 400 for eng.fa"
-    },
-    {
-      "competition": "esp.copa_del_rey",
-      "message": "ESPN HTTP 400 for esp.copa_del_rey"
-    },
-    {
-      "competition": "ger.dfb_pokal",
-      "message": "ESPN HTTP 400 for ger.dfb_pokal"
-    },
-    {
-      "competition": "ita.coppa_italia",
-      "message": "ESPN HTTP 400 for ita.coppa_italia"
-    },
-    {
-      "competition": "fra.coupe_de_france",
-      "message": "ESPN HTTP 400 for fra.coupe_de_france"
     },
     {
       "competition": "esp.super_cup",
@@ -51330,36 +51988,8 @@
       "message": "ESPN HTTP 400 for usa.open"
     },
     {
-      "competition": "conmebol.libertadores",
-      "message": "ESPN HTTP 400 for conmebol.libertadores"
-    },
-    {
-      "competition": "concacaf.champions",
-      "message": "ESPN HTTP 400 for concacaf.champions"
-    },
-    {
-      "competition": "fifa.worldq.uefa",
-      "message": "ESPN HTTP 400 for fifa.worldq.uefa"
-    },
-    {
       "competition": "fifa.wcq.ply",
       "message": "ESPN HTTP 400 for fifa.wcq.ply"
-    },
-    {
-      "competition": "fifa.worldq.concacaf",
-      "message": "ESPN HTTP 400 for fifa.worldq.concacaf"
-    },
-    {
-      "competition": "fifa.worldq.afc",
-      "message": "ESPN HTTP 400 for fifa.worldq.afc"
-    },
-    {
-      "competition": "fifa.worldq.caf",
-      "message": "ESPN HTTP 400 for fifa.worldq.caf"
-    },
-    {
-      "competition": "fifa.worldq.conmebol",
-      "message": "ESPN HTTP 400 for fifa.worldq.conmebol"
     },
     {
       "competition": "fifa.worldq.ofc",
