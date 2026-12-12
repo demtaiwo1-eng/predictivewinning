@@ -153,8 +153,10 @@ def jackpot_12_status():
                            message="No licensed and validated Jackpot 12 1X2 model artifact is installed.")
         competitions = artifact.get("competitions", {})
         eligible = sorted(artifact.get("eligible_competitions", []))
+        fixture_coverage = _jackpot_model_fixture_coverage(artifact)
         return jsonify(available=True, eligible_competitions=eligible,
                        fixture_discovery=fixture_discovery,
+                       fixture_coverage=fixture_coverage,
                        competition_count=len(competitions),
                        eligible_competition_count=len(eligible),
                        validation={name: competitions.get(name, {}) for name in eligible},
