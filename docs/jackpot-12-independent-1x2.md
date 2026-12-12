@@ -40,6 +40,10 @@ The shared licence validator must confirm the declared use scope, machine-learni
 
 The report records each competition's evidence counts, split dates, outcome counts, freshness, raw/calibrated holdout metrics, baseline metrics and blocking reasons. Only eligible competition artifacts are placed under `models`; an unvalidated competition returns no calibrated 1X2 probabilities.
 
+## Worldwide fixture discovery
+
+Fixture discovery now resolves ESPN's public soccer league catalogue dynamically rather than relying on the original 14-league shortlist. ESPN's catalogue currently exposes 220 competition slugs; each is queried for the requested upcoming window. Known competitions retain reviewed canonical IDs. Unmapped leagues are still discovered and displayed under explicit `ESPN_...` research-only IDs; they cannot inherit a model from another competition. The discovery snapshot retains per-league counts, errors, source and capture time. ESPN supplies fixtures only, not bookmaker market IDs or odds.
+
 ## Fixture identity and downstream gates
 
 The probability API now requires the supplied event ID to exist in the current fixture-discovery feed, the feed capture to be no more than 24 hours old, the event to remain scheduled, and the competition, home team, away team and timezone-aware kickoff to match exactly. Unknown IDs, stale feeds, team mismatches and kickoff mismatches are rejected before a model probability is returned.
