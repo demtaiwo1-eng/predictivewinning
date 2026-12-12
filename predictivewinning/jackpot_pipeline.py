@@ -149,7 +149,11 @@ def scan_jackpot_1x2(*, fixture_feed: dict, model_artifact: dict,
             "source": "SportyBet",
         }
         validation = prediction.get("validation") or {}
-        validation = dict(validation, eligible=True)
+        if not isinstance(validation, dict) or validation.get("eligible") is not True:
+            blocked.append({"fixture_event_id": fixture_id,
+                            "provider_event_id": provider_event["event_id"],
+                            "reason": "Model artifact validation record is not explicitly eligible."})
+            continue
         outcome_results = []
         for outcome in market["outcomes"]:
             result = evaluate_1x2_selection(
