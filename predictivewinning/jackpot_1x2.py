@@ -265,6 +265,12 @@ def predict_1x2(artifact: dict, competition: str, home_team: str, away_team: str
     if not entry:
         return {"eligible": False, "reason": "No independently validated model for this exact competition."}
     model = HistoricalTeamModel.from_dict(entry["model"])
+    home_state = model.teams.get(home_team)
+    away_state = model.teams.get(away_team)
+    if not home_state or len(home_state.home_for) < 5:
+        return {"eligible": False, "reason": "Home team lacks five prior home-result observations in this competition."}
+    if not away_state or len(away_state.away_for) < 5:
+        return {"eligible": False, "reason": "Away team lacks five prior away-result observations in this competition."}
     estimate = model.predict(home_team, away_team)
     raw = scoreline_1x2(estimate["home_xg"], estimate["away_xg"])
     calibrated = apply_temperature(raw, float(entry["temperature"]))
