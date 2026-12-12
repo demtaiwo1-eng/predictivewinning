@@ -1,0 +1,17 @@
+{
+  "status": "blocked",
+  "generated_at": "2026-12-12T03:53:29.975709+00:00",
+  "approved_count": 0,
+  "approved_selections": [],
+  "jackpot_12_ready": false,
+  "jackpot_12_line": [],
+  "blockers": [
+    "SportyBet snapshot capture timestamp is missing.",
+    "Provider snapshot is not identified as SportyBet."
+  ],
+  "blocked_candidates": [],
+  "fixture_feed_age_seconds": 146.417382,
+  "provider_price_age_seconds": null,
+  "wager_placed": false,
+  "booking_code_created": false
+}
