@@ -26,10 +26,14 @@ def _same(left, right):
     return str(left or "").strip().casefold() == str(right or "").strip().casefold()
 
 
-def _match_provider_event(fixture, provider_events):
+def _match_provider_event(fixture, provider_events, competition_aliases):
     fixture_kickoff = _aware(fixture.get("kickoff"), "Discovered kickoff")
     matches = []
     for event in provider_events:
+        alias_key = f"{str(event.get('country') or '').strip()}|{str(event.get('league') or '').strip()}".casefold()
+        canonical_competition = competition_aliases.get(alias_key)
+        if not canonical_competition or not _same(canonical_competition, fixture.get("league")):
+            continue
         if not _same(fixture.get("home"), event.get("home")):
             continue
         if not _same(fixture.get("away"), event.get("away")):
@@ -46,7 +50,8 @@ def _match_provider_event(fixture, provider_events):
 
 
 def scan_jackpot_1x2(*, fixture_feed: dict, model_artifact: dict,
-                     sportybet_snapshot: dict, now: datetime | None = None) -> dict:
+                     sportybet_snapshot: dict, sportybet_competition_aliases: dict | None = None,
+                     now: datetime | None = None) -> dict:
     """Return only fully approved modal 1X2 selections; never create a wager."""
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None:
@@ -86,15 +91,19 @@ def scan_jackpot_1x2(*, fixture_feed: dict, model_artifact: dict,
         }
 
     provider_events = sportybet_snapshot.get("fixtures", [])
+    competition_aliases = {
+        str(key).strip().casefold(): str(value).strip()
+        for key, value in (sportybet_competition_aliases or {}).items()
+    }
     for fixture in fixture_feed.get("fixtures", []):
         fixture_id = str(fixture.get("event_id") or "").strip()
         if not fixture_id or str(fixture.get("status") or "").upper() not in ("STATUS_SCHEDULED", "SCHEDULED"):
             blocked.append({"fixture_event_id": fixture_id or None, "reason": "Fixture is missing an event ID or is not scheduled."})
             continue
-        matches = _match_provider_event(fixture, provider_events)
+        matches = _match_provider_event(fixture, provider_events, competition_aliases)
         if len(matches) != 1:
             blocked.append({"fixture_event_id": fixture_id,
-                            "reason": "Provider event reconciliation is ambiguous or unmatched.",
+                            "reason": "Provider event reconciliation is ambiguous or unmatched; an exact country/league alias, teams and kickoff are required.",
                             "provider_matches": len(matches)})
             continue
         provider_event = matches[0]
@@ -150,6 +159,8 @@ def scan_jackpot_1x2(*, fixture_feed: dict, model_artifact: dict,
             )
             if result["approved"]:
                 result["competition"] = fixture.get("league")
+                result["provider_competition_label"] = provider_event.get("league")
+                result["provider_country"] = provider_event.get("country")
                 result["home_team"] = fixture.get("home")
                 result["away_team"] = fixture.get("away")
                 result["kickoff"] = fixture.get("kickoff")
