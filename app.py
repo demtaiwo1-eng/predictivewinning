@@ -169,6 +169,44 @@ def _reconcile_current_fixture(body, kickoff):
 
 
 
+
+@app.get("/api/jackpot-12/approved")
+def jackpot_12_approved():
+    """Expose only a fresh approval report; stale reports never retain approved status."""
+    path = Path(os.getenv("JACKPOT_12_APPROVAL_REPORT_PATH", "reports/jackpot-12-approval-report.json"))
+    if not path.is_file():
+        return jsonify(available=False, approved_count=0, jackpot_12_ready=False,
+                       approved_selections=[], jackpot_12_line=[],
+                       message="No current SportyBet 1X2 approval report is available.")
+    try:
+        report = json.loads(path.read_text(encoding="utf-8"))
+        generated = datetime.fromisoformat(str(report["generated_at"]).replace("Z", "+00:00"))
+        if generated.tzinfo is None:
+            raise ValueError("Approval report timestamp has no timezone.")
+        age = datetime.now(timezone.utc) - generated.astimezone(timezone.utc)
+        if age < timedelta(seconds=0) or age > timedelta(minutes=15):
+            return jsonify(available=False, approved_count=0, jackpot_12_ready=False,
+                           approved_selections=[], jackpot_12_line=[],
+                           message="Approval report is stale; rerun all current-price and EV gates.")
+        selections = report.get("approved_selections", [])
+        line = report.get("jackpot_12_line", [])
+        ready = report.get("jackpot_12_ready") is True and len(line) == 12
+        if any(item.get("approved") is not True for item in selections + line):
+            raise ValueError("Approval report contains a non-approved item in its approved list.")
+        return jsonify(
+            available=True, status=report.get("status"),
+            generated_at=generated.isoformat(), age_seconds=age.total_seconds(),
+            approved_count=len(selections), jackpot_12_ready=ready,
+            approved_selections=selections, jackpot_12_line=line if ready else [],
+            blockers=report.get("blockers", []),
+            wager_placed=False, booking_code_created=False,
+        )
+    except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError):
+        return jsonify(available=False, approved_count=0, jackpot_12_ready=False,
+                       approved_selections=[], jackpot_12_line=[],
+                       message="Approval report is invalid; no selections are approved."), 503
+
+
 @app.post("/api/jackpot-12/probability")
 def jackpot_12_probability():
     """Calculate an independent 1X2 probability for one identified future fixture."""
