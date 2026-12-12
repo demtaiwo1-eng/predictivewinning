@@ -1,0 +1,86 @@
+from datetime import datetime, timedelta
+import csv
+
+import pytest
+
+from predictivewinning.jackpot_1x2 import (
+    apply_temperature, load_1x2_matches, predict_1x2, scoreline_1x2,
+    train_1x2_models,
+)
+
+
+def historical_rows(count=300):
+    start = datetime(2024, 1, 1)
+    rows = []
+    for index in range(count):
+        # Repeated, balanced outcomes exercise all three classes without
+        # asserting that synthetic data can qualify a production competition.
+        outcome = index % 3
+        rows.append({
+            "date": start + timedelta(days=index),
+            "competition": "Test League",
+            "home_team": "Home A" if index % 2 else "Home B",
+            "away_team": "Away A" if index % 2 else "Away B",
+            "home_goals": 2 if outcome == 0 else 1 if outcome == 1 else 0,
+            "away_goals": 0 if outcome == 0 else 1 if outcome == 1 else 2,
+        })
+    return rows
+
+
+def test_scoreline_1x2_is_normalized_and_uses_all_three_outcomes():
+    probabilities = scoreline_1x2(1.55, 1.1)
+    assert len(probabilities) == 3
+    assert all(0 < value < 1 for value in probabilities)
+    assert sum(probabilities) == pytest.approx(1.0)
+
+
+def test_temperature_scaling_preserves_probability_simplex():
+    values = apply_temperature([0.55, 0.25, 0.20], 1.3)
+    assert all(0 < value < 1 for value in values)
+    assert sum(values) == pytest.approx(1.0)
+
+
+def test_loader_requires_explicit_score_labels(tmp_path):
+    path = tmp_path / "incomplete.csv"
+    path.write_text("date,competition,home_team,away_team\n2025-01-01,A,B,C\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="missing columns"):
+        load_1x2_matches(path)
+
+
+def test_loader_rejects_duplicate_historical_fixtures(tmp_path):
+    path = tmp_path / "duplicates.csv"
+    path.write_text(
+        "date,competition,home_team,away_team,home_goals,away_goals\n"
+        "2025-01-01,League,A,B,1,0\n2025-01-01,League,A,B,1,0\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="duplicate match identity"):
+        load_1x2_matches(path)
+
+
+def test_competition_without_enough_history_stays_blocked():
+    result = train_1x2_models(historical_rows(80))
+    assert result["competitions"]["Test League"]["eligible"] is False
+    assert "needs at least 200 labelled matches" in result["competitions"]["Test League"]["reasons"]
+
+
+def test_1x2_model_is_competition_scoped_and_returns_no_unvalidated_probability():
+    rows = historical_rows(300)
+    result = train_1x2_models(rows)
+    assert result["status"] == "evaluated"
+    assert "Test League" in result["competitions"]
+    prediction = predict_1x2(result, "Unknown League", "Home A", "Away A")
+    assert prediction["eligible"] is False
+    assert "calibrated_probabilities" not in prediction
+
+
+def test_same_competition_holdout_report_has_three_way_metrics():
+    result = train_1x2_models(historical_rows(300))
+    report = result["competitions"]["Test League"]
+    if report["eligible"]:
+        assert set(report["calibrated_holdout"]) >= {"log_loss", "brier_score", "top_label_ece_10_bins"}
+        prediction = predict_1x2(result, "Test League", "Home A", "Away A")
+        assert prediction["eligible"] is True
+        assert sum(prediction["calibrated_probabilities"].values()) == pytest.approx(1.0)
+    else:
+        assert report["reasons"]
