@@ -45,10 +45,13 @@ def _parse_date(value: str) -> datetime:
 
 
 def load_1x2_matches(path: str | Path, quarantine_path: str | Path | None = None) -> list[dict]:
-    """Load settled scorelines; quarantine scheduled/incomplete rows with an audit trail."""
+    """Load settled scorelines; reconcile exact duplicates and quarantine conflicts."""
     required = {"date", "competition", "home_team", "away_team", "home_goals", "away_goals"}
-    rows, seen, unlabelled = [], set(), []
+    rows_by_identity, conflicted = {}, set()
+    unlabelled, duplicates, conflicts = [], [], []
     today = datetime.now(timezone.utc).date()
+    provenance_fields = ("source_id", "source_url", "source_license", "source_file",
+                         "source_match_id", "source_commit_sha", "source_archive_sha256")
     with open(path, newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
         missing = required - set(reader.fieldnames or [])
@@ -72,28 +75,48 @@ def load_1x2_matches(path: str | Path, quarantine_path: str | Path | None = None
                 if hg < 0 or ag < 0:
                     raise ValueError("negative score")
                 identity = (date.date(), competition.casefold(), home.casefold(), away.casefold())
-                if identity in seen:
-                    raise ValueError("duplicate match identity")
-                seen.add(identity)
-                rows.append({"date": date, "competition": competition, "home_team": home,
-                             "away_team": away, "home_goals": hg, "away_goals": ag})
+                row = {"date": date, "competition": competition, "home_team": home,
+                       "away_team": away, "home_goals": hg, "away_goals": ag,
+                       **{key: str(raw.get(key) or "").strip() for key in provenance_fields}}
+                if identity in conflicted:
+                    conflicts.append({"csv_row": line, "record": row,
+                                      "reason": "Fixture identity already quarantined for conflicting score labels."})
+                    continue
+                previous = rows_by_identity.get(identity)
+                if previous is not None:
+                    if (previous["home_goals"], previous["away_goals"]) == (hg, ag):
+                        duplicates.append({"csv_row": line, "duplicate_record": row,
+                                           "retained_record": previous,
+                                           "reason": "Identical settled score; consolidated without double-counting."})
+                    else:
+                        del rows_by_identity[identity]
+                        conflicted.add(identity)
+                        conflicts.append({"csv_row": line, "conflicting_record": row,
+                                          "previous_record": previous,
+                                          "reason": "Conflicting settled scores for the same fixture identity; all copies excluded."})
+                    continue
+                rows_by_identity[identity] = row
             except Exception as exc:
                 raise ValueError(f"Invalid historical 1X2 CSV row {line}: {exc}") from exc
+    rows = list(rows_by_identity.values())
     rows.sort(key=lambda r: (r["date"], r["competition"].casefold(),
                              r["home_team"].casefold(), r["away_team"].casefold()))
-    if unlabelled and quarantine_path is None:
-        raise ValueError(f"{len(unlabelled)} rows lack settled scores; provide quarantine_path to preserve the audit record.")
+    if (unlabelled or duplicates or conflicts) and quarantine_path is None:
+        raise ValueError("Rows were quarantined or consolidated; provide quarantine_path to preserve the audit record.")
     if quarantine_path is not None:
         audit_path = Path(quarantine_path)
         audit_path.parent.mkdir(parents=True, exist_ok=True)
         audit_path.write_text(json.dumps({
             "quarantined_unlabelled_rows": len(unlabelled),
-            "rows": unlabelled,
-        }, indent=2), encoding="utf-8")
+            "consolidated_identical_duplicates": len(duplicates),
+            "quarantined_conflicting_fixtures": len(conflicts),
+            "unlabelled_rows": unlabelled,
+            "identical_duplicates": duplicates,
+            "conflicting_fixtures": conflicts,
+        }, indent=2, default=str), encoding="utf-8")
     if not rows:
-        raise ValueError("No eligible historical scorelines were supplied.")
+        raise ValueError("No eligible historical scorelines were supplied after reconciliation.")
     return rows
-
 
 def _poisson(rate: float, maximum: int = 12) -> list[float]:
     values = [math.exp(-rate) * rate ** k / math.factorial(k) for k in range(maximum + 1)]
