@@ -109,7 +109,7 @@ def test_loader_quarantines_unsettled_rows_and_keeps_only_observed_scores(tmp_pa
     assert len(rows) == 1
     audit = __import__("json").loads(quarantine.read_text(encoding="utf-8"))
     assert audit["quarantined_unlabelled_rows"] == 1
-    assert audit["rows"][0]["reason"] == "Missing settled full-time score label."
+    assert audit["unlabelled_rows"][0]["reason"] == "Missing settled full-time score label."
 
 
 def test_loader_requires_quarantine_path_when_unsettled_rows_exist(tmp_path):
