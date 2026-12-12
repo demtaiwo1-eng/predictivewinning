@@ -18,7 +18,7 @@
 <section class="panel"><h2>Public SportyBet Code Hub</h2><p class="muted">Publicly shared community slips, captured for comparison and research. These are not verified placed bets or model-approved selections.</p><div id="communitySummary" class="muted" aria-live="polite">Loading public Code Hub observations…</div><div id="communityFeed" class="feed"></div><div class="warning">“Correct x of y” is a bookmaker-displayed aggregate only. It does not identify each leg's result or prove that the slip was staked. Community slips are a benchmark, not independent training labels.</div></section>
 <section class="panel" id="cashoutAssessment">
 <h2>Cashout offer assessment</h2>
-<p class="muted">Enter the genuine offer currently displayed in your SportyBet account. The app does not connect to your account, retrieve offers, place wagers or accept cashouts. Your inputs are assessed only for this request and are not saved.</p>
+<p class="muted">Enter the genuine offer currently displayed in your SportyBet account. Enter both amounts in the same currency. The app does not connect to your account, retrieve offers, place wagers or accept cashouts. Your inputs are assessed only for this request and are not saved.</p>
 <form id="cashoutForm" class="cashout-form">
 <div class="game-tools">
 <label class="muted" for="cashoutTicket">Ticket reference (use a private short reference, not your login)</label>
@@ -200,6 +200,7 @@ $('cashoutForm').addEventListener('submit',async event=>{
  try{
   const joint=$('cashoutJoint').value.trim();
   const legs=$('cashoutLegs').value.trim();
+  if(joint&&legs)throw new Error('Enter a joint probability OR per-leg probabilities, not both.');
   const payload={
    provider:'SportyBet',
    ticket_id:$('cashoutTicket').value.trim(),
