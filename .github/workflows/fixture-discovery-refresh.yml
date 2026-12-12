@@ -1,0 +1,76 @@
+name: Worldwide ESPN fixture discovery refresh
+
+on:
+  push:
+    branches: [feat/jackpot-12-independent-model]
+    paths:
+      - "predictivewinning/espn_fixtures.py"
+      - "scripts/refresh_fixture_predictions.py"
+      - ".github/workflows/fixture-discovery-refresh.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: worldwide-fixture-refresh-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Discover fixtures across ESPN's current soccer league catalogue
+        run: |
+          python scripts/refresh_fixture_predictions.py --days 14 --output data/predictions.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("data/predictions.json").read_text(encoding="utf-8"))
+          if data.get("league_catalogue_source") != "ESPN soccer leagues catalogue":
+              raise SystemExit("Worldwide league catalogue discovery failed; curated fallback is not accepted for this refresh.")
+          if int(data.get("league_count", 0)) < 100:
+              raise SystemExit("Worldwide fixture discovery returned fewer than 100 leagues; refusing to publish a reduced catalogue.")
+          print(json.dumps({
+              "catalogue_leagues": data["league_count"],
+              "fixture_count": data["fixture_count"],
+              "prediction_count": data.get("prediction_count", 0),
+              "fixture_errors": len(data.get("fixture_errors", [])),
+              "captured_at": data["captured_at"],
+              "market_data_available": data.get("market_data_available", False),
+              "wager_placed": False,
+          }, indent=2))
+          PY
+      - name: Publish refreshed fixture-only discovery snapshot to this development branch
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git fetch origin "$BRANCH_NAME"
+          git rebase "origin/$BRANCH_NAME"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/predictions.json
+          if git diff --cached --quiet; then
+            echo "Fixture discovery snapshot is unchanged."
+          else
+            git commit -m "Refresh worldwide ESPN fixture discovery snapshot"
+            git push origin "HEAD:$BRANCH_NAME"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: worldwide-fixture-discovery
+          path: data/predictions.json
+          if-no-files-found: ignore
+          retention-days: 7
