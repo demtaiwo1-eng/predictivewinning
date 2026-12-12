@@ -16,6 +16,33 @@
 <section class="panel"><h2>Selection progress · maximum 12</h2><p class="muted">Only real candidates from the current feed are shown. Each remains research-only until its own historical, calibration, exact-market, fresh-price and positive-EV gates pass. No empty slot is filled with a guess.</p><div id="selectionProgressSummary" class="muted" aria-live="polite">Waiting for current candidate feed…</div><div id="selectionProgress" class="tracker"></div><div class="warning">Approval count means the feed explicitly marks a candidate eligible for the bookmaker share-code gate. It does not mean a code has been returned.</div></section>
 <section class="panel"><h2>Historical odds archive</h2><p class="muted">Timestamped full-board price snapshots, including prices outside the candidate odds band. Archive coverage is not the same as verified result labels or model training data.</p><div id="oddsHistorySummary" class="muted" aria-live="polite">Checking durable archive…</div></section>
 <section class="panel"><h2>Public SportyBet Code Hub</h2><p class="muted">Publicly shared community slips, captured for comparison and research. These are not verified placed bets or model-approved selections.</p><div id="communitySummary" class="muted" aria-live="polite">Loading public Code Hub observations…</div><div id="communityFeed" class="feed"></div><div class="warning">“Correct x of y” is a bookmaker-displayed aggregate only. It does not identify each leg's result or prove that the slip was staked. Community slips are a benchmark, not independent training labels.</div></section>
+<section class="panel" id="cashoutAssessment">
+<h2>Cashout offer assessment</h2>
+<p class="muted">Enter the genuine offer currently displayed in your SportyBet account. The app does not connect to your account, retrieve offers, place wagers or accept cashouts. Your inputs are assessed only for this request and are not saved.</p>
+<form id="cashoutForm" class="cashout-form">
+<div class="game-tools">
+<label class="muted" for="cashoutTicket">Ticket reference (use a private short reference, not your login)</label>
+<input id="cashoutTicket" required maxlength="80" placeholder="e.g. ticket ending 4821">
+<label class="muted" for="cashoutObservedAt">When you saw this offer (ISO-8601 with timezone)</label>
+<input id="cashoutObservedAt" required maxlength="40" placeholder="2026-12-12T01:15:00+01:00">
+<label class="muted" for="cashoutOffer">Current SportyBet cashout offer</label>
+<input id="cashoutOffer" required type="number" min="0" step="0.01" inputmode="decimal" placeholder="Amount offered">
+<label class="muted" for="cashoutPayout">Potential return if all remaining legs win</label>
+<input id="cashoutPayout" required type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Potential return">
+<label class="muted" for="cashoutSource">Independent probability evidence source / report reference</label>
+<input id="cashoutSource" required maxlength="160" placeholder="Name or reference of validated model report">
+<label class="muted" for="cashoutJoint">Validated joint probability for all remaining legs (0–1)</label>
+<input id="cashoutJoint" type="number" min="0.000001" max="0.999999" step="0.000001" placeholder="Use this for correlated legs">
+<label class="muted" for="cashoutLegs">OR per-leg probabilities, comma-separated (only if independent)</label>
+<input id="cashoutLegs" maxlength="300" placeholder="e.g. 0.82, 0.61">
+<label class="muted"><input id="cashoutIndependent" type="checkbox"> I have independent evidence that the remaining legs are independent</label>
+<label class="muted"><input id="cashoutValidated" type="checkbox"> The probability evidence is independently validated for these exact remaining markets</label>
+</div>
+<button id="cashoutSubmit" class="btn" type="submit">Assess current offer</button>
+</form>
+<div id="cashoutResult" class="warning" aria-live="polite" style="margin-top:14px">No offer assessed yet. Refresh the offer in SportyBet before submitting; it must be no older than two minutes.</div>
+<div class="warning">Read-only advisory only. No cashout is accepted, no wager is placed, and the final decision remains manual in SportyBet.</div>
+</section>
 <section class="panel"><h1>Booking code</h1><p class="muted">A genuine share code is shown here only after the bookmaker returns it. Fixture predictions are not booking codes.</p>
 <div class="booking"><div class="booking-label">SPORTYBET BOOKING CODE</div><div id="bookingCode" class="booking-code">NOT AVAILABLE</div><div id="bookingStatus" class="booking-status">Waiting for a verified bookmaker market feed and eligible selections.</div></div>
 </section>
@@ -166,6 +193,41 @@ async function loadCommunity(){
   }
  }catch(e){summary.textContent=e.message}
 }
+$('cashoutForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const button=$('cashoutSubmit'),output=$('cashoutResult');
+ button.disabled=true;output.textContent='Assessing the supplied offer…';
+ try{
+  const joint=$('cashoutJoint').value.trim();
+  const legs=$('cashoutLegs').value.trim();
+  const payload={
+   provider:'SportyBet',
+   ticket_id:$('cashoutTicket').value.trim(),
+   observed_at:$('cashoutObservedAt').value.trim(),
+   cashout_offer:$('cashoutOffer').value,
+   potential_return:$('cashoutPayout').value,
+   probability_source:$('cashoutSource').value.trim(),
+   probabilities_independently_validated:$('cashoutValidated').checked
+  };
+  if(joint)payload.joint_remaining_probability=joint;
+  else if(legs)payload.remaining_leg_probabilities=legs.split(',').map(value=>value.trim()).filter(Boolean);
+  if(!joint&&legs)payload.remaining_legs_independent=$('cashoutIndependent').checked;
+  const response=await fetch('/api/cashout-assessment',{
+   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store'
+  });
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||'Assessment could not be completed.');
+  output.replaceChildren();
+  addText(output,'b','Read-only assessment · '+result.advisory.replaceAll('_',' '));
+  addText(output,'div','Current offer: '+result.cashout_offer.toFixed(2)+' · Estimated hold value: '+result.estimated_hold_value.toFixed(2));
+  addText(output,'div','Offer minus estimated hold value: '+result.offer_minus_estimated_hold_value.toFixed(2));
+  addText(output,'div','Remaining joint probability: '+(result.joint_remaining_probability*100).toFixed(2)+'% · Method: '+result.probability_method);
+  addText(output,'div','Offer age: '+result.offer_age_seconds+' seconds · Best observed for this ticket: '+result.best_cashout_observed_for_ticket.toFixed(2));
+  addText(output,'div','Provider offer independently verified by adapter: no. Cashout executed: no. Wager placed: no.');
+  addText(output,'div','This is an estimate, not a guarantee. Review the live offer and make any decision manually in SportyBet.','muted');
+ }catch(error){output.textContent=error.message}
+ finally{button.disabled=false}
+});
 $('gameSearch').addEventListener('input',()=>{visibleGameCount=40;renderGames()});
 $('moreGames').addEventListener('click',()=>{visibleGameCount+=40;renderGames()});
 $('refresh').addEventListener('click',load);load();loadCommunity();loadOddsHistory();
