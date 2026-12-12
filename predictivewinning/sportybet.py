@@ -141,7 +141,7 @@ class SportyBetClient:
                     markets = []
                     for market in event.get("markets") or []:
                         mid = str(market.get("id", ""))
-                        if mid in RESULT_MARKET_IDS: continue
+                        if mid in RESULT_MARKET_IDS and mid not in market_ids: continue
                         outcomes = []
                         for outcome in market.get("outcomes") or []:
                             try: price = float(outcome.get("odds"))
