@@ -63,6 +63,20 @@ LEAGUES = {
     "caf.nations": ("ESPN_caf_nations", "Africa"),
     "caf.champions": ("ESPN_caf_champions", "Africa"),
     "afc.champions": ("ESPN_afc_champions", "Asia"),
+    "eng.league_cup": ("ESPN_eng_league_cup", "England"),
+    "eng.fa": ("ESPN_eng_fa", "England"),
+    "esp.copa_del_rey": ("ESPN_esp_copa_del_rey", "Spain"),
+    "ger.dfb_pokal": ("ESPN_ger_dfb_pokal", "Germany"),
+    "ita.coppa_italia": ("ESPN_ita_coppa_italia", "Italy"),
+    "fra.coupe_de_france": ("ESPN_fra_coupe_de_france", "France"),
+    "conmebol.libertadores": ("ESPN_conmebol_libertadores", "South America"),
+    "concacaf.champions": ("ESPN_concacaf_champions", "North/Central America"),
+    "uefa.nations": ("ESPN_uefa_nations", "Europe"),
+    "fifa.worldq.uefa": ("ESPN_fifa_worldq_uefa", "Europe"),
+    "fifa.worldq.concacaf": ("ESPN_fifa_worldq_concacaf", "North/Central America"),
+    "fifa.worldq.conmebol": ("ESPN_fifa_worldq_conmebol", "South America"),
+    "fifa.worldq.afc": ("ESPN_fifa_worldq_afc", "Asia"),
+    "fifa.worldq.caf": ("ESPN_fifa_worldq_caf", "Africa"),
 }
 
 COUNTRY_BY_PREFIX = {
