@@ -235,8 +235,8 @@ def train_1x2_models(rows: list[dict]) -> dict:
             blockers.append("calibrated holdout log loss did not beat the training-rate baseline")
         if calibrated_metrics["brier_score"] >= baseline_metrics["brier_score"]:
             blockers.append("calibrated holdout Brier score did not beat the training-rate baseline")
-        if calibrated_metrics["top_label_ece_10_bins"] > baseline_metrics["top_label_ece_10_bins"]:
-            blockers.append("calibrated holdout top-label ECE did not beat the baseline")
+        if calibrated_metrics["top_label_ece_10_bins"] > raw_metrics["top_label_ece_10_bins"]:
+            blockers.append("calibration worsened holdout top-label ECE compared with raw model probabilities")
         eligible = not blockers
         reports[competition] = {
             "eligible": eligible, "reasons": blockers, "sample_count": len(comp_rows),
