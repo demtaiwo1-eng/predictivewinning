@@ -62,6 +62,9 @@ def main() -> None:
         wait.until(EC.title_contains("Application Dashboard"))
         assert driver.find_element(By.ID, "gameSearch").is_displayed()
         assert driver.find_element(By.ID, "feed").is_displayed()
+        assert driver.find_element(By.ID, "jackpot12Model").is_displayed()
+        wait.until(lambda d: "No licensed and validated Jackpot 12 1X2 model artifact is installed." in d.find_element(By.ID, "jackpot12ModelStatus").text)
+                    or "competitions have independently validated 1X2 models" in d.find_element(By.ID, "jackpot12ModelStatus").text)
         wait.until(
             lambda d: "Loading current fixture feed…" not in d.find_element(By.ID, "summary").text
         )
@@ -87,7 +90,7 @@ def main() -> None:
 
         driver.get(f"http://127.0.0.1:{port}/health")
         wait.until(lambda d: "PredictiveWinning" in d.page_source)
-        print("PASS: Chromium loaded landing page and dashboard, calculated odds, filtered fixtures, completed a user-entered read-only cashout assessment, and reached /health.")
+        print("PASS: Chromium loaded landing page and dashboard, verified Jackpot 12 model coverage status, calculated odds, filtered fixtures, completed a user-entered read-only cashout assessment, and reached /health.")
     finally:
         if driver is not None:
             driver.quit()
