@@ -141,7 +141,7 @@ def test_final_approval_api_rejects_stale_report(tmp_path, monkeypatch):
 
 def test_final_approval_api_exposes_exactly_twelve_fresh_approved_selections(tmp_path, monkeypatch):
     report_path = tmp_path / "approval.json"
-    selections = [{"approved": True, "home_team": f"Home {i}", "price_age_seconds": 60} for i in range(12)]
+    selections = [{"approved": True, "fixture_event_id": f"event-{i}", "home_team": f"Home {i}", "price_age_seconds": 60} for i in range(12)]
     report_path.write_text(json.dumps({
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "status": "approved_selections_available",
