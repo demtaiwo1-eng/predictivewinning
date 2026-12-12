@@ -1,6 +1,6 @@
 {
   "status": "blocked",
-  "generated_at": "2026-12-12T03:56:53.033953+00:00",
+  "generated_at": "2026-12-12T03:59:04.351840+00:00",
   "fixture_count": 589,
   "provider_event_count": 0,
   "approved_count": 0,
@@ -12,7 +12,7 @@
     "Provider snapshot is not identified as SportyBet."
   ],
   "blocked_candidates": [],
-  "fixture_feed_age_seconds": 349.475626,
+  "fixture_feed_age_seconds": 480.793513,
   "provider_price_age_seconds": null,
   "wager_placed": false,
   "booking_code_created": false
