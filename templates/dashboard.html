@@ -187,7 +187,7 @@ async function loadJackpot12ApprovalStatus(){
   if(data.jackpot_12_ready){
    summary.textContent='12 fully approved modal 1X2 selections are available. Report captured '+data.generated_at+'.';
   }else{
-   summary.textContent=(data.approved_count||0)+' selections passed all gates; fewer than 12, so no Jackpot 12 line is generated.';
+   summary.textContent=(data.approved_count||0)+' selections passed all gates from '+(data.fixture_count||0)+' discovered fixtures; '+(data.provider_event_count||0)+' SportyBet events reconciled. Fewer than 12, so no Jackpot 12 line is generated.';
   }
   if((data.blockers||[]).length){
    summary.textContent+=' Blocked: '+data.blockers.join('; ');
