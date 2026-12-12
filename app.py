@@ -103,6 +103,44 @@ def _jackpot_fixture_feed_status():
 
 
 
+
+def _jackpot_model_fixture_coverage(artifact):
+    feed_path = Path(os.getenv("PREDICTION_FEED_PATH", "data/predictions.json"))
+    alias_path = Path(os.getenv("JACKPOT_1X2_TEAM_ALIASES_PATH", "data/jackpot-team-aliases.json"))
+    if not feed_path.is_file():
+        return {"available": False, "validated_competition_fixture_count": 0,
+                "team_history_ready_count": 0, "team_alias_count": 0}
+    try:
+        feed = json.loads(feed_path.read_text(encoding="utf-8"))
+        alias_data = json.loads(alias_path.read_text(encoding="utf-8")) if alias_path.is_file() else {}
+        aliases = alias_data.get("aliases", {})
+        eligible_fixtures = ready = 0
+        for fixture in feed.get("fixtures", []):
+            competition = str(fixture.get("league") or "")
+            entry = artifact.get("models", {}).get(competition)
+            if not entry:
+                continue
+            eligible_fixtures += 1
+            competition_aliases = aliases.get(competition, {})
+            home_key = competition_aliases.get(fixture.get("home"), fixture.get("home"))
+            away_key = competition_aliases.get(fixture.get("away"), fixture.get("away"))
+            teams = entry.get("model", {}).get("teams", {})
+            home_state, away_state = teams.get(home_key), teams.get(away_key)
+            if (home_state and len(home_state.get("home_for", [])) >= 5
+                    and away_state and len(away_state.get("away_for", [])) >= 5):
+                ready += 1
+        return {
+            "available": True,
+            "validated_competition_fixture_count": eligible_fixtures,
+            "team_history_ready_count": ready,
+            "team_alias_count": sum(len(value) for value in aliases.values() if isinstance(value, dict)),
+        }
+    except (OSError, TypeError, ValueError, KeyError, json.JSONDecodeError):
+        return {"available": False, "validated_competition_fixture_count": 0,
+                "team_history_ready_count": 0, "team_alias_count": 0}
+
+
+
 @app.get("/api/jackpot-12/status")
 def jackpot_12_status():
     """Report validated 1X2 model coverage; never infer coverage from fixture count."""
