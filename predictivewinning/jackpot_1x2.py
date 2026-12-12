@@ -44,10 +44,10 @@ def _parse_date(value: str) -> datetime:
     return parsed
 
 
-def load_1x2_matches(path: str | Path) -> list[dict]:
-    """Load explicitly labelled historical scorelines; reject duplicates/future rows."""
+def load_1x2_matches(path: str | Path, quarantine_path: str | Path | None = None) -> list[dict]:
+    """Load settled scorelines; quarantine scheduled/incomplete rows with an audit trail."""
     required = {"date", "competition", "home_team", "away_team", "home_goals", "away_goals"}
-    rows, seen = [], set()
+    rows, seen, unlabelled = [], set(), []
     today = datetime.now(timezone.utc).date()
     with open(path, newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
@@ -59,6 +59,11 @@ def load_1x2_matches(path: str | Path) -> list[dict]:
                 date = _parse_date(raw["date"])
                 competition = raw["competition"].strip()
                 home, away = raw["home_team"].strip(), raw["away_team"].strip()
+                if not str(raw.get("home_goals") or "").strip() or not str(raw.get("away_goals") or "").strip():
+                    unlabelled.append({"csv_row": line, "date": date.date().isoformat(),
+                                       "competition": competition, "home_team": home,
+                                       "away_team": away, "reason": "Missing settled full-time score label."})
+                    continue
                 hg, ag = int(raw["home_goals"]), int(raw["away_goals"])
                 if date.date() > today:
                     raise ValueError("future fixture is not a settled result")
@@ -76,6 +81,15 @@ def load_1x2_matches(path: str | Path) -> list[dict]:
                 raise ValueError(f"Invalid historical 1X2 CSV row {line}: {exc}") from exc
     rows.sort(key=lambda r: (r["date"], r["competition"].casefold(),
                              r["home_team"].casefold(), r["away_team"].casefold()))
+    if unlabelled and quarantine_path is None:
+        raise ValueError(f"{len(unlabelled)} rows lack settled scores; provide quarantine_path to preserve the audit record.")
+    if quarantine_path is not None:
+        audit_path = Path(quarantine_path)
+        audit_path.parent.mkdir(parents=True, exist_ok=True)
+        audit_path.write_text(json.dumps({
+            "quarantined_unlabelled_rows": len(unlabelled),
+            "rows": unlabelled,
+        }, indent=2), encoding="utf-8")
     if not rows:
         raise ValueError("No eligible historical scorelines were supplied.")
     return rows
