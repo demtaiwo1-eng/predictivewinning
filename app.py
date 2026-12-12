@@ -193,9 +193,21 @@ def jackpot_12_approved():
         ready = report.get("jackpot_12_ready") is True and len(line) == 12
         if any(item.get("approved") is not True for item in selections + line):
             raise ValueError("Approval report contains a non-approved item in its approved list.")
+        report_age = age.total_seconds()
+        fixture_age = float(report.get("fixture_feed_age_seconds"))
+        if fixture_age + report_age > 24 * 60 * 60:
+            return jsonify(available=False, approved_count=0, jackpot_12_ready=False,
+                           approved_selections=[], jackpot_12_line=[],
+                           message="The underlying fixture discovery feed has aged beyond 24 hours; refresh and rescan.")
+        for item in selections + line:
+            item_price_age = float(item.get("price_age_seconds"))
+            if item_price_age < 0 or item_price_age + report_age > 15 * 60:
+                return jsonify(available=False, approved_count=0, jackpot_12_ready=False,
+                               approved_selections=[], jackpot_12_line=[],
+                               message="At least one provider price has aged beyond 15 minutes; refresh prices and rescan.")
         return jsonify(
             available=True, status=report.get("status"),
-            generated_at=generated.isoformat(), age_seconds=age.total_seconds(),
+            generated_at=generated.isoformat(), age_seconds=report_age,
             approved_count=len(selections), jackpot_12_ready=ready,
             approved_selections=selections, jackpot_12_line=line if ready else [],
             blockers=report.get("blockers", []),
