@@ -51,8 +51,8 @@ def test_loader_consolidates_identical_duplicate_historical_fixtures(tmp_path):
     path = tmp_path / "duplicates.csv"
     quarantine = tmp_path / "duplicates.json"
     path.write_text(
-        "date,competition,home_team,away_team,home_goals,away_goals\\n"
-        "2025-01-01,League,A,B,1,0\\n2025-01-01,League,A,B,1,0\\n",
+        "date,competition,home_team,away_team,home_goals,away_goals\n"
+        "2025-01-01,League,A,B,1,0\n2025-01-01,League,A,B,1,0\n",
         encoding="utf-8",
     )
     rows = load_1x2_matches(path, quarantine_path=quarantine)
@@ -66,10 +66,10 @@ def test_loader_excludes_all_copies_of_conflicting_scoreline_fixture(tmp_path):
     path = tmp_path / "conflicts.csv"
     quarantine = tmp_path / "conflicts.json"
     path.write_text(
-        "date,competition,home_team,away_team,home_goals,away_goals\\n"
-        "2025-01-01,League,A,B,1,0\\n"
-        "2025-01-01,League,A,B,0,1\\n"
-        "2025-01-02,League,C,D,2,0\\n",
+        "date,competition,home_team,away_team,home_goals,away_goals\n"
+        "2025-01-01,League,A,B,1,0\n"
+        "2025-01-01,League,A,B,0,1\n"
+        "2025-01-02,League,C,D,2,0\n",
         encoding="utf-8",
     )
     rows = load_1x2_matches(path, quarantine_path=quarantine)
