@@ -2,12 +2,14 @@ name: Chromium browser smoke test
 
 on:
   push:
-    branches: [feat/prediction-research-engine]
+    branches: [feat/prediction-research-engine, feat/jackpot-12-independent-model]
     paths:
       - "app.py"
       - "templates/**"
       - "predictivewinning/**"
       - "scripts/browser_smoke_test.py"
+      - "tests/test_jackpot_1x2_api.py"
+      - ".github/workflows/jackpot-12-model-checks.yml"
       - "requirements.txt"
       - ".github/workflows/chromium-browser-smoke.yml"
   pull_request:
