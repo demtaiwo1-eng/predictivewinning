@@ -161,7 +161,8 @@ jobs:
             --input /tmp/openfootball/openfootball-cc0-only.csv \
             --license-manifest docs/openfootball-cc0-license-manifest.json \
             --report /tmp/openfootball/jackpot-1x2-validation-report.json \
-            --model /tmp/openfootball/jackpot-1x2-model.json
+            --model /tmp/openfootball/jackpot-1x2-model.json \
+            --unlabelled-quarantine /tmp/openfootball/jackpot-1x2-unlabelled-quarantine.json
       - name: Report observed market-label coverage (no inferred labels)
         run: |
           python scripts/audit_openfootball_coverage.py --input /tmp/openfootball/openfootball-cc0.csv --output /tmp/openfootball/competition-market-coverage.json
@@ -198,5 +199,6 @@ jobs:
             /tmp/openfootball/league-one-goal-holdout.json
             /tmp/openfootball/jackpot-1x2-validation-report.json
             /tmp/openfootball/jackpot-1x2-model.json
+            /tmp/openfootball/jackpot-1x2-unlabelled-quarantine.json
           if-no-files-found: ignore
           retention-days: 14
