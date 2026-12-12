@@ -132,3 +132,9 @@ def test_same_competition_holdout_report_has_three_way_metrics():
         assert sum(prediction["calibrated_probabilities"].values()) == pytest.approx(1.0)
     else:
         assert report["reasons"]
+
+def test_prediction_rejects_stored_model_without_explicit_eligible_validation():
+    artifact = {"models": {"Test League": {"validation": {"eligible": False}}}}
+    result = predict_1x2(artifact, "Test League", "Home A", "Away A")
+    assert result["eligible"] is False
+    assert "calibrated_probabilities" not in result
