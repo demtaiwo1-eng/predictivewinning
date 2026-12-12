@@ -8,6 +8,7 @@ on:
       - "data/jackpot-1x2-model.json"
       - "data/sportybet-1x2-snapshot.json"
       - "data/sportybet-competition-aliases.json"
+      - "data/jackpot-team-aliases.json"
       - "predictivewinning/jackpot_1x2.py"
       - "predictivewinning/jackpot_approval.py"
       - "predictivewinning/jackpot_pipeline.py"
