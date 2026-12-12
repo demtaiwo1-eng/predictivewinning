@@ -190,7 +190,11 @@ def jackpot_12_approved():
                            message="Approval report is stale; rerun all current-price and EV gates.")
         selections = report.get("approved_selections", [])
         line = report.get("jackpot_12_line", [])
-        ready = report.get("jackpot_12_ready") is True and len(line) == 12
+        selection_ids = {str(item.get("fixture_event_id") or "") for item in selections}
+        line_ids = {str(item.get("fixture_event_id") or "") for item in line}
+        ready = (report.get("jackpot_12_ready") is True and len(line) == 12
+                 and len(selections) >= 12 and len(line_ids) == 12
+                 and line_ids.issubset(selection_ids) and "" not in line_ids)
         if any(item.get("approved") is not True for item in selections + line):
             raise ValueError("Approval report contains a non-approved item in its approved list.")
         report_age = age.total_seconds()
