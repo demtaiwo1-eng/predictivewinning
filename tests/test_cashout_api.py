@@ -79,3 +79,12 @@ def test_dashboard_exposes_read_only_cashout_assessment_workflow():
     assert "/api/cashout-assessment" in page
     assert "Cashout executed: no" in page
     assert "No cashout is accepted" in page
+
+
+
+def test_cashout_assessment_rejects_any_execution_request():
+    response = webapp.app.test_client().post(
+        "/api/cashout-assessment", json=valid_offer(accept_cashout=True)
+    )
+    assert response.status_code == 400
+    assert "assessment-only" in response.get_json()["error"]
