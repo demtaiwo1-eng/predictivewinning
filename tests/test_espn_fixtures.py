@@ -1,6 +1,8 @@
 from datetime import datetime, timezone
+import json
+import urllib.request
 
-from predictivewinning.espn_fixtures import _event_to_fixture, predict_fixture_markets
+from predictivewinning.espn_fixtures import ESPNFixtureClient, _event_to_fixture, predict_fixture_markets
 
 
 def test_espn_event_is_normalized_to_upcoming_fixture():
@@ -70,3 +72,44 @@ def test_fixture_predictions_are_research_only_without_market_ids_or_odds():
     assert rows[0]["odds"] is None
     assert rows[0]["market_id"] is None
     assert rows[0]["is_bet"] is False
+
+def test_espn_league_catalogue_discovers_worldwide_slugs(monkeypatch):
+    class Response:
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            return False
+        def read(self):
+            return json.dumps({"items": [
+                {"$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1?lang=en"},
+                {"$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/nga.1?lang=en"},
+                {"$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/bra.1?lang=en"},
+            ]}).encode("utf-8")
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *args, **kwargs: Response())
+    assert ESPNFixtureClient()._discover_league_slugs() == ["eng.1", "nga.1", "bra.1"]
+
+
+def test_dynamic_fixture_discovery_preserves_model_mapped_and_research_only_competitions():
+    class Client(ESPNFixtureClient):
+        def _discover_league_slugs(self):
+            return ["eng.1", "nga.1", "future.unknown"]
+        def _get(self, league_slug, dates):
+            return {"events": [{
+                "id": "event-" + league_slug,
+                "date": "2027-01-10T15:00:00Z",
+                "competitions": [{
+                    "startDate": "2027-01-10T15:00:00Z",
+                    "status": {"type": {"state": "pre", "completed": False}},
+                    "competitors": [
+                        {"homeAway": "home", "team": {"displayName": "Home " + league_slug}},
+                        {"homeAway": "away", "team": {"displayName": "Away " + league_slug}},
+                    ],
+                }],
+            }]}
+    snapshot = Client().get_fixtures(days=14, now=datetime(2027, 1, 1, tzinfo=timezone.utc))
+    assert snapshot["league_count"] == 3
+    assert snapshot["fixture_count"] == 3
+    competitions = {x["source_competition"]: x["league"] for x in snapshot["fixtures"]}
+    assert competitions["eng.1"] == "ENG_1_premier-league"
+    assert competitions["nga.1"] == "NGA_1_premier-football-league"
+    assert competitions["future.unknown"] == "ESPN_FUTURE_UNKNOWN"
