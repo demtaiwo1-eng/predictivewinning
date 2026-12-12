@@ -6,13 +6,67 @@ create slips, place bets, or trust bookmaker-implied probabilities as model inpu
 from __future__ import annotations
 
 import math
+import re
 from datetime import datetime, timedelta, timezone
 
 OUTCOMES = ("home", "draw", "away")
+SPORTYBET_1X2_MARKET_ID = "1"
+SPORTYBET_1X2_OUTCOME_IDS = {"1": "home", "2": "draw", "3": "away"}
+SPORTYBET_1X2_MARKET_NAMES = {"1x2", "match result", "full time result", "full-time result", "match result 1x2"}
 MIN_ODDS = 2.00
 MAX_ODDS = 4.00
 MAX_PRICE_AGE = timedelta(minutes=15)
 MAX_EVENT_KICKOFF_DIFFERENCE_SECONDS = 60
+
+
+
+def normalize_sportybet_1x2_market(raw_market: dict, *, event_id: str,
+                                    captured_at: str, source: str = "SportyBet") -> dict | None:
+    """Normalize only the cross-checked full-time 1X2 market ID/outcome-ID tuple."""
+    if not isinstance(raw_market, dict):
+        return None
+    market_id = str(raw_market.get("market_id") or "").strip()
+    market_name = re.sub(r"\\s+", " ", str(raw_market.get("name") or "").strip().casefold())
+    if market_id != SPORTYBET_1X2_MARKET_ID or market_name not in SPORTYBET_1X2_MARKET_NAMES:
+        return None
+    if raw_market.get("active") is not True or raw_market.get("specifier") not in (None, "", "0"):
+        return None
+    normalized_outcomes = []
+    seen = set()
+    for raw in raw_market.get("outcomes", []):
+        if not isinstance(raw, dict):
+            return None
+        outcome_id = str(raw.get("outcome_id") or "").strip()
+        expected = SPORTYBET_1X2_OUTCOME_IDS.get(outcome_id)
+        label = re.sub(r"[^a-z0-9]+", " ", str(raw.get("name") or "").casefold()).strip()
+        allowed_labels = {
+            "1": {"1", "home", "1 home", "home win"},
+            "2": {"x", "draw", "x draw", "draw x"},
+            "3": {"2", "away", "2 away", "away win"},
+        }
+        if expected is None or label not in allowed_labels[outcome_id] or outcome_id in seen:
+            return None
+        try:
+            odds = float(raw.get("odds"))
+        except (TypeError, ValueError):
+            return None
+        if not math.isfinite(odds) or odds <= 1:
+            return None
+        seen.add(outcome_id)
+        normalized_outcomes.append({
+            "outcome_id": outcome_id, "outcome": expected,
+            "odds": odds, "active": raw.get("active") is True,
+        })
+    if seen != set(SPORTYBET_1X2_OUTCOME_IDS):
+        return None
+    return {
+        "event_id": str(event_id or "").strip(),
+        "market_id": SPORTYBET_1X2_MARKET_ID,
+        "market_type": "1X2", "market_name": market_name,
+        "active": True, "specifier": None,
+        "captured_at": captured_at, "source": source,
+        "taxonomy_verified": True, "outcomes": normalized_outcomes,
+    }
 
 
 def _parse_aware(value, label):
@@ -82,6 +136,8 @@ def evaluate_1x2_selection(*, discovered_fixture: dict, provider_event: dict,
 
     if str(market.get("market_type") or "").strip().upper() != "1X2":
         blockers.append("Provider market is not explicitly classified as 1X2.")
+    if market_id != SPORTYBET_1X2_MARKET_ID or market.get("taxonomy_verified") is not True:
+        blockers.append("Provider market ID/outcome taxonomy is not verified as SportyBet full-time 1X2.")
     if market.get("active") is not True:
         blockers.append("Provider 1X2 market is not active.")
     if market.get("specifier") not in (None, "", "0"):
@@ -95,8 +151,9 @@ def evaluate_1x2_selection(*, discovered_fixture: dict, provider_event: dict,
         blockers.append("Outcome ID is not present in the reconciled provider market.")
         selected = {}
     outcome = str(selected.get("outcome") or "").strip().lower()
-    if outcome not in OUTCOMES:
-        blockers.append("Provider outcome has no exact home/draw/away mapping.")
+    expected_outcome = SPORTYBET_1X2_OUTCOME_IDS.get(outcome_id)
+    if outcome not in OUTCOMES or outcome != expected_outcome:
+        blockers.append("Provider outcome ID does not match the verified home/draw/away taxonomy.")
     if selected.get("active") is not True:
         blockers.append("Selected provider outcome is not active.")
 
