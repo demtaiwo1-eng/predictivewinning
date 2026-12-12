@@ -161,6 +161,10 @@ async function loadJackpot12ModelStatus(){
    return;
   }
   summary.textContent=data.eligible_competition_count+' of '+data.competition_count+' competitions have independently validated 1X2 models.';
+  const coverage=data.fixture_coverage||{};
+  if(coverage.available){
+   summary.textContent+=' '+coverage.team_history_ready_count+' of '+coverage.validated_competition_fixture_count+' discovered fixtures have sufficient team history after '+coverage.team_alias_count+' reviewed team aliases.';
+  }
   for(const name of data.eligible_competitions||[]){
    const evidence=data.validation?.[name]||{};
    const card=document.createElement('article');card.className='card';
