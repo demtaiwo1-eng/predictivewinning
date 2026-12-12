@@ -174,3 +174,13 @@ def test_final_approval_api_rechecks_price_age_at_display_time(tmp_path, monkeyp
     assert payload["available"] is False
     assert payload["approved_count"] == 0
     assert "15 minutes" in payload["message"]
+
+def test_jackpot_status_reports_reviewed_alias_expanded_fixture_coverage():
+    response = app.test_client().get("/api/jackpot-12/status")
+    assert response.status_code == 200
+    payload = response.get_json()
+    coverage = payload["fixture_coverage"]
+    assert coverage["available"] is True
+    assert coverage["team_alias_count"] >= 40
+    assert coverage["validated_competition_fixture_count"] >= 100
+    assert coverage["team_history_ready_count"] >= 54
