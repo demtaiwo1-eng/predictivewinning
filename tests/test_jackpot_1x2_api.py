@@ -112,3 +112,48 @@ def test_packaged_jackpot_model_contains_real_validated_competition_artifacts(mo
     assert payload["eligible_competition_count"] >= 1
     assert payload["eligible_competitions"]
     assert payload["eligible_competition_count"] == len(payload["eligible_competitions"])
+
+def test_final_approval_api_fails_closed_without_report(tmp_path, monkeypatch):
+    monkeypatch.setenv("JACKPOT_12_APPROVAL_REPORT_PATH", str(tmp_path / "missing.json"))
+    response = app.test_client().get("/api/jackpot-12/approved")
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["available"] is False
+    assert payload["approved_count"] == 0
+    assert payload["jackpot_12_line"] == []
+
+
+def test_final_approval_api_rejects_stale_report(tmp_path, monkeypatch):
+    report_path = tmp_path / "approval.json"
+    report_path.write_text(json.dumps({
+        "generated_at": (datetime.now(timezone.utc) - timedelta(minutes=16)).isoformat(),
+        "approved_selections": [{"approved": True}], "jackpot_12_line": [{"approved": True}],
+        "jackpot_12_ready": True,
+    }), encoding="utf-8")
+    monkeypatch.setenv("JACKPOT_12_APPROVAL_REPORT_PATH", str(report_path))
+    response = app.test_client().get("/api/jackpot-12/approved")
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["available"] is False
+    assert payload["approved_count"] == 0
+    assert payload["jackpot_12_ready"] is False
+
+
+def test_final_approval_api_exposes_exactly_twelve_fresh_approved_selections(tmp_path, monkeypatch):
+    report_path = tmp_path / "approval.json"
+    selections = [{"approved": True, "home_team": f"Home {i}"} for i in range(12)]
+    report_path.write_text(json.dumps({
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "status": "approved_selections_available",
+        "approved_selections": selections, "jackpot_12_line": selections,
+        "jackpot_12_ready": True, "wager_placed": False,
+    }), encoding="utf-8")
+    monkeypatch.setenv("JACKPOT_12_APPROVAL_REPORT_PATH", str(report_path))
+    response = app.test_client().get("/api/jackpot-12/approved")
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["available"] is True
+    assert payload["approved_count"] == 12
+    assert len(payload["jackpot_12_line"]) == 12
+    assert payload["wager_placed"] is False
+    assert payload["booking_code_created"] is False
