@@ -1,5 +1,8 @@
 from predictivewinning.jackpot_approval import normalize_sportybet_1x2_market
 from predictivewinning.sportybet import SportyBetClient
+from scripts.capture_jackpot_1x2_snapshot import main as capture_jackpot_snapshot
+import sys
+import pytest
 
 
 def _client_with_result_market():
@@ -68,3 +71,9 @@ def test_normalizer_rejects_wrong_market_id_or_inconsistent_outcome_mapping():
         wrong_outcomes, event_id="sr:match:123",
         captured_at="2026-12-12T12:00:00+00:00",
     ) is None
+
+def test_live_sportybet_capture_is_double_locked_before_client_creation(monkeypatch):
+    monkeypatch.delenv("SPORTYBET_BIZCODE_19411_CLEARED", raising=False)
+    monkeypatch.setattr(sys, "argv", ["capture_jackpot_1x2_snapshot"])
+    with pytest.raises(SystemExit, match="Blocked"):
+        capture_jackpot_snapshot()
