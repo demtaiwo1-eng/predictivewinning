@@ -3,6 +3,7 @@ import csv
 
 import pytest
 
+from predictivewinning.historical_model import HistoricalTeamModel
 from predictivewinning.jackpot_1x2 import (
     apply_temperature, load_1x2_matches, predict_1x2, scoreline_1x2,
     train_1x2_models,
@@ -138,3 +139,34 @@ def test_prediction_rejects_stored_model_without_explicit_eligible_validation():
     result = predict_1x2(artifact, "Test League", "Home A", "Away A")
     assert result["eligible"] is False
     assert "calibrated_probabilities" not in result
+
+def test_prediction_uses_only_explicit_reviewed_team_aliases():
+    model = HistoricalTeamModel()
+    start = datetime(2026, 1, 1)
+    for index in range(12):
+        model.update({
+            "date": start + timedelta(days=index),
+            "home_team": "Historical Home", "away_team": "Historical Away",
+            "home_goals": 2, "away_goals": 0,
+        })
+    artifact = {"models": {"Test League": {
+        "model": model.to_dict(), "temperature": 1.0,
+        "latest_label_date": "2026-01-12",
+        "validation": {"eligible": True},
+        "model_version": "test",
+    }}}
+    aliases = {"Test League": {
+        "ESPN Home": "Historical Home", "ESPN Away": "Historical Away",
+    }}
+    result = predict_1x2(
+        artifact, "Test League", "ESPN Home", "ESPN Away",
+        team_aliases=aliases,
+    )
+    assert result["eligible"] is True
+    assert result["home_team_model_key"] == "Historical Home"
+    assert result["away_team_model_key"] == "Historical Away"
+    no_fuzzy = predict_1x2(
+        artifact, "Test League", "Unlisted Home", "Unlisted Away",
+        team_aliases=aliases,
+    )
+    assert no_fuzzy["eligible"] is False
