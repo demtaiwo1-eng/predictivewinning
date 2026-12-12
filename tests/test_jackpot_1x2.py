@@ -74,6 +74,33 @@ def test_1x2_model_is_competition_scoped_and_returns_no_unvalidated_probability(
     assert "calibrated_probabilities" not in prediction
 
 
+
+def test_loader_quarantines_unsettled_rows_and_keeps_only_observed_scores(tmp_path):
+    path = tmp_path / "results.csv"
+    quarantine = tmp_path / "unlabelled.json"
+    path.write_text(
+        "date,competition,home_team,away_team,home_goals,away_goals\\n"
+        "2025-01-01,League,A,B,1,0\\n"
+        "2025-01-08,League,C,D,,\\n",
+        encoding="utf-8",
+    )
+    rows = load_1x2_matches(path, quarantine_path=quarantine)
+    assert len(rows) == 1
+    audit = __import__("json").loads(quarantine.read_text(encoding="utf-8"))
+    assert audit["quarantined_unlabelled_rows"] == 1
+    assert audit["rows"][0]["reason"] == "Missing settled full-time score label."
+
+
+def test_loader_requires_quarantine_path_when_unsettled_rows_exist(tmp_path):
+    path = tmp_path / "results.csv"
+    path.write_text(
+        "date,competition,home_team,away_team,home_goals,away_goals\\n"
+        "2025-01-08,League,C,D,,\\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="provide quarantine_path"):
+        load_1x2_matches(path)
+
 def test_same_competition_holdout_report_has_three_way_metrics():
     result = train_1x2_models(historical_rows(300))
     report = result["competitions"]["Test League"]
