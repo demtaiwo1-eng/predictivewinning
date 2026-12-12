@@ -173,6 +173,8 @@ def scan_jackpot_1x2(*, fixture_feed: dict, model_artifact: dict,
                 result["home_team"] = fixture.get("home")
                 result["away_team"] = fixture.get("away")
                 result["kickoff"] = fixture.get("kickoff")
+                result["home_team_model_key"] = prediction.get("home_team_model_key")
+                result["away_team_model_key"] = prediction.get("away_team_model_key")
                 result["model_version"] = prediction.get("model_version")
                 result["latest_label_date"] = prediction.get("latest_label_date")
                 approved.append(result)
