@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from flask import Flask, jsonify, render_template, request
 
 from predictivewinning.model import (
@@ -96,6 +96,49 @@ def jackpot_12_status():
                        error="Jackpot 12 model artifact is invalid or unavailable."), 503
 
 
+
+def _reconcile_current_fixture(body, kickoff):
+    """Require the submitted identity to match a recent, scheduled discovered fixture."""
+    feed_path = Path(os.getenv("PREDICTION_FEED_PATH", "data/predictions.json"))
+    if not feed_path.is_file():
+        return None, "Current fixture discovery feed is unavailable.", 503
+    try:
+        feed = json.loads(feed_path.read_text(encoding="utf-8"))
+        captured_at = datetime.fromisoformat(str(feed["captured_at"]).replace("Z", "+00:00"))
+        if captured_at.tzinfo is None:
+            raise ValueError("Fixture feed timestamp must include a timezone offset.")
+        age = datetime.now(timezone.utc) - captured_at.astimezone(timezone.utc)
+        if age < timedelta(seconds=0) or age > timedelta(hours=24):
+            return None, "Fixture discovery feed is stale; refresh worldwide fixtures before calculating probabilities.", 409
+        if feed.get("source_error"):
+            return None, "Fixture discovery source reported an error; no probability can be calculated.", 409
+        event_id = str(body["event_id"]).strip()
+        fixture = next((item for item in feed.get("fixtures", [])
+                        if str(item.get("event_id", "")).strip() == event_id), None)
+        if fixture is None:
+            return None, "Event ID does not match a fixture in the current discovery feed.", 409
+        if str(fixture.get("status", "")).upper() not in ("STATUS_SCHEDULED", "SCHEDULED"):
+            return None, "Only fixtures still marked scheduled can be evaluated pre-match.", 409
+        checks = (
+            ("competition", fixture.get("league", "")),
+            ("home_team", fixture.get("home", "")),
+            ("away_team", fixture.get("away", "")),
+        )
+        for key, discovered in checks:
+            if str(body.get(key, "")).strip().casefold() != str(discovered).strip().casefold():
+                return None, f"{key} does not match the discovered event.", 409
+        discovered_kickoff = datetime.fromisoformat(str(fixture["kickoff"]).replace("Z", "+00:00"))
+        if discovered_kickoff.tzinfo is None:
+            raise ValueError("Discovered kickoff must include a timezone offset.")
+        if kickoff.astimezone(timezone.utc) != discovered_kickoff.astimezone(timezone.utc):
+            return None, "Kickoff does not match the discovered event.", 409
+        fixture["feed_captured_at"] = feed["captured_at"]
+        return fixture, None, 200
+    except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError):
+        return None, "Current fixture discovery feed is invalid or missing required identity fields.", 503
+
+
+
 @app.post("/api/jackpot-12/probability")
 def jackpot_12_probability():
     """Calculate an independent 1X2 probability for one identified future fixture."""
@@ -114,6 +157,9 @@ def jackpot_12_probability():
             raise ValueError("Only future fixtures can receive a pre-match probability.")
         if str(body["home_team"]).strip().casefold() == str(body["away_team"]).strip().casefold():
             raise ValueError("Home and away teams must be different.")
+        fixture, fixture_error, fixture_status = _reconcile_current_fixture(body, kickoff)
+        if fixture_error:
+            return jsonify(eligible=False, event_id=str(body["event_id"]), reason=fixture_error), fixture_status
         artifact = _jackpot_1x2_artifact()
         if artifact is None:
             return jsonify(error="No licensed and validated Jackpot 12 1X2 model artifact is installed."), 503
@@ -125,6 +171,9 @@ def jackpot_12_probability():
         return jsonify(
             eligible=True, stage="independent_probability_calculated",
             event_id=str(body["event_id"]), kickoff=kickoff.isoformat(),
+            fixture_source=fixture.get("source"),
+            fixture_feed_captured_at=fixture.get("feed_captured_at"),
+            event_identity_reconciled=True,
             competition=result["competition"], home_team=result["home_team"],
             away_team=result["away_team"],
             raw_probabilities=result["raw_probabilities"],
