@@ -209,12 +209,23 @@ def jackpot_12_approved():
                 return jsonify(available=False, approved_count=0, jackpot_12_ready=False,
                                approved_selections=[], jackpot_12_line=[],
                                message="At least one provider price has aged beyond 15 minutes; refresh prices and rescan.")
+        blocked_candidates = report.get("blocked_candidates", [])
+        reason_counts = {}
+        for item in blocked_candidates:
+            reason = str(item.get("reason") or "Unspecified candidate blocker")
+            reason_counts[reason] = reason_counts.get(reason, 0) + 1
+        blocked_reason_summary = [
+            {"reason": reason, "count": count}
+            for reason, count in sorted(reason_counts.items(), key=lambda pair: (-pair[1], pair[0]))[:5]
+        ]
         return jsonify(
             available=True, status=report.get("status"),
             generated_at=generated.isoformat(), age_seconds=report_age,
             approved_count=len(selections), jackpot_12_ready=ready,
             approved_selections=selections, jackpot_12_line=line if ready else [],
             blockers=report.get("blockers", []),
+            blocked_candidate_count=len(blocked_candidates),
+            blocked_reason_summary=blocked_reason_summary,
             wager_placed=False, booking_code_created=False,
         )
     except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError):
