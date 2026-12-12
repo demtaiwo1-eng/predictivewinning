@@ -65,6 +65,10 @@ def evaluate_1x2_selection(*, discovered_fixture: dict, provider_event: dict,
         blockers.append("Away team does not reconcile exactly.")
     if market_event_id != provider_id:
         blockers.append("Market event ID does not match the provider event ID.")
+    if not _same_text(provider_event.get("source"), "SportyBet"):
+        blockers.append("Provider event is not sourced from SportyBet.")
+    if not _same_text(market.get("source"), "SportyBet"):
+        blockers.append("Market price is not sourced from SportyBet.")
 
     try:
         fixture_kickoff = _parse_aware(discovered_fixture.get("kickoff"), "Discovered kickoff")
@@ -84,6 +88,7 @@ def evaluate_1x2_selection(*, discovered_fixture: dict, provider_event: dict,
         blockers.append("Unexpected 1X2 market specifier; exact market definition is unresolved.")
 
     outcomes = market.get("outcomes") if isinstance(market.get("outcomes"), list) else []
+    outcomes = [item for item in outcomes if isinstance(item, dict)]
     selected = next((item for item in outcomes
                      if str(item.get("outcome_id") or "").strip() == outcome_id), None)
     if selected is None:
@@ -112,7 +117,8 @@ def evaluate_1x2_selection(*, discovered_fixture: dict, provider_event: dict,
         captured_at, price_age = None, None
         blockers.append(str(exc))
 
-    if model_validation.get("eligible") is not True:
+    model_is_validated = isinstance(model_validation, dict) and model_validation.get("eligible") is True
+    if not model_is_validated:
         blockers.append("Independent competition-specific model has not passed calibration and holdout gates.")
     try:
         probabilities = {key: float(independent_probabilities[key]) for key in OUTCOMES}
@@ -154,9 +160,9 @@ def evaluate_1x2_selection(*, discovered_fixture: dict, provider_event: dict,
         "event_reconciled": not any("reconcile" in item.lower() or "event id" in item.lower()
                                     or "team does not" in item.lower() or "competition does" in item.lower()
                                     for item in blockers),
-        "market_reconciled": not any("market" in item.lower() or "outcome id" in item.lower()
-                                     for item in blockers),
-        "model_validated": model_validation.get("eligible") is True,
+        "market_reconciled": not any("market" in item.lower() or "outcome" in item.lower()
+                                     or "specifier" in item.lower() for item in blockers),
+        "model_validated": model_is_validated,
         "positive_ev": expected_value is not None and expected_value > 0,
         "wager_placed": False,
     }
