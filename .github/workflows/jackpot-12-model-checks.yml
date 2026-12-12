@@ -15,5 +15,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -r requirements.txt
-      - run: python -m pytest -q tests/test_jackpot_1x2.py tests/test_jackpot_1x2_api.py tests/test_jackpot_approval.py tests/test_sportybet_1x2.py tests/test_historical_model.py
+      - run: python -m pytest -q tests/test_jackpot_1x2.py tests/test_jackpot_1x2_api.py tests/test_jackpot_approval.py tests/test_jackpot_pipeline.py tests/test_sportybet_1x2.py tests/test_historical_model.py
       - run: python -m compileall -q predictivewinning scripts
