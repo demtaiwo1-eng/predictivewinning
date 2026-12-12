@@ -91,6 +91,9 @@ def cashout_assessment():
     body = request.get_json(silent=True)
     if not isinstance(body, dict):
         return jsonify(error="Submit the cash-out details as a JSON object."), 400
+    forbidden_actions = {"execute", "accept_cashout", "place_bet", "automatic_cashout", "cashout_executed"}
+    if forbidden_actions.intersection(body):
+        return jsonify(error="This endpoint is assessment-only; wager and cashout actions are not supported."), 400
     try:
         result = evaluate_cashout(body)
         return jsonify(result)
