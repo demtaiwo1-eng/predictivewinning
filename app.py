@@ -273,6 +273,8 @@ def jackpot_12_probability():
             event_identity_reconciled=True,
             competition=result["competition"], home_team=result["home_team"],
             away_team=result["away_team"],
+            home_team_model_key=result["home_team_model_key"],
+            away_team_model_key=result["away_team_model_key"],
             raw_probabilities=result["raw_probabilities"],
             calibrated_probabilities=result["calibrated_probabilities"],
             model_version=result["model_version"],
