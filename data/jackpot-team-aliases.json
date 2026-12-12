@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "method": "manual exact-name alias registry; no runtime fuzzy matching",
+  "aliases": {
+    "ENG_2_championship": {
+      "Middlesbrough": "Middlesbrough FC",
+      "Watford": "Watford FC",
+      "Southampton": "Southampton FC",
+      "Portsmouth": "Portsmouth FC",
+      "Burnley": "Burnley FC",
+      "Millwall": "Millwall FC"
+    },
+    "ENG_1_premier-league": {
+      "Ipswich Town": "Ipswich Town FC",
+      "Chelsea": "Chelsea FC"
+    },
+    "ESP_1_la-liga": {
+      "Levante": "Levante UD",
+      "Alavés": "CD Alavés",
+      "Villarreal": "Villarreal CF",
+      "Málaga": "Málaga CF",
+      "Barcelona": "FC Barcelona",
+      "Valencia": "Valencia CF",
+      "Getafe": "Getafe CF",
+      "Osasuna": "CA Osasuna",
+      "Sevilla": "Sevilla FC",
+      "Celta Vigo": "RC Celta de Vigo"
+    },
+    "POR_1_primeira-liga": {
+      "Estoril": "GD Estoril",
+      "Santa Clara": "CD Santa Clara",
+      "Maritimo": "CS Marítimo",
+      "Rio Ave": "Rio Ave FC",
+      "C.D. Nacional": "CD Nacional",
+      "Moreirense": "Moreirense FC",
+      "FC Famalicao": "FC Famalicão",
+      "Vitória de Guimaraes": "Vitória Guimarães",
+      "Casa Pia": "Casa Pia AC",
+      "Benfica": "SL Benfica",
+      "Alverca": "FC Alverca",
+      "Arouca": "FC Arouca"
+    },
+    "AUT_1_bundesliga": {
+      "Rapid Vienna": "Rapid Wien",
+      "SK Sturm Graz": "Sturm Graz",
+      "Wolfsberger": "Wolfsberger AC",
+      "Austria Vienna": "Austria Wien",
+      "WSG Swarovski Tirol": "WSG Tirol",
+      "SC Rheindorf Altach": "SCR Altach",
+      "SV Josko Ried": "SV Ried"
+    },
+    "GER_1_bundesliga": {
+      "Bayern Munich": "Bayern München",
+      "Hamburg SV": "Hamburger SV",
+      "Schalke 04": "FC Schalke 04",
+      "FC Cologne": "1. FC Köln",
+      "Mainz": "1. FSV Mainz 05"
+    },
+    "ITA_2_serie-b": {
+      "Cremonese": "US Cremonese",
+      "Sudtirol": "FC Südtirol",
+      "Empoli": "Empoli FC",
+      "Modena": "Modena FC",
+      "Catanzaro": "US Catanzaro",
+      "Benevento": "Benevento Calcio"
+    },
+    "NED_1_eredivisie": {
+      "Excelsior": "SBV Excelsior",
+      "Telstar": "Telstar 1963"
+    }
+  }
+}
