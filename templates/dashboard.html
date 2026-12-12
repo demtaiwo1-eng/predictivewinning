@@ -18,6 +18,13 @@
 <div id="jackpot12Competitions" class="feed"></div>
 <div class="warning">A model probability is only stage 3. It is not a SportyBet market match or an approved selection. Exact event/market reconciliation, current odds of 2.00–4.00, 15-minute freshness and positive EV are still required. The Jackpot 12 line is never padded.</div>
 </section>
+<section class="panel" id="jackpot12Approvals">
+<h2>Jackpot 12 · final approved selections</h2>
+<p class="muted">Only fresh selections that passed exact event/market/outcome reconciliation, the independent model, odds 2.00–4.00, 15-minute price freshness and positive expected value appear here. Fewer than 12 means no Jackpot 12 line.</p>
+<div id="jackpot12ApprovalStatus" class="muted" aria-live="polite">Checking final approval status…</div>
+<div id="jackpot12ApprovedSelections" class="feed"></div>
+<div class="warning">This panel is read-only. It never creates a booking code or places a wager.</div>
+</section>
 <section class="panel"><h2>Market research estimates</h2><p class="muted">Market-level estimates linked to upcoming fixtures. The final candidate odds range is 2.00–4.00 inclusive; the wider 1.50–6.00 band is discovery-only. Probabilities remain research-only unless the competition-specific validation gate has passed. No odds are inferred.</p>
 <button id="refresh" class="btn">Refresh predictions</button><div id="summary" class="muted" aria-live="polite" style="margin-top:10px">Loading current fixture feed…</div><div class="filters" aria-label="Filter prediction availability"><button class="filter" data-filter="all" aria-pressed="false">All research estimates</button><button class="filter" data-filter="live" aria-pressed="true">Fresh exact bookmaker prices</button><button class="filter" data-filter="fixture" aria-pressed="false">Fixture-only</button><button class="filter" data-filter="approved" aria-pressed="false">Model validated</button></div><div id="feed" class="feed"></div>
 <div class="warning">No bet is placed by this dashboard. A fixture estimate without a live bookmaker market, exact selection identifiers and passed validation is not eligible for a booking code.</div></section>
@@ -166,6 +173,34 @@ async function loadJackpot12ModelStatus(){
   if(!(data.eligible_competitions||[]).length)addText(target,'p','No competition currently passes the independent 1X2 validation gates.','muted');
  }catch(error){summary.textContent=error.message}
 }
+async function loadJackpot12ApprovalStatus(){
+ const summary=$('jackpot12ApprovalStatus'), target=$('jackpot12ApprovedSelections');
+ target.replaceChildren();
+ try{
+  const response=await fetch('/api/jackpot-12/approved',{cache:'no-store'});
+  const data=await response.json();
+  if(!response.ok)throw Error(data.message||'Final approval status unavailable');
+  if(!data.available){
+   summary.textContent=data.message||'No fresh final approval report is available.';
+   return;
+  }
+  if(data.jackpot_12_ready){
+   summary.textContent='12 fully approved modal 1X2 selections are available. Report captured '+data.generated_at+'.';
+  }else{
+   summary.textContent=(data.approved_count||0)+' selections passed all gates; fewer than 12, so no Jackpot 12 line is generated.';
+  }
+  const items=data.jackpot_12_ready?data.jackpot_12_line:(data.approved_selections||[]);
+  for(const item of items){
+   const card=document.createElement('article');card.className='card';
+   addText(card,'b',item.home_team+' vs '+item.away_team);
+   addText(card,'div',item.competition+' · '+item.kickoff,'meta');
+   addText(card,'div',item.outcome.toUpperCase()+' · '+(Number(item.independent_probability)*100).toFixed(1)+'% model probability · '+Number(item.decimal_odds).toFixed(2)+' odds','meta');
+   addText(card,'div','EV per unit stake: '+Number(item.expected_value_per_unit_stake).toFixed(3),'meta');
+   addText(card,'span','Approved','status');
+   target.append(card);
+  }
+ }catch(error){summary.textContent=error.message}
+}
 async function loadOddsHistory(){
  const node=$('oddsHistorySummary');
  try{
@@ -270,5 +305,5 @@ $('cashoutForm').addEventListener('submit',async event=>{
 });
 $('gameSearch').addEventListener('input',()=>{visibleGameCount=40;renderGames()});
 $('moreGames').addEventListener('click',()=>{visibleGameCount+=40;renderGames()});
-$('refresh').addEventListener('click',load);load();loadCommunity();loadOddsHistory();loadJackpot12ModelStatus();
+$('refresh').addEventListener('click',load);load();loadCommunity();loadOddsHistory();loadJackpot12ModelStatus();loadJackpot12ApprovalStatus();
 </script></body></html>
