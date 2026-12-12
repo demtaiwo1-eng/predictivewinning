@@ -76,17 +76,47 @@ def _jackpot_1x2_artifact():
     return payload
 
 
+
+def _jackpot_fixture_feed_status():
+    path = Path(os.getenv("PREDICTION_FEED_PATH", "data/predictions.json"))
+    if not path.is_file():
+        return {"available": False, "fresh": False, "message": "No fixture discovery snapshot is installed."}
+    try:
+        feed = json.loads(path.read_text(encoding="utf-8"))
+        captured = datetime.fromisoformat(str(feed["captured_at"]).replace("Z", "+00:00"))
+        if captured.tzinfo is None:
+            raise ValueError("Fixture capture time has no timezone.")
+        age_minutes = (datetime.now(timezone.utc) - captured.astimezone(timezone.utc)).total_seconds() / 60
+        fresh = 0 <= age_minutes <= 24 * 60
+        return {
+            "available": True, "fresh": fresh,
+            "captured_at": captured.isoformat(), "age_minutes": round(age_minutes, 1),
+            "league_count": int(feed.get("league_count", 0)),
+            "fixture_count": int(feed.get("fixture_count", len(feed.get("fixtures", [])))),
+            "catalogue_source": feed.get("league_catalogue_source"),
+            "source": feed.get("source"),
+            "market_data_available": bool(feed.get("market_data_available", False)),
+            "message": "Worldwide fixture snapshot is current." if fresh else "Fixture discovery snapshot is stale; refresh before calculating probabilities.",
+        }
+    except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError):
+        return {"available": False, "fresh": False, "message": "Fixture discovery snapshot is invalid."}
+
+
+
 @app.get("/api/jackpot-12/status")
 def jackpot_12_status():
     """Report validated 1X2 model coverage; never infer coverage from fixture count."""
     try:
+        fixture_discovery = _jackpot_fixture_feed_status()
         artifact = _jackpot_1x2_artifact()
         if artifact is None:
             return jsonify(available=False, eligible_competitions=[],
+                           fixture_discovery=fixture_discovery,
                            message="No licensed and validated Jackpot 12 1X2 model artifact is installed.")
         competitions = artifact.get("competitions", {})
         eligible = sorted(artifact.get("eligible_competitions", []))
         return jsonify(available=True, eligible_competitions=eligible,
+                       fixture_discovery=fixture_discovery,
                        competition_count=len(competitions),
                        eligible_competition_count=len(eligible),
                        validation={name: competitions.get(name, {}) for name in eligible},
