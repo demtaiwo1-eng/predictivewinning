@@ -222,6 +222,8 @@ def jackpot_12_approved():
             available=True, status=report.get("status"),
             generated_at=generated.isoformat(), age_seconds=report_age,
             approved_count=len(selections), jackpot_12_ready=ready,
+            fixture_count=int(report.get("fixture_count", 0)),
+            provider_event_count=int(report.get("provider_event_count", 0)),
             approved_selections=selections, jackpot_12_line=line if ready else [],
             blockers=report.get("blockers", []),
             blocked_candidate_count=len(blocked_candidates),
