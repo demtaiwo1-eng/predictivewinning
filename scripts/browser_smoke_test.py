@@ -72,6 +72,9 @@ def main() -> None:
             )
         )
         wait.until(
+            lambda d: "Checking worldwide fixture discovery…" not in d.find_element(By.ID, "jackpot12FixtureStatus").text
+        )
+        wait.until(
             lambda d: "Loading current fixture feed…" not in d.find_element(By.ID, "summary").text
         )
         driver.find_element(By.ID, "gameSearch").send_keys("nonexistent-smoke-query")
