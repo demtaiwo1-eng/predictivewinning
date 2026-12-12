@@ -14,6 +14,7 @@
 <h2>Jackpot 12 · independent 1X2 model</h2>
 <p class="muted">This model calculates home/draw/away probabilities from competition-specific historical scorelines. It does not use bookmaker odds. Only competitions passing chronological calibration, untouched holdout, class-balance and freshness checks are listed.</p>
 <div id="jackpot12ModelStatus" class="muted" aria-live="polite">Checking independent 1X2 model coverage…</div>
+<div id="jackpot12FixtureStatus" class="muted" aria-live="polite">Checking worldwide fixture discovery…</div>
 <div id="jackpot12Competitions" class="feed"></div>
 <div class="warning">A model probability is only stage 3. It is not a SportyBet market match or an approved selection. Exact event/market reconciliation, current odds of 2.00–4.00, 15-minute freshness and positive EV are still required. The Jackpot 12 line is never padded.</div>
 </section>
@@ -141,6 +142,13 @@ async function loadJackpot12ModelStatus(){
   const response=await fetch('/api/jackpot-12/status',{cache:'no-store'});
   const data=await response.json();
   if(!response.ok)throw Error(data.error||'Jackpot 12 model status unavailable');
+  const discovery=data.fixture_discovery||{};
+  const fixtureStatus=$('jackpot12FixtureStatus');
+  if(discovery.available){
+   fixtureStatus.textContent='Fixture discovery: '+(discovery.fresh?'current':'STALE')+' · '+(discovery.league_count||0)+' leagues · '+(discovery.fixture_count||0)+' fixtures · captured '+(discovery.captured_at||'unknown')+'. ESPN fixture data only; no bookmaker prices.';
+  }else{
+   fixtureStatus.textContent=discovery.message||'Worldwide fixture discovery is unavailable.';
+  }
   if(!data.available){
    summary.textContent=data.message||'No validated 1X2 model is available.';
    return;
