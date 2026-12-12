@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import threading
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,9 +68,26 @@ def main() -> None:
         driver.find_element(By.ID, "gameSearch").send_keys("nonexistent-smoke-query")
         wait.until(lambda d: "0 games found" in d.find_element(By.ID, "gameCount").text)
 
+        # Exercise the complete user-entered cashout assessment in Chromium.
+        driver.find_element(By.ID, "cashoutTicket").send_keys("SMOKE-4821")
+        driver.find_element(By.ID, "cashoutObservedAt").send_keys(datetime.now(timezone.utc).isoformat())
+        driver.find_element(By.ID, "cashoutOffer").send_keys("50")
+        driver.find_element(By.ID, "cashoutPayout").send_keys("200")
+        driver.find_element(By.ID, "cashoutSource").send_keys("independent smoke-test validation report")
+        driver.find_element(By.ID, "cashoutJoint").send_keys("0.4")
+        driver.find_element(By.ID, "cashoutValidated").click()
+        driver.find_element(By.ID, "cashoutSubmit").click()
+        assessment = wait.until(
+            lambda d: d.find_element(By.ID, "cashoutResult").text
+            if "Read-only assessment" in d.find_element(By.ID, "cashoutResult").text
+            else False
+        )
+        assert "Estimated hold value: 80.00" in assessment
+        assert "Cashout executed: no. Wager placed: no." in assessment
+
         driver.get(f"http://127.0.0.1:{port}/health")
         wait.until(lambda d: "PredictiveWinning" in d.page_source)
-        print("PASS: Chromium loaded landing page and dashboard, calculated accumulator odds, filtered fixtures, and reached /health.")
+        print("PASS: Chromium loaded landing page and dashboard, calculated odds, filtered fixtures, completed a user-entered read-only cashout assessment, and reached /health.")
     finally:
         if driver is not None:
             driver.quit()
