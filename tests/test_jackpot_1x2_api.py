@@ -102,3 +102,13 @@ def test_jackpot_probability_rejects_stale_discovery_feed(tmp_path, monkeypatch)
     })
     assert response.status_code == 409
     assert "feed is stale" in response.get_json()["reason"]
+
+def test_packaged_jackpot_model_contains_real_validated_competition_artifacts(monkeypatch):
+    monkeypatch.delenv("JACKPOT_1X2_MODEL_PATH", raising=False)
+    response = app.test_client().get("/api/jackpot-12/status")
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["available"] is True
+    assert payload["eligible_competition_count"] >= 1
+    assert payload["eligible_competitions"]
+    assert payload["eligible_competition_count"] == len(payload["eligible_competitions"])
