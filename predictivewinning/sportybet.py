@@ -150,10 +150,12 @@ class SportyBetClient:
                             outcomes.append({"outcome_id":str(outcome.get("id","")),
                                 "name":str(outcome.get("desc","")), "odds":price,
                                 "active":outcome.get("isActive",1) in (1,True,"1")})
+                        market_status = market.get("status")
+                        market_active = market_status in ("OPEN", "ACTIVE", 1, True, "1")
                         markets.append({"market_id":mid,
                             "name":str(market.get("desc") or market.get("name") or mid),
-                            "specifier":market.get("specifier"), "status":market.get("status"),
-                            "outcomes":outcomes})
+                            "specifier":market.get("specifier"), "status":market_status,
+                            "active":market_active, "outcomes":outcomes})
                     page_events.append({"sport_id":SPORT_ID, "event_id":str(event.get("eventId","")),
                         "home":str(event.get("homeTeamName","")), "away":str(event.get("awayTeamName","")),
                         "kickoff_ms":start,
