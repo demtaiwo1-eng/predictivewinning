@@ -15,10 +15,14 @@ def main():
     parser.add_argument("--license-manifest", required=True)
     parser.add_argument("--report", default="data/jackpot-1x2-validation-report.json")
     parser.add_argument("--model", default="data/jackpot-1x2-model.json")
+    parser.add_argument("--unlabelled-quarantine", default="data/jackpot-1x2-unlabelled-quarantine.json")
     args = parser.parse_args()
     licence = validate_license_manifest(args.license_manifest)
-    rows = load_1x2_matches(args.input)
+    rows = load_1x2_matches(args.input, quarantine_path=args.unlabelled_quarantine)
+    quarantine = json.loads(Path(args.unlabelled_quarantine).read_text(encoding="utf-8"))
     result = train_1x2_models(rows)
+    result["unlabelled_rows_quarantined"] = quarantine["quarantined_unlabelled_rows"]
+    result["unlabelled_quarantine_report"] = args.unlabelled_quarantine
     result["licence"] = {
         "source_name": licence["source_name"],
         "source_url": licence["source_url"],
@@ -35,6 +39,7 @@ def main():
     write_artifact(args.model, result)
     print(json.dumps({
         "input_rows": len(rows),
+        "unlabelled_rows_quarantined": quarantine["quarantined_unlabelled_rows"],
         "competitions": len(result["competitions"]),
         "eligible_competitions": result["eligible_competitions"],
         "report": str(report_path),
