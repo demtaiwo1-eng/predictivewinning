@@ -63,8 +63,14 @@ def main() -> None:
         assert driver.find_element(By.ID, "gameSearch").is_displayed()
         assert driver.find_element(By.ID, "feed").is_displayed()
         assert driver.find_element(By.ID, "jackpot12Model").is_displayed()
-        wait.until(lambda d: "No licensed and validated Jackpot 12 1X2 model artifact is installed." in d.find_element(By.ID, "jackpot12ModelStatus").text)
-                    or "competitions have independently validated 1X2 models" in d.find_element(By.ID, "jackpot12ModelStatus").text)
+        wait.until(
+            lambda d: (
+                "No licensed and validated Jackpot 12 1X2 model artifact is installed."
+                in d.find_element(By.ID, "jackpot12ModelStatus").text
+                or "competitions have independently validated 1X2 models"
+                in d.find_element(By.ID, "jackpot12ModelStatus").text
+            )
+        )
         wait.until(
             lambda d: "Loading current fixture feed…" not in d.find_element(By.ID, "summary").text
         )
