@@ -12,14 +12,14 @@ The Jackpot 12 workflow requires one independently estimated home/draw/away outc
 - Rolling team attack/defence histories and Elo are updated chronologically. Every match on the same date is predicted before any result from that date updates the model.
 - Scoreline probabilities are aggregated into home/draw/away probabilities.
 - A single temperature parameter is fitted using only the middle chronological calibration partition.
-- The final chronological holdout is never used to tune the model or temperature.
+- The final chronological test slice is evaluated prequentially: every match is predicted before its own result is applied, and all fixtures on the same date are predicted before that date's results update team state. Earlier settled test dates may update rolling team state for later test dates; no test result is used to tune model parameters or calibration temperature.
 - A competition is added to the runtime model artifact only if it passes sample, class-balance, freshness, log-loss, Brier and calibration-error checks.
 
 ## Current minimum evidence gates
 
 - At least 200 labelled historical matches and 30 distinct match dates in the competition.
 - At least 30 calibration observations, including all three outcomes.
-- At least 50 untouched holdout matches, with at least 10 examples of each outcome.
+- At least 50 chronological prequential holdout matches, with at least 10 examples of each outcome.
 - Latest labelled result no more than 365 days old.
 - Calibrated holdout log loss and multiclass Brier score must both beat a training-outcome-rate baseline.
 - Calibration must not worsen top-label ECE versus the raw model on the untouched holdout.
