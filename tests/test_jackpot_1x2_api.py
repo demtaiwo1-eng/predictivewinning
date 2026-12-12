@@ -141,12 +141,13 @@ def test_final_approval_api_rejects_stale_report(tmp_path, monkeypatch):
 
 def test_final_approval_api_exposes_exactly_twelve_fresh_approved_selections(tmp_path, monkeypatch):
     report_path = tmp_path / "approval.json"
-    selections = [{"approved": True, "home_team": f"Home {i}"} for i in range(12)]
+    selections = [{"approved": True, "home_team": f"Home {i}", "price_age_seconds": 60} for i in range(12)]
     report_path.write_text(json.dumps({
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "status": "approved_selections_available",
         "approved_selections": selections, "jackpot_12_line": selections,
         "jackpot_12_ready": True, "wager_placed": False,
+        "fixture_feed_age_seconds": 60,
     }), encoding="utf-8")
     monkeypatch.setenv("JACKPOT_12_APPROVAL_REPORT_PATH", str(report_path))
     response = app.test_client().get("/api/jackpot-12/approved")
@@ -157,3 +158,19 @@ def test_final_approval_api_exposes_exactly_twelve_fresh_approved_selections(tmp
     assert len(payload["jackpot_12_line"]) == 12
     assert payload["wager_placed"] is False
     assert payload["booking_code_created"] is False
+
+def test_final_approval_api_rechecks_price_age_at_display_time(tmp_path, monkeypatch):
+    report_path = tmp_path / "approval.json"
+    selections = [{"approved": True, "price_age_seconds": 10 * 60}]
+    report_path.write_text(json.dumps({
+        "generated_at": (datetime.now(timezone.utc) - timedelta(minutes=10)).isoformat(),
+        "approved_selections": selections, "jackpot_12_line": [],
+        "jackpot_12_ready": False, "fixture_feed_age_seconds": 60,
+    }), encoding="utf-8")
+    monkeypatch.setenv("JACKPOT_12_APPROVAL_REPORT_PATH", str(report_path))
+    response = app.test_client().get("/api/jackpot-12/approved")
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["available"] is False
+    assert payload["approved_count"] == 0
+    assert "15 minutes" in payload["message"]
