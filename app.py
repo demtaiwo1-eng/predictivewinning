@@ -83,6 +83,21 @@ def analyse():
         return jsonify(error="Prediction was not saved because durable audit storage is unavailable."), 503
 
 
+@app.post("/api/cashout-assessment")
+def cashout_assessment():
+    """Assess a user-supplied current SportyBet offer; never contacts the provider or executes a cashout."""
+    from predictivewinning.cashout import evaluate_cashout
+
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        return jsonify(error="Submit the cash-out details as a JSON object."), 400
+    try:
+        result = evaluate_cashout(body)
+        return jsonify(result)
+    except (TypeError, ValueError) as exc:
+        return jsonify(error=str(exc)), 400
+
+
 @app.post("/api/market-catalog")
 def non_result_market_catalog():
     body = request.get_json(silent=True) or {}
