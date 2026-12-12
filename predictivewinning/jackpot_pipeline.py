@@ -51,6 +51,7 @@ def _match_provider_event(fixture, provider_events, competition_aliases):
 
 def scan_jackpot_1x2(*, fixture_feed: dict, model_artifact: dict,
                      sportybet_snapshot: dict, sportybet_competition_aliases: dict | None = None,
+                     team_aliases: dict | None = None,
                      now: datetime | None = None) -> dict:
     """Return only fully approved modal 1X2 selections; never create a wager."""
     now = now or datetime.now(timezone.utc)
@@ -134,6 +135,7 @@ def scan_jackpot_1x2(*, fixture_feed: dict, model_artifact: dict,
         prediction = predict_1x2(
             model_artifact, str(fixture.get("league") or ""),
             str(fixture.get("home") or ""), str(fixture.get("away") or ""),
+            team_aliases=team_aliases or {},
         )
         if prediction.get("eligible") is not True:
             blocked.append({"fixture_event_id": fixture_id,
