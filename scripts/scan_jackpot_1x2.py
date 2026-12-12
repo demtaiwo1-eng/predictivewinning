@@ -20,11 +20,13 @@ def main():
     parser.add_argument("--model", default="data/jackpot-1x2-model.json")
     parser.add_argument("--sportybet-snapshot", default="data/sportybet-1x2-snapshot.json")
     parser.add_argument("--competition-aliases", default="data/sportybet-competition-aliases.json")
+    parser.add_argument("--team-aliases", default="data/jackpot-team-aliases.json")
     parser.add_argument("--output", default="reports/jackpot-12-approval-report.json")
     args = parser.parse_args()
     fixture_feed = read_json(args.fixture_feed)
     model_artifact = read_json(args.model)
     alias_data = read_json(args.competition_aliases)
+    team_alias_data = read_json(args.team_aliases)
     sportybet_path = Path(args.sportybet_snapshot)
     if sportybet_path.is_file():
         sportybet_snapshot = read_json(sportybet_path)
@@ -34,6 +36,7 @@ def main():
         fixture_feed=fixture_feed, model_artifact=model_artifact,
         sportybet_snapshot=sportybet_snapshot,
         sportybet_competition_aliases=alias_data.get("aliases", {}),
+        team_aliases=team_alias_data.get("aliases", {}),
     )
     destination = Path(args.output)
     destination.parent.mkdir(parents=True, exist_ok=True)
