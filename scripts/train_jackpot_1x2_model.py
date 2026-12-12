@@ -22,6 +22,8 @@ def main():
     quarantine = json.loads(Path(args.unlabelled_quarantine).read_text(encoding="utf-8"))
     result = train_1x2_models(rows)
     result["unlabelled_rows_quarantined"] = quarantine["quarantined_unlabelled_rows"]
+    result["identical_duplicates_consolidated"] = quarantine["consolidated_identical_duplicates"]
+    result["conflicting_fixtures_quarantined"] = quarantine["quarantined_conflicting_fixtures"]
     result["unlabelled_quarantine_report"] = args.unlabelled_quarantine
     result["licence"] = {
         "source_name": licence["source_name"],
@@ -40,6 +42,8 @@ def main():
     print(json.dumps({
         "input_rows": len(rows),
         "unlabelled_rows_quarantined": quarantine["quarantined_unlabelled_rows"],
+        "identical_duplicates_consolidated": quarantine["consolidated_identical_duplicates"],
+        "conflicting_fixtures_quarantined": quarantine["quarantined_conflicting_fixtures"],
         "competitions": len(result["competitions"]),
         "eligible_competitions": result["eligible_competitions"],
         "report": str(report_path),
