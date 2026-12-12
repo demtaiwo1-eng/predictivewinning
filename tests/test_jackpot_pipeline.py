@@ -118,3 +118,20 @@ def test_pipeline_does_not_trust_model_presence_without_eligible_validation_reco
     )
     assert result["approved_count"] == 0
     assert any("passing calibration/holdout validation record" in item["reason"] for item in result["blocked_candidates"])
+
+def test_pipeline_applies_exact_team_aliases_before_independent_prediction():
+    fixtures, model, sportybet, aliases, now = sample_inputs(1)
+    fixtures["fixtures"][0]["home"] = "ESPN Home"
+    fixtures["fixtures"][0]["away"] = "ESPN Away"
+    sportybet["fixtures"][0]["home"] = "ESPN Home"
+    sportybet["fixtures"][0]["away"] = "ESPN Away"
+    team_aliases = {"ENG_1_premier-league": {
+        "ESPN Home": "Home FC", "ESPN Away": "Away FC",
+    }}
+    result = scan_jackpot_1x2(
+        fixture_feed=fixtures, model_artifact=model, sportybet_snapshot=sportybet,
+        sportybet_competition_aliases=aliases, team_aliases=team_aliases, now=now,
+    )
+    assert result["approved_count"] == 1
+    assert result["approved_selections"][0]["home_team_model_key"] == "Home FC"
+    assert result["approved_selections"][0]["away_team_model_key"] == "Away FC"
