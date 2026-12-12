@@ -19,13 +19,13 @@ def records(now=None):
         "status": "OPEN", "source": "SportyBet",
     }
     market = {
-        "event_id": "sporty-event-9", "market_id": "market-1", "source": "SportyBet",
-        "market_type": "1X2", "active": True, "specifier": None,
+        "event_id": "sporty-event-9", "market_id": "1", "source": "SportyBet",
+        "market_type": "1X2", "active": True, "specifier": None, "taxonomy_verified": True,
         "captured_at": (now - timedelta(minutes=5)).isoformat(),
         "outcomes": [
-            {"outcome_id": "out-home", "outcome": "home", "odds": 2.2, "active": True},
-            {"outcome_id": "out-draw", "outcome": "draw", "odds": 3.4, "active": True},
-            {"outcome_id": "out-away", "outcome": "away", "odds": 3.6, "active": True},
+            {"outcome_id": "1", "outcome": "home", "odds": 2.2, "active": True},
+            {"outcome_id": "2", "outcome": "draw", "odds": 3.4, "active": True},
+            {"outcome_id": "3", "outcome": "away", "odds": 3.6, "active": True},
         ],
     }
     probabilities = {"home": 0.55, "draw": 0.27, "away": 0.18}
@@ -33,7 +33,7 @@ def records(now=None):
     return discovered, provider, market, probabilities, validation, now
 
 
-def evaluate(*, outcome_id="out-home", **changes):
+def evaluate(*, outcome_id="1", **changes):
     discovered, provider, market, probabilities, validation, now = records()
     for target, updates in changes.items():
         {"discovered": discovered, "provider": provider, "market": market,
@@ -81,7 +81,7 @@ def test_missing_exact_market_or_outcome_id_is_blocked():
 @pytest.mark.parametrize("odds", [1.99, 4.01])
 def test_odds_outside_inclusive_two_to_four_range_are_blocked(odds):
     result = evaluate(market={"outcomes": [
-        {"outcome_id": "out-home", "outcome": "home", "odds": odds, "active": True}
+        {"outcome_id": "1", "outcome": "home", "odds": odds, "active": True}
     ]})
     assert result["approved"] is False
     assert any("2.00–4.00" in reason for reason in result["blockers"])
@@ -98,7 +98,7 @@ def test_stale_and_future_market_prices_are_blocked():
 
 
 def test_non_modal_outcome_is_not_selected_to_force_odds_range():
-    result = evaluate(outcome_id="out-draw")
+    result = evaluate(outcome_id="2")
     assert result["approved"] is False
     assert any("modal 1X2 outcome" in reason for reason in result["blockers"])
 
@@ -127,7 +127,7 @@ def test_inactive_market_and_outcome_are_blocked():
     assert result["approved"] is False
     assert any("market is not active" in reason for reason in result["blockers"])
     result = evaluate(market={"outcomes": [
-        {"outcome_id": "out-home", "outcome": "home", "odds": 2.2, "active": False}
+        {"outcome_id": "1", "outcome": "home", "odds": 2.2, "active": False}
     ]})
     assert result["approved"] is False
     assert any("outcome is not active" in reason for reason in result["blockers"])
