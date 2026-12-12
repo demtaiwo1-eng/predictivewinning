@@ -117,4 +117,4 @@ def test_pipeline_does_not_trust_model_presence_without_eligible_validation_reco
         sportybet_competition_aliases=aliases, now=now,
     )
     assert result["approved_count"] == 0
-    assert any("not explicitly eligible" in item["reason"] for item in result["blocked_candidates"])
+    assert any("passing calibration/holdout validation record" in item["reason"] for item in result["blocked_candidates"])
