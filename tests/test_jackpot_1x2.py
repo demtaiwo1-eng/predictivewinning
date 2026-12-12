@@ -170,3 +170,15 @@ def test_prediction_uses_only_explicit_reviewed_team_aliases():
         team_aliases=aliases,
     )
     assert no_fuzzy["eligible"] is False
+
+def test_packaged_reviewed_team_aliases_resolve_to_real_model_teams():
+    import json
+    from pathlib import Path
+    artifact = json.loads(Path("data/jackpot-1x2-model.json").read_text(encoding="utf-8"))
+    alias_data = json.loads(Path("data/jackpot-team-aliases.json").read_text(encoding="utf-8"))
+    aliases = alias_data["aliases"]
+    assert sum(len(items) for items in aliases.values()) >= 40
+    for competition, mapping in aliases.items():
+        teams = artifact["models"][competition]["model"]["teams"]
+        for source_name, model_name in mapping.items():
+            assert model_name in teams, (competition, source_name, model_name)
