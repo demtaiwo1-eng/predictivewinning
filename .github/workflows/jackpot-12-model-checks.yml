@@ -17,3 +17,15 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest -q tests/test_jackpot_1x2.py tests/test_jackpot_1x2_api.py tests/test_jackpot_approval.py tests/test_jackpot_pipeline.py tests/test_sportybet_1x2.py tests/test_historical_model.py
       - run: python -m compileall -q predictivewinning scripts
+      - name: Verify offline scanner fails closed without a current SportyBet snapshot
+        run: |
+          python scripts/scan_jackpot_1x2.py --output /tmp/jackpot-12-no-provider-report.json
+          python - <<'PY'
+          import json
+          report = json.load(open("/tmp/jackpot-12-no-provider-report.json", encoding="utf-8"))
+          assert report["approved_count"] == 0
+          assert report["jackpot_12_ready"] is False
+          assert report["jackpot_12_line"] == []
+          assert report["wager_placed"] is False
+          assert report["booking_code_created"] is False
+          PY
