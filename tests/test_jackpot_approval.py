@@ -113,3 +113,21 @@ def test_unvalidated_model_cannot_approve_selection():
     result = evaluate(validation={"eligible": False})
     assert result["approved"] is False
     assert any("has not passed calibration" in reason for reason in result["blockers"])
+
+def test_non_sportybet_provider_data_cannot_approve():
+    result = evaluate(provider={"source": "third-party"}, market={"source": "third-party"})
+    assert result["approved"] is False
+    assert result["event_reconciled"] is False
+    assert result["market_reconciled"] is False
+    assert any("not sourced from SportyBet" in reason for reason in result["blockers"])
+
+
+def test_inactive_market_and_outcome_are_blocked():
+    result = evaluate(market={"active": False})
+    assert result["approved"] is False
+    assert any("market is not active" in reason for reason in result["blockers"])
+    result = evaluate(market={"outcomes": [
+        {"outcome_id": "out-home", "outcome": "home", "odds": 2.2, "active": False}
+    ]})
+    assert result["approved"] is False
+    assert any("outcome is not active" in reason for reason in result["blockers"])
