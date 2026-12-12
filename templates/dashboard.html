@@ -189,6 +189,9 @@ async function loadJackpot12ApprovalStatus(){
   }else{
    summary.textContent=(data.approved_count||0)+' selections passed all gates; fewer than 12, so no Jackpot 12 line is generated.';
   }
+  if((data.blockers||[]).length){
+   summary.textContent+=' Blocked: '+data.blockers.join('; ');
+  }
   const items=data.jackpot_12_ready?data.jackpot_12_line:(data.approved_selections||[]);
   for(const item of items){
    const card=document.createElement('article');card.className='card';
