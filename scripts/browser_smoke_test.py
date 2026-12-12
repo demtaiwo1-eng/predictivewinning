@@ -73,7 +73,6 @@ def main() -> None:
                 in d.find_element(By.ID, "jackpot12ModelStatus").text
             )
             and "reviewed team aliases" in d.find_element(By.ID, "jackpot12ModelStatus").text
-            )
         )
         wait.until(
             lambda d: "Checking worldwide fixture discovery…" not in d.find_element(By.ID, "jackpot12FixtureStatus").text
