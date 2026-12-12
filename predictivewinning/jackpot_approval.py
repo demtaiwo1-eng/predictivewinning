@@ -159,6 +159,7 @@ def evaluate_1x2_selection(*, discovered_fixture: dict, provider_event: dict,
         "price_age_seconds": price_age.total_seconds() if price_age is not None else None,
         "event_reconciled": not any("reconcile" in item.lower() or "event id" in item.lower()
                                     or "team does not" in item.lower() or "competition does" in item.lower()
+                                    or "provider event" in item.lower()
                                     for item in blockers),
         "market_reconciled": not any("market" in item.lower() or "outcome" in item.lower()
                                      or "specifier" in item.lower() for item in blockers),
