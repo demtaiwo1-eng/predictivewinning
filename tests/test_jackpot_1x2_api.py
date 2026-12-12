@@ -27,8 +27,19 @@ def test_jackpot_probability_does_not_claim_approval_without_validated_model(tmp
     artifact_path.write_text(json.dumps({
         "models": {}, "competitions": {}, "eligible_competitions": []
     }), encoding="utf-8")
-    monkeypatch.setenv("JACKPOT_1X2_MODEL_PATH", str(artifact_path))
+    feed_path = tmp_path / "predictions.json"
     kickoff = (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()
+    feed_path.write_text(json.dumps({
+        "captured_at": datetime.now(timezone.utc).isoformat(),
+        "source_error": None,
+        "fixtures": [{
+            "event_id": "test-event-123", "home": "Home", "away": "Away",
+            "league": "Unvalidated League", "kickoff": kickoff,
+            "status": "STATUS_SCHEDULED", "source": "ESPN test fixture"
+        }]
+    }), encoding="utf-8")
+    monkeypatch.setenv("JACKPOT_1X2_MODEL_PATH", str(artifact_path))
+    monkeypatch.setenv("PREDICTION_FEED_PATH", str(feed_path))
     response = app.test_client().post("/api/jackpot-12/probability", json={
         "event_id": "test-event-123", "kickoff": kickoff,
         "competition": "Unvalidated League", "home_team": "Home", "away_team": "Away"
@@ -52,3 +63,42 @@ def test_jackpot_probability_rejects_timezone_naive_kickoff(tmp_path, monkeypatc
     })
     assert response.status_code == 400
     assert "timezone offset" in response.get_json()["error"]
+
+def test_jackpot_probability_rejects_event_not_in_fresh_discovery_feed(tmp_path, monkeypatch):
+    feed_path = tmp_path / "predictions.json"
+    kickoff = (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()
+    feed_path.write_text(json.dumps({
+        "captured_at": datetime.now(timezone.utc).isoformat(),
+        "source_error": None,
+        "fixtures": [{
+            "event_id": "known-event", "home": "Home", "away": "Away",
+            "league": "League", "kickoff": kickoff, "status": "STATUS_SCHEDULED"
+        }]
+    }), encoding="utf-8")
+    monkeypatch.setenv("PREDICTION_FEED_PATH", str(feed_path))
+    response = app.test_client().post("/api/jackpot-12/probability", json={
+        "event_id": "invented-event", "kickoff": kickoff,
+        "competition": "League", "home_team": "Home", "away_team": "Away"
+    })
+    assert response.status_code == 409
+    assert "does not match a fixture" in response.get_json()["reason"]
+
+
+def test_jackpot_probability_rejects_stale_discovery_feed(tmp_path, monkeypatch):
+    feed_path = tmp_path / "predictions.json"
+    kickoff = (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()
+    feed_path.write_text(json.dumps({
+        "captured_at": (datetime.now(timezone.utc) - timedelta(days=2)).isoformat(),
+        "source_error": None,
+        "fixtures": [{
+            "event_id": "test-event", "home": "Home", "away": "Away",
+            "league": "League", "kickoff": kickoff, "status": "STATUS_SCHEDULED"
+        }]
+    }), encoding="utf-8")
+    monkeypatch.setenv("PREDICTION_FEED_PATH", str(feed_path))
+    response = app.test_client().post("/api/jackpot-12/probability", json={
+        "event_id": "test-event", "kickoff": kickoff,
+        "competition": "League", "home_team": "Home", "away_team": "Away"
+    })
+    assert response.status_code == 409
+    assert "feed is stale" in response.get_json()["reason"]
