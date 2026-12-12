@@ -183,4 +183,4 @@ def test_jackpot_status_reports_reviewed_alias_expanded_fixture_coverage():
     assert coverage["available"] is True
     assert coverage["team_alias_count"] >= 40
     assert coverage["validated_competition_fixture_count"] >= 100
-    assert coverage["team_history_ready_count"] >= 54
+    assert coverage["team_history_ready_count"] >= 100
