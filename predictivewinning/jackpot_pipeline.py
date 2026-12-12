@@ -83,6 +83,8 @@ def scan_jackpot_1x2(*, fixture_feed: dict, model_artifact: dict,
     if blockers:
         return {
             "status": "blocked", "generated_at": now.isoformat(),
+            "fixture_count": len(fixture_feed.get("fixtures", [])),
+            "provider_event_count": len(sportybet_snapshot.get("fixtures", [])),
             "approved_count": 0, "approved_selections": [],
             "jackpot_12_ready": False, "jackpot_12_line": [],
             "blockers": blockers, "blocked_candidates": [],
