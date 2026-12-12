@@ -6,6 +6,7 @@ bookmaker market IDs or odds, and is not represented as an official developer AP
 from __future__ import annotations
 
 import json
+from concurrent.futures import ThreadPoolExecutor
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -125,10 +126,11 @@ def _event_to_fixture(event: dict, league_slug: str, competition: str, country: 
 
 class ESPNFixtureClient:
     def __init__(self, timeout: float = 12.0, base_url: str = ESPN_BASE,
-                 leagues_url: str = ESPN_LEAGUES_URL):
+                 leagues_url: str = ESPN_LEAGUES_URL, max_workers: int = 8):
         self.timeout = timeout
         self.base_url = base_url.rstrip("/")
         self.leagues_url = leagues_url
+        self.max_workers = max(1, min(int(max_workers), 16))
 
     def _discover_league_slugs(self) -> list[str]:
         request = urllib.request.Request(self.leagues_url, headers={
@@ -181,6 +183,35 @@ class ESPNFixtureClient:
             raise FixtureFeedError(f"ESPN returned an invalid scoreboard for {league_slug}.")
         return payload
 
+    def _collect_league(self, slug: str, date_range: str, start, days: int, now: datetime):
+        competition, country = self._league_identity(slug)
+        league_rows, league_errors, payloads = [], [], []
+        try:
+            try:
+                payloads = [self._get(slug, date_range)]
+            except FixtureFeedError as range_error:
+                if "HTTP 400" not in str(range_error):
+                    raise
+                for offset in range(days + 1):
+                    day = start + timedelta(days=offset)
+                    try:
+                        payloads.append(self._get(slug, day.strftime("%Y%m%d")))
+                    except FixtureFeedError as day_error:
+                        league_errors.append({"competition": slug, "date": day.isoformat(),
+                                              "message": str(day_error)})
+            for payload in payloads:
+                for event in payload.get("events", []):
+                    fixture = _event_to_fixture(event, slug, competition, country)
+                    if fixture and fixture["kickoff_ms"] > int(now.timestamp() * 1000):
+                        league_rows.append(fixture)
+        except FixtureFeedError as exc:
+            league_errors.append({"competition": slug, "message": str(exc)})
+        coverage = {"league_slug": slug, "competition": competition,
+                    "country": country, "fixture_count": len(league_rows),
+                    "status": "captured" if league_rows else ("error" if league_errors else "no_upcoming_fixtures"),
+                    "errors": league_errors}
+        return league_rows, league_errors, coverage
+
     def get_fixtures(self, days: int = 14, now: datetime | None = None) -> dict:
         now = now or datetime.now(timezone.utc)
         if now.tzinfo is None:
@@ -197,35 +228,14 @@ class ESPNFixtureClient:
             slugs = list(LEAGUES)
             catalog_source = "curated fallback list"
             errors.append({"competition": "league_catalogue", "message": str(exc)})
-        for slug in slugs:
-            competition, country = self._league_identity(slug)
-            league_rows, league_errors, payloads = [], [], []
-            try:
-                try:
-                    payloads = [self._get(slug, date_range)]
-                except FixtureFeedError as range_error:
-                    if "HTTP 400" not in str(range_error):
-                        raise
-                    for offset in range(days + 1):
-                        day = start + timedelta(days=offset)
-                        try:
-                            payloads.append(self._get(slug, day.strftime("%Y%m%d")))
-                        except FixtureFeedError as day_error:
-                            league_errors.append({"competition": slug, "date": day.isoformat(),
-                                                  "message": str(day_error)})
-                for payload in payloads:
-                    for event in payload.get("events", []):
-                        fixture = _event_to_fixture(event, slug, competition, country)
-                        if fixture and fixture["kickoff_ms"] > int(now.timestamp() * 1000):
-                            league_rows.append(fixture)
-            except FixtureFeedError as exc:
-                league_errors.append({"competition": slug, "message": str(exc)})
+        with ThreadPoolExecutor(max_workers=self.max_workers) as pool:
+            results = list(pool.map(
+                lambda slug: self._collect_league(slug, date_range, start, days, now), slugs
+            ))
+        for league_rows, league_errors, league_coverage in results:
             fixtures.extend(league_rows)
             errors.extend(league_errors)
-            coverage.append({"league_slug": slug, "competition": competition,
-                             "country": country, "fixture_count": len(league_rows),
-                             "status": "captured" if league_rows else ("error" if league_errors else "no_upcoming_fixtures"),
-                             "errors": league_errors})
+            coverage.append(league_coverage)
         unique = {item["event_id"]: item for item in fixtures if item["event_id"]}
         ordered = sorted(unique.values(), key=lambda item: item["kickoff_ms"])
         if not ordered and errors:
