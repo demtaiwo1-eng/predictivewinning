@@ -296,7 +296,8 @@ def train_1x2_models(rows: list[dict]) -> dict:
             "models": artifacts}
 
 
-def predict_1x2(artifact: dict, competition: str, home_team: str, away_team: str) -> dict:
+def predict_1x2(artifact: dict, competition: str, home_team: str, away_team: str,
+                team_aliases: dict | None = None) -> dict:
     """Return approved calibrated probabilities only for a validated exact competition."""
     entry = artifact.get("models", {}).get(competition)
     if not entry:
@@ -304,17 +305,23 @@ def predict_1x2(artifact: dict, competition: str, home_team: str, away_team: str
     if not isinstance(entry.get("validation"), dict) or entry["validation"].get("eligible") is not True:
         return {"eligible": False, "reason": "Stored competition model has no explicit passing calibration/holdout validation record."}
     model = HistoricalTeamModel.from_dict(entry["model"])
-    home_state = model.teams.get(home_team)
-    away_state = model.teams.get(away_team)
+    aliases = (team_aliases or {}).get(competition, {})
+    home_model_key = aliases.get(home_team, home_team)
+    away_model_key = aliases.get(away_team, away_team)
+    home_state = model.teams.get(home_model_key)
+    away_state = model.teams.get(away_model_key)
     if not home_state or len(home_state.home_for) < 5:
-        return {"eligible": False, "reason": "Home team lacks five prior home-result observations in this competition."}
+        return {"eligible": False, "reason": "Home team lacks five prior home-result observations in this competition.",
+                "home_team_model_key": home_model_key}
     if not away_state or len(away_state.away_for) < 5:
-        return {"eligible": False, "reason": "Away team lacks five prior away-result observations in this competition."}
-    estimate = model.predict(home_team, away_team)
+        return {"eligible": False, "reason": "Away team lacks five prior away-result observations in this competition.",
+                "away_team_model_key": away_model_key}
+    estimate = model.predict(home_model_key, away_model_key)
     raw = scoreline_1x2(estimate["home_xg"], estimate["away_xg"])
     calibrated = apply_temperature(raw, float(entry["temperature"]))
     return {"eligible": True, "competition": competition, "home_team": home_team,
-            "away_team": away_team, "raw_probabilities": dict(zip(OUTCOMES, raw)),
+            "away_team": away_team, "home_team_model_key": home_model_key,
+            "away_team_model_key": away_model_key, "raw_probabilities": dict(zip(OUTCOMES, raw)),
             "calibrated_probabilities": dict(zip(OUTCOMES, calibrated)),
             "model_version": entry["model_version"],
             "latest_label_date": entry["latest_label_date"],
