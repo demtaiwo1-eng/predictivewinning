@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 from predictivewinning.historical_model import HistoricalTeamModel, predict_upcoming
 from predictivewinning.independent_event_model import IndependentEventModel, load_model_artifact
+from predictivewinning.jackpot_1x2 import predict_1x2
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
@@ -63,6 +64,84 @@ def status():
         booking_mode="manual SportyBet share-code only; no wager placement",
     )
 
+
+
+def _jackpot_1x2_artifact():
+    path = Path(os.getenv("JACKPOT_1X2_MODEL_PATH", "data/jackpot-1x2-model.json"))
+    if not path.is_file():
+        return None
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or not isinstance(payload.get("models"), dict):
+        raise ValueError("Jackpot 12 model artifact has an invalid structure.")
+    return payload
+
+
+@app.get("/api/jackpot-12/status")
+def jackpot_12_status():
+    """Report validated 1X2 model coverage; never infer coverage from fixture count."""
+    try:
+        artifact = _jackpot_1x2_artifact()
+        if artifact is None:
+            return jsonify(available=False, eligible_competitions=[],
+                           message="No licensed and validated Jackpot 12 1X2 model artifact is installed.")
+        competitions = artifact.get("competitions", {})
+        eligible = sorted(artifact.get("eligible_competitions", []))
+        return jsonify(available=True, eligible_competitions=eligible,
+                       competition_count=len(competitions),
+                       eligible_competition_count=len(eligible),
+                       validation={name: competitions.get(name, {}) for name in eligible},
+                       message="Only competition-specific models passing chronological calibration and holdout checks are available.")
+    except (OSError, ValueError, json.JSONDecodeError):
+        return jsonify(available=False, eligible_competitions=[],
+                       error="Jackpot 12 model artifact is invalid or unavailable."), 503
+
+
+@app.post("/api/jackpot-12/probability")
+def jackpot_12_probability():
+    """Calculate an independent 1X2 probability for one identified future fixture."""
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        return jsonify(error="Submit one fixture as a JSON object."), 400
+    required = ("event_id", "kickoff", "competition", "home_team", "away_team")
+    missing = [key for key in required if not str(body.get(key, "")).strip()]
+    if missing:
+        return jsonify(error="Missing fixture identity fields: " + ", ".join(missing)), 400
+    try:
+        kickoff = datetime.fromisoformat(str(body["kickoff"]).replace("Z", "+00:00"))
+        if kickoff.tzinfo is None:
+            raise ValueError("Kickoff must include a timezone offset.")
+        if kickoff <= datetime.now(kickoff.tzinfo):
+            raise ValueError("Only future fixtures can receive a pre-match probability.")
+        if str(body["home_team"]).strip().casefold() == str(body["away_team"]).strip().casefold():
+            raise ValueError("Home and away teams must be different.")
+        artifact = _jackpot_1x2_artifact()
+        if artifact is None:
+            return jsonify(error="No licensed and validated Jackpot 12 1X2 model artifact is installed."), 503
+        result = predict_1x2(artifact, str(body["competition"]).strip(),
+                             str(body["home_team"]).strip(), str(body["away_team"]).strip())
+        if result.get("eligible") is not True:
+            return jsonify(eligible=False, event_id=body["event_id"],
+                           reason=result.get("reason", "No validated model for this competition.")), 409
+        return jsonify(
+            eligible=True, stage="independent_probability_calculated",
+            event_id=str(body["event_id"]), kickoff=kickoff.isoformat(),
+            competition=result["competition"], home_team=result["home_team"],
+            away_team=result["away_team"],
+            raw_probabilities=result["raw_probabilities"],
+            calibrated_probabilities=result["calibrated_probabilities"],
+            model_version=result["model_version"],
+            latest_label_date=result["latest_label_date"],
+            validation=result["validation"],
+            exact_event_market_reconciled=False, current_odds_verified=False,
+            positive_expected_value_calculated=False, final_approval=False,
+            next_required_stages=["exact event and 1X2 market reconciliation",
+                                  "current SportyBet odds between 2.00 and 4.00",
+                                  "freshness and positive expected-value checks"],
+        )
+    except (TypeError, ValueError, KeyError) as exc:
+        return jsonify(error=str(exc)), 400
+    except (OSError, json.JSONDecodeError):
+        return jsonify(error="Jackpot 12 model artifact is invalid or unavailable."), 503
 
 @app.post("/api/analyse")
 def analyse():
