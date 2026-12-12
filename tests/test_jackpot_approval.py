@@ -16,10 +16,10 @@ def records(now=None):
     provider = {
         "event_id": "sporty-event-9", "competition": "ENG_1_premier-league",
         "home": "Home FC", "away": "Away FC", "kickoff": kickoff,
-        "status": "OPEN",
+        "status": "OPEN", "source": "SportyBet",
     }
     market = {
-        "event_id": "sporty-event-9", "market_id": "market-1",
+        "event_id": "sporty-event-9", "market_id": "market-1", "source": "SportyBet",
         "market_type": "1X2", "active": True, "specifier": None,
         "captured_at": (now - timedelta(minutes=5)).isoformat(),
         "outcomes": [
