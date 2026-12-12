@@ -82,7 +82,8 @@ def scan_jackpot_1x2(*, fixture_feed: dict, model_artifact: dict,
         blockers.append("Provider snapshot is not identified as SportyBet.")
     if blockers:
         return {
-            "status": "blocked", "approved_count": 0, "approved_selections": [],
+            "status": "blocked", "generated_at": now.isoformat(),
+            "approved_count": 0, "approved_selections": [],
             "jackpot_12_ready": False, "jackpot_12_line": [],
             "blockers": blockers, "blocked_candidates": [],
             "fixture_feed_age_seconds": fixture_age.total_seconds() if fixture_age is not None else None,
@@ -181,6 +182,7 @@ def scan_jackpot_1x2(*, fixture_feed: dict, model_artifact: dict,
     ready = len(approved) >= 12
     return {
         "status": "approved_selections_available" if approved else "no_approved_selections",
+        "generated_at": now.isoformat(),
         "fixture_count": len(fixture_feed.get("fixtures", [])),
         "provider_event_count": len(provider_events),
         "approved_count": len(approved),
