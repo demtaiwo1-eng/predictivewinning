@@ -79,9 +79,9 @@ def test_loader_quarantines_unsettled_rows_and_keeps_only_observed_scores(tmp_pa
     path = tmp_path / "results.csv"
     quarantine = tmp_path / "unlabelled.json"
     path.write_text(
-        "date,competition,home_team,away_team,home_goals,away_goals\\n"
-        "2025-01-01,League,A,B,1,0\\n"
-        "2025-01-08,League,C,D,,\\n",
+        "date,competition,home_team,away_team,home_goals,away_goals\n"
+        "2025-01-01,League,A,B,1,0\n"
+        "2025-01-08,League,C,D,,\n",
         encoding="utf-8",
     )
     rows = load_1x2_matches(path, quarantine_path=quarantine)
@@ -94,8 +94,8 @@ def test_loader_quarantines_unsettled_rows_and_keeps_only_observed_scores(tmp_pa
 def test_loader_requires_quarantine_path_when_unsettled_rows_exist(tmp_path):
     path = tmp_path / "results.csv"
     path.write_text(
-        "date,competition,home_team,away_team,home_goals,away_goals\\n"
-        "2025-01-08,League,C,D,,\\n",
+        "date,competition,home_team,away_team,home_goals,away_goals\n"
+        "2025-01-08,League,C,D,,\n",
         encoding="utf-8",
     )
     with pytest.raises(ValueError, match="provide quarantine_path"):
