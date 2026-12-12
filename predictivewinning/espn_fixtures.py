@@ -12,25 +12,78 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
+ESPN_LEAGUES_URL = "https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000"
+
+# Canonical competition IDs are only assigned where the historical corpus has
+# an explicit reviewed mapping. Other discovered ESPN leagues remain research-only.
 LEAGUES = {
     "eng.1": ("ENG_1_premier-league", "England"),
     "eng.2": ("ENG_2_championship", "England"),
     "eng.3": ("ENG_3_league-one", "England"),
     "eng.4": ("ENG_4_league-two", "England"),
+    "eng.5": ("ENG_5_national-league", "England"),
+    "eng.w.1": ("ESPN_eng_w_1", "England"),
     "esp.1": ("ESP_1_la-liga", "Spain"),
     "esp.2": ("ESP_2_segunda-division", "Spain"),
+    "esp.w.1": ("ESPN_esp_w_1", "Spain"),
     "ita.1": ("ITA_1_serie-a", "Italy"),
     "ita.2": ("ITA_2_serie-b", "Italy"),
     "ger.1": ("GER_1_bundesliga", "Germany"),
+    "ger.2": ("GER_2_2-bundesliga", "Germany"),
     "fra.1": ("FRA_1_ligue-1", "France"),
+    "fra.2": ("FRA_2_ligue-2", "France"),
     "sco.1": ("SCO_1_premiership", "Scotland"),
     "uefa.champions": ("UEFA_1_champions-league", "Europe"),
     "uefa.europa": ("UEFA_1_europa-league", "Europe"),
     "uefa.europa.conf": ("UEFA_1_conference-league", "Europe"),
+    "uefa.wchampions": ("ESPN_uefa_wchampions", "Europe"),
+    "aut.1": ("AUT_1_bundesliga", "Austria"),
+    "bra.1": ("BRA_1_serie-a", "Brazil"),
+    "ned.1": ("NED_1_eredivisie", "Netherlands"),
+    "por.1": ("POR_1_primeira-liga", "Portugal"),
+    "rsa.1": ("RSA_1_premier-league", "South Africa"),
+    "usa.1": ("USA_1_mls", "United States"),
+    "usa.nwsl": ("ESPN_usa_nwsl", "United States"),
+    "mex.1": ("MEX_1_liga-mx", "Mexico"),
+    "arg.1": ("ARG_1_primera-division", "Argentina"),
+    "col.1": ("COL_1_primera-a", "Colombia"),
+    "ksa.1": ("SAU_1_pro-league", "Saudi Arabia"),
+    "tur.1": ("TUR_1_super-lig", "Turkey"),
+    "bel.1": ("BEL_1_first-division-a", "Belgium"),
+    "gre.1": ("GRE_1_super-league", "Greece"),
+    "jpn.1": ("JPN_1_j1-league", "Japan"),
+    "chn.1": ("CHN_1_super-league", "China"),
+    "ind.1": ("IND_1_super-league", "India"),
+    "aus.1": ("AUS_1_a-league", "Australia"),
+    "nga.1": ("NGA_1_premier-football-league", "Nigeria"),
+    "gha.1": ("GHA_1_premier-league", "Ghana"),
+    "fifa.world": ("ESPN_fifa_world", "International"),
+    "fifa.wwc": ("ESPN_fifa_wwc", "International"),
+    "caf.nations": ("ESPN_caf_nations", "Africa"),
+    "caf.champions": ("ESPN_caf_champions", "Africa"),
+    "afc.champions": ("ESPN_afc_champions", "Asia"),
 }
+
+COUNTRY_BY_PREFIX = {
+    "eng": "England", "esp": "Spain", "ita": "Italy", "ger": "Germany",
+    "fra": "France", "sco": "Scotland", "ned": "Netherlands", "por": "Portugal",
+    "aut": "Austria", "bel": "Belgium", "tur": "Turkey", "gre": "Greece",
+    "swe": "Sweden", "den": "Denmark", "nor": "Norway", "rus": "Russia",
+    "bra": "Brazil", "arg": "Argentina", "col": "Colombia", "chi": "Chile",
+    "uru": "Uruguay", "per": "Peru", "par": "Paraguay", "ecu": "Ecuador",
+    "ven": "Venezuela", "bol": "Bolivia", "mex": "Mexico", "usa": "United States",
+    "crc": "Costa Rica", "hon": "Honduras", "gua": "Guatemala", "slv": "El Salvador",
+    "rsa": "South Africa", "nga": "Nigeria", "gha": "Ghana", "ksa": "Saudi Arabia",
+    "jpn": "Japan", "chn": "China", "ind": "India", "aus": "Australia",
+    "uefa": "Europe", "caf": "Africa", "afc": "Asia", "fifa": "International",
+    "concacaf": "North/Central America", "conmebol": "South America",
+    "global": "International", "nonfifa": "International",
+}
+
 
 class FixtureFeedError(RuntimeError):
     pass
+
 
 def _event_to_fixture(event: dict, league_slug: str, competition: str, country: str):
     competitions = event.get("competitions") or []
@@ -69,10 +122,46 @@ def _event_to_fixture(event: dict, league_slug: str, competition: str, country: 
         "market_data_available": False,
     }
 
+
 class ESPNFixtureClient:
-    def __init__(self, timeout: float = 12.0, base_url: str = ESPN_BASE):
+    def __init__(self, timeout: float = 12.0, base_url: str = ESPN_BASE,
+                 leagues_url: str = ESPN_LEAGUES_URL):
         self.timeout = timeout
         self.base_url = base_url.rstrip("/")
+        self.leagues_url = leagues_url
+
+    def _discover_league_slugs(self) -> list[str]:
+        request = urllib.request.Request(self.leagues_url, headers={
+            "Accept": "application/json",
+            "User-Agent": "PredictiveWinning-fixture-reader/1.0",
+        })
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+            raise FixtureFeedError(f"ESPN soccer league catalogue unavailable: {exc}") from exc
+        items = payload.get("items") if isinstance(payload, dict) else None
+        if not isinstance(items, list):
+            raise FixtureFeedError("ESPN soccer league catalogue returned an invalid structure.")
+        slugs = []
+        for item in items:
+            ref = str((item or {}).get("$ref") or "")
+            path = urllib.parse.urlparse(ref).path
+            if "/leagues/" not in path:
+                continue
+            slug = path.rsplit("/leagues/", 1)[-1].strip("/")
+            if slug and slug not in slugs:
+                slugs.append(slug)
+        if not slugs:
+            raise FixtureFeedError("ESPN soccer league catalogue contained no usable league slugs.")
+        return slugs
+
+    def _league_identity(self, slug: str) -> tuple[str, str]:
+        if slug in LEAGUES:
+            return LEAGUES[slug]
+        prefix = slug.split(".", 1)[0].casefold()
+        country = COUNTRY_BY_PREFIX.get(prefix, "International / Unclassified")
+        return "ESPN_" + slug.upper().replace(".", "_"), country
 
     def _get(self, league_slug: str, dates: str) -> dict:
         query = urllib.parse.urlencode({"dates": dates, "limit": 500})
@@ -100,29 +189,43 @@ class ESPNFixtureClient:
         start = now.astimezone(timezone.utc).date()
         end = (now + timedelta(days=days)).astimezone(timezone.utc).date()
         date_range = f"{start:%Y%m%d}-{end:%Y%m%d}"
-        fixtures, errors = [], []
-        for slug, (competition, country) in LEAGUES.items():
+        fixtures, errors, coverage = [], [], []
+        catalog_source = "ESPN soccer leagues catalogue"
+        try:
+            slugs = self._discover_league_slugs()
+        except FixtureFeedError as exc:
+            slugs = list(LEAGUES)
+            catalog_source = "curated fallback list"
+            errors.append({"competition": "league_catalogue", "message": str(exc)})
+        for slug in slugs:
+            competition, country = self._league_identity(slug)
+            league_rows, league_errors, payloads = [], [], []
             try:
                 try:
                     payloads = [self._get(slug, date_range)]
                 except FixtureFeedError as range_error:
-                    # Some ESPN edge nodes reject date ranges; fall back to one request per day.
                     if "HTTP 400" not in str(range_error):
                         raise
-                    payloads = []
                     for offset in range(days + 1):
                         day = start + timedelta(days=offset)
                         try:
                             payloads.append(self._get(slug, day.strftime("%Y%m%d")))
                         except FixtureFeedError as day_error:
-                            errors.append({"competition": slug, "date": day.isoformat(), "message": str(day_error)})
+                            league_errors.append({"competition": slug, "date": day.isoformat(),
+                                                  "message": str(day_error)})
                 for payload in payloads:
                     for event in payload.get("events", []):
                         fixture = _event_to_fixture(event, slug, competition, country)
                         if fixture and fixture["kickoff_ms"] > int(now.timestamp() * 1000):
-                            fixtures.append(fixture)
+                            league_rows.append(fixture)
             except FixtureFeedError as exc:
-                errors.append({"competition": slug, "message": str(exc)})
+                league_errors.append({"competition": slug, "message": str(exc)})
+            fixtures.extend(league_rows)
+            errors.extend(league_errors)
+            coverage.append({"league_slug": slug, "competition": competition,
+                             "country": country, "fixture_count": len(league_rows),
+                             "status": "captured" if league_rows else ("error" if league_errors else "no_upcoming_fixtures"),
+                             "errors": league_errors})
         unique = {item["event_id"]: item for item in fixtures if item["event_id"]}
         ordered = sorted(unique.values(), key=lambda item: item["kickoff_ms"])
         if not ordered and errors:
@@ -130,6 +233,10 @@ class ESPNFixtureClient:
         return {
             "source": "ESPN public soccer scoreboard (fixture data only)",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer",
+            "league_catalogue_url": self.leagues_url,
+            "league_catalogue_source": catalog_source,
+            "league_count": len(slugs),
+            "league_coverage": coverage,
             "captured_at": datetime.now(timezone.utc).isoformat(),
             "timezone": "UTC",
             "fixture_count": len(ordered),
