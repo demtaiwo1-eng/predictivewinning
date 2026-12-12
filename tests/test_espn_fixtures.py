@@ -113,3 +113,21 @@ def test_dynamic_fixture_discovery_preserves_model_mapped_and_research_only_comp
     assert competitions["eng.1"] == "ENG_1_premier-league"
     assert competitions["nga.1"] == "NGA_1_premier-football-league"
     assert competitions["future.unknown"] == "ESPN_FUTURE_UNKNOWN"
+
+def test_unknown_dynamic_league_does_not_trigger_expensive_day_by_day_fallback():
+    from predictivewinning.espn_fixtures import FixtureFeedError
+    class Client(ESPNFixtureClient):
+        calls = 0
+        def _discover_league_slugs(self):
+            return ["unknown.cup"]
+        def _get(self, league_slug, dates):
+            self.calls += 1
+            raise FixtureFeedError("ESPN HTTP 400 for unknown.cup")
+    client = Client()
+    try:
+        client.get_fixtures(days=14, now=datetime(2027, 1, 1, tzinfo=timezone.utc))
+    except FixtureFeedError:
+        pass
+    else:
+        raise AssertionError("No-fixture result should fail closed when all scoreboards fail.")
+    assert client.calls == 1
