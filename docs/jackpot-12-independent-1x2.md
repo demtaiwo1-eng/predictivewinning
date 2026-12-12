@@ -40,6 +40,8 @@ The shared licence validator must confirm the declared use scope, machine-learni
 
 The report records each competition's evidence counts, split dates, outcome counts, freshness, raw/calibrated holdout metrics, baseline metrics and blocking reasons. Only eligible competition artifacts are placed under `models`; an unvalidated competition returns no calibrated 1X2 probabilities.
 
-## Not yet integrated
+## Fixture identity and downstream gates
 
-This engine is a separate research/training component. It is not yet connected to live fixture discovery, SportyBet market reconciliation, the Jackpot 12 dashboard, or final approval. Those stages must consume its competition-specific calibrated probabilities and continue to enforce exact event/market/outcome IDs, odds 2.00–4.00, price age at most 15 minutes and positive EV. The live provider restriction remains fail-closed. No selection or Jackpot 12 line is approved by this component alone.
+The probability API now requires the supplied event ID to exist in the current fixture-discovery feed, the feed capture to be no more than 24 hours old, the event to remain scheduled, and the competition, home team, away team and timezone-aware kickoff to match exactly. Unknown IDs, stale feeds, team mismatches and kickoff mismatches are rejected before a model probability is returned.
+
+The endpoint deliberately returns `exact_event_market_reconciled=false`, `current_odds_verified=false`, `positive_expected_value_calculated=false` and `final_approval=false`. It has not yet been connected to the SportyBet 1X2 market catalogue, so it cannot approve a bet. The next integration must reconcile exact provider event/market/outcome IDs, then require odds 2.00–4.00 captured within 15 minutes and positive EV. The live provider restriction remains fail-closed.
