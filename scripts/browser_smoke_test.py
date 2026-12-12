@@ -63,6 +63,8 @@ def main() -> None:
         assert driver.find_element(By.ID, "gameSearch").is_displayed()
         assert driver.find_element(By.ID, "feed").is_displayed()
         assert driver.find_element(By.ID, "jackpot12Model").is_displayed()
+        assert driver.find_element(By.ID, "jackpot12Approvals").is_displayed()
+        wait.until(lambda d: "Checking final approval status…" not in d.find_element(By.ID, "jackpot12ApprovalStatus").text)
         wait.until(
             lambda d: (
                 "No licensed and validated Jackpot 12 1X2 model artifact is installed."
