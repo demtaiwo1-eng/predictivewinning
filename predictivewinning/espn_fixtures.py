@@ -190,7 +190,7 @@ class ESPNFixtureClient:
             try:
                 payloads = [self._get(slug, date_range)]
             except FixtureFeedError as range_error:
-                if "HTTP 400" not in str(range_error):
+                if "HTTP 400" not in str(range_error) or slug not in LEAGUES:
                     raise
                 for offset in range(days + 1):
                     day = start + timedelta(days=offset)
