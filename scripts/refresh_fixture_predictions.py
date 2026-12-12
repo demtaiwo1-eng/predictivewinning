@@ -7,11 +7,11 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from predictivewinning.espn_fixtures import ESPNFixtureClient, FixtureFeedError, predict_fixture_markets
-from predictivewinning.independent_event_model import IndependentEventModel
+from predictivewinning.independent_event_model import IndependentEventModel, load_model_artifact
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", default="data/independent-event-model.json")
+    parser.add_argument("--model", default="data/independent-event-model.json.gz.b64")
     parser.add_argument("--output", default="data/fixture-predictions.json")
     parser.add_argument("--days", type=int, default=14)
     args = parser.parse_args()
@@ -19,7 +19,7 @@ def main():
     model_path = Path(args.model)
     if not model_path.is_file():
         raise SystemExit(f"Independent event model artifact missing: {model_path}")
-    model = IndependentEventModel.from_dict(json.loads(model_path.read_text(encoding="utf-8")))
+    model = IndependentEventModel.from_dict(load_model_artifact(model_path))
     predictions = predict_fixture_markets(snapshot, model)
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
