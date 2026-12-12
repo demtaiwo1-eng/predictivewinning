@@ -108,3 +108,13 @@ def test_pipeline_requires_exact_reviewed_competition_alias():
     assert result["approved_count"] == 0
     assert result["blocked_candidates"]
     assert result["blocked_candidates"][0]["provider_matches"] == 0
+
+def test_pipeline_does_not_trust_model_presence_without_eligible_validation_record():
+    fixtures, model, sportybet, aliases, now = sample_inputs(1)
+    model["models"]["ENG_1_premier-league"]["validation"]["eligible"] = False
+    result = scan_jackpot_1x2(
+        fixture_feed=fixtures, model_artifact=model, sportybet_snapshot=sportybet,
+        sportybet_competition_aliases=aliases, now=now,
+    )
+    assert result["approved_count"] == 0
+    assert any("not explicitly eligible" in item["reason"] for item in result["blocked_candidates"])
